@@ -109,6 +109,7 @@ function inspect(dir, records, fail, warn, archiveSize) {
         if (!paths.includes('blocks/' + id + '.liquid')) fail('missing-blocks', file, id)
       }
       for (const [, id] of source.matchAll(/['"]([\w.-]+)['"]\s*\|\s*t\b/g)) used.store.add(id)
+      for (const [, id] of source.matchAll(/\|\s*date:\s*format:\s*['"]([\w-]+)['"]/g)) used.store.add('date_formats.' + id)
       const outside = source.replace(/{%-?\s*form\s[\s\S]*?{%-?\s*endform\s*-?%}/g, '')
       if (/\bform\s*(?:\.|\[)/.test(outside)) fail('form-scope', file, 'Use form inside its form tag')
       const markup = source.replace(/{[{%][\s\S]*?[}%]}/g, '').replace(/<!--[^]*?-->/g, '')
@@ -139,6 +140,13 @@ function inspect(dir, records, fail, warn, archiveSize) {
   if (!same(Object.entries(expected).map(String), Object.entries(tones).map(String))) fail('tones', 'tones.json', 'Unexpected tone mapping')
   const settingsPath = 'config/settings_schema.json'
   const groups = docs.get(settingsPath) ?? []
+  const metadata = groups.filter(group => group.name === 'theme_info')
+  const [info] = metadata
+  if (metadata.length !== 1 || !info.theme_name?.trim() || !info.theme_author?.trim() ||
+    !/^\d+\.\d+\.\d+$/.test(info.theme_version) || info.theme_support_email ||
+    ![info.theme_documentation_url, info.theme_support_url].every(url => /^https:\/\/[^/\s]+/.test(url))) {
+    fail('theme-info', settingsPath, 'Provide theme name, author, version (x.y.z), documentation and support URLs')
+  }
   const globalFields = groups.flatMap(g => g.settings ?? [])
   const grids = globalFields.filter(f => f.type === 'color_palette')
   if (grids.length !== 1 || grids[0].id !== 'palette' || Object.keys(grids[0]).some(k => !['type', 'id', 'default'].includes(k))) {

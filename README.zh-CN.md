@@ -14,11 +14,19 @@
 
 ![Market 居中搜索、分类导航、缩略图入口和六列商品对比](docs/images/market.jpg)
 
-截图来自虚构的 showroom 店铺。演示库存、评分、插图和菜单只用于预览。两款主题各有三套预设配色。底座 core 也可独立使用。
+**活动专题页** 把优惠券、商品、步骤、对比、顾客证言、常见问题和订阅表单串在一起。[营销组件说明](docs/MARKETING.zh-CN.md)列出每一项所需的信息。
+
+![Joy 活动页，含优惠券、商品对比、常见问题和订阅表单](docs/images/campaign.jpg)
+
+**一句话换主色** — “把主色调改成森林绿 #21553b，其他保持原样。” 从左到右是 Market 原版蓝色、森林绿和另一次改成莓红的效果。三张预览图用本地换色工具只改了 `palette.brand`，杯子始终保持原色。
+
+![同一商品页，按钮和链接分别为蓝色、森林绿和莓红](docs/images/brand.jpg)
+
+截图来自虚构的 showroom 和 marketing 店铺。演示库存、评分、插图和菜单只用于预览。两款主题各有三套预设配色。底座 core 也可独立使用。
 
 ## 商家快速开始
 
-1. 发布后从 [Releases](https://github.com/suwubee/shopify-ai-themes/releases) 下载 **joy.zip** 或 **market.zip**。选择主题附件，避免误用 GitHub 自动生成的源码包。
+1. 发布后从 [Releases](https://github.com/suwubee/shopify-ai-themes/releases) 下载带版本号的主题压缩包，例如 **joy-0.1.0.zip** 或 **market-0.1.0.zip**。首次发布前可按下方开发者步骤自行构建。选择主题附件，避免误用 GitHub 自动生成的源码包。
 2. 在 Shopify 后台进入 **在线商店 → 模板 → 导入模板 → 上传 ZIP 文件**。保留当前主题，在未发布副本中选择菜单、图片和适用的交易信息。
 3. 试着对支持该操作的 Sidekick 说“主按钮改成森林绿，其他颜色保持”。也可以直接调整调色板的品牌色。阅读 [AI 编辑指南](docs/AI_EDITING.zh-CN.md)了解传统编辑器与 Canvas 的区别。发布前核对改动。
 4. 用手机验证真实规格、售罄商品、配送、语言、购物车和结账交接。主题中展示的优惠仍需在 Shopify 配置有效折扣。
@@ -72,4 +80,4 @@ npm run preview -- --dir dist/joy --fixture showroom
 
 自动测试基于 LiquidJS 模拟和 Chromium。上传、Sidekick、Canvas、后台预设切换、第三方应用、跨市场定价、支付和结账仍需真实店铺验证。其他浏览器需人工复核。本项目独立开发，未经过 Shopify 主题商店认证。
 
-[MIT 许可](LICENSE) · [第三方声明](NOTICE) · [参与贡献](CONTRIBUTING.md)
+[更新记录](CHANGELOG.md) · [MIT 许可](LICENSE) · [第三方声明](NOTICE) · [参与贡献](CONTRIBUTING.md)

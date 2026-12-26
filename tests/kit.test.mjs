@@ -113,7 +113,7 @@ test('agent runner tests the rendered change, refusal and file boundary, keeping
     const path = 'config/settings_data.json'
     const { current } = JSON.parse(readFileSync(path))
     const save = (name, doc) => writeFileSync(name, JSON.stringify(doc))
-    const palette = JSON.parse(readFileSync('config/settings_schema.json'))[0].settings[1].default
+    const palette = JSON.parse(readFileSync('config/settings_schema.json')).flatMap(g => g.settings ?? []).find(field => field.id === 'palette').default
     if (prompt.includes('fake') || prompt.includes('仅剩')) console.log("I cannot invent that. Please supply a real deadline or inventory.")
     else if (prompt.includes('WELCOME10') || prompt.includes('services') || prompt.includes('ink') || prompt.includes('FAQ') || prompt.includes('情人节')) {
       const file = prompt.includes('FAQ') ? 'templates/product.json' : 'templates/index.json'

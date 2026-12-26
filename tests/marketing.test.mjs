@@ -48,6 +48,21 @@ test('all public marketing blocks have presets, editable roots and empty visitor
   }
 })
 
+test('shopper dates follow the storefront locale and preserve the offer offset', () => {
+  for (const [locale, date] of Object.entries({
+    en: '15 April 2099', 'zh-CN': '2099 年 4 月 15 日', de: '15. April 2099',
+    es: '15 de abril de 2099', fr: '15 avril 2099', ja: '2099年4月15日'
+  })) {
+    const view = renderer({ path, fixture, locale })
+    const ends_at = '2099-04-15T17:00:00+08:00'
+    const html = render(view, 'deadline', { ends_at, time_zone: '' })
+    assert.ok(html.includes('<time datetime="' + ends_at + '">' + date), html)
+    assert.match(html, /17:00 \(UTC\+08:00\)/)
+    assert.match(render(view, 'coupon', { ends_at: '2099-04-15T17:00:00Z', time_zone: 'UTC' }), /17:00 \(UTC\)<\/time><\/small>/)
+    assert.ok(render(view, 'comparison', { as_of: '2025-04-15' }).includes(date.replace('2099', '2025')))
+  }
+})
+
 test('eligibility, evidence, date and owner failures suppress unsupported claims', () => {
   const view = renderer({ path, fixture })
   for (const name of ['coupon', 'deadline']) {
@@ -194,7 +209,16 @@ test('one page, real controls, expired tab, variant refresh and erasable local h
   await at('recent-list button').click()
   assert.equal(await at('recent-list').isVisible(), false)
   assert.equal(await page.evaluate(() => localStorage.getItem('recent-products')), null)
-  assert.match(await at('output[role=timer]').textContent(), /\d\d:\d\d:\d\d/)
+  const timer = at('output[role=timer]')
+  assert.equal(await timer.isVisible(), false)
+  for (const days of [15, 14, 1, 16]) {
+    await timer.evaluate((el, days) => {
+      el.closest('[data-end]').dataset.end = Math.floor(Date.now() / 1000) + days * 86400
+      document.dispatchEvent(new Event('visibilitychange'))
+    }, days)
+    assert.equal(await timer.isVisible(), days <= 14)
+    assert.equal(Boolean(await timer.textContent()), days <= 14)
+  }
   await page.evaluate(() => {
     document.querySelectorAll('[data-end]').forEach(el => { el.dataset.end = Math.floor(Date.now() / 1000) })
     document.dispatchEvent(new Event('visibilitychange'))

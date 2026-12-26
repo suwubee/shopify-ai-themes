@@ -3,7 +3,7 @@
 <!-- BEGIN TOKENS -->
 ## Token index
 
-`--font-body` · `--font-heading` · `--heading-weight` · `--body-weight` · `--picture-fit` · `--tile` · `--blend` · `--space` · `--radius` · `--gap` · `--page-width` · `--duration` · `--color-surface` · `--color-text` · `--color-focus` · `--color-border` · `--color-text-muted` · `--color-link` · `--color-control-border` · `--color-action` · `--color-highlight-text` · `--color-on-action` · `--color-action-hover` · `--color-highlight` · `--color-on-highlight` · `--color-raised` · `--color-on-raised` · `--button-fill` · `--button-text`
+`--font-body` · `--font-heading` · `--heading-weight` · `--body-weight` · `--picture-fit` · `--tile` · `--space` · `--radius` · `--gap` · `--page-width` · `--duration` · `--color-surface` · `--color-text` · `--color-focus` · `--color-border` · `--color-text-muted` · `--color-link` · `--color-control-border` · `--color-action` · `--color-highlight-text` · `--color-on-action` · `--color-action-hover` · `--color-highlight` · `--color-on-highlight` · `--color-raised` · `--color-on-raised` · `--button-fill` · `--button-text`
 
 ## Tone to palette key
 
@@ -16,7 +16,7 @@ A calm, compact catalogue for everyday purchases. Lead with one clear destinatio
 
 ## Colour by role
 
-Use page for reading, soft for related services and ink for a deliberate change in emphasis. Reserve brand for an action or a focused region. Accent carries the single status or price highlight. Tints support campaigns. Use the on-colour of each fill and the control border for interactive edges. Check hover and focus against the actual local surface. Keep pictures contained on quiet grounds unless the merchant requests cropping.
+Use page for reading, soft for related services and ink for a deliberate change in emphasis. Reserve brand for an action or a focused region. Accent carries the single status or price highlight. Tints support campaigns. Use the on-colour of each fill and the control border for interactive edges. Check hover and focus against the actual local surface. Keep pictures contained on quiet grounds unless the merchant requests cropping. Place colour behind cutouts. Preserve opaque photos without blending.
 
 ## Type and shape
 

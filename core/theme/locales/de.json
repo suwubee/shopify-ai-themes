@@ -183,5 +183,8 @@
     "origin": "Herkunft · Bitte geprüfte Angaben ergänzen.",
     "viewers": "Aktive Sitzungen · Bitte geprüfte Angaben ergänzen.",
     "recently-viewed": "Zuletzt angesehen · Bitte geprüfte Angaben ergänzen."
+  },
+  "date_formats": {
+    "calendar": "%-d. %B %Y"
   }
 }

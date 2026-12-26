@@ -28,7 +28,6 @@
   elsif settings.picture_background == 'none'
     assign tile = palette.surface
   endif
-  assign lightness = tile | color_contrast: '#000000'
 -%}
 <meta name="theme-color" content="{{ palette.surface | color_to_hex }}">
 {% assign body_file = body | font_url %}
@@ -70,7 +69,6 @@
     --body-weight: {{ body.weight }};
     --picture-fit: {{ settings.picture_fit }};
     --tile: {% if settings.picture_background == 'none' %}transparent{% else %}{{ tile | color_to_hex }}{% endif %};
-    --blend: {% if settings.picture_background != 'none' and lightness > 13 %}multiply{% else %}normal{% endif %};
     --space: clamp(16px, 2vw, 28px);
     --radius: {% case settings.corner_style %}{% when 'sharp' %}0{% when 'round' %}24px{% else %}8px{% endcase %};
     --gap: {% if settings.density == 'compact' %}12px{% else %}18px{% endif %};
@@ -172,12 +170,12 @@
   {% if settings.picture_background == 'cycle' %}
     {% for i in (1..6) %}
       {% assign key = 'tint_' | append: i %}
-      {% assign light = palette[key] | color_contrast: '#000000' %}
-      .card:nth-child(6n+{{ i }}) .picture { --tile: {{ palette[key] | color_to_hex }}; --blend: {% if light > 13 %}multiply{% else %}normal{% endif %}; }
+      .card:nth-child(6n+{{ i }}) .picture { --tile: {{ palette[key] | color_to_hex }}; }
     {% endfor %}
   {% endif %}
   {%- for tone in roles %}
     {%- unless tone == 'page' %}
+      .region[data-tone="{{ tone }}"] .content .module[data-tone="{{ tone }}"]{padding-inline:0}
       .shopify-section:has(>.region[data-tone="{{ tone }}"])+.shopify-section>[data-tone="{{ tone }}"].region{padding-block-start:0}
     {%- endunless %}
   {%- endfor %}

@@ -1,3 +1,4 @@
+import { checkLinks } from './lib/links.mjs'
 import { existsSync, mkdtempSync, readdirSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
@@ -12,6 +13,7 @@ export { check, packageLimits } from './lib/validate.mjs'
 // without changing an existing distribution during a check.
 export function checkRepository(themes = join(root, 'themes')) {
   const result = { ...check(), replacements: [] }
+  result.errors.push(...checkLinks())
   if (!result.errors.length) {
     try {
       for (const [path, contents] of artifacts()) {

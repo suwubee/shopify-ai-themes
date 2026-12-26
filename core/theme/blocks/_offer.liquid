@@ -3,7 +3,7 @@
 {% enddoc %}
 {% assign item = closest.product %}
 {% assign variant = item.selected_or_first_available_variant %}
-{% if item.metafields.custom.campaign.value %}<!--data-marketing-->{% endif %}
+{% if item.metafields.custom.campaign.value %}<!--campaign-->{% endif %}
 {% if variant.available %}
   {% assign record = item.metafields.custom.campaign.value %}
   {% if variant.quantity_price_breaks.size > 0 and item.requires_selling_plan == false %}
@@ -18,7 +18,7 @@
     {% endcapture %}
     {% assign deal = deal | strip %}
     {% if deal != blank %}
-      <div class="module" data-marketing {{ block.shopify_attributes }}>{{ deal }}</div>
+      <div class="module" data-fact {{ block.shopify_attributes }}>{{ deal }}</div>
     {% elsif block.settings.note != blank %}
       <p class="offer" {{ block.shopify_attributes }}>{{ block.settings.note | escape }}</p>
     {% endif %}

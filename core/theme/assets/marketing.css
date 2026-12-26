@@ -1,41 +1,4 @@
 @layer components {
-  .module, .campaign {
-    inline-size: 100%;
-    min-inline-size: 0;
-    font-size: .9375rem;
-    line-height: 1.36;
-    font-variant-numeric: tabular-nums;
-  }
-  .module {
-    container-type: inline-size;
-    padding: 8px clamp(12px, 3%, 24px);
-    border-radius: var(--radius);
-  }
-  .module[data-tone="page"] { padding-inline: 0; }
-  .module h2 { font-size: clamp(1.15rem, 4cqi, 1.5rem); }
-  .module :is(figure, ol, ul, blockquote, dl) { list-style: none; padding: 0; margin: 0; }
-  .module :is(small, .attribution), .campaign small, .rank-heading span {
-    display: block;
-    font-size: .82rem;
-    color: var(--color-text-muted);
-  }
-  .module .attribution, .campaign, .rank-heading, .module .fact, .copy {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 2px 12px;
-  }
-  .module .fact { min-block-size: 44px; justify-content: start; }
-  .fact svg, .entries svg { inline-size: 22px; color: var(--color-link); }
-  .module .fact a { margin-inline-start: auto; }
-  .module-hint { display: grid; gap: 4px; padding-block: 18px; border-inline-start: 3px solid var(--color-link); padding-inline: 1rem; }
-  .module-hint span { color: var(--color-text-muted); }
-  .module :is(.entries, .newsletter, .distribution), .rank-heading { padding-block: 10px; }
-  .module .fold { border-block: 0; }
-  .module .fold summary { padding-block: 6px; gap: 14px; line-height: 1.2; }
-  .module .fold :is(.prose, dl, p) { padding-block-end: 12px; }
-  .entries .fold, recent-list li + li, .module dl > div + div { border-block-start: 1px solid var(--color-border); }
   .module .stage > h2 { padding-block-start: 10px; }
   .entries strong { display: block; margin-block-end: 2px; }
   .module .newsletter h2 { display: none; }
@@ -52,18 +15,10 @@
     padding-block-start: 3px;
     inline-size: 30px;
   }
-  .campaign strong { display: block; margin-block-end: 4px; font-weight: 600; }
-  .campaign .copy { flex: 0 1 auto; flex-wrap: nowrap; gap: 0; max-inline-size: 100%; }
-  .copy code { user-select: all; font-weight: bold; padding-inline: 10px; border: 1px dashed var(--color-control-border); line-height: 36px; border-radius: var(--radius); }
-  .copy button, .module button:not(.button) { text-decoration: underline; text-underline-offset: .2em; color: var(--color-link); padding-inline: 8px; }
-  .campaign output { font: bold 1.2rem var(--font-heading); color: var(--color-link); }
   .module .measurements, .size-dialog .measurements { inline-size: 100%; table-layout: fixed; border-collapse: collapse; }
   .measurements :is(td, th) { text-align: start; padding: 8px 4px; }
   .measurements tr, .size-dialog .chart { border-block-start: 1px solid var(--color-border); }
   .measurements thead tr { border-block-start: none; color: var(--color-link); }
-  .module dl > div { display: grid; grid-template-columns: 2fr 3fr; padding-block: 8px; }
-  .module dd { margin: 0; font-weight: bold; }
-  .module dd small { font-weight: normal; }
   .size-dialog { background: var(--color-surface); color: var(--color-text); border: none; border-radius: var(--radius); inline-size: min(94%, 40rem); }
   .size-dialog::backdrop { background: color-mix(in srgb, var(--color-text) 50%, transparent); }
   .size-dialog .chart { overflow: auto; }
@@ -74,7 +29,7 @@
   .distribution meter { inline-size: 100%; border: none; background: none; }
   .distribution meter::-webkit-meter-bar { background: var(--color-border); border: none; }
   .distribution meter::-webkit-meter-optimum-value { background: var(--color-action); }
-  .m-testimonial figure { max-inline-size: 54ch; margin-inline: auto; padding-block-start: 10px; }
+  .m-testimonial figure { max-inline-size: 54ch; padding-block-start: 10px; }
   .m-testimonial blockquote { font: var(--heading-weight) clamp(1.125rem, 3cqi, 1.625rem)/1.25 var(--font-heading); }
   .m-testimonial blockquote::before { content: open-quote; color: var(--color-link); }
   .m-testimonial blockquote::after { content: close-quote; color: var(--color-link); }
@@ -104,8 +59,6 @@
   @container (min-width: 580px) {
     .module .newsletter { max-inline-size: 30rem; }
   }
-  .module:has(.fold, size-chart, .fact, .film) { padding-block: 1px; }
-  .module:not([data-display="showcase"]):has(.fold, size-chart)[data-tone="page"] { border-block-start: 1px solid var(--color-border); border-radius: 0; }
   .module .preview { display: flex; align-items: center; gap: 12px; }
   .preview img { inline-size: 38px; border-radius: var(--radius); }
   .module .newsletter input::placeholder { color: var(--color-text-muted); opacity: 1; }
@@ -137,9 +90,6 @@
     .m-promises .entries li { gap: 6px; }
     .m-promises .entries svg { inline-size: 18px; }
   }
-  .module:has(.campaign) { padding-block: 6px; }
-
-  .campaign .copy button { padding-inline-end: 0; }
   .scene .item-list {
     overflow: visible;
     grid-auto-flow: row;
@@ -163,22 +113,12 @@
     .scene .mini b { inset: -3px auto auto -4px; }
     .scene > div { max-inline-size: 720px; }
   }
-  .campaign { gap: 4px 10px; }
-  .campaign small { font-size: .8rem; }
   .choices > button { text-decoration: underline; }
-  .module.m-viewers, .module.m-origin { font-size: .875rem; }
   .module.m-viewers .fact { min-block-size: 30px; }
   .module .mini:hover span:first-of-type { text-decoration: underline; }
   .module .mini .price { font-size: .83rem; }
   .module .mini b { min-inline-size: 18px; text-align: center; }
-  .module.module-hint[data-tone="page"] { padding-inline: 1rem; }
-  .module-hint strong { font: var(--heading-weight) 1.2rem var(--font-heading); }
-  .module-hint span { max-inline-size: 62ch; }
-  .stack:not(.wrap):has(.module) { inline-size: 100%; }
   body:has(main .m-newsletter) .footer-grid .newsletter { display: none; }
-  main:has(.m-delivery) .delivery-estimate,
-  main:has(.m-delivery) [data-product-facts]:has(.delivery-estimate:only-child) { display: none; }
-  main:has([data-product-controls] :is(.offer, .campaign)) :is(.m-coupon, .coupon-region) { display: none; }
   .module.m-video { padding-block: 4px; }
   .module .film summary span:last-child { font-size: .875rem; }
   @container (min-width: 320px) {
@@ -210,19 +150,6 @@
     font-size: clamp(1.5rem, 3.5cqi, 2.8rem); line-height: 1.12;
   }
   .film .play svg { inline-size: 18px; }
-  .module .campaign { display: grid; grid-template-columns: minmax(0,1fr) auto; }
-  .module .campaign .copy { grid-area: 1/2/3; }
-  .module .campaign .expiry { grid-column: 1; }
-  .module .campaign.timing .expiry { grid-area: 1/2; text-align: end; }
-  .campaign .button { display: flex; inline-size: fit-content; margin-block-start: 10px; }
-  .campaign .copy button:disabled { visibility: hidden; }
-  .campaign output { display: block; min-block-size: 1.3em; font-variant-numeric: tabular-nums; }
-  .campaign code { min-inline-size: 0; line-height: 1.3; padding-block: 8px; }
-  .stage .campaign .copy { max-inline-size: 12em; }
-  @container (max-width: 329px) {
-    .module .campaign { display: flex; flex-direction: column; align-items: start; }
-    .module .campaign.timing .expiry { text-align: start; }
-  }
   .scene > div a[aria-current] { background: var(--color-text); color: var(--color-surface); outline: 2px solid var(--color-surface); }
   .scene li:has([aria-current]) { outline: 2px solid var(--color-link); outline-offset: 2px; border-radius: var(--radius); }
   .scene > div a:focus-visible { outline-offset: 4px; }
@@ -293,7 +220,7 @@
     .stage .campaign.timing { border: 0; padding-inline: 0; }
     .stage .timing .button { margin-block-start: var(--gap); }
     .stage .timing .expiry { display: flex; flex-direction: column-reverse; gap: 8px; }
-    .stage .timing .expiry:not(:has(output)) time, .stage .timing output {
+    .stage .timing .expiry:not(:has(output:not([hidden]))) time, .stage .timing output {
       display: block; font-size: clamp(1.45rem, 4cqi, 3.7rem); color: var(--color-text); line-height: 1.15; text-wrap: balance;
     }
     .stage .newsletter { max-inline-size: none; display: grid; grid-template-columns: minmax(0,1fr); padding: 0; }

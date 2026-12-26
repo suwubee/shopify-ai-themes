@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { build, digest } from '../tools/build.mjs'
 import { checkRepository } from '../tools/check.mjs'
-import { core, files, json, pretty, read } from '../tools/lib/files.mjs'
+import { core, files, json, pretty, read, root } from '../tools/lib/files.mjs'
 
 function sandbox(t) {
   const path = mkdtempSync(join(tmpdir(), 'theme-build-'))
@@ -17,13 +17,13 @@ test('deterministic clean tree and byte-identical ZIP', t => {
   const options = sandbox(t)
   const dir = join(options.dist, 'core')
   const a = build('core', options)
-  const first = readFileSync(dir + '.zip')
+  const first = readFileSync(join(options.dist, a.filename))
   writeFileSync(join(dir, 'old'), '')
   const b = build('core', options)
   assert.deepEqual(a, b)
   assert.deepEqual(files(dir), ['AGENTS.md', 'DESIGN.md', ...files(core)].sort())
   for (const path of files(core)) assert.equal(read(join(dir, path)), read(join(core, path)))
-  assert.deepEqual(first, readFileSync(dir + '.zip'))
+  assert.deepEqual(first, readFileSync(join(options.dist, a.filename)))
   assert.equal(first.readUInt32LE(0), 0x04034b50)
   assert.equal(first.readUInt16LE(first.length - 12), files(core).length + 2)
 })
@@ -39,6 +39,7 @@ test('overlay defaults, locales, compositions, hooks and pinned replacements', t
   const page = json(join(core, 'templates/index.json'))
   page.sections.lead.settings.heading = 'Welcome'
   const manifest = {
+    name: 'Demo', version: '0.1.0',
     defaults: { palette: { brand: '#124537' }, motion: false },
     locales: { 'en.default': { general: { menu: 'Browse' } } },
     compositions: { 'templates/index.json': page }
@@ -49,7 +50,14 @@ test('overlay defaults, locales, compositions, hooks and pinned replacements', t
   }
   put('skin.css', '@layer skin { body { line-height: 1.6 } }')
   put('files/snippets/mark.liquid', read(join(core, 'snippets/mark.liquid')) + '<i></i>')
+  assert.throws(() => run({ version: '1/2' }), /version/)
   run()
+  const [info] = json(join(out, 'config/settings_schema.json'))
+  assert.equal(info.theme_name, 'Demo')
+  assert.equal(info.theme_version, '0.1.0')
+  assert.equal(info.theme_author, 'suwubee')
+  assert.equal(info.theme_documentation_url, 'https://github.com/suwubee/shopify-ai-themes')
+  assert.equal(info.theme_support_url, info.theme_documentation_url)
   assert.ok(read(join(out, 'snippets/mark.liquid')).endsWith('<i></i>'))
   assert.match(read(join(out, 'assets/skin.css')), /1\.6/)
   assert.equal(json(join(out, 'locales/en.default.json')).general.menu, 'Browse')
@@ -73,4 +81,19 @@ test('overlay defaults, locales, compositions, hooks and pinned replacements', t
   assert.deepEqual(checkRepository(options.themes).replacements, [{ name: 'demo', file: path, reason: pin.reason }])
   assert.equal(read(join(out, path)), before + '\n')
   assert.throws(() => build('../', options), /Invalid name/)
+})
+
+test('distribution filenames and theme metadata agree with the package release', t => {
+  const { dist } = sandbox(t)
+  const { version, author } = json(join(root, 'package.json'))
+  for (const name of ['core', 'market', 'joy']) {
+    const { filename, sha256 } = build(name, { dist })
+    assert.equal(filename, name + '-' + version + '.zip')
+    assert.equal(digest(readFileSync(join(dist, filename))), sha256)
+    const [info] = json(join(dist, name, 'config/settings_schema.json'))
+    assert.equal(info.name, 'theme_info')
+    assert.equal(info.theme_name.toLowerCase(), name)
+    assert.equal(info.theme_version, version)
+    assert.equal(info.theme_author, author)
+  }
 })

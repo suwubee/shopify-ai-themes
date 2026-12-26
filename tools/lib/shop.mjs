@@ -113,6 +113,11 @@ export function loadShop(name = 'normal', params = new URLSearchParams()) {
   const changes = fixture(name)
   const data = changes.extends ? { ...fixture(changes.extends), ...changes } : changes
   const items = data.products.slice(0, data.limit)
+  if (data.cutouts) {
+    for (const { featured_image: image } of items) {
+      if (image) image.src = image.src.replace('.svg', '-cutout.svg')
+    }
+  }
   const products = Array.from({ length: data.repeat ?? 1 }, (_, rep) =>
     items.map((item, i) => {
       const product = productFor(item, rep * items.length + i, data, params, items)

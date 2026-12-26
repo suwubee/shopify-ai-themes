@@ -11,7 +11,7 @@ export function scaffold(name, from = 'core', themes = join(root, 'themes')) {
   if (existsSync(dir)) throw Error('Already exists: ' + dir)
   const source = join(root, 'themes', from)
   const manifest = from === 'core' ? {
-    version: '1.0.0', defaults: { palette: defaults(json(join(core, 'config/settings_schema.json')).flatMap(g => g.settings ?? [])).palette },
+    version: '0.1.0', defaults: { palette: defaults(json(join(core, 'config/settings_schema.json')).flatMap(g => g.settings ?? [])).palette },
     presets: { Original: 'default' }, tintUse: 'Optional section tones', sampleKeys: [], compositions: {}, replacements: {}
   } : json(join(source, 'theme.json'))
   manifest.name = name

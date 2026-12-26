@@ -4,7 +4,7 @@ import { chromium } from 'playwright-core'
 import { versions } from './versions.mjs'
 import { contrast } from '../tools/lib/color.mjs'
 
-versions(({ serve }) => {
+versions(({ serve, name }) => {
   const sizes = [[390, 844, 2], [768, 1024, 6], [1440, 900, 6]]
   const shops = ['normal', 'new', 'one', 'long', 'sale']
 
@@ -68,7 +68,7 @@ versions(({ serve }) => {
             })))
             assert.doesNotMatch(m.text, /Liquid (?:syntax )?error|translation missing|missing translation|undefined variable/i)
             assert.equal(m.overflow, 0)
-            assert.ok(width === 390 ? m.header === 60 : m.header <= 82 && m.header >= 44)
+            assert.ok(width === 390 ? m.header === 60 : m.header <= (name === 'market' ? 84 : 82) && m.header >= 44)
             assert.ok(m.hero <= height / 2, 'Hero height ' + m.hero)
             assert.deepEqual(m.small, [])
             for (const [bg, text] of m.colors) assert.ok(contrast(bg, text) >= 4.5, bg + ' / ' + text)

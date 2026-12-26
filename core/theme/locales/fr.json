@@ -183,5 +183,8 @@
     "origin": "Origine · Ajoutez des informations vérifiées.",
     "viewers": "Sessions actives · Ajoutez des informations vérifiées.",
     "recently-viewed": "Vus récemment · Ajoutez des informations vérifiées."
+  },
+  "date_formats": {
+    "calendar": "%-d %B %Y"
   }
 }

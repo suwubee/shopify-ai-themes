@@ -99,7 +99,7 @@ For specifications, box contents and origin, the selected variant takes preceden
 - Pair `custom.live_viewers` with `custom.viewers_updated_at` on the product. Only positive observations less than 300 seconds old qualify. Read rating, count and distribution from the same product.
 - Viewing history defaults off and also requires Shopify preference consent. Store titles, paths and thumbnail URLs in the browser for this language and country, with a clear action. Keep prices and stock out of this history. Services can include verified support hours and warranty coverage. Delivery, returns and the shipping threshold remain global commerce facts.
 
-A coupon without an end has no urgency. Show any supplied absolute end, check the offset across daylight saving and enforce eligibility in Shopify. Without scripts the date stays visible until the next request. For a testimonial use a permitted quote and public name. Include the original link if provided.
+A coupon without an end has no urgency. Show any supplied absolute end, check the offset across daylight saving and enforce eligibility in Shopify. Show the date in the storefront language with its UTC offset. A running deadline shows digits only during the last 14 days. Without scripts the date stays visible until the next request. For a testimonial use a permitted quote and public name. Include the original link if provided.
 
 Update related readings together. If the source cannot guarantee a coherent snapshot, use one structured record. For an AI edit, ask the merchant for missing terms or proof. Leave the feature off until verified.
 

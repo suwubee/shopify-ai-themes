@@ -14,11 +14,19 @@ Two Shopify Online Store 2.0 themes share one buying path and a vocabulary for c
 
 ![Market with centred search, a category row, thumbnail shortcuts and a six-column comparison grid](docs/images/market.jpg)
 
-Screenshots use the fictional showroom fixture. Demo inventory, ratings, illustrations and menus stay in the preview. Each theme includes three palette presets. Core is also available as a neutral starting point.
+**Campaign page** combines a ticket, products, steps, a comparison, customer voices, FAQs and signup. The [marketing contract](docs/MARKETING.md) lists what merchants need to supply.
+
+![Joy campaign page showing a complete offer, product comparison, FAQs and signup](docs/images/campaign.jpg)
+
+**One sentence** — “Change the main colour to forest green #21553b and keep everything else.” Compare Market’s original blue, forest green and a second edit to berry. We used the local recolour tool to change only `palette.brand` for these previews. Notice how the mug keeps its colour.
+
+![The same product page with blue, forest green and berry controls](docs/images/brand.jpg)
+
+Screenshots use the fictional showroom and marketing fixtures. Demo inventory, ratings, illustrations and menus stay in the preview. Each theme includes three palette presets. Core is also available as a neutral starting point.
 
 ## For merchants
 
-1. Download **joy.zip** or **market.zip** from [Releases](https://github.com/suwubee/shopify-ai-themes/releases) when available. Choose the theme archive, not GitHub’s source archive.
+1. Once a release is published, download its versioned theme ZIP from [Releases](https://github.com/suwubee/shopify-ai-themes/releases), for example **joy-0.1.0.zip** or **market-0.1.0.zip**. Before then, [build it locally](#for-theme-makers). GitHub’s source archive contains the entire project.
 2. In Shopify admin open **Online Store → Themes → Import theme → Upload zip file**. Keep your current theme. Preview the uploaded draft, choose menus and images and enter only applicable commerce facts.
 3. Try “Use forest green for primary actions and keep the rest of my colours.” Ask Sidekick in a supported editing surface or change the Brand setting in the palette. The [editing guide](docs/AI_EDITING.md) explains classic editor and Canvas differences. Review changes before publishing.
 4. Test a real variant, a sold-out item, shipping, language, cart and checkout handoff on a phone. An offer shown in the theme still needs an active discount in Shopify.
@@ -72,4 +80,4 @@ Read [repository instructions](AGENTS.md) when developing. In a built theme read
 
 Automated tests use a LiquidJS simulation and Chromium. Actual Shopify uploads, Sidekick, Canvas, editor preset switching, third-party apps, international pricing, payment providers and checkout still require store testing. Other browsers need manual review. This independent project makes no Theme Store certification claim.
 
-[MIT](LICENSE) · [Third-party notices](NOTICE) · [Contributing](CONTRIBUTING.md)
+[Changelog](CHANGELOG.md) · [MIT](LICENSE) · [Third-party notices](NOTICE) · [Contributing](CONTRIBUTING.md)

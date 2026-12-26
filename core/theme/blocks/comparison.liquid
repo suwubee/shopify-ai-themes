@@ -14,7 +14,7 @@
       </details>
       <div class="revealed" id="Panel-{{ section.id }}-{{ block.id }}">
         {{ table }}
-        <div class="attribution"><span>{{ block.settings.basis | escape }} · {{ checked | escape }}</span><a href="{{ block.settings.source | escape }}">{{ 'marketing.source' | t }}</a></div>
+        <div class="attribution"><span>{{ block.settings.basis | escape }} · <time datetime="{{ checked | escape }}">{{ checked | date: format: 'calendar' | escape }}</time></span><a href="{{ block.settings.source | escape }}">{{ 'marketing.source' | t }}</a></div>
       </div>
     {% endif %}
   {% endif %}

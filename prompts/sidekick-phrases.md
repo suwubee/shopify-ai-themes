@@ -16,8 +16,8 @@ Supply the page, primary language, real facts and any text in brackets. Paste on
 | Turn off motion. | Motion setting |
 | Put thumbnails below the main photo. | Gallery position |
 | Show the full picture without cropping. | Contain fit |
-| Give white product pictures a faint background. | Subtle picture surface |
-| Rotate the six tints on product tiles. | Cycling picture backgrounds |
+| Give transparent product pictures a faint background. | Subtle tile behind cutouts. Opaque white stays white |
+| Rotate the six tints on product tiles. | Cycling tile backgrounds, visible around the product |
 | Show the second photo on hover. | Alternate image when available |
 | Show real colour samples on cards. | First swatch option |
 | Hide ratings on the shelf. | Card rating setting |
@@ -31,7 +31,7 @@ Supply the page, primary language, real facts and any text in brackets. Paste on
 | Use a small-picture list for the second shelf. | List composition |
 | Add WELCOME10 after the first shelf with the terms “10% off a first order”. | Coupon section, no clock |
 | End this offer at [time with offset]. | Offer end, check the real discount separately |
-| Show a countdown to [real event and end]. | Deadline with label |
+| Show a countdown to [real event and end]. | Label and end date, with a live clock only in the last 14 days |
 | Show only tracked stock below our approved threshold. | Stock block and threshold |
 | Put [question and answer] below purchase controls. | FAQ in product details |
 | Link my size chart page to the Size option. | Size guide and option name |

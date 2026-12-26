@@ -13,7 +13,13 @@ function resources({ dir = core, ...options }) {
   const entries = new Map([['index.html', Buffer.from(renderer({ dir, ...options }).home())]])
   for (const [folder, base] of [['assets', dir], ['images', join(root, 'fixtures')]]) {
     for (const file of files(join(base, folder))) {
-      entries.set(folder + '/' + file, readFileSync(join(base, folder, file)))
+      const bytes = readFileSync(join(base, folder, file))
+      entries.set(folder + '/' + file, bytes)
+      // The original still lifes have one opaque ground behind the object and shadow.
+      if (folder === 'images' && /[12]\.svg$/.test(file)) {
+        const cutout = bytes.toString().replace(/^<rect x="0" y="0" width="400" height="400" [^>]+\/>/m, '')
+        entries.set('images/' + file.replace('.svg', '-cutout.svg'), Buffer.from(cutout))
+      }
     }
   }
   for (const [, file] of entries.get('index.html').toString().matchAll(/\/fonts\/([\w.-]+)/g)) {

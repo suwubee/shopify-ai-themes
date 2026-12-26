@@ -82,8 +82,17 @@
     </div>
     {% if ends_at != blank %}
       <div class="expiry">
-        <small>{{ 'marketing.until' | t }} <time datetime="{{ ends_at | escape }}">{{ ends_at | slice: 0, 16 | replace: 'T', ' ' | escape }}{{ ends_at | slice: 19, 6 | replace: 'Z', ' UTC' | escape }}</time>{% if time_zone != blank %} · {{ time_zone | escape }}{% endif %}</small>
-        {% if deadline and clock %}<output data-days="{{ 'marketing.days' | t }}" role="timer" aria-live="off"></output>{% endif %}
+        {% liquid
+          assign remaining = finish | minus: now
+          assign calendar_day = ends_at | slice: 0, 10 | append: ' 12:00:00'
+          assign offset = ends_at | slice: 19, 6
+          assign zone_label = 'UTC'
+          unless offset == 'Z' or offset == '+00:00' or offset == '-00:00'
+            assign zone_label = zone_label | append: offset
+          endunless
+        %}
+        <small>{{ 'marketing.until' | t }} <time datetime="{{ ends_at | escape }}">{{ calendar_day | date: format: 'calendar' | escape }}, {{ ends_at | slice: 11, 5 | escape }} ({{ zone_label | escape }})</time>{% if time_zone != blank and time_zone != zone_label %} · {{ time_zone | escape }}{% endif %}</small>
+        {% if deadline and clock %}<output{% if remaining > 1209600 %} hidden{% endif %} data-days="{{ 'marketing.days' | t }}" role="timer" aria-live="off"></output>{% endif %}
       </div>
     {% endif %}
     {% unless deadline %}

@@ -85,7 +85,7 @@ test('real Liquid tokens, 350 palettes × 11 complete tones', () => {
   const liquid = renderer()
   for (const [seed, palette] of palettes()) {
     const css = liquid.tokens(palette)
-    const results = [...css.matchAll(/\[data-tone="(\w+)"\]\s*\{([^}]+)}/g)]
+    const results = [...css.matchAll(/\[data-tone="(\w+)"\]\s*\{(\s*--color-[^}]+)}/g)]
     assert.deepEqual(results.map(m => m[1]), Object.keys(tones))
     for (const [, tone, rules] of results) {
       const v = Object.fromEntries([...rules.matchAll(/--color-([\w-]+):\s*(#[\da-f]{6});/gi)].map(m => [m[1], m[2]]))

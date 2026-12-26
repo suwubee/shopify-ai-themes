@@ -19,6 +19,7 @@ const blocks = n => instances(n, () => ({ type: 'heading' }))
 const parent = (children, type = 'content') => ({ type, blocks: children, block_order: Object.keys(children) })
 const page = sections => ({ sections, order: Object.keys(sections) })
 const cases = [
+  ['theme-info', f => f.edit(config, doc => { delete doc[0].theme_support_url })],
   ['declined', f => f.record('declined', doc => { delete doc[0].alternative })],
   ['module-shape', f => f.record('modules', doc => { delete doc.H02.hook })],
   ['module-shape', f => f.record('modules', doc => { delete doc.D07.fill })],
@@ -54,11 +55,11 @@ const cases = [
   ['color', f => f.append('assets/skin.css', 'body { color: rebeccapurple }')],
   ['color', f => f.append(hero, '<svg fill="#fff"></svg>')],
   ['color-setting', f => f.schema(hero, doc => doc.settings.push({ ...fields('colour'), type: 'color' }))],
-  ['palette', f => f.edit(config, doc => { delete doc[0].settings[1].default.brand })],
+  ['palette', f => f.edit(config, doc => { delete doc.flatMap(g => g.settings ?? []).find(field => field.id === 'palette').default.brand })],
   ['palette', f => f.record('palettes', doc => { doc.marine.colors.accent = '#00000000' })],
   ['palette-count', f => f.record('palettes', doc => { delete doc.marine })],
   ['palette-name', f => f.record('palettes', doc => { delete doc.marine.name.zh })],
-  ['palette-setting', f => f.edit(config, doc => { doc[0].settings[1].label = 'Brand' })],
+  ['palette-setting', f => f.edit(config, doc => { doc.flatMap(g => g.settings ?? []).find(field => field.id === 'palette').label = 'Brand' })],
   ['palette-setting', f => f.schema(host, doc => doc.settings.push({ type: 'color_palette', id: 'other' }))],
   ['tones', f => f.record('tones', doc => { doc.brand = 'surface' })],
   ['tone', f => f.schema(hero, doc => doc.settings[0].options.pop())],

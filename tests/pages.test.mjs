@@ -102,7 +102,7 @@ versions(({ name, serve, renderer }) => {
     }))
     assert.deepEqual(checks.slice(0, 3).map(c => c.ratio), [1, 0.75, 1.5])
     assert.equal(new Set(checks.map(c => c.price)).size, 1)
-    assert.ok(checks.every(c => c.fit === 'contain' && c.blend === 'multiply'))
+    assert.ok(checks.every(c => c.fit === 'contain' && c.blend === 'normal'))
   })
 
   test('empty, small, editor, subscription and foreign market states', () => {

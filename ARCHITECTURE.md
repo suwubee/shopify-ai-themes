@@ -6,7 +6,7 @@ One base, many themes. The base is a complete Shopify theme; a theme is only its
 
 | # | Decision | Why |
 | --- | --- | --- |
-| 1 | Online Store 2.0: JSON templates, section groups, sections, theme blocks | Works in the theme editor, with apps, through CLI, ZIP and GitHub, and as a custom theme in Canvas. A Canvas-only theme opens nowhere else |
+| 1 | Online Store 2.0: JSON templates, section groups, sections, theme blocks | Targets Shopify’s theme editor, apps, CLI, ZIP and GitHub workflows. Check [Canvas eligibility and limits](docs/AI_EDITING.md) separately for each shop |
 | 2 | No compile step in a theme: plain CSS, native custom elements, ES modules | Whatever a person or an AI edits takes effect at once, on every surface |
 | 3 | One `color_palette` (`settings.palette`): `surface`, `surface_2`, `on_surface`, `brand`, `accent`, `tint_1` … `tint_6`. "Main colour", "primary", "主色调" = `brand` | One value changes the whole shop. Colours that exist twice drift apart |
 | 4 | `snippets/theme-tokens.liquid` derives every other colour and guarantees contrast. No other file contains a colour | A merchant picks a colour, not a set of accessible colour pairs. Any palette stays readable |
@@ -24,7 +24,7 @@ core/theme/       the base: a complete, conventional theme
 core/registry/    one JSON file per component, plus slots, tones and curated palettes
 core/agents/      the hand-written parts of AGENTS.md and DESIGN.md of every built theme
 themes/<name>/    theme.json (manifest), design.md, skin.css, files/ (hooks and justified replacements)
-tools/            build, check, preview, recolor, map, new-theme, upgrade, package
+tools/            build (including ZIP), check, preview, shots, recolor, map, new-theme, upgrade
 prompts/          recipes for people and agents, English and Chinese
 evals/            requests to an AI with checks on what it changed
 fixtures/         made-up shops for the preview and the tests
@@ -60,4 +60,4 @@ What is it and what does it cost → what do others say → what is the benefit 
 
 ## Updates keep the merchant's changes
 
-`upgrade` merges three trees: the build the merchant installed, the theme as it is in the shop, and the new build. A value changes only where the merchant left it as it was installed. Conflicts stop and are listed. The result is always a new unpublished theme.
+`upgrade` merges three trees: the build the merchant installed, the theme as it is in the shop, and the new build. A value changes only where the merchant left it as it was installed. Conflicts stop and are listed. A successful merge writes a fresh local folder. Upload it separately for unpublished testing.

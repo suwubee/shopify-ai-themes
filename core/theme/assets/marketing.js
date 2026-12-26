@@ -1,47 +1,3 @@
-// End instants are absolute, including across page restores and sleeping tabs.
-class Reading extends HTMLElement {
-  connectedCallback() {
-    const button = this.querySelector('button')
-    if (button && navigator.clipboard) {
-      button.disabled = false
-      button.onclick = async () => {
-        try {
-          await navigator.clipboard.writeText(this.querySelector('code').textContent)
-          button.textContent = button.dataset.copied
-        } catch {
-          button.disabled = true
-        }
-      }
-    }
-    if (!this.hasAttribute('data-end')) return
-    this.tick()
-    window.addEventListener('pageshow', this.tick)
-    document.addEventListener('visibilitychange', this.tick)
-  }
-  tick = () => {
-    clearTimeout(this.timer)
-    const now = Date.now()
-    const left = Number(this.dataset.end) * 1000 - now
-    if (!(left > 0 && now >= Number(this.dataset.start) * 1000)) {
-      (this.closest('.coupon-region') ?? this.closest('.module'))?.remove()
-      return
-    }
-    const timer = this.querySelector('output')
-    if (timer) {
-      const seconds = Math.ceil(left / 1000)
-      const days = Math.floor(seconds / 86400)
-      timer.textContent = (days ? days + timer.dataset.days + ' ' : '') + [Math.floor(seconds / 3600) % 24, Math.floor(seconds / 60) % 60, seconds % 60]
-        .map(value => String(value).padStart(2, '0')).join(':')
-    }
-    this.timer = setTimeout(this.tick, Math.min(left, timer ? 1000 : 60000))
-  }
-  disconnectedCallback() {
-    clearTimeout(this.timer)
-    window.removeEventListener('pageshow', this.tick)
-    document.removeEventListener('visibilitychange', this.tick)
-  }
-}
-
 class PhotoPair extends HTMLElement {
   connectedCallback() {
     const slider = this.querySelector('input')
@@ -96,7 +52,6 @@ class SizeChart extends HTMLElement {
 }
 
 for (const [name, element] of Object.entries({
-  'copy-coupon': class extends Reading {}, 'live-reading': Reading,
   'photo-pair': PhotoPair, 'size-chart': SizeChart
 })) if (!customElements.get(name)) customElements.define(name, element)
 

@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
-import { dirname, join } from 'node:path'
+import { basename, dirname, join } from 'node:path'
 import { core, files, isMain, json, pretty, root, safeName } from './lib/files.mjs'
 import { guides } from './map.mjs'
 import { zip } from './lib/zip.mjs'
@@ -50,9 +50,12 @@ function overlay(out, dir) {
     if (replaced.includes(file)) throw Error('Conflicting patches: ' + file)
     out.set(file, Buffer.from(pretty(doc)))
   }
-  if (Object.keys(defaults).length) {
+  {
     const path = 'config/settings_schema.json'
     const groups = JSON.parse(out.get(path))
+    const info = groups.find(g => g.name === 'theme_info')
+    info.theme_name = manifest.name ?? basename(dir)
+    info.theme_version = manifest.version ?? info.theme_version
     for (const [key, value] of Object.entries(defaults)) {
       const field = groups.flatMap(g => g.settings ?? []).find(f => f.id === key)
       if (!field) throw Error('Unknown setting ' + key)
@@ -110,8 +113,10 @@ export function build(name = 'core', { themes = join(root, 'themes'), dist = joi
     if (result.errors.length) throw Error(result.errors.map(e => e.file + ': ' + e.message).join('\n'))
     if (existsSync(dir)) rmSync(dir, { recursive: true })
     renameSync(stage, dir)
-    writeFileSync(dir + '.zip', archive)
-    return { name, files: entries.length, sha256: digest(archive), replacements, warnings: result.warnings }
+    const info = JSON.parse(out.get('config/settings_schema.json')).find(g => g.name === 'theme_info')
+    const filename = name + '-' + info.theme_version + '.zip'
+    writeFileSync(join(dist, filename), archive)
+    return { name, filename, files: entries.length, sha256: digest(archive), replacements, warnings: result.warnings }
   } finally {
     if (existsSync(stage)) rmSync(stage, { recursive: true })
   }

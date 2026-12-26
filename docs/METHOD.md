@@ -116,6 +116,12 @@ Return to the thesis. A fit-first design could open with model search, use align
 
 For an agent, read the schema for settings and the registry for intent. Prefer settings, composition, `skin.css` and decoration hooks. Keep merchant selections and stable identifiers. Document the reason and original digest for a necessary base replacement. Ask for missing commercial facts before changing terms. A request to change the main colour needs only the palette edit and checks of the resulting states.
 
+### Check the object against its source
+
+A tile sits behind a cutout. Use normal compositing and keep the original ground on every opaque image. For white on white use a fine frame. Choose **contain** to preserve the whole picture. **Cover** crops the frame. The showroom uses transparent versions of the fixture illustrations. Nothing removes a background in the shop.
+
+In Chromium, compare a tile with the same unstyled picture at equal scale. Mask the ground using opaque subject pixels from the matching cutout, or exclude near-white pixels on the white-ground JPEG. Average each sRGB channel, convert each mean to CIELAB under D65 and measure ΔE76. Require at most 3 **per image per tint**. Inspect details separately because a mean can hide a local change.
+
 ## Review the states that change the answer
 
 | Try | What a shopper should see or be able to do |
@@ -140,6 +146,6 @@ Turn a defect into a [lesson](LESSONS.md). For example, a collection introductio
 
 ## Two ways to apply the method
 
-Joy leads with a single purchasable object, a price and a gift menu. Its first shelf ends after six products. A second pair ends with a browse link when there is more to see. Market gives desktop search a row above the categories and keeps the catalogue lead within 320 px for ordinary content. A comparison grid gives way to a small-picture list. Both reuse the same card, product form and cart behaviour.
+Joy leads with a single purchasable object, a price and a gift menu. Its first shelf ends after six products. A second pair ends with a browse link when there is more to see. Market puts desktop search 10 px from the top in an 84 px two-row header and keeps the catalogue lead within 320 px for ordinary content. A comparison grid gives way to a small-picture list. Both reuse the same card, product form and cart behaviour.
 
 Measure the built themes after the selected fonts settle. Include saved palettes, long names, real evidence and missing photos. Budget and occasion shortcuts require a menu with working destinations. Without it, show populated collections. A discount code and merchant terms can stand alone. Use an absolute end only for a real deadline.

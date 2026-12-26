@@ -4,9 +4,9 @@
 
 ## 先选编辑入口
 
-**主题编辑器。** Shopify 介绍了[在编辑器中使用 Sidekick](https://help.shopify.com/en/manual/online-store/themes/customizing-themes/theme-editor/sidekick)生成文案和[自定义区块](https://help.shopify.com/en/manual/online-store/themes/customizing-themes/theme-editor/sidekick/generate-blocks)的方式。生成区块会新增 Liquid 文件。先核对资格与员工权限。要展示优惠码，可在首页添加已有的“优惠码”分区，填入代码和条款，拖到第一排商品下方。若助手只能生成新区块，请手动调整已有设置。不要假定这里的助手会读两份指南或能任意修改文件。
+**主题编辑器。** Shopify 介绍了[在编辑器中使用 Sidekick](https://help.shopify.com/en/manual/online-store/themes/customizing-themes/theme-editor/sidekick)生成文案和自定义区块的方式。生成区块会新增 Liquid 文件。先核对资格与员工权限。要展示优惠码，可在首页添加已有的“优惠码”分区，填入代码和条款，拖到第一排商品下方。若助手只能生成新区块，请手动调整已有设置。不要假定这里的助手会读两份指南或能任意修改文件。
 
-**Canvas。** 在桌面端查看主题是否有 [Canvas](https://help.shopify.com/en/manual/online-store/themes/canvas) 标识或“在 Canvas 中复制”入口。先核对[使用条件与限制](https://help.shopify.com/en/manual/online-store/themes/canvas/requirements)，包括套餐、编辑代码权限和剩余主题名额。保留原件。[编辑流程](https://help.shopify.com/en/manual/online-store/themes/canvas/customizing)说明了自动保存和单独发布。需要新增区块时，请 Sidekick 操作。已有内容的文字和设置可在支持的位置直接修改。
+**Canvas。** 在桌面端查看主题是否有 [Canvas](https://help.shopify.com/en/manual/online-store/themes/canvas/) 标识或“在 Canvas 中复制”入口。先核对[使用条件与限制](https://help.shopify.com/en/manual/online-store/themes/canvas/requirements)，包括套餐、编辑代码权限和剩余主题名额。保留原件。[编辑流程](https://help.shopify.com/en/manual/online-store/themes/canvas/customizing)说明了自动保存和单独发布。需要新增区块时，请 Sidekick 操作。已有内容的文字和设置可在支持的位置直接修改。
 
 - 副本和原件独立变化。在 Canvas 编辑过的主题只能在 Canvas 打开，不接收主题更新，后台也无法下载主题文件。开始前另存源码包。不要依赖导出副本做三方升级。
 - 应用区块和嵌入项的原设置会带入，无法在 Canvas 中新增、删除或配置。先在主题编辑器的独立副本里处理。

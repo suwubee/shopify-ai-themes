@@ -61,5 +61,15 @@
       "rating": 4.8,
       "reviews": 24
     }
+  },
+  "cutouts": true,
+  "hero": {
+    "src": "images/desk-wide.svg",
+    "width": 1140,
+    "height": 400,
+    "alt": "A tangerine lamp with a portable speaker and a striped cup",
+    "presentation": {
+      "focal_point": "50% 48%"
+    }
   }
 }

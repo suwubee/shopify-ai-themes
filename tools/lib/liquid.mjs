@@ -65,7 +65,19 @@ export function renderer({ dir = core, fixture = 'normal', locale = 'en', settin
   }
   delete engine.tags.layout
   delete engine.tags.block
+  const rawDate = engine.filters.date
   const filters = {
+    date(value, format, ...args) {
+      // A bare calendar date belongs to the shop day. JS otherwise parses it as UTC.
+      if (/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(value)) value += 'T00:00:00'
+      if (!Array.isArray(format)) return rawDate.call(this, value, format, ...args)
+      const [option, id] = format
+      const pattern = messages.date_formats?.[id]
+      if (option !== 'format' || !pattern) throw Error('Unknown date format ' + id)
+      const month = Number(rawDate.call(this, value, '%m'))
+      const label = new Intl.DateTimeFormat(locale, { month: 'long', timeZone: 'UTC' }).format(Date.UTC(2000, month - 1))
+      return rawDate.call(this, value, pattern.replace('%B', label))
+    },
     ...colorFilters, ...fontFilters,
     // Local stand-ins for Shopify-hosted controls and players.
     payment_button: () => '<div class="shopify-payment-button"><button type="button" disabled>Express checkout</button></div>',
@@ -89,6 +101,8 @@ export function renderer({ dir = core, fixture = 'normal', locale = 'en', settin
     },
     image_tag: (img, ...args) => {
       const { widths, ...attrs } = Object.fromEntries(args)
+      // Shopify's image_tag applies image.presentation.focal_point automatically.
+      if (img.presentation?.focal_point) attrs.style = 'object-position: ' + img.presentation.focal_point + ';'
       if (widths) attrs.srcset = widths.split(',').map(w => img.src + ' ' + w.trim() + 'w').join(', ')
       return '<img ' + attributes({ src: img.src, alt: img.alt, width: img.width,
         height: Math.round(img.width * img.height / img.original), ...attrs }) + '>'

@@ -23,13 +23,19 @@ jobs:
       - run: npm test
       - name: Build and checksum all themes
         run: |
+          version=$(node -p "require('./package.json').version")
+          test "$GITHUB_REF_NAME" = "v$version"
           npm run build
+          test -f "dist/core-$version.zip"
           for theme in themes/*/; do
-            node tools/build.mjs "$(basename "$theme")"
+            name=$(basename "$theme")
+            node tools/build.mjs "$name"
+            test -f "dist/$name-$version.zip"
           done
           cd dist
-          sha256sum *.zip > SHA256SUMS
+          sha256sum *-"$version".zip > SHA256SUMS
+          sha256sum --check SHA256SUMS
       - name: Publish tag assets
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" dist/*.zip dist/SHA256SUMS --verify-tag --generate-notes
+        run: gh release create "$GITHUB_REF_NAME" dist/*-"${GITHUB_REF_NAME#v}".zip dist/SHA256SUMS --verify-tag --generate-notes

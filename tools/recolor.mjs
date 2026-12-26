@@ -120,7 +120,7 @@ function conflicts(current, path = '') {
 
 export function report(palette, liquid = renderer()) {
   const lines = []
-  for (const [, name, rules] of liquid.tokens(palette).matchAll(/\[data-tone="(\w+)"\]\s*\{([^}]+)}/g)) {
+  for (const [, name, rules] of liquid.tokens(palette).matchAll(/\[data-tone="(\w+)"\]\s*\{(\s*--color-[^}]+)}/g)) {
     const colors = Object.fromEntries([...rules.matchAll(/--color-([\w-]+):\s*(#[\da-f]{6});/gi)].map(m => [m[1], m[2]]))
     const pairs = []
     function pair(a, b, min = 4.5) {

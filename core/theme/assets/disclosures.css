@@ -1,0 +1,53 @@
+@layer components {
+  .module, .campaign {
+    inline-size: 100%;
+    min-inline-size: 0;
+    font-size: .9375rem;
+    line-height: 1.36;
+    font-variant-numeric: tabular-nums;
+  }
+  .module {
+    container-type: inline-size;
+    padding: 8px clamp(12px, 3%, 24px);
+    border-radius: var(--radius);
+  }
+  .module[data-tone="page"] { padding-inline: 0; }
+  .module h2 { font-size: clamp(1.15rem, 4cqi, 1.5rem); }
+  .module :is(figure, ol, ul, blockquote, dl) { list-style: none; padding: 0; margin: 0; }
+  .module :is(small, .attribution), .campaign small, .rank-heading span {
+    display: block;
+    font-size: .82rem;
+    color: var(--color-text-muted);
+  }
+  .module .attribution, .campaign, .rank-heading, .module .fact, .copy {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 2px 12px;
+  }
+  .module .fact { min-block-size: 44px; justify-content: start; }
+  .fact svg, .entries svg { inline-size: 22px; color: var(--color-link); }
+  .module .fact a { margin-inline-start: auto; }
+  .module-hint { display: grid; gap: 4px; padding-block: 18px; border-inline-start: 3px solid var(--color-link); padding-inline: 1rem; }
+  .module-hint span { color: var(--color-text-muted); }
+  .module :is(.entries, .newsletter, .distribution), .rank-heading { padding-block: 10px; }
+  .module button:not(.button) { text-decoration: underline; text-underline-offset: .2em; color: var(--color-link); padding-inline: 8px; }
+  .module .fold { border-block: 0; }
+  .module .fold summary { padding-block: 6px; gap: 14px; line-height: 1.2; }
+  .module .fold :is(.prose, dl, p) { padding-block-end: 12px; }
+  .entries .fold, recent-list li + li, .module dl > div + div { border-block-start: 1px solid var(--color-border); }
+  .module dl > div { display: grid; grid-template-columns: 2fr 3fr; padding-block: 8px; }
+  .module dd { margin: 0; font-weight: bold; }
+  .module dd small { font-weight: normal; }
+  .module:has(.fold, size-chart, .fact, .film) { padding-block: 1px; }
+  .module:not([data-display="showcase"]):has(.fold, size-chart)[data-tone="page"] { border-block-start: 1px solid var(--color-border); border-radius: 0; }
+  .module.m-viewers, .module.m-origin { font-size: .875rem; }
+  .module.module-hint[data-tone="page"] { padding-inline: 1rem; }
+  .module-hint strong { font: var(--heading-weight) 1.2rem var(--font-heading); }
+  .module-hint span { max-inline-size: 62ch; }
+  .stack:not(.wrap):has(.module) { inline-size: 100%; }
+  .coupon-region .module { padding-inline: 0; }
+  main:has(.m-delivery) .delivery-estimate,
+  main:has(.m-delivery) [data-product-facts]:has(.delivery-estimate:only-child) { display: none; }
+}

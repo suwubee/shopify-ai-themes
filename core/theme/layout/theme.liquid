@@ -10,10 +10,25 @@
     {{ 'cart.css' | asset_url | stylesheet_tag }}
     {% if request.page_type == 'product' %}{{ 'product.css' | asset_url | stylesheet_tag }}{% endif %}
     {% if request.page_type == 'collection' or request.page_type == 'search' %}{{ 'browse.css' | asset_url | stylesheet_tag }}{% endif %}
-    {% if request.design_mode or content_for_layout contains 'data-marketing' or content_for_layout contains '<!--variant:' %}
-      {{ 'marketing.css' | asset_url | stylesheet_tag }}
-      <script type="module" src="{{ 'marketing.js' | asset_url }}"></script>
-    {% elsif settings.remember_products %}
+    {% liquid
+      assign showcase = false
+      assign campaign = false
+      if request.design_mode or content_for_layout contains 'data-marketing'
+        assign showcase = true
+      endif
+      if request.design_mode or content_for_layout contains '<copy-coupon' or content_for_layout contains '<live-reading' or content_for_layout contains '<!--campaign-->'
+        assign campaign = true
+      endif
+    %}
+    {% if showcase or campaign or content_for_layout contains 'data-fact' or content_for_layout contains '<!--variant:' %}
+      {{ 'disclosures.css' | asset_url | stylesheet_tag }}
+    {% endif %}
+    {% if campaign %}
+      {{ 'campaign.css' | asset_url | stylesheet_tag }}
+      <script type="module" src="{{ 'campaign.js' | asset_url }}"></script>
+    {% endif %}
+    {% if showcase %}{{ 'marketing.css' | asset_url | stylesheet_tag }}{% endif %}
+    {% if showcase or settings.remember_products %}
       <script type="module" src="{{ 'marketing.js' | asset_url }}"></script>
     {% endif %}
     {{ 'skin.css' | asset_url | stylesheet_tag }}

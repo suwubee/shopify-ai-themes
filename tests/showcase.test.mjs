@@ -121,7 +121,9 @@ test('G2 presets choose showcase, editor guidance is safe and assets are conditi
     const view = renderer({ path: '/products/mug1', fixture: 'marketing' })
     const block = view.document().sections.showcase.blocks[type]
     const html = view.home({ order: ['host'], sections: { host: { type: 'content', blocks: { block }, block_order: ['block'] } } })
-    assert.equal(html.match(/marketing\.css/g)?.length, 1, type)
+    assert.equal(html.match(/disclosures\.css/g)?.length, 1, type)
+    const fact = ['delivery', 'stock', 'origin', 'specs', 'box-contents'].includes(type)
+    assert.equal(html.includes('marketing.css'), !fact, type)
   }
 })
 

@@ -183,5 +183,8 @@
     "origin": "Connect proof with the covered item and review date.",
     "viewers": "Supply a deduplicated session count measured in the last five minutes.",
     "recently-viewed": "Enable permitted viewing history in theme settings. Visit another product."
+  },
+  "date_formats": {
+    "calendar": "%-d %B %Y"
   }
 }
