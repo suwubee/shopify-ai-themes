@@ -1,12 +1,13 @@
 {% doc %}
   Select a collection ordered by verified net sales. Give country, basis and period. No parameters.
 {% enddoc %}
+{% assign title = 'marketing.ranking' | t %}
 {% capture panel %}
   {% assign country = block.settings.market | strip | upcase %}
   {% if block.settings.ranked != blank and block.settings.basis != blank and block.settings.period != blank and country == localization.country.iso_code %}
     {% assign list = block.settings.ranked.products | where: 'available', true %}
     {% if list.size > 0 %}
-      <div class="rank-heading"><h2>{{ 'marketing.ranking' | t }}</h2><span>{{ country | escape }} · {{ block.settings.period | escape }} · {{ block.settings.basis | escape }}</span></div>
+      <div class="rank-heading"><h2>{{ block.settings.heading | default: title | escape }}</h2><span>{{ country | escape }} · {{ block.settings.period | escape }} · {{ block.settings.basis | escape }}</span></div>
       <ol class="item-list">
         {% for item in list limit: 5 %}{% render 'product-row', item: item, number: forloop.index %}{% endfor %}
       </ol>
@@ -15,10 +16,12 @@
 {% endcapture %}
 {% assign panel = panel | strip %}
 {% if panel != blank %}
-  <div class="module m-ranking" data-tone="{{ block.settings.tone }}" {{ block.shopify_attributes }}>{{ panel }}</div>
+  <div class="module m-ranking" data-tone="{{ block.settings.tone }}" data-marketing data-display="{{ block.settings.display }}" {{ block.shopify_attributes }}>
+    <div class="stage">{{ panel }}</div>
+  </div>
 {% elsif request.design_mode %}
-  <div class="module module-hint" data-tone="{{ block.settings.tone }}" {{ block.shopify_attributes }}>
-    <strong>{{ 'marketing.ranking' | t }}</strong>
+  <div class="module module-hint" data-marketing data-display="{{ block.settings.display }}" data-tone="{{ block.settings.tone }}" {{ block.shopify_attributes }}>
+    <strong>{{ block.settings.heading | default: title | escape }}</strong>
     <span>{{ 'guidance.ranking' | t }}</span>
   </div>
 {% endif %}
@@ -104,6 +107,33 @@
       "id": "period",
       "label": "t:fields.period",
       "info": "t:help.period"
+    },
+    {
+      "type": "select",
+      "id": "display",
+      "label": "t:fields.display",
+      "info": "t:help.display",
+      "options": [
+        {
+          "value": "auto",
+          "label": "t:choices.display_auto"
+        },
+        {
+          "value": "compact",
+          "label": "t:choices.display_compact"
+        },
+        {
+          "value": "showcase",
+          "label": "t:choices.display_showcase"
+        }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:fields.heading",
+      "info": "t:help.heading"
     }
   ],
   "presets": [

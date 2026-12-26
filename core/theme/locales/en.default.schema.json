@@ -93,7 +93,11 @@
     "x5": "Position from the left or top edge as a percentage.",
     "y5": "Position from the left or top edge as a percentage.",
     "remember_products": "Enable only with permission. History requires Shopify preference consent and stays in this browser. Add Recently viewed to show the list and clear button.",
-    "signup": "State what you send and how often. Leave blank to hide this form."
+    "signup": "State what you send and how often. Leave blank to hide this form.",
+    "display": "Automatic opens up at 600 px. It stays compact beside the purchase form and in product details. Showcase keeps the full layout on phones.",
+    "benefit": "Summarise the verified benefit. Put eligibility and exclusions in Offer terms.",
+    "destination": "Choose a page or collection where this offer is available.",
+    "action_text": "Describe the next step. The link requires a destination."
   },
   "groups": {
     "colors": "Colours",
@@ -131,7 +135,10 @@
     "field": "Search field",
     "icon": "Icon",
     "related": "Similar products",
-    "complementary": "Matching extras"
+    "complementary": "Matching extras",
+    "display_auto": "Automatic",
+    "display_compact": "Compact",
+    "display_showcase": "Showcase"
   },
   "fields": {
     "heading_font": "Headings",
@@ -226,7 +233,11 @@
     "x5": "Across 5",
     "y5": "Down 5",
     "remember_products": "Local viewing history",
-    "signup": "Newsletter title"
+    "signup": "Newsletter title",
+    "display": "Presentation",
+    "benefit": "Benefit or headline",
+    "destination": "Campaign destination",
+    "action_text": "Link label"
   },
   "components": {
     "header": "Store header",

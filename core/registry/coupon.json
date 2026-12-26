@@ -1,7 +1,7 @@
 {
   "kind": "section",
   "id": "coupon",
-  "purpose": "Copy one verified code after the first shelf",
+  "purpose": "Copy one verified code on a campaign page or after the first home shelf",
   "aliases": {
     "en": [
       "Coupon code"
@@ -32,7 +32,9 @@
     "ends_at": "section.settings.ends_at",
     "time_zone": "section.settings.time_zone",
     "terms": "section.settings.terms",
-    "code": "section.settings.code"
+    "code": "section.settings.code",
+    "display": "section.settings.display",
+    "benefit": "section.settings.benefit"
   },
   "requires": {
     "all": [

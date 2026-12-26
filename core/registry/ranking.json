@@ -32,7 +32,9 @@
     "market": "block.settings.market",
     "basis": "block.settings.basis",
     "period": "block.settings.period",
-    "tone": "block.settings.tone"
+    "tone": "block.settings.tone",
+    "display": "block.settings.display",
+    "heading": "block.settings.heading"
   },
   "requires": {
     "all": [

@@ -112,17 +112,37 @@ class BrowseResults extends HTMLElement {
       event.preventDefault()
       this.load(next)
     }, { signal })
-    const state = history.state
-    if (state?.listing === location.href && state.html && this.querySelector('.grid')) {
-      this.querySelector('.grid').innerHTML = state.html
-      this.querySelector('.pagination').outerHTML = state.pager
-      scrollTo(0, state.y)
+    // A bfcache hit resumes the existing document. On a cold Back only,
+    // follow the current page's next links to obtain fresh prices and stock.
+    if (this.initialized) return
+    this.initialized = true
+    const state = history.state?.listing
+    this.pages = 0
+    const age = Date.now() - state?.savedAt
+    if (state?.url === location.href && performance.getEntriesByType('navigation')[0]?.type === 'back_forward' &&
+        age >= 0 && age < 600000 && Number.isInteger(state.pages) && state.pages > 0 && state.pages <= 5) {
+      this.restore(state)
+    } else if (state) this.save(0)
+  }
+
+  save(pages) {
+    const listing = pages && pages <= 5 && location.href.length <= 1024
+      ? { url: location.href, pages, savedAt: Date.now(), y: scrollY }
+      : null
+    history.replaceState({ ...history.state, listing }, '')
+  }
+
+  async restore(state) {
+    for (let i = 0; i < state.pages; i++) {
+      const next = this.querySelector('[data-next]')
+      if (!next || !await this.load(next, true)) return
     }
+    scrollTo(0, state.y)
   }
 
   disconnectedCallback() { this.events.abort() }
 
-  async load(link) {
+  async load(link, restoring = false) {
     if (link.hasAttribute('aria-busy')) return
     link.setAttribute('aria-busy', 'true')
     try {
@@ -139,12 +159,14 @@ class BrowseResults extends HTMLElement {
       grid.append(...incoming.children)
       const pager = doc.querySelector('.pagination')
       this.querySelector('.pagination').replaceWith(...(pager ? [pager] : []))
-      const focus = first.querySelector('a') ?? first
+      this.pages++
+      if (restoring) return true
+      const focus = first.querySelector('.card-link') ?? first
       focus.focus({ preventScroll: true })
       scrollTo(0, y)
-      history.replaceState({ ...history.state, listing: location.href, html: grid.innerHTML, pager: pager?.outerHTML ?? '', y }, '')
+      this.save(this.pages)
     } catch {
-      if (this.isConnected) location.assign(link.href)
+      if (!restoring && this.isConnected) location.assign(link.href)
     } finally {
       link.removeAttribute('aria-busy')
     }

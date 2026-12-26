@@ -6,9 +6,9 @@
   {% if film != blank and film.preview_image %}
     <details class="film">
       <summary>
-        {{ film.preview_image | image_url: width: 260 | image_tag: loading: 'lazy', alt: '' }}
+        {{ film.preview_image | image_url: width: 1440 | image_tag: loading: 'lazy', alt: '' }}
         <span>{{ block.settings.heading | default: film.alt | escape }}</span>
-        <span>{{ 'marketing.play' | t }} ▷</span>
+        <span class="play">{% render 'icon', name: 'play' %}<span>{{ 'marketing.play' | t }}</span></span>
       </summary>
       {{ film | video_tag: controls: true, playsinline: true, preload: 'none' }}
     </details>
@@ -16,9 +16,11 @@
 {% endcapture %}
 {% assign panel = panel | strip %}
 {% if panel != blank %}
-  <div class="module m-video" data-tone="{{ block.settings.tone }}" {{ block.shopify_attributes }}>{{ panel }}</div>
+  <div class="module m-video" data-tone="{{ block.settings.tone }}" data-marketing data-display="{{ block.settings.display }}" {{ block.shopify_attributes }}>
+    <div class="stage">{{ panel }}</div>
+  </div>
 {% elsif request.design_mode %}
-  <div class="module module-hint" data-tone="{{ block.settings.tone }}" {{ block.shopify_attributes }}>
+  <div class="module module-hint" data-marketing data-display="{{ block.settings.display }}" data-tone="{{ block.settings.tone }}" {{ block.shopify_attributes }}>
     <strong>{{ 'marketing.video' | t }}</strong>
     <span>{{ 'guidance.video' | t }}</span>
   </div>
@@ -93,6 +95,27 @@
       "id": "heading",
       "label": "t:fields.heading",
       "info": "t:help.heading"
+    },
+    {
+      "type": "select",
+      "id": "display",
+      "label": "t:fields.display",
+      "info": "t:help.display",
+      "options": [
+        {
+          "value": "auto",
+          "label": "t:choices.display_auto"
+        },
+        {
+          "value": "compact",
+          "label": "t:choices.display_compact"
+        },
+        {
+          "value": "showcase",
+          "label": "t:choices.display_showcase"
+        }
+      ],
+      "default": "auto"
     }
   ],
   "presets": [

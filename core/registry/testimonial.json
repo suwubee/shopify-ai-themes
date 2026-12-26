@@ -32,7 +32,8 @@
     "quote": "block.settings.quote",
     "author": "block.settings.author",
     "source": "block.settings.source",
-    "tone": "block.settings.tone"
+    "tone": "block.settings.tone",
+    "display": "block.settings.display"
   },
   "requires": {
     "all": [

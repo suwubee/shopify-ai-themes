@@ -19,6 +19,16 @@ const blocks = n => instances(n, () => ({ type: 'heading' }))
 const parent = (children, type = 'content') => ({ type, blocks: children, block_order: Object.keys(children) })
 const page = sections => ({ sections, order: Object.keys(sections) })
 const cases = [
+  ['script-url', f => f.append('assets/theme.js', "\nform.set('sections_url', root + '/cart')")],
+  ['script-url', f => f.append('assets/theme.js', "\nconst input = {sections_url: root + 'cart'}")],
+  ['script-html', f => f.append('assets/theme.js', "\nObject.assign(el, { innerHTML: cached })")],
+  ['script-html', f => f.append(hero, '<script type="module">panel.innerHTML = source</script>')],
+  ['script-url', f => f.append('assets/theme.js', "\nlet endpoint = routes.root; endpoint += 'cart'; fetch(endpoint)")],
+  ['script-url', f => f.append('assets/theme.js', "\nlink.href += fragment")],
+  ['script-url', f => f.append('assets/theme.js', "\nconst path = root + 'cart/' + action; fetch(path)")],
+  ['script-url', f => f.append('assets/theme.js', "\nfetch(`/search?q=${query}`)")],
+  ['script-html', f => f.append('assets/theme.js', "\nelement.innerHTML = history.state.html")],
+  ['script-html', f => f.append('assets/theme.js', "\nel['outerHTML'] = value")],
   ['file-size', f => f.put('AGENTS.md', 'a'.repeat(30000))],
   ['module-count', f => f.record('modules', doc => { delete doc.A01 })],
   ['module-id', f => f.record('faq', doc => { doc.modules.push('X11') })],

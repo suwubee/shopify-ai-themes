@@ -1,7 +1,7 @@
 {
   "kind": "block",
   "id": "_product-card",
-  "purpose": "Open a product or add the only available variant",
+  "purpose": "Open a product or add a single-variant item",
   "aliases": {
     "en": [
       "Product card",
@@ -33,7 +33,8 @@
     "badges": "settings.show_badges",
     "hover": "settings.card_hover",
     "swatches": "settings.card_swatches",
-    "customization": "product.metafields.custom.requires_customization"
+    "customization": "product.metafields.custom.requires_customization",
+    "variant_count": "closest.product.variants_count"
   },
   "requires": {
     "all": [

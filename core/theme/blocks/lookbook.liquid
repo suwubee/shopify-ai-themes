@@ -37,7 +37,7 @@
         {% unless seen contains marker %}
           {% assign seen = seen | append: marker %}
           {% assign count = count | plus: 1 %}
-          {% capture spots %}{{ spots }}<a href="{{ item.url }}" aria-label="{{ item.title | escape }}" style="--x:{{ x }}%;--y:{{ y }}%">{{ count }}</a>{% endcapture %}
+          {% capture spots %}{{ spots }}<a data-spot="{{ count }}" href="{{ item.url }}" aria-label="{{ item.title | escape }}" style="--x:{{ x }}%;--y:{{ y }}%">{{ count }}</a>{% endcapture %}
           {% capture products %}{{ products }}{% render 'product-row', item: item, number: count %}{% endcapture %}
         {% endunless %}
       {% endif %}
@@ -52,9 +52,15 @@
 {% endcapture %}
 {% assign panel = panel | strip %}
 {% if panel != blank %}
-  <div class="module m-lookbook" data-tone="{{ block.settings.tone }}" {{ block.shopify_attributes }}>{{ panel }}</div>
+  {% assign feature_title = 'marketing.lookbook' | t %}
+  <div class="module m-lookbook" data-tone="{{ block.settings.tone }}" data-marketing data-display="{{ block.settings.display }}" {{ block.shopify_attributes }}>
+    <div class="stage">
+      <h2 class="feature-title">{{ block.settings.heading | default: feature_title | escape }}</h2>
+      {{ panel }}
+    </div>
+  </div>
 {% elsif request.design_mode %}
-  <div class="module module-hint" data-tone="{{ block.settings.tone }}" {{ block.shopify_attributes }}>
+  <div class="module module-hint" data-marketing data-display="{{ block.settings.display }}" data-tone="{{ block.settings.tone }}" {{ block.shopify_attributes }}>
     <strong>{{ 'marketing.lookbook' | t }}</strong>
     <span>{{ 'guidance.lookbook' | t }}</span>
   </div>
@@ -263,6 +269,33 @@
       "step": 1,
       "unit": "%",
       "default": 57
+    },
+    {
+      "type": "select",
+      "id": "display",
+      "label": "t:fields.display",
+      "info": "t:help.display",
+      "options": [
+        {
+          "value": "auto",
+          "label": "t:choices.display_auto"
+        },
+        {
+          "value": "compact",
+          "label": "t:choices.display_compact"
+        },
+        {
+          "value": "showcase",
+          "label": "t:choices.display_showcase"
+        }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:fields.heading",
+      "info": "t:help.heading"
     }
   ],
   "presets": [

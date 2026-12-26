@@ -10,8 +10,12 @@
     {{ 'cart.css' | asset_url | stylesheet_tag }}
     {% if request.page_type == 'product' %}{{ 'product.css' | asset_url | stylesheet_tag }}{% endif %}
     {% if request.page_type == 'collection' or request.page_type == 'search' %}{{ 'browse.css' | asset_url | stylesheet_tag }}{% endif %}
-    {{ 'marketing.css' | asset_url | stylesheet_tag }}
-    <script type="module" src="{{ 'marketing.js' | asset_url }}"></script>
+    {% if request.design_mode or content_for_layout contains 'data-marketing' or content_for_layout contains '<!--variant:' %}
+      {{ 'marketing.css' | asset_url | stylesheet_tag }}
+      <script type="module" src="{{ 'marketing.js' | asset_url }}"></script>
+    {% elsif settings.remember_products %}
+      <script type="module" src="{{ 'marketing.js' | asset_url }}"></script>
+    {% endif %}
     {{ 'skin.css' | asset_url | stylesheet_tag }}
     <script type="module" src="{{ 'theme.js' | asset_url }}"></script>
     <script type="module" src="{{ 'cart.js' | asset_url }}"></script>
@@ -20,13 +24,14 @@
   </head>
   <body data-money="{{ 123456789 | money | strip_html | escape }}">
     {% if settings.remember_products %}
-      <template data-history="{{ localization.country.iso_code | escape }}"{% if product %} data-path="{{ product.url | escape }}" data-title="{{ product.title | escape }}"{% endif %}></template>
+      <template data-history="{{ localization.country.iso_code | escape }}"{% if product %} data-path="{{ product.url | escape }}" data-title="{{ product.title | escape }}"{% if product.featured_image %} data-photo="{{ product.featured_image | image_url: width: 480 | escape }}"{% endif %}{% endif %}></template>
     {% endif %}
     <a class="skip" href="#main">{{ 'general.skip' | t }}</a>
     {% sections 'header-group' %}
     <main id="main" tabindex="-1">{{ content_for_layout }}</main>
     {% sections 'footer-group' %}
     {% sections 'drawer-group' %}
-    <div class="visually-hidden" data-cart-status data-root="{{ routes.root_url }}" data-error="{{ 'general.retry' | t }}" role="status" aria-live="polite"></div>
+    <div class="visually-hidden" data-cart-status data-add="{{ routes.cart_add_url }}.js" data-change="{{ routes.cart_change_url }}.js"
+      data-update="{{ routes.cart_update_url }}.js" data-error="{{ 'general.retry' | t }}" role="status" aria-live="polite"></div>
   </body>
 </html>

@@ -30,7 +30,8 @@
   "children": [],
   "sources": {
     "signup": "block.settings.signup",
-    "tone": "block.settings.tone"
+    "tone": "block.settings.tone",
+    "display": "block.settings.display"
   },
   "requires": {
     "all": [

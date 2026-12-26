@@ -1,5 +1,8 @@
 {% doc %}
   Publish a market-specific campaign during its absolute validity window.
+  @param {string} benefit - Approved headline.
+  @param {string} destination - Optional campaign URL.
+  @param {string} action_text - Label for the campaign URL.
   @param {string} campaign_id - Verified campaign reference.
   @param {string} market - Eligible country.
   @param {string} starts_at - ISO start with offset.
@@ -47,19 +50,22 @@
 %}
 {% if valid and campaign_id != blank and country == localization.country.iso_code and terms != blank and time_zone != blank and start > 0 and start <= now and finish > now %}
   {% if deadline or code != blank %}
-    <copy-coupon class="campaign" data-end="{{ finish }}" data-start="{{ start }}">
+    <copy-coupon class="campaign{% if deadline %} timing{% endif %}" data-end="{{ finish }}" data-start="{{ start }}">
       <div>
-        <strong>{{ terms | escape }}</strong>
-        <small>{{ 'marketing.until' | t }} <time datetime="{{ ends_at | escape }}">{{ ends_at | slice: 0, 16 | replace: 'T', ' ' | escape }}{{ ends_at | slice: 19, 6 | replace: 'Z', '' | escape }}</time> · {{ time_zone | escape }}</small>
+        <strong>{{ benefit | default: terms | escape }}</strong>
+        {% if benefit != blank %}<span>{{ terms | escape }}</span>{% endif %}
+        {% if deadline and destination != blank and action_text != blank %}<a class="button" href="{{ destination | escape }}">{{ action_text | escape }}</a>{% endif %}
       </div>
-      {% if deadline %}
-        {% if clock %}<output data-days="{{ 'marketing.days' | t }}" role="timer" aria-live="off"></output>{% endif %}
-      {% else %}
+      <div class="expiry">
+        <small>{{ 'marketing.until' | t }} <time datetime="{{ ends_at | escape }}">{{ ends_at | slice: 0, 16 | replace: 'T', ' ' | escape }}{{ ends_at | slice: 19, 6 | replace: 'Z', '' | escape }}</time> · {{ time_zone | escape }}</small>
+        {% if deadline and clock %}<output data-days="{{ 'marketing.days' | t }}" role="timer" aria-live="off"></output>{% endif %}
+      </div>
+      {% unless deadline %}
         <div class="copy">
           <code>{{ code | escape }}</code>
-          <button type="button" aria-live="polite" data-copied="{{ 'general.copied' | t }}" hidden>{{ 'general.copy' | t }}</button>
+          <button type="button" aria-live="polite" data-copied="{{ 'general.copied' | t }}" disabled>{{ 'general.copy' | t }}</button>
         </div>
-      {% endif %}
+      {% endunless %}
     </copy-coupon>
   {% endif %}
 {% endif %}

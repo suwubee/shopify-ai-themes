@@ -17,6 +17,10 @@ function measure() {
   const undersized = targets.filter(node => {
     if (!node.checkVisibility() || node.matches('.skip:not(:focus)')) return false
     const { width, height } = rect(node)
+    if (node.matches('.card-link')) {
+      const hit = getComputedStyle(node, '::after')
+      return hit.content === 'none' || parseFloat(hit.width) < 44 || parseFloat(hit.height) < 44
+    }
     return width < 44 || height < 44
   })
   const colors = selector => {

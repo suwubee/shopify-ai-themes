@@ -62,7 +62,7 @@ The slot indicates intent. Check the host and page restrictions before adding an
 - `collection` — [Collection](#section-collection)
 - `index` — [Main banner](#section-hero)
 - `list-collections` — [Collections](#section-list-collections)
-- `page` — [Page](#section-page)
+- `page` — [Main banner](#section-hero) · [Page](#section-page)
 - `password` — [Password](#section-password)
 - `product` — [Question and answer](#block-_faq) · [Primary offer](#block-_offer) · [In the box](#block-box-contents) · [Delivery](#block-delivery) · [Documented origin](#block-origin) · [Product details](#section-product-details) · [Product purchase](#section-product) · [Product recommendations](#section-recommendations) · [Review summary](#block-review-summary) · [Specifications](#block-specs) · [Low stock](#block-stock) · [Current viewers](#block-viewers)
 - `search` — [Search suggestions](#section-predictive-search) · [Search results](#section-search)
@@ -225,7 +225,7 @@ The slot indicates intent. Check the host and page restrictions before adding an
 | C05 | Status badge | built | [Product label](#snippet-badge) · [Low stock](#block-stock) | Choose one supported signal for the displayed item. Keep the subject visible. |
 | C06 | Unit and pack price | built | [Unit price](#snippet-unit-price) | Use pack count and measured unit. Omit an unsupported unit comparison. |
 | C07 | Card rating | shared | [Review score](#snippet-rating) | Read a valid product score, scale and count together. |
-| C08 | Quick add | built | [Product card](#block-_product-card) | Require one unambiguous purchase. Otherwise open choices. |
+| C08 | Quick add | built | [Product card](#block-_product-card) | Require exactly one variant and no outstanding input. Otherwise open choices. |
 | C09 | Compare tray | later | normalised comparison tray | Keep two comparable items on mobile. Normalise units and allow removal. |
 | C10 | Empty results | built | [No matches](#snippet-no-results) | Keep the query, offer a reset and mark alternatives separately. |
 | D01 | Offer summary | built | [Primary offer](#block-_offer) | Name the eligible item, condition and where savings are settled. |
@@ -459,13 +459,13 @@ The slot indicates intent. Check the host and page restrictions before adding an
 
 ### Product card
 
-[`blocks/_product-card.liquid`](../core/theme/blocks/_product-card.liquid) · Open a product or add the only available variant
+[`blocks/_product-card.liquid`](../core/theme/blocks/_product-card.liquid) · Open a product or add a single-variant item
 
 - **Pages / slots** — `*` · card
 - **Hosts** — `featured-products` · `collection` · `search`
 - **Children** — —
 - **Settings** — —
-- **Data** — `closest.product` · `settings.show_ratings` · `settings.show_badges` · `settings.card_hover` · `settings.card_swatches` · `product.metafields.custom.requires_customization`
+- **Data** — `closest.product` · `settings.show_ratings` · `settings.show_badges` · `settings.card_hover` · `settings.card_swatches` · `product.metafields.custom.requires_customization` · `closest.product.variants_count`
 - **Requires** — product
 - **Compact reference** — 270 px
 - **Empty** — omit
@@ -524,9 +524,9 @@ The slot indicates intent. Check the host and page restrictions before adding an
 - **Pages / slots** — `*` · S8 · H4 · L7
 - **Hosts** — `steps`
 - **Children** — —
-- **Settings** — Heading `heading` (text) · Instruction `instruction` (textarea)
+- **Settings** — Heading `heading` (text) · Instruction `instruction` (textarea) · Image `image` (image_picker)
 - **Presets** — Instruction step
-- **Data** — `block.settings.heading` · `block.settings.instruction`
+- **Data** — `block.settings.heading` · `block.settings.instruction` · `block.settings.image`
 - **Compact reference** — 47 px
 - **Empty** — omit, editor guidance only
 - **Conflicts** — duplicate facts in the same slot
@@ -600,9 +600,9 @@ The slot indicates intent. Check the host and page restrictions before adding an
 - **Pages / slots** — `*` · S8 · H7
 - **Hosts** — `content` · `_blocks` · `group` · `product-details` · `product`
 - **Children** — —
-- **Settings** — Background `tone` (select) · Before picture `before` (image_picker) · After picture `after` (image_picker) · Conditions and dates `conditions` (text) · Evidence link `source` (url)
+- **Settings** — Background `tone` (select) · Before picture `before` (image_picker) · After picture `after` (image_picker) · Conditions and dates `conditions` (text) · Evidence link `source` (url) · Presentation `display` (select) · Heading `heading` (text)
 - **Presets** — Before and after
-- **Data** — `block.settings.before` · `block.settings.after` · `block.settings.conditions` · `block.settings.source` · `block.settings.tone`
+- **Data** — `block.settings.before` · `block.settings.after` · `block.settings.conditions` · `block.settings.source` · `block.settings.tone` · `block.settings.display` · `block.settings.heading`
 - **Compact reference** — 47 px
 - **Empty** — omit, editor guidance only
 - **Conflicts** — duplicate facts in the same slot
@@ -620,9 +620,9 @@ The slot indicates intent. Check the host and page restrictions before adding an
 - **Pages / slots** — `*` · H4 · S3
 - **Hosts** — `content` · `_blocks` · `group` · `product-details` · `product`
 - **Children** — —
-- **Settings** — Background `tone` (select) · Campaign ID `campaign_id` (text) · Country code `market` (text) · Start time `starts_at` (text) · End time `ends_at` (text) · Business time zone `time_zone` (text) · Offer terms `terms` (text) · Discount code `code` (text)
+- **Settings** — Background `tone` (select) · Benefit or headline `benefit` (text) · Campaign ID `campaign_id` (text) · Country code `market` (text) · Start time `starts_at` (text) · End time `ends_at` (text) · Business time zone `time_zone` (text) · Offer terms `terms` (text) · Discount code `code` (text) · Presentation `display` (select)
 - **Presets** — Coupon
-- **Data** — `block.settings.campaign_id` · `block.settings.market` · `block.settings.starts_at` · `block.settings.ends_at` · `block.settings.time_zone` · `block.settings.terms` · `block.settings.code` · `block.settings.tone`
+- **Data** — `block.settings.campaign_id` · `block.settings.market` · `block.settings.starts_at` · `block.settings.ends_at` · `block.settings.time_zone` · `block.settings.terms` · `block.settings.code` · `block.settings.tone` · `block.settings.display` · `block.settings.benefit`
 - **Requires** — verified campaign, code and terms in the current market
 - **Compact reference** — 44 px
 - **Empty** — omit, editor guidance only
@@ -918,9 +918,9 @@ The slot indicates intent. Check the host and page restrictions before adding an
 - **Pages / slots** — `*` · S8 · H7
 - **Hosts** — `content` · `_blocks` · `group` · `product-details` · `product`
 - **Children** — —
-- **Settings** — Background `tone` (select) · First subject `subject` (text) · Second subject `other` (text) · Basis and units `basis` (text) · Comparison date `as_of` (text) · Evidence link `source` (url) · Table rows `rows` (textarea)
+- **Settings** — Background `tone` (select) · First subject `subject` (text) · Second subject `other` (text) · Basis and units `basis` (text) · Comparison date `as_of` (text) · Evidence link `source` (url) · Table rows `rows` (textarea) · Presentation `display` (select) · Heading `heading` (text)
 - **Presets** — Compare
-- **Data** — `block.settings.subject` · `block.settings.other` · `block.settings.basis` · `block.settings.as_of` · `block.settings.source` · `block.settings.rows` · `block.settings.tone`
+- **Data** — `block.settings.subject` · `block.settings.other` · `block.settings.basis` · `block.settings.as_of` · `block.settings.source` · `block.settings.rows` · `block.settings.tone` · `block.settings.display` · `block.settings.heading`
 - **Requires** — two subjects, common basis, date, source and complete rows
 - **Compact reference** — 47 px
 - **Empty** — omit, editor guidance only
@@ -973,14 +973,14 @@ The slot indicates intent. Check the host and page restrictions before adding an
 
 ### Coupon code
 
-[`sections/coupon.liquid`](../core/theme/sections/coupon.liquid) · Copy one verified code after the first shelf
+[`sections/coupon.liquid`](../core/theme/sections/coupon.liquid) · Copy one verified code on a campaign page or after the first home shelf
 
 - **Pages / slots** — `*` · H4
 - **Hosts** — `*`
 - **Children** — —
-- **Settings** — Background `tone` (select) · Campaign ID `campaign_id` (text) · Country code `market` (text) · Start time `starts_at` (text) · End time `ends_at` (text) · Business time zone `time_zone` (text) · Offer terms `terms` (text) · Discount code `code` (text)
+- **Settings** — Background `tone` (select) · Benefit or headline `benefit` (text) · Campaign ID `campaign_id` (text) · Country code `market` (text) · Start time `starts_at` (text) · End time `ends_at` (text) · Business time zone `time_zone` (text) · Offer terms `terms` (text) · Discount code `code` (text) · Presentation `display` (select)
 - **Presets** — Coupon
-- **Data** — `section.settings.tone` · `section.settings.campaign_id` · `section.settings.market` · `section.settings.starts_at` · `section.settings.ends_at` · `section.settings.time_zone` · `section.settings.terms` · `section.settings.code`
+- **Data** — `section.settings.tone` · `section.settings.campaign_id` · `section.settings.market` · `section.settings.starts_at` · `section.settings.ends_at` · `section.settings.time_zone` · `section.settings.terms` · `section.settings.code` · `section.settings.display` · `section.settings.benefit`
 - **Requires** — verified campaign, eligible country, code and absolute window
 - **Compact reference** — 46 px
 - **Empty** — omit
@@ -999,9 +999,9 @@ The slot indicates intent. Check the host and page restrictions before adding an
 - **Pages / slots** — `*` · H4 · S3
 - **Hosts** — `content` · `_blocks` · `group` · `product-details` · `product`
 - **Children** — —
-- **Settings** — Background `tone` (select) · Campaign ID `campaign_id` (text) · Country code `market` (text) · Start time `starts_at` (text) · End time `ends_at` (text) · Business time zone `time_zone` (text) · Offer terms `terms` (text) · Show remaining time `clock` (checkbox)
+- **Settings** — Background `tone` (select) · Benefit or headline `benefit` (text) · Campaign ID `campaign_id` (text) · Country code `market` (text) · Start time `starts_at` (text) · End time `ends_at` (text) · Business time zone `time_zone` (text) · Offer terms `terms` (text) · Show remaining time `clock` (checkbox) · Presentation `display` (select) · Campaign destination `destination` (url) · Link label `action_text` (text)
 - **Presets** — Countdown to a real date
-- **Data** — `block.settings.campaign_id` · `block.settings.market` · `block.settings.starts_at` · `block.settings.ends_at` · `block.settings.time_zone` · `block.settings.terms` · `block.settings.clock` · `block.settings.tone`
+- **Data** — `block.settings.campaign_id` · `block.settings.market` · `block.settings.starts_at` · `block.settings.ends_at` · `block.settings.time_zone` · `block.settings.terms` · `block.settings.clock` · `block.settings.tone` · `block.settings.display` · `block.settings.benefit` · `block.settings.destination` · `block.settings.action_text`
 - **Requires** — active campaign in the current market
 - **Compact reference** — 32 px
 - **Empty** — omit, editor guidance only
@@ -1058,9 +1058,9 @@ The slot indicates intent. Check the host and page restrictions before adding an
 - **Pages / slots** — `*` · S8 · H7 · L7
 - **Hosts** — `content` · `_blocks` · `group` · `product-details` · `product`
 - **Children** — `_question`
-- **Settings** — Background `tone` (select) · Heading `heading` (text)
+- **Settings** — Background `tone` (select) · Heading `heading` (text) · Presentation `display` (select)
 - **Presets** — FAQs
-- **Data** — `block.settings.heading` · `block.settings.tone`
+- **Data** — `block.settings.heading` · `block.settings.tone` · `block.settings.display`
 - **Compact reference** — 44 px
 - **Empty** — omit, editor guidance only
 - **Conflicts** — duplicate facts in the same slot
@@ -1196,7 +1196,7 @@ The slot indicates intent. Check the host and page restrictions before adding an
 - **Hosts** — `password` · `theme`
 - **Children** — —
 - **Settings** — —
-- **Data** — `settings.favicon` · `page_title` · `page_description`
+- **Data** — `settings.favicon` · `page_title` · `page_description` · `collection.url` · `request.origin`
 - **Empty** — omit
 - **Conflicts** — —
 - **Modules / priority** — —
@@ -1214,7 +1214,7 @@ The slot indicates intent. Check the host and page restrictions before adding an
 - **Hosts** — `header-group`
 - **Children** — `_announcement`
 - **Settings** — Background `tone` (select) · Menu `menu` (link_list) · Store logo `logo` (image_picker) · Search on desktop `search_style` (select)
-- **Data** — `section.settings.tone` · `section.settings.menu` · `section.settings.logo` · `collections.all` · `shop.name` · `cart.item_count` · `section.settings.search_style` · `shop.customer_accounts_enabled` · `localization.available_languages` · `localization.available_countries`
+- **Data** — `section.settings.tone` · `section.settings.menu` · `section.settings.logo` · `collections.all` · `shop.name` · `cart.item_count` · `section.settings.search_style` · `shop.customer_accounts_enabled` · `localization.available_languages` · `localization.available_countries` · `shop.brand.logo`
 - **Compact reference** — 60 px
 - **Empty** — store name and navigation
 - **Conflicts** — —
@@ -1250,12 +1250,12 @@ The slot indicates intent. Check the host and page restrictions before adding an
 
 [`sections/hero.liquid`](../core/theme/sections/hero.liquid) · Introduce a collection with one action
 
-- **Pages / slots** — `index` · H1
-- **Hosts** — `index`
+- **Pages / slots** — `index` · `page` · H1
+- **Hosts** — `index` · `page`
 - **Children** — —
 - **Settings** — Background `tone` (select) · Heading `heading` (text) · Image `image` (image_picker) · Featured collection `collection` (collection)
 - **Presets** — Main banner
-- **Data** — `collections.all` · `section.settings.tone` · `section.settings.heading` · `section.settings.image` · `section.settings.collection`
+- **Data** — `collections.all` · `section.settings.tone` · `section.settings.heading` · `section.settings.image` · `section.settings.collection` · `page.title`
 - **Compact reference** — 311 px
 - **Empty** — welcome message
 - **Conflicts** — —
@@ -1348,9 +1348,9 @@ The slot indicates intent. Check the host and page restrictions before adding an
 - **Pages / slots** — `*` · H6 · S8
 - **Hosts** — `content` · `_blocks` · `group` · `product-details` · `product`
 - **Children** — —
-- **Settings** — Background `tone` (select) · Scene `scene` (image_picker) · Product 1 `item_1` (product) · Across 1 `x1` (range) · Down 1 `y1` (range) · Product 2 `item_2` (product) · Across 2 `x2` (range) · Down 2 `y2` (range) · Product 3 `item_3` (product) · Across 3 `x3` (range) · Down 3 `y3` (range) · Product 4 `item_4` (product) · Across 4 `x4` (range) · Down 4 `y4` (range) · Product 5 `item_5` (product) · Across 5 `x5` (range) · Down 5 `y5` (range)
+- **Settings** — Background `tone` (select) · Scene `scene` (image_picker) · Product 1 `item_1` (product) · Across 1 `x1` (range) · Down 1 `y1` (range) · Product 2 `item_2` (product) · Across 2 `x2` (range) · Down 2 `y2` (range) · Product 3 `item_3` (product) · Across 3 `x3` (range) · Down 3 `y3` (range) · Product 4 `item_4` (product) · Across 4 `x4` (range) · Down 4 `y4` (range) · Product 5 `item_5` (product) · Across 5 `x5` (range) · Down 5 `y5` (range) · Presentation `display` (select) · Heading `heading` (text)
 - **Presets** — Shop the look
-- **Data** — `block.settings.scene` · `block.settings.item_1` · `block.settings.x1` · `block.settings.y1` · `block.settings.item_2` · `block.settings.x2` · `block.settings.y2` · `block.settings.item_3` · `block.settings.x3` · `block.settings.y3` · `block.settings.item_4` · `block.settings.x4` · `block.settings.y4` · `block.settings.item_5` · `block.settings.x5` · `block.settings.y5` · `block.settings.tone`
+- **Data** — `block.settings.scene` · `block.settings.item_1` · `block.settings.x1` · `block.settings.y1` · `block.settings.item_2` · `block.settings.x2` · `block.settings.y2` · `block.settings.item_3` · `block.settings.x3` · `block.settings.y3` · `block.settings.item_4` · `block.settings.x4` · `block.settings.y4` · `block.settings.item_5` · `block.settings.x5` · `block.settings.y5` · `block.settings.tone` · `block.settings.display` · `block.settings.heading`
 - **Requires** — licensed scene · at least one available product
 - **Compact reference** — 142 px
 - **Empty** — omit, editor guidance only
@@ -1424,9 +1424,9 @@ The slot indicates intent. Check the host and page restrictions before adding an
 - **Pages / slots** — `*` · footer · H7
 - **Hosts** — `content` · `_blocks` · `group` · `product-details` · `product`
 - **Children** — —
-- **Settings** — Background `tone` (select) · Newsletter title `signup` (text)
+- **Settings** — Background `tone` (select) · Newsletter title `signup` (text) · Presentation `display` (select)
 - **Presets** — Newsletter
-- **Data** — `block.settings.signup` · `block.settings.tone`
+- **Data** — `block.settings.signup` · `block.settings.tone` · `block.settings.display`
 - **Compact reference** — 44 px
 - **Empty** — omit, editor guidance only
 - **Conflicts** — duplicate facts in the same slot
@@ -1686,9 +1686,9 @@ The slot indicates intent. Check the host and page restrictions before adding an
 - **Pages / slots** — `*` · H7 · S6
 - **Hosts** — `content` · `_blocks` · `group` · `product-details` · `product`
 - **Children** — `_promise`
-- **Settings** — Background `tone` (select) · Heading `heading` (text)
+- **Settings** — Background `tone` (select) · Heading `heading` (text) · Presentation `display` (select)
 - **Presets** — Service promises
-- **Data** — `block.settings.heading` · `block.settings.tone`
+- **Data** — `block.settings.heading` · `block.settings.tone` · `block.settings.display`
 - **Compact reference** — 62 px
 - **Empty** — omit, editor guidance only
 - **Conflicts** — duplicate facts in the same slot
@@ -1760,9 +1760,9 @@ The slot indicates intent. Check the host and page restrictions before adding an
 - **Pages / slots** — `*` · H5
 - **Hosts** — `content` · `_blocks` · `group` · `product-details` · `product`
 - **Children** — —
-- **Settings** — Background `tone` (select) · Ordered collection `ranked` (collection) · Country code `market` (text) · Basis and units `basis` (text) · Reporting period `period` (text)
+- **Settings** — Background `tone` (select) · Ordered collection `ranked` (collection) · Country code `market` (text) · Basis and units `basis` (text) · Reporting period `period` (text) · Presentation `display` (select) · Heading `heading` (text)
 - **Presets** — Top five
-- **Data** — `block.settings.ranked` · `block.settings.market` · `block.settings.basis` · `block.settings.period` · `block.settings.tone`
+- **Data** — `block.settings.ranked` · `block.settings.market` · `block.settings.basis` · `block.settings.period` · `block.settings.tone` · `block.settings.display` · `block.settings.heading`
 - **Compact reference** — 130 px
 - **Empty** — omit, editor guidance only
 - **Conflicts** — duplicate facts in the same slot
@@ -1800,9 +1800,9 @@ The slot indicates intent. Check the host and page restrictions before adding an
 - **Pages / slots** — `*` · L7 · H7
 - **Hosts** — `content` · `_blocks` · `group` · `product-details` · `product`
 - **Children** — —
-- **Settings** — Background `tone` (select)
+- **Settings** — Background `tone` (select) · Presentation `display` (select) · Heading `heading` (text)
 - **Presets** — Recently viewed
-- **Data** — `block.settings.tone` · `settings.remember_products`
+- **Data** — `block.settings.tone` · `settings.remember_products` · `block.settings.display` · `block.settings.heading` · `product.featured_image`
 - **Requires** — permission and prior local views
 - **Compact reference** — 46 px
 - **Empty** — omit, editor guidance only
@@ -1858,9 +1858,9 @@ The slot indicates intent. Check the host and page restrictions before adding an
 - **Pages / slots** — `product` · S7
 - **Hosts** — `content` · `_blocks` · `group` · `product-details` · `product`
 - **Children** — —
-- **Settings** — Background `tone` (select)
+- **Settings** — Background `tone` (select) · Presentation `display` (select) · Heading `heading` (text)
 - **Presets** — Review summary
-- **Data** — `block.settings.tone` · `closest.product` · `reviews.rating` · `reviews.rating_count` · `custom.rating_histogram`
+- **Data** — `block.settings.tone` · `closest.product` · `reviews.rating` · `reviews.rating_count` · `custom.rating_histogram` · `block.settings.display` · `block.settings.heading`
 - **Requires** — rating and positive count for the same owner
 - **Compact reference** — 98 px
 - **Empty** — omit, editor guidance only
@@ -2015,9 +2015,9 @@ The slot indicates intent. Check the host and page restrictions before adding an
 - **Pages / slots** — `*` · S8 · H4 · L7
 - **Hosts** — `content` · `_blocks` · `group` · `product-details` · `product`
 - **Children** — `_step`
-- **Settings** — Background `tone` (select) · Heading `heading` (text)
+- **Settings** — Background `tone` (select) · Heading `heading` (text) · Presentation `display` (select)
 - **Presets** — How it works
-- **Data** — `block.settings.heading` · `block.settings.tone`
+- **Data** — `block.settings.heading` · `block.settings.tone` · `block.settings.display`
 - **Compact reference** — 47 px
 - **Empty** — omit, editor guidance only
 - **Conflicts** — duplicate facts in the same slot
@@ -2110,9 +2110,9 @@ The slot indicates intent. Check the host and page restrictions before adding an
 - **Pages / slots** — `*` · S7 · H7
 - **Hosts** — `content` · `_blocks` · `group` · `product-details` · `product`
 - **Children** — —
-- **Settings** — Background `tone` (select) · Approved quote `quote` (textarea) · Public name `author` (text) · Evidence link `source` (url)
+- **Settings** — Background `tone` (select) · Approved quote `quote` (textarea) · Public name `author` (text) · Evidence link `source` (url) · Presentation `display` (select)
 - **Presets** — Customer voices
-- **Data** — `block.settings.quote` · `block.settings.author` · `block.settings.source` · `block.settings.tone`
+- **Data** — `block.settings.quote` · `block.settings.author` · `block.settings.source` · `block.settings.tone` · `block.settings.display`
 - **Compact reference** — 47 px
 - **Empty** — omit, editor guidance only
 - **Conflicts** — duplicate facts in the same slot
@@ -2187,9 +2187,9 @@ The slot indicates intent. Check the host and page restrictions before adding an
 - **Pages / slots** — `*` · S8 · H6
 - **Hosts** — `content` · `_blocks` · `group` · `product-details` · `product`
 - **Children** — —
-- **Settings** — Background `tone` (select) · Product video `film` (video) · Heading `heading` (text)
+- **Settings** — Background `tone` (select) · Product video `film` (video) · Heading `heading` (text) · Presentation `display` (select)
 - **Presets** — Video demonstration
-- **Data** — `block.settings.film` · `block.settings.heading` · `block.settings.tone`
+- **Data** — `block.settings.film` · `block.settings.heading` · `block.settings.tone` · `block.settings.display`
 - **Compact reference** — 47 px
 - **Empty** — omit, editor guidance only
 - **Conflicts** — duplicate facts in the same slot

@@ -41,9 +41,15 @@
 {% endcapture %}
 {% assign panel = panel | strip %}
 {% if panel != blank %}
-  <div class="module m-review-summary" data-tone="{{ block.settings.tone }}" {{ block.shopify_attributes }}>{{ panel }}</div>
+  {% assign feature_title = 'marketing.review-summary' | t %}
+  <div class="module m-review-summary" data-tone="{{ block.settings.tone }}" data-marketing data-display="{{ block.settings.display }}" {{ block.shopify_attributes }}>
+    <div class="stage">
+      <h2 class="feature-title">{{ block.settings.heading | default: feature_title | escape }}</h2>
+      {{ panel }}
+    </div>
+  </div>
 {% elsif request.design_mode %}
-  <div class="module module-hint" data-tone="{{ block.settings.tone }}" {{ block.shopify_attributes }}>
+  <div class="module module-hint" data-marketing data-display="{{ block.settings.display }}" data-tone="{{ block.settings.tone }}" {{ block.shopify_attributes }}>
     <strong>{{ 'marketing.review-summary' | t }}</strong>
     <span>{{ 'guidance.review-summary' | t }}</span>
   </div>
@@ -110,6 +116,33 @@
       ],
       "info": "t:help.tone",
       "default": "page"
+    },
+    {
+      "type": "select",
+      "id": "display",
+      "label": "t:fields.display",
+      "info": "t:help.display",
+      "options": [
+        {
+          "value": "auto",
+          "label": "t:choices.display_auto"
+        },
+        {
+          "value": "compact",
+          "label": "t:choices.display_compact"
+        },
+        {
+          "value": "showcase",
+          "label": "t:choices.display_showcase"
+        }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:fields.heading",
+      "info": "t:help.heading"
     }
   ],
   "presets": [

@@ -36,7 +36,11 @@
     "time_zone": "block.settings.time_zone",
     "terms": "block.settings.terms",
     "clock": "block.settings.clock",
-    "tone": "block.settings.tone"
+    "tone": "block.settings.tone",
+    "display": "block.settings.display",
+    "benefit": "block.settings.benefit",
+    "destination": "block.settings.destination",
+    "action_text": "block.settings.action_text"
   },
   "requires": {
     "all": [

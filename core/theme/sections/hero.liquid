@@ -9,7 +9,9 @@
     assign photo = shelf.products.first.featured_image
   endif
   assign title = 'hero.title' | t
-  if count == 0
+  if request.page_type == 'page'
+    assign title = page.title
+  elsif count == 0
     assign title = 'hero.welcome' | t
   elsif count == 1
     assign title = shelf.products.first.title
@@ -120,7 +122,8 @@
   ],
   "enabled_on": {
     "templates": [
-      "index"
+      "index",
+      "page"
     ]
   },
   "presets": [

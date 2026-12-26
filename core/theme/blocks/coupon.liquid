@@ -2,13 +2,15 @@
   Connect an active code and its eligibility terms. No parameters.
 {% enddoc %}
 {% capture panel %}
-  {% render 'campaign', deadline: false, clock: false, campaign_id: block.settings.campaign_id, market: block.settings.market, starts_at: block.settings.starts_at, ends_at: block.settings.ends_at, time_zone: block.settings.time_zone, terms: block.settings.terms, code: block.settings.code %}
+  {% render 'campaign', benefit: block.settings.benefit, destination: '', action_text: '', deadline: false, clock: false, campaign_id: block.settings.campaign_id, market: block.settings.market, starts_at: block.settings.starts_at, ends_at: block.settings.ends_at, time_zone: block.settings.time_zone, terms: block.settings.terms, code: block.settings.code %}
 {% endcapture %}
 {% assign panel = panel | strip %}
 {% if panel != blank %}
-  <div class="module m-coupon" data-tone="{{ block.settings.tone }}" {{ block.shopify_attributes }}>{{ panel }}</div>
+  <div class="module m-coupon" data-tone="{{ block.settings.tone }}" data-marketing data-display="{{ block.settings.display }}" {{ block.shopify_attributes }}>
+    <div class="stage">{{ panel }}</div>
+  </div>
 {% elsif request.design_mode %}
-  <div class="module module-hint" data-tone="{{ block.settings.tone }}" {{ block.shopify_attributes }}>
+  <div class="module module-hint" data-marketing data-display="{{ block.settings.display }}" data-tone="{{ block.settings.tone }}" {{ block.shopify_attributes }}>
     <strong>{{ 'marketing.coupon' | t }}</strong>
     <span>{{ 'guidance.coupon' | t }}</span>
   </div>
@@ -74,6 +76,12 @@
     },
     {
       "type": "text",
+      "id": "benefit",
+      "label": "t:fields.benefit",
+      "info": "t:help.benefit"
+    },
+    {
+      "type": "text",
       "id": "campaign_id",
       "label": "t:fields.campaign_id",
       "info": "t:help.campaign_id"
@@ -113,6 +121,27 @@
       "id": "code",
       "label": "t:fields.code",
       "info": "t:help.code"
+    },
+    {
+      "type": "select",
+      "id": "display",
+      "label": "t:fields.display",
+      "info": "t:help.display",
+      "options": [
+        {
+          "value": "auto",
+          "label": "t:choices.display_auto"
+        },
+        {
+          "value": "compact",
+          "label": "t:choices.display_compact"
+        },
+        {
+          "value": "showcase",
+          "label": "t:choices.display_showcase"
+        }
+      ],
+      "default": "auto"
     }
   ],
   "presets": [

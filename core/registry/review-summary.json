@@ -33,7 +33,9 @@
     "item": "closest.product",
     "rating": "reviews.rating",
     "rating_count": "reviews.rating_count",
-    "rating_histogram": "custom.rating_histogram"
+    "rating_histogram": "custom.rating_histogram",
+    "display": "block.settings.display",
+    "heading": "block.settings.heading"
   },
   "requires": {
     "all": [

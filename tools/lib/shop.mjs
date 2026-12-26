@@ -149,7 +149,7 @@ export function loadShop(name = 'normal', params = new URLSearchParams()) {
   }
   const policy = data.policy || data.menu ? { title: 'Delivery policy', url: '/policies/shipping-policy' } : null
   return { data, products, collections, menu: { links, title: 'Shop' }, countries, languages,
-    shop: { name: data.name, description: null, url: '/', currency: 'USD', password_message: null,
+    shop: { brand: { logo: null }, name: data.name, description: null, url: '/', currency: 'USD', password_message: null,
       policies: policy ? [policy] : [], shipping_policy: policy, customer_accounts_enabled: Boolean(data.navigation),
       enabled_payment_types: data.international ? ['visa', 'master'] : [] },
     image: data.hero && products.length && !data.noImages ? { ...data.hero, src: '/' + data.hero.src } : null }
@@ -218,10 +218,12 @@ function listing(products, url) {
 
 export function pageContext(store, url, state) {
   const { products, collections, image } = store
-  const [, path, handle, slug] = url.pathname.split('/')
+  const [, route, handle, slug, nested] = url.pathname.split('/')
+  const within = route === 'collections' && slug === 'products' && nested
+  const path = within ? 'products' : route
   const params = url.searchParams
-  const product = path === 'products' ? products.find(p => p.handle === handle) ?? null : null
-  const collection = path === 'collections' && handle ? collections[handle] : null
+  const product = path === 'products' ? products.find(p => p.handle === (within || handle)) ?? null : null
+  const collection = route === 'collections' && handle ? collections[handle] : null
   const article = { title: 'A quieter morning', url: '/blogs/journal/morning', image, content: sample.story,
     excerpt_or_content: sample.story, comments: [{ author: 'Alex', content: '<p>A lovely way to start the day.</p>' }] }
   const blog = { title: 'Journal', url: '/blogs/journal', 'comments_enabled?': true,
@@ -251,6 +253,11 @@ export function pageContext(store, url, state) {
   }
   let template = type
   if (type === 'product' && ['launch', 'bundle'].includes(params.get('view'))) template += '.' + params.get('view')
+  if (type === 'page' && handle === 'campaign') {
+    template = 'page.campaign'
+    page.title = store.data.campaign?.title ?? page.title
+    globals.page_title = page.title
+  }
   if (type === 'page' && handle === 'contact') template = 'page.contact'
   return { globals, template, type }
 }

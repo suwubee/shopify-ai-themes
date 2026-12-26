@@ -97,7 +97,7 @@ For specifications, box contents and origin, the selected variant takes preceden
 - `custom.origin_proof` needs `origin` and `subject` (single-line text), `reference` (`url`) and `reviewed_at` (`date`). Name the covered item.
 - Product `custom.campaign` needs `campaign_id`, `market` (two-letter country), `time_zone`, `terms`, `code` (single-line text) and `starts_at` and `ends_at` (`date_time`). Attach only campaigns that cover all buyable variants in that market. Standalone blocks use the same fields. Enter manual dates with seconds and Z or an explicit offset, such as `2028-06-01T09:00:00+08:00`. Match the zone to the offset on that date. A deadline alone needs no code.
 - Pair `custom.live_viewers` with `custom.viewers_updated_at` on the product. Only positive observations less than 300 seconds old qualify. Read rating, count and distribution from the same product.
-- Viewing history defaults off and also requires Shopify preference consent. Store titles and paths in the browser for this language and country, with a clear action. Services can include verified support hours and warranty coverage. Delivery, returns and the shipping threshold remain global commerce facts.
+- Viewing history defaults off and also requires Shopify preference consent. Store titles, paths and thumbnail URLs in the browser for this language and country, with a clear action. Keep prices and stock out of this history. Services can include verified support hours and warranty coverage. Delivery, returns and the shipping threshold remain global commerce facts.
 
 For a campaign record, pair each `date_time` with an explicit business time zone. Store a resolved instant consistently and verify it across daylight saving changes. Check expiry when rendering and again in the browser. Without scripts an open page cannot update itself, so print the absolute deadline and enforce it on the server.
 
@@ -144,7 +144,7 @@ Update related readings together. If the source cannot guarantee a coherent snap
 | C05 | Status badge | Card image | Theme | Choose one supported signal for the displayed item. Keep the subject visible. |
 | C06 | Unit and pack price | Card price | Theme | Use pack count and measured unit. Omit an unsupported unit comparison. |
 | C07 | Card rating | Card title | Data | Read a valid product score, scale and count together. |
-| C08 | Quick add | Card action | Theme | Require one unambiguous purchase. Otherwise open choices. |
+| C08 | Quick add | Card action | Theme | Require exactly one variant and no outstanding input. Otherwise open choices. |
 | C09 | Compare tray | L4 bottom | Data | Keep two comparable items on mobile. Normalise units and allow removal. |
 | C10 | Empty results | L6 | Theme | Keep the query, offer a reset and mark alternatives separately. |
 | D01 | Offer summary | S3 | Theme | Name the eligible item, condition and where savings are settled. |

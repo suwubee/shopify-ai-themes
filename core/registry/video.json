@@ -31,7 +31,8 @@
   "sources": {
     "film": "block.settings.film",
     "heading": "block.settings.heading",
-    "tone": "block.settings.tone"
+    "tone": "block.settings.tone",
+    "display": "block.settings.display"
   },
   "requires": {
     "all": [

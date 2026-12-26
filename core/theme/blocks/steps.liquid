@@ -6,17 +6,22 @@
   {% assign children = children | strip %}
   {% if children != blank %}
     {% assign title = 'marketing.steps' | t %}
-    <details class="fold">
-      <summary>{{ block.settings.heading | default: title | escape }}</summary>
-      <ol class="entries">{{ children }}</ol>
+    <details class="fold reveal">
+      <summary aria-controls="Panel-{{ section.id }}-{{ block.id }}">{{ block.settings.heading | default: title | escape }}</summary>
     </details>
+    <div class="revealed" id="Panel-{{ section.id }}-{{ block.id }}">
+      <h2 class="feature-title">{{ block.settings.heading | default: title | escape }}</h2>
+      <ol class="entries">{{ children }}</ol>
+    </div>
   {% endif %}
 {% endcapture %}
 {% assign panel = panel | strip %}
 {% if panel != blank %}
-  <div class="module m-steps" data-tone="{{ block.settings.tone }}" {{ block.shopify_attributes }}>{{ panel }}</div>
+  <div class="module m-steps" data-tone="{{ block.settings.tone }}" data-marketing data-display="{{ block.settings.display }}" {{ block.shopify_attributes }}>
+    <div class="stage">{{ panel }}</div>
+  </div>
 {% elsif request.design_mode %}
-  <div class="module module-hint" data-tone="{{ block.settings.tone }}" {{ block.shopify_attributes }}>
+  <div class="module module-hint" data-marketing data-display="{{ block.settings.display }}" data-tone="{{ block.settings.tone }}" {{ block.shopify_attributes }}>
     <strong>{{ 'marketing.steps' | t }}</strong>
     <span>{{ 'guidance.steps' | t }}</span>
   </div>
@@ -85,6 +90,27 @@
       "id": "heading",
       "label": "t:fields.heading",
       "info": "t:help.heading"
+    },
+    {
+      "type": "select",
+      "id": "display",
+      "label": "t:fields.display",
+      "info": "t:help.display",
+      "options": [
+        {
+          "value": "auto",
+          "label": "t:choices.display_auto"
+        },
+        {
+          "value": "compact",
+          "label": "t:choices.display_compact"
+        },
+        {
+          "value": "showcase",
+          "label": "t:choices.display_showcase"
+        }
+      ],
+      "default": "auto"
     }
   ],
   "presets": [

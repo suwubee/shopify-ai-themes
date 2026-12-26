@@ -1,11 +1,22 @@
 {% capture deal %}
-  {% render 'campaign', deadline: false, clock: false, campaign_id: section.settings.campaign_id, market: section.settings.market, starts_at: section.settings.starts_at, ends_at: section.settings.ends_at, time_zone: section.settings.time_zone, terms: section.settings.terms, code: section.settings.code %}
+  {% render 'campaign', benefit: section.settings.benefit, destination: '', action_text: '', deadline: false, clock: false, campaign_id: section.settings.campaign_id, market: section.settings.market, starts_at: section.settings.starts_at, ends_at: section.settings.ends_at, time_zone: section.settings.time_zone, terms: section.settings.terms, code: section.settings.code %}
 {% endcapture %}
 {% assign deal = deal | strip %}
 {% if deal != blank or request.design_mode %}
   <div class="region coupon-region" data-tone="{{ section.settings.tone }}">
     <div class="wrap">
-      {% if deal != blank %}{{ deal }}{% else %}<div class="module-hint"><strong>{{ 'marketing.coupon' | t }}</strong>{{ 'guidance.coupon' | t }}</div>{% endif %}
+      <div class="module m-coupon" data-marketing data-display="{{ section.settings.display }}">
+        <div class="stage">
+          {% if deal != blank %}
+            {{ deal }}
+          {% else %}
+            <div class="module-hint">
+              <strong>{{ 'marketing.coupon' | t }}</strong>
+              <span>{{ 'guidance.coupon' | t }}</span>
+            </div>
+          {% endif %}
+        </div>
+      </div>
     </div>
   </div>
 {% endif %}
@@ -69,6 +80,12 @@
     },
     {
       "type": "text",
+      "id": "benefit",
+      "label": "t:fields.benefit",
+      "info": "t:help.benefit"
+    },
+    {
+      "type": "text",
       "id": "campaign_id",
       "label": "t:fields.campaign_id",
       "info": "t:help.campaign_id"
@@ -108,6 +125,27 @@
       "id": "code",
       "label": "t:fields.code",
       "info": "t:help.code"
+    },
+    {
+      "type": "select",
+      "id": "display",
+      "label": "t:fields.display",
+      "info": "t:help.display",
+      "options": [
+        {
+          "value": "auto",
+          "label": "t:choices.display_auto"
+        },
+        {
+          "value": "compact",
+          "label": "t:choices.display_compact"
+        },
+        {
+          "value": "showcase",
+          "label": "t:choices.display_showcase"
+        }
+      ],
+      "default": "auto"
     }
   ],
   "enabled_on": {
@@ -117,7 +155,11 @@
   },
   "presets": [
     {
-      "name": "t:components.coupon"
+      "name": "t:components.coupon",
+      "settings": {
+        "display": "showcase",
+        "tone": "soft"
+      }
     }
   ]
 }

@@ -27,7 +27,8 @@
   "children": [],
   "sources": {
     "heading": "block.settings.heading",
-    "instruction": "block.settings.instruction"
+    "instruction": "block.settings.instruction",
+    "image": "block.settings.image"
   },
   "requires": {
     "all": [

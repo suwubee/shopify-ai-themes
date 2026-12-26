@@ -3,13 +3,13 @@ class Reading extends HTMLElement {
   connectedCallback() {
     const button = this.querySelector('button')
     if (button && navigator.clipboard) {
-      button.hidden = false
+      button.disabled = false
       button.onclick = async () => {
         try {
           await navigator.clipboard.writeText(this.querySelector('code').textContent)
           button.textContent = button.dataset.copied
         } catch {
-          button.hidden = true
+          button.disabled = true
         }
       }
     }
@@ -22,7 +22,7 @@ class Reading extends HTMLElement {
     const now = Date.now()
     const left = Number(this.dataset.end) * 1000 - now
     if (!(left > 0 && now >= Number(this.dataset.start) * 1000)) {
-      this.closest('.module, .region')?.remove()
+      (this.closest('.coupon-region') ?? this.closest('.module'))?.remove()
       return
     }
     const timer = this.querySelector('output')
@@ -99,11 +99,29 @@ for (const [name, element] of Object.entries({
   'photo-pair': PhotoPair, 'size-chart': SizeChart
 })) if (!customElements.get(name)) customElements.define(name, element)
 
+// Keep the real links usable with no script or a modified click.
+document.addEventListener('click', event => {
+  const spot = event.target.closest('[data-spot]')
+  if (!spot || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+  const scene = spot.closest('.scene')
+  const product = scene.querySelectorAll('.mini')[Number(spot.dataset.spot) - 1]
+  if (!product) return
+  event.preventDefault()
+  for (const link of scene.querySelectorAll('[aria-current]')) link.removeAttribute('aria-current')
+  spot.setAttribute('aria-current', 'true')
+  product.setAttribute('aria-current', 'true')
+  product.focus({ preventScroll: true })
+  product.scrollIntoView({ block: 'nearest' })
+})
+
 document.addEventListener('toggle', event => {
-  if (event.target.matches('.film:not([open])')) event.target.querySelector('video')?.pause()
+  if (!event.target.matches('.film')) return
+  const video = event.target.querySelector('video')
+  if (event.target.open) video.play().catch(() => { /* Player controls remain available. */ })
+  else video.pause()
 }, true)
 
-// No customer identifier, server request, price or availability snapshot.
+// Keep the consented list local. Only thumbnail images load from the storefront or its CDN.
 const config = document.querySelector('[data-history]')?.dataset
 if (config) {
   const key = 'recent-products'
@@ -112,11 +130,21 @@ if (config) {
     for (const panel of document.querySelectorAll('recent-list')) {
       const list = panel.querySelector('ul')
       list.replaceChildren()
-      for (const { title, path } of items) {
+      for (const { title, path, photo } of items) {
         if (path === config.path) continue
         const link = document.createElement('a')
         link.href = path
-        link.textContent = title
+        if (photo) {
+          const url = new URL(photo, location.origin)
+          if (url.origin === location.origin || url.origin === 'https://cdn.shopify.com') {
+            const image = new Image()
+            image.alt = ''
+            image.loading = 'lazy'
+            image.src = url.href
+            link.append(image)
+          }
+        }
+        link.append(title)
         const li = document.createElement('li')
         li.append(link)
         list.append(li)
@@ -136,7 +164,7 @@ if (config) {
       const items = record.scope === scope ? record.items.filter(item =>
         typeof item.title === 'string' && /^\/(?:[\w-]+\/)?products\/[\w%-]+$/.test(item.path) &&
         item.path !== config.path).slice(0, 6) : []
-      if (config.path) items.unshift({ title: config.title, path: config.path })
+      if (config.path) items.unshift({ title: config.title, path: config.path, photo: config.photo })
       localStorage.setItem(key, JSON.stringify({ scope, items }))
       display(items)
     } catch { display([]) }

@@ -1,20 +1,23 @@
 {% doc %}
   Enable permitted viewing history in theme settings. Visit another product. No parameters.
 {% enddoc %}
+{% assign title = 'marketing.recently-viewed' | t %}
 {% capture panel %}
   {% if settings.remember_products and request.design_mode == false %}
     <recent-list hidden>
-      <div class="attribution"><h2>{{ 'marketing.recently-viewed' | t }}</h2><button type="button">{{ 'marketing.clear' | t }}</button></div>
+      <div class="attribution"><h2>{{ block.settings.heading | default: title | escape }}</h2><button type="button">{{ 'marketing.clear' | t }}</button></div>
       <ul class="item-list"></ul>
     </recent-list>
   {% endif %}
 {% endcapture %}
 {% assign panel = panel | strip %}
 {% if panel != blank %}
-  <div class="module m-recently-viewed" data-tone="{{ block.settings.tone }}" {{ block.shopify_attributes }}>{{ panel }}</div>
+  <div class="module m-recently-viewed" data-tone="{{ block.settings.tone }}" data-marketing data-display="{{ block.settings.display }}" {{ block.shopify_attributes }}>
+    <div class="stage">{{ panel }}</div>
+  </div>
 {% elsif request.design_mode %}
-  <div class="module module-hint" data-tone="{{ block.settings.tone }}" {{ block.shopify_attributes }}>
-    <strong>{{ 'marketing.recently-viewed' | t }}</strong>
+  <div class="module module-hint" data-marketing data-display="{{ block.settings.display }}" data-tone="{{ block.settings.tone }}" {{ block.shopify_attributes }}>
+    <strong>{{ block.settings.heading | default: title | escape }}</strong>
     <span>{{ 'guidance.recently-viewed' | t }}</span>
   </div>
 {% endif %}
@@ -80,6 +83,33 @@
       ],
       "info": "t:help.tone",
       "default": "page"
+    },
+    {
+      "type": "select",
+      "id": "display",
+      "label": "t:fields.display",
+      "info": "t:help.display",
+      "options": [
+        {
+          "value": "auto",
+          "label": "t:choices.display_auto"
+        },
+        {
+          "value": "compact",
+          "label": "t:choices.display_compact"
+        },
+        {
+          "value": "showcase",
+          "label": "t:choices.display_showcase"
+        }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:fields.heading",
+      "info": "t:help.heading"
     }
   ],
   "presets": [

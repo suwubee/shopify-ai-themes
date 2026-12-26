@@ -86,7 +86,8 @@ async function mutate(action, data, origin) {
   const address = new URL(location.href)
   address.searchParams.delete('section_id')
   address.searchParams.delete('sections')
-  const context = address.pathname + address.search
+  address.hash = ''
+  const context = address.href.slice(address.origin.length)
   const headers = { Accept: 'application/json' }
   let body
   if (data instanceof FormData) {
@@ -115,7 +116,7 @@ async function mutate(action, data, origin) {
     apply(await fresh.json())
   }
   try {
-    const response = await fetch(message().dataset.root + 'cart/' + action + '.js', {
+    const response = await fetch(message().dataset[action], {
       method: 'POST', headers, body
     })
     const result = await response.json()

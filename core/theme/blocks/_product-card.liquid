@@ -5,7 +5,6 @@
 {% assign item = closest.product %}
 {% if item != blank %}
   <div class="card{% unless item.featured_image %} card-compact{% endunless %}" {{ block.shopify_attributes }}>
-    <a class="card-link" href="{{ item.url }}" aria-label="{{ item.title | escape }}"></a>
     {% if item.featured_image %}
       <div class="picture">
         {{ item.featured_image | image_url: width: 800 | image_tag: loading: loading, widths: '200, 360, 540, 800', sizes: '(min-width: 1080px) 16vw, (min-width: 680px) 25vw, 50vw', alt: '' }}
@@ -17,9 +16,8 @@
       <div class="no-photo">{% render 'icon', name: 'box' %} {{ 'product.photo' | t }}</div>
     {% endif %}
     {% if item.available %}
-      {% assign available = item.variants | where: 'available', true %}
-      {% assign variant = available.first %}
-      {% if item.metafields.custom.requires_customization.value != true and available.size == 1 and item.variants_count <= 250 and variant.selling_plan_allocations.size == 0 and variant.requires_selling_plan == false and item.gift_card? == false %}
+      {% assign variant = item.variants.first %}
+      {% if item.metafields.custom.requires_customization.value != true and item.variants_count == 1 and variant.available and variant.selling_plan_allocations.size == 0 and variant.requires_selling_plan == false and item.gift_card? == false %}
         {% assign quick_id = 'Quick-' | append: section.id | append: '-' | append: item.id %}
         {% form 'product', item, id: quick_id, class: 'quick-add' %}
           <input type="hidden" name="id" value="{{ variant.id }}">
@@ -32,7 +30,7 @@
     {% endif %}
     <div class="card-copy">
       {% if settings.show_badges %}{% render 'badge', product: item %}{% endif %}
-      <h3>{{ item.title | escape }}</h3>
+      <h3><a class="card-link" href="{{ item.url }}">{{ item.title | escape }}</a></h3>
       <div class="card-meta">
         {% render 'price', purchase: false, product: item, variant: nil %}
         {% if settings.show_ratings %}{% render 'rating', product: item %}{% endif %}

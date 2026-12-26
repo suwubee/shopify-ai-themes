@@ -33,7 +33,9 @@
     "after": "block.settings.after",
     "conditions": "block.settings.conditions",
     "source": "block.settings.source",
-    "tone": "block.settings.tone"
+    "tone": "block.settings.tone",
+    "display": "block.settings.display",
+    "heading": "block.settings.heading"
   },
   "requires": {
     "all": [

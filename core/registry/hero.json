@@ -20,10 +20,12 @@
     "H1"
   ],
   "pages": [
-    "index"
+    "index",
+    "page"
   ],
   "parents": [
-    "index"
+    "index",
+    "page"
   ],
   "children": [],
   "sources": {
@@ -31,7 +33,8 @@
     "tone": "section.settings.tone",
     "heading": "section.settings.heading",
     "image": "section.settings.image",
-    "collection": "section.settings.collection"
+    "collection": "section.settings.collection",
+    "page_title": "page.title"
   },
   "requires": {
     "all": []
@@ -54,5 +57,5 @@
       "overlay unprotected text on a photograph"
     ]
   },
-  "placementReason": "Provides the home page primary heading"
+  "placementReason": "Provides the primary heading for home or a standalone landing page"
 }

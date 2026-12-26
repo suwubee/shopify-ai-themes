@@ -72,7 +72,7 @@ Use the last column as a regression case. These are project rules and suggested 
 
 ## Cart
 
-[Shopify's Ajax Cart API](https://shopify.dev/docs/api/ajax/reference/cart) documents the endpoints, error cases, key changes and section responses below. Use [locale-aware routes](https://shopify.dev/docs/api/ajax) for requests.
+[Shopify's Ajax Cart API](https://shopify.dev/docs/api/ajax/reference/cart) documents the endpoints, error cases, key changes and section responses below. Use [named routes](https://shopify.dev/docs/api/liquid/objects/routes) for requests. A localized root can end in a language code. Test the whole buying path under a prefix such as `/fr` with unprefixed requests refused.
 
 | Symptom | Cause | Rule | How to check |
 | --- | --- | --- | --- |
@@ -104,7 +104,7 @@ Use the last column as a regression case. These are project rules and suggested 
 | A suggestion shows a bare decimal or a price 100 times too high. | [Predictive search](https://shopify.dev/docs/api/ajax/reference/predictive-search) decimal prices and [Liquid variant](https://shopify.dev/docs/api/liquid/objects/variant) subunits share a formatter without conversion. | Normalise each source once, then match the store's [money format](https://shopify.dev/docs/api/liquid/filters/money). | Compare a decimal such as 29.99 with the product page, including symbol, separators and a zero-decimal currency. |
 | Load more skips the new cards. | Visual order differs from document order and scroll anchoring follows the introduction. | Align reading order, manage focus and preserve the viewport during insertion. | With and without an introduction, record the first new card's position. Try with only the button visible. |
 | Repeated clicks duplicate products or strand the shopper. | Pagination exists only as a script and accepts overlapping requests. | Enhance real page links. Deduplicate by product ID, keep old results on error and provide a next-page link. | Double-click, fail a request, reload the URL and try without scripts. |
-| Back loses the selected card or scrolls twice. | Loaded pages, focus or offsets are lost. | Restore the list and stable image spaces before scrolling. Respect native restoration. | Open an item on page three, return and rotate. Try removing that item from the fixture. |
+| Back loses the selected card or scrolls twice. | Loaded pages, focus or offsets are lost. | Prefer native restoration. On a cold return, refetch a bounded number of fresh pages before scrolling. Discard expired state and start fresh on reload. | Open an item on page three, return and rotate. Try removing that item from the fixture. |
 
 ## Marketing
 

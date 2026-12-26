@@ -89,13 +89,15 @@ function cartJson(cart) {
 }
 
 export async function serve(options = {}) {
+  const prefix = options.prefix ?? ''
+  if (prefix && !/^\/[a-z]{2,3}(?:-[a-z]{2})?$/i.test(prefix)) throw Error('Expected a locale path such as /fr')
   const entries = resources(options)
   const store = loadShop(options.fixture)
   const state = { lines: structuredClone(store.data.cart ?? []), note: '' }
   const page = path => renderer({ ...options, locale: state.language ?? options.locale, path, state })
   const server = createServer(async (req, res) => {
     const url = new URL(req.url, 'http://localhost')
-    const path = url.pathname
+    let path = url.pathname
     const params = url.searchParams
     const send = (data, status = 200) => {
       const json = typeof data !== 'string'
@@ -111,6 +113,8 @@ export async function serve(options = {}) {
         res.setHeader('Content-Type', media[extname(file)] ?? 'application/octet-stream')
         return res.end(entries.get(file))
       }
+      if (prefix && path !== prefix && !path.startsWith(prefix + '/')) return send('Locale prefix required', 404)
+      path = path.slice(prefix.length) || '/'
       if (path === '/cart.js') return send(cartJson(basket(store, state)))
       if (req.method === 'POST' || path === '/cart/change') {
         const contentType = req.headers['content-type'] ?? ''
@@ -136,27 +140,30 @@ export async function serve(options = {}) {
             state.currency = country.currency.iso_code
           }
           if (store.languages.some(l => l.iso_code === body.language_code)) state.language = body.language_code
-          return res.writeHead(303, { Location: '/' }).end()
+          return res.writeHead(303, { Location: prefix + '/' }).end()
         }
         if (body.form_type === 'customer') {
           const ok = /.+@.+/.test(body['contact[email]'])
-          return res.writeHead(303, { Location: ok ? '/?subscribed=1' : '/?signup_error=1' }).end()
+          return res.writeHead(303, { Location: prefix + (ok ? '/?subscribed=1' : '/?signup_error=1') }).end()
         }
         if (path.startsWith('/cart')) {
+          if (body.sections_url && prefix && !body.sections_url.startsWith(prefix + '/') && body.sections_url !== prefix) {
+            return send('Locale prefix required for sections_url', 400)
+          }
           changeCart(store, state, path.replace(/\.js$/, ''), body)
           if (path.endsWith('.js')) {
             const cart = cartJson(basket(store, state))
             const result = path === '/cart/add.js' ? { items: cart.items.filter(row =>
               (body.items ?? [body]).some(item => Number(item.id) === row.id)) } : cart
-            if (body.sections) result.sections = sections(page(body.sections_url ?? '/cart'), body.sections)
+            if (body.sections) result.sections = sections(page(body.sections_url?.slice(prefix.length) || '/cart'), body.sections)
             return send(result)
           }
-          return res.writeHead(303, { Location: '/cart' }).end()
+          return res.writeHead(303, { Location: prefix + '/cart' }).end()
         }
         const target = path === '/contact' ? '/pages/contact' : path.replace(/\/comments$/, '')
-        return res.writeHead(303, { Location: target + '?posted=1' }).end()
+        return res.writeHead(303, { Location: prefix + target + '?posted=1' }).end()
       }
-      const request = page(req.url === '/index.html' ? '/' : req.url)
+      const request = page(path === '/index.html' ? '/' : path + url.search)
       if (path === '/search/suggest' && !params.has('section_id') && !params.has('sections')) {
         return send(request.section('predictive-search'))
       }
@@ -182,11 +189,11 @@ export async function serve(options = {}) {
     }
   })
   await new Promise((ok, fail) => server.once('error', fail).listen(0, '127.0.0.1', ok))
-  return { url: 'http://127.0.0.1:' + server.address().port, state, close: () => new Promise(done => server.close(done)) }
+  return { url: 'http://127.0.0.1:' + server.address().port + prefix, state, close: () => new Promise(done => server.close(done)) }
 }
 
 export const previewOptions = {
-  fixture: { type: 'string', default: 'normal' }, locale: { type: 'string', default: 'en' },
+  prefix: { type: 'string' }, fixture: { type: 'string', default: 'normal' }, locale: { type: 'string', default: 'en' },
   dir: { type: 'string' }, out: { type: 'string' }
 }
 

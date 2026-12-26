@@ -22,6 +22,10 @@ function measure() {
   const targets = [...document.querySelectorAll('a,button,summary,input,select,textarea')].filter(node => {
     if (!node.checkVisibility() || node.matches('.skip:not(:focus)')) return false
     const { width, height } = node.getBoundingClientRect()
+    if (node.matches('.card-link')) {
+      const hit = getComputedStyle(node, '::after')
+      return hit.content === 'none' || parseFloat(hit.width) < 44 || parseFloat(hit.height) < 44
+    }
     return width < 44 || height < 44
   })
   return {

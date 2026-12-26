@@ -11,10 +11,26 @@ const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('"', '
 const attributes = options => Object.entries(options).map(([k, v]) => `${k}="${escape(v)}"`).join(' ')
 
 // Only expose the dialect exercised by the theme. Null denotes a known, empty field.
-export function renderer({ dir = core, fixture = 'normal', locale = 'en', settings = {}, designMode, path = '/', state } = {}) {
+export function renderer({ dir = core, fixture = 'normal', locale = 'en', settings = {}, designMode, path = '/', state, prefix = '' } = {}) {
   const url = new URL(path, 'http://localhost')
   const store = loadShop(fixture, url.searchParams)
   const page = pageContext(store, url, state)
+  // Shopify localizes resource links, form actions and pagination as well as routes.
+  const localized = path => prefix + path
+  if (prefix) {
+    const seen = new WeakSet()
+    function localize(resource) {
+      if (!resource || typeof resource !== 'object' || seen.has(resource)) return
+      seen.add(resource)
+      for (const [key, value] of Object.entries(resource)) {
+        if (['url', 'url_to_remove', 'canonical_url'].includes(key) && typeof value === 'string' && value.startsWith('/')) {
+          resource[key] = localized(value)
+        } else localize(value)
+      }
+    }
+    localize(store)
+    localize(page.globals)
+  }
   const data = path => json(join(dir, path + '.json'))
   const messages = data('locales/' + (locale === 'en' ? 'en.default' : safeName(locale)))
   const config = defaults(data('config/settings_schema').flatMap(group => group.settings ?? []))
@@ -27,20 +43,23 @@ export function renderer({ dir = core, fixture = 'normal', locale = 'en', settin
       language: store.languages.find(l => l.iso_code === locale) ?? store.languages[0]
     },
     shop: store.shop, content_for_header: '', collections: store.collections, ...page.globals,
-    request: { page_type: page.type, locale: { iso_code: locale }, design_mode: designMode ?? store.data.editor ?? false },
+    request: { origin: url.origin, page_type: page.type, locale: { iso_code: locale }, design_mode: designMode ?? store.data.editor ?? false },
     settings: { ...config, ...saved, ...store.data.settings, ...settings },
     routes: {
+      cart_add_url: '/cart/add', cart_change_url: '/cart/change', cart_update_url: '/cart/update',
       account_url: '/account', root_url: '/', cart_url: '/cart', search_url: '/search', all_products_collection_url: '/collections/all',
       product_recommendations_url: '/recommendations/products', predictive_search_url: '/search/suggest'
     }
   }
+  for (const key of Object.keys(globals.routes)) globals.routes[key] = localized(globals.routes[key])
+  globals.routes.root_url = prefix || '/'
   for (const field of ['heading_font', 'body_font']) globals.settings[field] = font(globals.settings[field])
   const engine = new Liquid({
     globals, root: join(dir, 'snippets'), extname: '.liquid', cache: true,
     strictVariables: true, strictFilters: true
   })
   for (const key of Object.keys(engine.filters)) {
-    if (!'where slice upcase round newline_to_br downcase strip_html divided_by remove_first truncatewords at_most escape escape_once sort replace strip_newlines default append split times strip date plus minus first last size map join json'.split(' ').includes(key)) {
+    if (!'replace_first prepend where slice upcase round newline_to_br downcase strip_html divided_by remove_first truncatewords at_most escape escape_once sort replace strip_newlines default append split times strip date plus minus first last size map join json'.split(' ').includes(key)) {
       delete engine.filters[key]
     }
   }
@@ -114,7 +133,7 @@ export function renderer({ dir = core, fixture = 'normal', locale = 'en', settin
           const type = this.args.match(/^'([\w_]+)'/)?.[1]
           const action = { customer: '/contact', localization: '/localization', product: '/cart/add', contact: '/contact', new_comment: url.pathname + '/comments', storefront_password: '/password' }[type]
           if (!action) throw Error('Unknown form type ' + type)
-          const attrs = { method: 'post', action }
+          const attrs = { method: 'post', action: localized(action) }
           for (const [, name, value] of this.args.matchAll(/(class|id):\s*('[^']+'|\w+)/g)) {
             attrs[name] = value.startsWith("'") ? value.slice(1, -1) : ctx.getSync([value])
           }
@@ -137,7 +156,7 @@ export function renderer({ dir = core, fixture = 'normal', locale = 'en', settin
             const params = new URLSearchParams(url.search)
             params.delete('section_id')
             params.set('page', n)
-            return { url: url.pathname + '?' + params }
+            return { url: localized(url.pathname) + '?' + params }
           }
           ctx.push({ [key]: prop ? { ...resource, [prop]: part } : part,
             paginate: { pages, current_page: current, next: link(current + 1), previous: link(current - 1) } })
@@ -225,9 +244,29 @@ export function renderer({ dir = core, fixture = 'normal', locale = 'en', settin
         doc.sections.showcase = { type: 'content', blocks, block_order: Object.keys(blocks) }
         doc.order.push('showcase')
       }
+      // Editorial examples and campaign evidence belong only to the mock shop.
+      if (page.template === 'page.campaign' && store.data.campaign) {
+        const { showcase, campaign } = store.data
+        const populate = entry => {
+          const example = showcase[entry.type]
+          if (example) {
+            Object.assign(entry.settings, example.settings)
+            if (example.blocks) {
+              entry.blocks = example.blocks
+              entry.block_order = example.block_order
+            }
+          } else for (const block of Object.values(entry.blocks ?? {})) populate(block)
+        }
+        for (const section of Object.values(doc.sections)) populate(section)
+        Object.assign(doc.sections.voices.blocks.voices.blocks.second.settings, campaign.second)
+      }
       return doc
     },
     section(id) {
+      if (page.template === 'page.campaign') {
+        const entry = this.document().sections[id]
+        if (entry) return component('section', id, entry)
+      }
       if (id === 'showcase' && store.data.showcase) return component('section', id, this.document().sections.showcase)
       const documents = ['sections/header-group', 'sections/drawer-group', 'sections/footer-group', 'templates/cart', 'templates/product']
       if (!['gift_card', 'policy', 'recommendations'].includes(page.type)) documents.unshift('templates/' + page.template)

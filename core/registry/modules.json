@@ -436,8 +436,8 @@
     "route": "Theme",
     "status": "built",
     "rule": {
-      "en": "Require one unambiguous purchase. Otherwise open choices.",
-      "zh": "能唯一确定买哪件才直接加，其他情况先选款。"
+      "en": "Require exactly one variant and no outstanding input. Otherwise open choices.",
+      "zh": "仅有一个规格且无需其他输入才直接加购，其他情况先选款。"
     },
     "components": [
       "_product-card"

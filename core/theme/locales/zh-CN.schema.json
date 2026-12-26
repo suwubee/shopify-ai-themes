@@ -93,7 +93,11 @@
     "x5": "从左侧或顶部起算的百分比。",
     "y5": "从左侧或顶部起算的百分比。",
     "remember_products": "仅在获得许可后启用。需要 Shopify 偏好同意，仅保存在此浏览器。添加最近浏览块显示列表和清除按钮。",
-    "signup": "说明邮件内容和发送频率。留空隐藏。"
+    "signup": "说明邮件内容和发送频率。留空隐藏。",
+    "display": "自动模式在宽度达到 600 像素时展开，购买栏和商品详情内保持紧凑。展示模式在手机上也展开。",
+    "benefit": "概括已核实的优惠。请在优惠条款中写明适用条件和限制。",
+    "destination": "选择适用此优惠的页面或商品系列。",
+    "action_text": "说明下一步操作。请同时设置链接地址。"
   },
   "groups": {
     "colors": "颜色",
@@ -131,7 +135,10 @@
     "field": "搜索框",
     "icon": "图标",
     "related": "相似商品",
-    "complementary": "搭配商品"
+    "complementary": "搭配商品",
+    "display_auto": "自动",
+    "display_compact": "紧凑",
+    "display_showcase": "展示"
   },
   "fields": {
     "heading_font": "标题字体",
@@ -226,7 +233,11 @@
     "x5": "水平位置5",
     "y5": "垂直位置5",
     "remember_products": "本机浏览历史",
-    "signup": "订阅标题"
+    "signup": "订阅标题",
+    "display": "展示方式",
+    "benefit": "优惠或标题",
+    "destination": "活动链接",
+    "action_text": "链接文字"
   },
   "components": {
     "header": "店铺页头",

@@ -1,3 +1,4 @@
+import { checkScript } from './scripts.mjs'
 import { join } from 'node:path'
 import { readFileSync } from 'node:fs'
 import { core, files, json, registry, schema } from './files.mjs'
@@ -76,6 +77,7 @@ function inspect(dir, records, fail, warn, archiveSize) {
       continue
     }
     const text = buffer.toString()
+    if (file.endsWith('.js')) checkScript(file, text, fail)
     if (file.endsWith('.json')) {
       try { docs.set(file, JSON.parse(text)) } catch (error) { fail('json', file, error.message) }
     }
@@ -86,6 +88,14 @@ function inspect(dir, records, fail, warn, archiveSize) {
       }
       const source = text.replace(/{%-?\s*(schema|doc|comment)\s*-?%}[\s\S]*?{%-?\s*end\1\s*-?%}/g, '')
       sources.set(file, source)
+      for (const [, script] of source.matchAll(/{%-?\s*javascript\s*-?%}([^]*?){%-?\s*endjavascript\s*-?%}/g)) {
+        checkScript(file, script, fail)
+      }
+      for (const [, attrs, script] of source.matchAll(/<script\b([^>]*)>([^]*?)<\/script>/gi)) {
+        if (!script.trim() || /\btype\s*=\s*["']application\/(ld\+)?json["']/i.test(attrs)) continue
+        checkScript(file, script, fail)
+      }
+      if (/["']\/(cart|search|collections|policies|products)(?=\W)/.test(source)) fail('script-url', file, 'Use a Shopify route or resource URL')
       if (file !== 'snippets/commerce-facts.liquid' && /\bsettings\.(?:free_shipping|delivery_time|returns)\b/.test(source)) {
         fail('commerce-facts', file, 'Use the shared commerce-facts snippet')
       }

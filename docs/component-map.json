@@ -514,8 +514,8 @@
       "route": "Theme",
       "status": "built",
       "rule": {
-        "en": "Require one unambiguous purchase. Otherwise open choices.",
-        "zh": "能唯一确定买哪件才直接加，其他情况先选款。"
+        "en": "Require exactly one variant and no outstanding input. Otherwise open choices.",
+        "zh": "仅有一个规格且无需其他输入才直接加购，其他情况先选款。"
       },
       "components": [
         "_product-card"
@@ -2137,7 +2137,7 @@
     {
       "kind": "block",
       "id": "_product-card",
-      "purpose": "Open a product or add the only available variant",
+      "purpose": "Open a product or add a single-variant item",
       "aliases": {
         "en": [
           "Product card",
@@ -2169,7 +2169,8 @@
         "badges": "settings.show_badges",
         "hover": "settings.card_hover",
         "swatches": "settings.card_swatches",
-        "customization": "product.metafields.custom.requires_customization"
+        "customization": "product.metafields.custom.requires_customization",
+        "variant_count": "closest.product.variants_count"
       },
       "requires": {
         "all": [
@@ -2391,7 +2392,8 @@
       "children": [],
       "sources": {
         "heading": "block.settings.heading",
-        "instruction": "block.settings.instruction"
+        "instruction": "block.settings.instruction",
+        "image": "block.settings.image"
       },
       "requires": {
         "all": [
@@ -2434,6 +2436,12 @@
             "id": "instruction",
             "label": "t:fields.instruction",
             "info": "t:help.instruction"
+          },
+          {
+            "type": "image_picker",
+            "id": "image",
+            "label": "t:fields.image",
+            "info": "t:help.image"
           }
         ],
         "presets": [
@@ -2715,7 +2723,9 @@
         "after": "block.settings.after",
         "conditions": "block.settings.conditions",
         "source": "block.settings.source",
-        "tone": "block.settings.tone"
+        "tone": "block.settings.tone",
+        "display": "block.settings.display",
+        "heading": "block.settings.heading"
       },
       "requires": {
         "all": [
@@ -2823,6 +2833,33 @@
             "id": "source",
             "label": "t:fields.source",
             "info": "t:help.source"
+          },
+          {
+            "type": "select",
+            "id": "display",
+            "label": "t:fields.display",
+            "info": "t:help.display",
+            "options": [
+              {
+                "value": "auto",
+                "label": "t:choices.display_auto"
+              },
+              {
+                "value": "compact",
+                "label": "t:choices.display_compact"
+              },
+              {
+                "value": "showcase",
+                "label": "t:choices.display_showcase"
+              }
+            ],
+            "default": "auto"
+          },
+          {
+            "type": "text",
+            "id": "heading",
+            "label": "t:fields.heading",
+            "info": "t:help.heading"
           }
         ],
         "presets": [
@@ -2871,7 +2908,9 @@
         "time_zone": "block.settings.time_zone",
         "terms": "block.settings.terms",
         "code": "block.settings.code",
-        "tone": "block.settings.tone"
+        "tone": "block.settings.tone",
+        "display": "block.settings.display",
+        "benefit": "block.settings.benefit"
       },
       "requires": {
         "all": [
@@ -2958,6 +2997,12 @@
           },
           {
             "type": "text",
+            "id": "benefit",
+            "label": "t:fields.benefit",
+            "info": "t:help.benefit"
+          },
+          {
+            "type": "text",
             "id": "campaign_id",
             "label": "t:fields.campaign_id",
             "info": "t:help.campaign_id"
@@ -2997,6 +3042,27 @@
             "id": "code",
             "label": "t:fields.code",
             "info": "t:help.code"
+          },
+          {
+            "type": "select",
+            "id": "display",
+            "label": "t:fields.display",
+            "info": "t:help.display",
+            "options": [
+              {
+                "value": "auto",
+                "label": "t:choices.display_auto"
+              },
+              {
+                "value": "compact",
+                "label": "t:choices.display_compact"
+              },
+              {
+                "value": "showcase",
+                "label": "t:choices.display_showcase"
+              }
+            ],
+            "default": "auto"
           }
         ],
         "presets": [
@@ -4240,7 +4306,9 @@
         "as_of": "block.settings.as_of",
         "source": "block.settings.source",
         "rows": "block.settings.rows",
-        "tone": "block.settings.tone"
+        "tone": "block.settings.tone",
+        "display": "block.settings.display",
+        "heading": "block.settings.heading"
       },
       "requires": {
         "all": [
@@ -4360,6 +4428,33 @@
             "id": "rows",
             "label": "t:fields.rows",
             "info": "t:help.rows"
+          },
+          {
+            "type": "select",
+            "id": "display",
+            "label": "t:fields.display",
+            "info": "t:help.display",
+            "options": [
+              {
+                "value": "auto",
+                "label": "t:choices.display_auto"
+              },
+              {
+                "value": "compact",
+                "label": "t:choices.display_compact"
+              },
+              {
+                "value": "showcase",
+                "label": "t:choices.display_showcase"
+              }
+            ],
+            "default": "auto"
+          },
+          {
+            "type": "text",
+            "id": "heading",
+            "label": "t:fields.heading",
+            "info": "t:help.heading"
           }
         ],
         "presets": [
@@ -4624,9 +4719,16 @@
             "name": "t:components.deadline",
             "blocks": [
               {
-                "type": "deadline"
+                "type": "deadline",
+                "settings": {
+                  "display": "showcase",
+                  "tone": "brand"
+                }
               }
-            ]
+            ],
+            "settings": {
+              "tone": "brand"
+            }
           },
           {
             "name": "t:components.promises",
@@ -4640,9 +4742,16 @@
                   {
                     "type": "_promise"
                   }
-                ]
+                ],
+                "settings": {
+                  "display": "showcase",
+                  "tone": "tint_1"
+                }
               }
-            ]
+            ],
+            "settings": {
+              "tone": "tint_1"
+            }
           },
           {
             "name": "t:components.faq",
@@ -4656,9 +4765,16 @@
                   {
                     "type": "_question"
                   }
-                ]
+                ],
+                "settings": {
+                  "display": "showcase",
+                  "tone": "soft"
+                }
               }
-            ]
+            ],
+            "settings": {
+              "tone": "soft"
+            }
           },
           {
             "name": "t:components.steps",
@@ -4672,65 +4788,121 @@
                   {
                     "type": "_step"
                   }
-                ]
+                ],
+                "settings": {
+                  "display": "showcase",
+                  "tone": "soft"
+                }
               }
-            ]
+            ],
+            "settings": {
+              "tone": "soft"
+            }
           },
           {
             "name": "t:components.comparison",
             "blocks": [
               {
-                "type": "comparison"
+                "type": "comparison",
+                "settings": {
+                  "display": "showcase",
+                  "tone": "soft"
+                }
               }
-            ]
+            ],
+            "settings": {
+              "tone": "soft"
+            }
           },
           {
             "name": "t:components.before-after",
             "blocks": [
               {
-                "type": "before-after"
+                "type": "before-after",
+                "settings": {
+                  "display": "showcase",
+                  "tone": "page"
+                }
               }
-            ]
+            ],
+            "settings": {
+              "tone": "page"
+            }
           },
           {
             "name": "t:components.lookbook",
             "blocks": [
               {
-                "type": "lookbook"
+                "type": "lookbook",
+                "settings": {
+                  "display": "showcase",
+                  "tone": "page"
+                }
               }
-            ]
+            ],
+            "settings": {
+              "tone": "page"
+            }
           },
           {
             "name": "t:components.testimonial",
             "blocks": [
               {
-                "type": "testimonial"
+                "type": "testimonial",
+                "settings": {
+                  "display": "showcase",
+                  "tone": "tint_2"
+                }
               }
-            ]
+            ],
+            "settings": {
+              "tone": "tint_2"
+            }
           },
           {
             "name": "t:components.newsletter",
             "blocks": [
               {
-                "type": "newsletter"
+                "type": "newsletter",
+                "settings": {
+                  "display": "showcase",
+                  "tone": "ink"
+                }
               }
-            ]
+            ],
+            "settings": {
+              "tone": "ink"
+            }
           },
           {
             "name": "t:components.video",
             "blocks": [
               {
-                "type": "video"
+                "type": "video",
+                "settings": {
+                  "display": "showcase",
+                  "tone": "ink"
+                }
               }
-            ]
+            ],
+            "settings": {
+              "tone": "ink"
+            }
           },
           {
             "name": "t:components.ranking",
             "blocks": [
               {
-                "type": "ranking"
+                "type": "ranking",
+                "settings": {
+                  "display": "showcase",
+                  "tone": "page"
+                }
               }
-            ]
+            ],
+            "settings": {
+              "tone": "page"
+            }
           },
           {
             "name": "t:components.specs",
@@ -4752,9 +4924,16 @@
             "name": "t:components.review-summary",
             "blocks": [
               {
-                "type": "review-summary"
+                "type": "review-summary",
+                "settings": {
+                  "display": "showcase",
+                  "tone": "soft"
+                }
               }
-            ]
+            ],
+            "settings": {
+              "tone": "soft"
+            }
           },
           {
             "name": "t:components.size-guide",
@@ -4800,9 +4979,16 @@
             "name": "t:components.recently-viewed",
             "blocks": [
               {
-                "type": "recently-viewed"
+                "type": "recently-viewed",
+                "settings": {
+                  "display": "showcase",
+                  "tone": "page"
+                }
               }
-            ]
+            ],
+            "settings": {
+              "tone": "page"
+            }
           }
         ]
       }
@@ -4810,7 +4996,7 @@
     {
       "kind": "section",
       "id": "coupon",
-      "purpose": "Copy one verified code after the first shelf",
+      "purpose": "Copy one verified code on a campaign page or after the first home shelf",
       "aliases": {
         "en": [
           "Coupon code"
@@ -4841,7 +5027,9 @@
         "ends_at": "section.settings.ends_at",
         "time_zone": "section.settings.time_zone",
         "terms": "section.settings.terms",
-        "code": "section.settings.code"
+        "code": "section.settings.code",
+        "display": "section.settings.display",
+        "benefit": "section.settings.benefit"
       },
       "requires": {
         "all": [
@@ -4927,6 +5115,12 @@
           },
           {
             "type": "text",
+            "id": "benefit",
+            "label": "t:fields.benefit",
+            "info": "t:help.benefit"
+          },
+          {
+            "type": "text",
             "id": "campaign_id",
             "label": "t:fields.campaign_id",
             "info": "t:help.campaign_id"
@@ -4966,6 +5160,27 @@
             "id": "code",
             "label": "t:fields.code",
             "info": "t:help.code"
+          },
+          {
+            "type": "select",
+            "id": "display",
+            "label": "t:fields.display",
+            "info": "t:help.display",
+            "options": [
+              {
+                "value": "auto",
+                "label": "t:choices.display_auto"
+              },
+              {
+                "value": "compact",
+                "label": "t:choices.display_compact"
+              },
+              {
+                "value": "showcase",
+                "label": "t:choices.display_showcase"
+              }
+            ],
+            "default": "auto"
           }
         ],
         "enabled_on": {
@@ -4975,7 +5190,11 @@
         },
         "presets": [
           {
-            "name": "t:components.coupon"
+            "name": "t:components.coupon",
+            "settings": {
+              "display": "showcase",
+              "tone": "soft"
+            }
           }
         ]
       }
@@ -5018,7 +5237,11 @@
         "time_zone": "block.settings.time_zone",
         "terms": "block.settings.terms",
         "clock": "block.settings.clock",
-        "tone": "block.settings.tone"
+        "tone": "block.settings.tone",
+        "display": "block.settings.display",
+        "benefit": "block.settings.benefit",
+        "destination": "block.settings.destination",
+        "action_text": "block.settings.action_text"
       },
       "requires": {
         "all": [
@@ -5105,6 +5328,12 @@
           },
           {
             "type": "text",
+            "id": "benefit",
+            "label": "t:fields.benefit",
+            "info": "t:help.benefit"
+          },
+          {
+            "type": "text",
             "id": "campaign_id",
             "label": "t:fields.campaign_id",
             "info": "t:help.campaign_id"
@@ -5145,6 +5374,39 @@
             "label": "t:fields.clock",
             "info": "t:help.clock",
             "default": false
+          },
+          {
+            "type": "select",
+            "id": "display",
+            "label": "t:fields.display",
+            "info": "t:help.display",
+            "options": [
+              {
+                "value": "auto",
+                "label": "t:choices.display_auto"
+              },
+              {
+                "value": "compact",
+                "label": "t:choices.display_compact"
+              },
+              {
+                "value": "showcase",
+                "label": "t:choices.display_showcase"
+              }
+            ],
+            "default": "auto"
+          },
+          {
+            "type": "url",
+            "id": "destination",
+            "label": "t:fields.destination",
+            "info": "t:help.destination"
+          },
+          {
+            "type": "text",
+            "id": "action_text",
+            "label": "t:fields.action_text",
+            "info": "t:help.action_text"
           }
         ],
         "presets": [
@@ -5370,7 +5632,8 @@
       ],
       "sources": {
         "heading": "block.settings.heading",
-        "tone": "block.settings.tone"
+        "tone": "block.settings.tone",
+        "display": "block.settings.display"
       },
       "requires": {
         "all": [
@@ -5460,6 +5723,27 @@
             "id": "heading",
             "label": "t:fields.heading",
             "info": "t:help.heading"
+          },
+          {
+            "type": "select",
+            "id": "display",
+            "label": "t:fields.display",
+            "info": "t:help.display",
+            "options": [
+              {
+                "value": "auto",
+                "label": "t:choices.display_auto"
+              },
+              {
+                "value": "compact",
+                "label": "t:choices.display_compact"
+              },
+              {
+                "value": "showcase",
+                "label": "t:choices.display_showcase"
+              }
+            ],
+            "default": "auto"
           }
         ],
         "presets": [
@@ -6194,7 +6478,9 @@
       "sources": {
         "settings_favicon": "settings.favicon",
         "page_title": "page_title",
-        "page_description": "page_description"
+        "page_description": "page_description",
+        "collection": "collection.url",
+        "origin": "request.origin"
       },
       "requires": {
         "all": []
@@ -6257,7 +6543,8 @@
         "search_style": "section.settings.search_style",
         "account": "shop.customer_accounts_enabled",
         "languages": "localization.available_languages",
-        "countries": "localization.available_countries"
+        "countries": "localization.available_countries",
+        "brand_logo": "shop.brand.logo"
       },
       "requires": {
         "all": []
@@ -6475,10 +6762,12 @@
         "H1"
       ],
       "pages": [
-        "index"
+        "index",
+        "page"
       ],
       "parents": [
-        "index"
+        "index",
+        "page"
       ],
       "children": [],
       "sources": {
@@ -6486,7 +6775,8 @@
         "tone": "section.settings.tone",
         "heading": "section.settings.heading",
         "image": "section.settings.image",
-        "collection": "section.settings.collection"
+        "collection": "section.settings.collection",
+        "page_title": "page.title"
       },
       "requires": {
         "all": []
@@ -6509,7 +6799,7 @@
           "overlay unprotected text on a photograph"
         ]
       },
-      "placementReason": "Provides the home page primary heading",
+      "placementReason": "Provides the primary heading for home or a standalone landing page",
       "file": "sections/hero.liquid",
       "schema": {
         "name": "t:components.hero",
@@ -6588,7 +6878,8 @@
         ],
         "enabled_on": {
           "templates": [
-            "index"
+            "index",
+            "page"
           ]
         },
         "presets": [
@@ -6961,7 +7252,9 @@
         "item_5": "block.settings.item_5",
         "x5": "block.settings.x5",
         "y5": "block.settings.y5",
-        "tone": "block.settings.tone"
+        "tone": "block.settings.tone",
+        "display": "block.settings.display",
+        "heading": "block.settings.heading"
       },
       "requires": {
         "all": [
@@ -7192,6 +7485,33 @@
             "step": 1,
             "unit": "%",
             "default": 57
+          },
+          {
+            "type": "select",
+            "id": "display",
+            "label": "t:fields.display",
+            "info": "t:help.display",
+            "options": [
+              {
+                "value": "auto",
+                "label": "t:choices.display_auto"
+              },
+              {
+                "value": "compact",
+                "label": "t:choices.display_compact"
+              },
+              {
+                "value": "showcase",
+                "label": "t:choices.display_showcase"
+              }
+            ],
+            "default": "auto"
+          },
+          {
+            "type": "text",
+            "id": "heading",
+            "label": "t:fields.heading",
+            "info": "t:help.heading"
           }
         ],
         "presets": [
@@ -7390,7 +7710,8 @@
       "children": [],
       "sources": {
         "signup": "block.settings.signup",
-        "tone": "block.settings.tone"
+        "tone": "block.settings.tone",
+        "display": "block.settings.display"
       },
       "requires": {
         "all": [
@@ -7480,6 +7801,27 @@
             "id": "signup",
             "label": "t:fields.signup",
             "info": "t:help.signup"
+          },
+          {
+            "type": "select",
+            "id": "display",
+            "label": "t:fields.display",
+            "info": "t:help.display",
+            "options": [
+              {
+                "value": "auto",
+                "label": "t:choices.display_auto"
+              },
+              {
+                "value": "compact",
+                "label": "t:choices.display_compact"
+              },
+              {
+                "value": "showcase",
+                "label": "t:choices.display_showcase"
+              }
+            ],
+            "default": "auto"
           }
         ],
         "presets": [
@@ -8688,7 +9030,8 @@
       ],
       "sources": {
         "heading": "block.settings.heading",
-        "tone": "block.settings.tone"
+        "tone": "block.settings.tone",
+        "display": "block.settings.display"
       },
       "requires": {
         "all": [
@@ -8778,6 +9121,27 @@
             "id": "heading",
             "label": "t:fields.heading",
             "info": "t:help.heading"
+          },
+          {
+            "type": "select",
+            "id": "display",
+            "label": "t:fields.display",
+            "info": "t:help.display",
+            "options": [
+              {
+                "value": "auto",
+                "label": "t:choices.display_auto"
+              },
+              {
+                "value": "compact",
+                "label": "t:choices.display_compact"
+              },
+              {
+                "value": "showcase",
+                "label": "t:choices.display_showcase"
+              }
+            ],
+            "default": "auto"
           }
         ],
         "presets": [
@@ -8995,7 +9359,9 @@
         "market": "block.settings.market",
         "basis": "block.settings.basis",
         "period": "block.settings.period",
-        "tone": "block.settings.tone"
+        "tone": "block.settings.tone",
+        "display": "block.settings.display",
+        "heading": "block.settings.heading"
       },
       "requires": {
         "all": [
@@ -9103,6 +9469,33 @@
             "id": "period",
             "label": "t:fields.period",
             "info": "t:help.period"
+          },
+          {
+            "type": "select",
+            "id": "display",
+            "label": "t:fields.display",
+            "info": "t:help.display",
+            "options": [
+              {
+                "value": "auto",
+                "label": "t:choices.display_auto"
+              },
+              {
+                "value": "compact",
+                "label": "t:choices.display_compact"
+              },
+              {
+                "value": "showcase",
+                "label": "t:choices.display_showcase"
+              }
+            ],
+            "default": "auto"
+          },
+          {
+            "type": "text",
+            "id": "heading",
+            "label": "t:fields.heading",
+            "info": "t:help.heading"
           }
         ],
         "presets": [
@@ -9206,7 +9599,10 @@
       "children": [],
       "sources": {
         "tone": "block.settings.tone",
-        "remember_products": "settings.remember_products"
+        "remember_products": "settings.remember_products",
+        "display": "block.settings.display",
+        "heading": "block.settings.heading",
+        "thumbnail": "product.featured_image"
       },
       "requires": {
         "all": [
@@ -9294,6 +9690,33 @@
             ],
             "info": "t:help.tone",
             "default": "page"
+          },
+          {
+            "type": "select",
+            "id": "display",
+            "label": "t:fields.display",
+            "info": "t:help.display",
+            "options": [
+              {
+                "value": "auto",
+                "label": "t:choices.display_auto"
+              },
+              {
+                "value": "compact",
+                "label": "t:choices.display_compact"
+              },
+              {
+                "value": "showcase",
+                "label": "t:choices.display_showcase"
+              }
+            ],
+            "default": "auto"
+          },
+          {
+            "type": "text",
+            "id": "heading",
+            "label": "t:fields.heading",
+            "info": "t:help.heading"
           }
         ],
         "presets": [
@@ -9528,7 +9951,9 @@
         "item": "closest.product",
         "rating": "reviews.rating",
         "rating_count": "reviews.rating_count",
-        "rating_histogram": "custom.rating_histogram"
+        "rating_histogram": "custom.rating_histogram",
+        "display": "block.settings.display",
+        "heading": "block.settings.heading"
       },
       "requires": {
         "all": [
@@ -9616,6 +10041,33 @@
             ],
             "info": "t:help.tone",
             "default": "page"
+          },
+          {
+            "type": "select",
+            "id": "display",
+            "label": "t:fields.display",
+            "info": "t:help.display",
+            "options": [
+              {
+                "value": "auto",
+                "label": "t:choices.display_auto"
+              },
+              {
+                "value": "compact",
+                "label": "t:choices.display_compact"
+              },
+              {
+                "value": "showcase",
+                "label": "t:choices.display_showcase"
+              }
+            ],
+            "default": "auto"
+          },
+          {
+            "type": "text",
+            "id": "heading",
+            "label": "t:fields.heading",
+            "info": "t:help.heading"
           }
         ],
         "presets": [
@@ -10428,7 +10880,8 @@
       ],
       "sources": {
         "heading": "block.settings.heading",
-        "tone": "block.settings.tone"
+        "tone": "block.settings.tone",
+        "display": "block.settings.display"
       },
       "requires": {
         "all": [
@@ -10518,6 +10971,27 @@
             "id": "heading",
             "label": "t:fields.heading",
             "info": "t:help.heading"
+          },
+          {
+            "type": "select",
+            "id": "display",
+            "label": "t:fields.display",
+            "info": "t:help.display",
+            "options": [
+              {
+                "value": "auto",
+                "label": "t:choices.display_auto"
+              },
+              {
+                "value": "compact",
+                "label": "t:choices.display_compact"
+              },
+              {
+                "value": "showcase",
+                "label": "t:choices.display_showcase"
+              }
+            ],
+            "default": "auto"
           }
         ],
         "presets": [
@@ -10862,7 +11336,8 @@
         "quote": "block.settings.quote",
         "author": "block.settings.author",
         "source": "block.settings.source",
-        "tone": "block.settings.tone"
+        "tone": "block.settings.tone",
+        "display": "block.settings.display"
       },
       "requires": {
         "all": [
@@ -10964,6 +11439,27 @@
             "id": "source",
             "label": "t:fields.source",
             "info": "t:help.source"
+          },
+          {
+            "type": "select",
+            "id": "display",
+            "label": "t:fields.display",
+            "info": "t:help.display",
+            "options": [
+              {
+                "value": "auto",
+                "label": "t:choices.display_auto"
+              },
+              {
+                "value": "compact",
+                "label": "t:choices.display_compact"
+              },
+              {
+                "value": "showcase",
+                "label": "t:choices.display_showcase"
+              }
+            ],
+            "default": "auto"
           }
         ],
         "presets": [
@@ -11195,7 +11691,8 @@
       "sources": {
         "film": "block.settings.film",
         "heading": "block.settings.heading",
-        "tone": "block.settings.tone"
+        "tone": "block.settings.tone",
+        "display": "block.settings.display"
       },
       "requires": {
         "all": [
@@ -11291,6 +11788,27 @@
             "id": "heading",
             "label": "t:fields.heading",
             "info": "t:help.heading"
+          },
+          {
+            "type": "select",
+            "id": "display",
+            "label": "t:fields.display",
+            "info": "t:help.display",
+            "options": [
+              {
+                "value": "auto",
+                "label": "t:choices.display_auto"
+              },
+              {
+                "value": "compact",
+                "label": "t:choices.display_compact"
+              },
+              {
+                "value": "showcase",
+                "label": "t:choices.display_showcase"
+              }
+            ],
+            "default": "auto"
           }
         ],
         "presets": [
@@ -11527,7 +12045,11 @@
         "x5": "Position from the left or top edge as a percentage.",
         "y5": "Position from the left or top edge as a percentage.",
         "remember_products": "Enable only with permission. History requires Shopify preference consent and stays in this browser. Add Recently viewed to show the list and clear button.",
-        "signup": "State what you send and how often. Leave blank to hide this form."
+        "signup": "State what you send and how often. Leave blank to hide this form.",
+        "display": "Automatic opens up at 600 px. It stays compact beside the purchase form and in product details. Showcase keeps the full layout on phones.",
+        "benefit": "Summarise the verified benefit. Put eligibility and exclusions in Offer terms.",
+        "destination": "Choose a page or collection where this offer is available.",
+        "action_text": "Describe the next step. The link requires a destination."
       },
       "groups": {
         "colors": "Colours",
@@ -11565,7 +12087,10 @@
         "field": "Search field",
         "icon": "Icon",
         "related": "Similar products",
-        "complementary": "Matching extras"
+        "complementary": "Matching extras",
+        "display_auto": "Automatic",
+        "display_compact": "Compact",
+        "display_showcase": "Showcase"
       },
       "fields": {
         "heading_font": "Headings",
@@ -11660,7 +12185,11 @@
         "x5": "Across 5",
         "y5": "Down 5",
         "remember_products": "Local viewing history",
-        "signup": "Newsletter title"
+        "signup": "Newsletter title",
+        "display": "Presentation",
+        "benefit": "Benefit or headline",
+        "destination": "Campaign destination",
+        "action_text": "Link label"
       },
       "components": {
         "404": "Page not found",
@@ -11832,7 +12361,11 @@
         "x5": "从左侧或顶部起算的百分比。",
         "y5": "从左侧或顶部起算的百分比。",
         "remember_products": "仅在获得许可后启用。需要 Shopify 偏好同意，仅保存在此浏览器。添加最近浏览块显示列表和清除按钮。",
-        "signup": "说明邮件内容和发送频率。留空隐藏。"
+        "signup": "说明邮件内容和发送频率。留空隐藏。",
+        "display": "自动模式在宽度达到 600 像素时展开，购买栏和商品详情内保持紧凑。展示模式在手机上也展开。",
+        "benefit": "概括已核实的优惠。请在优惠条款中写明适用条件和限制。",
+        "destination": "选择适用此优惠的页面或商品系列。",
+        "action_text": "说明下一步操作。请同时设置链接地址。"
       },
       "groups": {
         "colors": "颜色",
@@ -11870,7 +12403,10 @@
         "field": "搜索框",
         "icon": "图标",
         "related": "相似商品",
-        "complementary": "搭配商品"
+        "complementary": "搭配商品",
+        "display_auto": "自动",
+        "display_compact": "紧凑",
+        "display_showcase": "展示"
       },
       "fields": {
         "heading_font": "标题字体",
@@ -11965,7 +12501,11 @@
         "x5": "水平位置5",
         "y5": "垂直位置5",
         "remember_products": "本机浏览历史",
-        "signup": "订阅标题"
+        "signup": "订阅标题",
+        "display": "展示方式",
+        "benefit": "优惠或标题",
+        "destination": "活动链接",
+        "action_text": "链接文字"
       },
       "components": {
         "404": "页面未找到",

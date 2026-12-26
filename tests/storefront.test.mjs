@@ -7,13 +7,14 @@ import { chromium } from 'playwright-core'
 import { serve } from '../tools/preview.mjs'
 import { renderer } from '../tools/lib/liquid.mjs'
 
+const prefix = process.env.PREVIEW_PREFIX ?? ''
 const path = '/products/mug1'
 let browser
 before(async () => { browser = await chromium.launch({ args: ['--no-sandbox'] }) })
 after(() => browser?.close())
 
 async function visit(t, fixture, url = path, { width = 390, scripts = true, locale = 'en', onCartForm, hasTouch = false } = {}) {
-  const site = await serve({ fixture, locale, onCartForm })
+  const site = await serve({ fixture, locale, onCartForm, prefix })
   const page = await browser.newPage({ viewport: { width, height: width === 390 ? 844 : 900 }, javaScriptEnabled: scripts, hasTouch })
   const errors = []
   page.on('pageerror', error => errors.push(error.message))
@@ -52,7 +53,7 @@ test('named swatches, unit prices, shipping terms and pickup follow the selected
   assert.match(await page.locator('.choices [aria-current]').innerText(), /Ocean/)
   assert.match(await page.locator('[data-choice="3"]').innerText(), /Sand.*Sold out/s)
   assert.match(await page.locator('.price-note').innerText(), /Tax included.*Duties included/s)
-  assert.equal(await page.locator('.price-note a').getAttribute('href'), '/policies/shipping-policy')
+  assert.equal(await page.locator('.price-note a').getAttribute('href'), prefix + '/policies/shipping-policy')
   assert.match(await page.locator('.identity .unit').innerText(), /6.00\/100ml/)
   assert.match(await page.locator('.pickup').innerText(), /Studio North.*Ready in 2 hours/s)
   assert.doesNotMatch(await page.locator('.pickup').innerText(), /Warehouse/)
@@ -138,7 +139,7 @@ test('card links, alternate image and first swatches stay separate from the 44px
   assert.equal(await page.locator('.card a :is(a, button, form)').count(), 0)
   assert.equal(await card.locator('.swatch').count(), 4)
   assert.match(await card.locator('.swatches').textContent(), /\+2/)
-  assert.equal(await card.locator('.choose').getAttribute('href'), path)
+  assert.equal(await card.locator('.choose').getAttribute('href'), prefix + path)
   assert.match(await card.locator('.price').innerText(), /From.*24.00.*6.00\/100ml/s)
   const rect = await card.locator('.choose').boundingBox()
   assert.ok(rect.height >= 44 && rect.width >= 44)
@@ -150,17 +151,17 @@ test('card links, alternate image and first swatches stay separate from the 44px
   assert.doesNotMatch(plain, /class="(?:alternate|swatches)"/)
 })
 
-test('quick-add targets the only available variant and announces the new total', async t => {
+test('quick-add targets a single-variant product and announces the new total', async t => {
   const { page, site } = await visit(t, 'last-variant', '/')
-  const quick = page.locator('.card').first().locator('.quick-add')
-  assert.equal(await quick.locator('[name=id]').inputValue(), '102')
+  const quick = page.locator('.card').nth(1).locator('.quick-add')
+  assert.equal(await quick.locator('[name=id]').inputValue(), '201')
   await quick.locator('button').click()
   await page.locator('dialog[open]').waitFor()
-  assert.equal(site.state.lines[0].id, 102)
-  assert.equal(await page.locator('[data-drawer-status]').textContent(), '1 item in your cart, total $26.00.')
+  assert.equal(site.state.lines[0].id, 201)
+  assert.equal(await page.locator('[data-drawer-status]').textContent(), '1 item in your cart, total $89.00.')
   await page.locator('dialog [data-step="1"]').click()
   await page.waitForFunction(() => document.querySelector('[data-cart-status]').textContent.startsWith('2 items'))
-  assert.equal(await page.locator('[data-cart-status]').textContent(), '2 items in your cart, total $52.00.')
+  assert.equal(await page.locator('[data-cart-status]').textContent(), '2 items in your cart, total $178.00.')
 })
 
 test('recipient fields and app files survive variant changes and the original multipart request', async t => {
@@ -182,7 +183,7 @@ test('recipient fields and app files survive variant changes and the original mu
   assert.match(request.headers()['content-type'], /^multipart\/form-data; boundary=/)
   await page.locator('dialog[open]').waitFor()
   assert.equal(body.get('attributes[Box]'), 'Small')
-  assert.equal(body.get('sections_url'), path + '?variant=102')
+  assert.equal(body.get('sections_url'), prefix + path + '?variant=102')
   assert.ok(body.get('sections'))
   assert.equal(await body.get('properties[Label]').text(), 'For Alex')
   const properties = site.state.lines[0].properties
@@ -198,12 +199,12 @@ test('recipient fields and app files survive variant changes and the original mu
 test('desktop menus open one at a time, with keyboard access to three levels and accounts', async t => {
   const { page } = await visit(t, 'navigation', '/', { width: 1440 })
   const branches = page.locator('.links > .branch')
-  assert.ok(await page.locator('.account[href="/account"]').isVisible())
+  assert.ok(await page.locator('.account[href="' + prefix + '/account"]').isVisible())
   await branches.first().locator('summary').first().focus()
   await page.keyboard.press('Enter')
   const inner = branches.first().locator('.branch summary')
   await inner.click()
-  assert.ok(await page.locator('.links .branch .branch a[href="/products/mug1"]').isVisible())
+  assert.ok(await page.locator('.links .branch .branch a[href="' + prefix + path + '"]').isVisible())
   await page.keyboard.press('Escape')
   assert.ok(await inner.evaluate(el => el === document.activeElement && !el.parentElement.open))
   await branches.nth(1).locator('summary').click()
@@ -231,7 +232,7 @@ test('native phone menu, market selectors and newsletter work with scripting dis
   await page.locator('.mobile-menu > details > summary').click()
   await page.locator('.flyout .branch > summary').first().click()
   await page.locator('.flyout .branch .branch summary').click()
-  assert.ok(await page.locator('.flyout .branch .branch a[href="/products/mug1"]').isVisible())
+  assert.ok(await page.locator('.flyout .branch .branch a[href="' + prefix + path + '"]').isVisible())
   for (const id of ['#MenuLocale', '#FooterLocale']) {
     assert.equal(await page.locator(id + ' [name=country_code] option').count(), 2)
     assert.equal(await page.locator(id + ' [name=language_code] option').count(), 3)
@@ -256,7 +257,7 @@ test('related and complementary sections request different intents and exclude t
     const list = page.locator('related-items[data-intent="' + intent + '"]')
     await list.locator('a').first().waitFor()
     assert.equal(await list.locator('a').count(), intent === 'complementary' ? 2 : 4)
-    assert.equal(await list.locator('a[href="' + path + '"]').count(), 0)
+    assert.equal(await list.locator('a[href="' + prefix + path + '"]').count(), 0)
     assert.equal(new URL(await list.getAttribute('data-url'), page.url()).searchParams.get('intent'), intent)
   }
 })

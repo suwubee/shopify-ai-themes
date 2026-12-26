@@ -134,3 +134,7 @@
 }
 
 main .product-details .prose > :first-child > :first-child { margin-block-start: 6px; }
+
+@layer components {
+  [data-product-facts]:not(:has(.facts)) { display: none; }
+}

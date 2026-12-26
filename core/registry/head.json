@@ -25,7 +25,9 @@
   "sources": {
     "settings_favicon": "settings.favicon",
     "page_title": "page_title",
-    "page_description": "page_description"
+    "page_description": "page_description",
+    "collection": "collection.url",
+    "origin": "request.origin"
   },
   "requires": {
     "all": []

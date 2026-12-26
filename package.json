@@ -26,6 +26,7 @@
     "@fontsource/newsreader": "6.0.0",
     "@fontsource/nunito": "6.0.0",
     "@fontsource/young-serif": "6.0.0",
+    "acorn": "8.19.2",
     "liquidjs": "10.31.1",
     "playwright-core": "1.63.0"
   }

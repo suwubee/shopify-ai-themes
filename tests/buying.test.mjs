@@ -8,7 +8,7 @@ before(async () => { browser = await chromium.launch({ args: ['--no-sandbox'] })
 after(() => browser?.close())
 
 async function open(t, fixture, path, width = 390, height = 844, javaScriptEnabled = true) {
-  const site = await serve({ fixture })
+  const site = await serve({ fixture, prefix: process.env.PREVIEW_PREFIX })
   const page = await browser.newPage({ viewport: { width, height }, javaScriptEnabled })
   page.setDefaultTimeout(3500)
   const errors = []

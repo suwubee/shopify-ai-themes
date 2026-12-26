@@ -35,7 +35,8 @@
     "search_style": "section.settings.search_style",
     "account": "shop.customer_accounts_enabled",
     "languages": "localization.available_languages",
-    "countries": "localization.available_countries"
+    "countries": "localization.available_countries",
+    "brand_logo": "shop.brand.logo"
   },
   "requires": {
     "all": []

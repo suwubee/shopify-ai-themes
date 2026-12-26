@@ -1,4 +1,11 @@
 {% content_for 'block', type: '_announcement', id: 'notice' %}
+{% if request.page_type == 'index' %}
+  {% assign logo = section.settings.logo | default: shop.brand.logo %}
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Organization","name":{{ shop.name | json }},"url":{{ shop.url | json }}
+      {% if logo %},"logo":{{ logo | image_url: width: 600 | prepend: 'https:' | json }}{% endif %}}
+  </script>
+{% endif %}
 <header data-tone="{{ section.settings.tone }}">
   <div class="wrap mast">
     {% liquid

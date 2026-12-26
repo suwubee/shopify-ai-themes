@@ -30,7 +30,10 @@
   "children": [],
   "sources": {
     "tone": "block.settings.tone",
-    "remember_products": "settings.remember_products"
+    "remember_products": "settings.remember_products",
+    "display": "block.settings.display",
+    "heading": "block.settings.heading",
+    "thumbnail": "product.featured_image"
   },
   "requires": {
     "all": [

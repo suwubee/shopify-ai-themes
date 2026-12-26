@@ -1,0 +1,188 @@
+{
+  "sections": {
+    "lead": {
+      "type": "hero",
+      "settings": {
+        "tone": "soft"
+      }
+    },
+    "ticket": {
+      "type": "coupon",
+      "settings": {
+        "tone": "page",
+        "display": "showcase"
+      }
+    },
+    "shelf": {
+      "type": "featured-products",
+      "settings": {
+        "tone": "tint_1",
+        "product_limit": 6
+      },
+      "blocks": {
+        "card": {
+          "type": "_product-card",
+          "static": true,
+          "settings": {}
+        }
+      }
+    },
+    "process": {
+      "type": "content",
+      "settings": {
+        "tone": "page"
+      },
+      "blocks": {
+        "steps": {
+          "type": "steps",
+          "settings": {
+            "tone": "page",
+            "display": "showcase"
+          },
+          "blocks": {
+            "item0": {
+              "type": "_step",
+              "settings": {}
+            },
+            "item1": {
+              "type": "_step",
+              "settings": {}
+            },
+            "item2": {
+              "type": "_step",
+              "settings": {}
+            }
+          },
+          "block_order": [
+            "item0",
+            "item1",
+            "item2"
+          ]
+        }
+      },
+      "block_order": [
+        "steps"
+      ]
+    },
+    "compare": {
+      "type": "content",
+      "settings": {
+        "tone": "soft"
+      },
+      "blocks": {
+        "comparison": {
+          "type": "comparison",
+          "settings": {
+            "tone": "soft",
+            "display": "showcase"
+          }
+        }
+      },
+      "block_order": [
+        "comparison"
+      ]
+    },
+    "voices": {
+      "type": "content",
+      "settings": {
+        "tone": "page"
+      },
+      "blocks": {
+        "voices": {
+          "type": "group",
+          "settings": {
+            "direction": "row"
+          },
+          "blocks": {
+            "first": {
+              "type": "testimonial",
+              "settings": {
+                "tone": "page",
+                "display": "showcase"
+              }
+            },
+            "second": {
+              "type": "testimonial",
+              "settings": {
+                "tone": "page",
+                "display": "showcase"
+              }
+            }
+          },
+          "block_order": [
+            "first",
+            "second"
+          ]
+        }
+      },
+      "block_order": [
+        "voices"
+      ]
+    },
+    "questions": {
+      "type": "content",
+      "settings": {
+        "tone": "tint_2"
+      },
+      "blocks": {
+        "faq": {
+          "type": "faq",
+          "settings": {
+            "tone": "tint_2",
+            "display": "showcase"
+          },
+          "blocks": {
+            "item0": {
+              "type": "_question",
+              "settings": {}
+            },
+            "item1": {
+              "type": "_question",
+              "settings": {}
+            },
+            "item2": {
+              "type": "_question",
+              "settings": {}
+            }
+          },
+          "block_order": [
+            "item0",
+            "item1",
+            "item2"
+          ]
+        }
+      },
+      "block_order": [
+        "faq"
+      ]
+    },
+    "subscribe": {
+      "type": "content",
+      "settings": {
+        "tone": "ink"
+      },
+      "blocks": {
+        "newsletter": {
+          "type": "newsletter",
+          "settings": {
+            "tone": "ink",
+            "display": "showcase"
+          }
+        }
+      },
+      "block_order": [
+        "newsletter"
+      ]
+    }
+  },
+  "order": [
+    "lead",
+    "ticket",
+    "shelf",
+    "process",
+    "compare",
+    "voices",
+    "questions",
+    "subscribe"
+  ]
+}

@@ -48,11 +48,12 @@
       "settings": {
         "campaign_id": "studio",
         "market": "US",
-        "terms": "Studio collection · one per customer",
+        "terms": "First order only · one use per customer",
         "starts_at": "2020-01-01T00:00:00Z",
         "ends_at": "2099-04-15T17:00:00Z",
         "time_zone": "UTC",
-        "code": "STUDIO"
+        "code": "STUDIO",
+        "benefit": "15% off the studio collection"
       }
     },
     "deadline": {
@@ -64,7 +65,10 @@
         "starts_at": "2020-01-01T00:00:00Z",
         "ends_at": "2099-04-15T17:00:00Z",
         "time_zone": "UTC",
-        "clock": true
+        "clock": true,
+        "benefit": "Last call for studio orders",
+        "destination": "/collections/all",
+        "action_text": "Shop the collection"
       }
     },
     "promises": {
@@ -120,7 +124,7 @@
     "steps": {
       "type": "steps",
       "settings": {
-        "heading": "Brewing tea"
+        "heading": "A slower morning in three steps"
       },
       "blocks": {
         "_step0": {
@@ -159,7 +163,8 @@
         "basis": "Measured to rim",
         "source": "/pages/studio",
         "as_of": "2025-06-01",
-        "rows": "Volume | 320 ml | 450 ml\nWeight | 240 g | 310 g"
+        "rows": "Volume | 320 ml | 450 ml\nWeight | 240 g | 310 g",
+        "heading": "Find your everyday cup"
       }
     },
     "before-after": {
@@ -197,13 +202,13 @@
     "newsletter": {
       "type": "newsletter",
       "settings": {
-        "signup": "Notes from the studio"
+        "signup": "Studio letters, once a month"
       }
     },
     "video": {
       "type": "video",
       "settings": {
-        "film": "lamp1",
+        "film": "studio",
         "heading": "Inside the workshop"
       }
     },
@@ -254,6 +259,14 @@
     "recently-viewed": {
       "type": "recently-viewed",
       "settings": {}
+    }
+  },
+  "campaign": {
+    "title": "The morning collection",
+    "second": {
+      "quote": "It fits my smallest shelf. I reach for it every morning.",
+      "author": "J. Lane",
+      "source": "/pages/studio"
     }
   }
 }

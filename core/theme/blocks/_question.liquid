@@ -7,7 +7,7 @@
     {% render 'prose', content: block.settings.answer %}
   </details>
 {% elsif request.design_mode %}
-  <div {{ block.shopify_attributes }}>{{ 'guidance._question' | t }}</div>
+  <div class="module-hint" {{ block.shopify_attributes }}>{{ 'guidance._question' | t }}</div>
 {% endif %}
 
 {% schema %}

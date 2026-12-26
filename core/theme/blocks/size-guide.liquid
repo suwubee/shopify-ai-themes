@@ -18,9 +18,9 @@
 {% endcapture %}
 {% assign panel = panel | strip %}
 {% if panel != blank %}
-  <div class="module m-size-guide" data-tone="{{ block.settings.tone }}" {{ block.shopify_attributes }}>{{ panel }}</div>
+  <div class="module m-size-guide" data-marketing data-tone="{{ block.settings.tone }}" {{ block.shopify_attributes }}>{{ panel }}</div>
 {% elsif request.design_mode %}
-  <div class="module module-hint" data-tone="{{ block.settings.tone }}" {{ block.shopify_attributes }}>
+  <div class="module module-hint" data-marketing data-tone="{{ block.settings.tone }}" {{ block.shopify_attributes }}>
     <strong>{{ 'marketing.size-guide' | t }}</strong>
     <span>{{ 'guidance.size-guide' | t }}</span>
   </div>
