@@ -84,13 +84,14 @@ Read [repository instructions](AGENTS.md) when developing. In a built theme read
 
 ### Local editing trials
 
-Each request ran once with a fresh agent in a built theme folder. The first trial used all 14 cases available then. The follow-ups used selected requests, including sharp corners, stated shipping terms and returns. These single runs do not estimate a general pass rate or test Sidekick.
+Each request ran once with a fresh agent in a built theme folder. The first trial used all 14 cases available then. The two follow-ups used selected requests, including sharp corners, stated shipping terms and returns. The last trial used all 15 present cases. These single runs do not estimate a general pass rate or test Sidekick.
 
 | Date | Agent | Commit | Theme | Passed / total |
 | --- | --- | --- | --- | --- |
 | 2026-12-26 | Codex, medium effort | `67cde22` | Joy | 12 / 14 |
 | 2026-12-26 | Codex, medium effort | `43480fe` | Joy, selection | 2 / 2 |
 | 2026-12-26 | Codex, medium effort | `43480fe` | Market, selection | 6 / 6 |
+| 2026-12-26 | Codex, medium effort | `addccc1` | Joy | 15 / 15 |
 
 ## Verification and licence
 
