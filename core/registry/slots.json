@@ -1,0 +1,11 @@
+{
+  "layout": "Document head",
+  "announcement": "Before navigation",
+  "header": "Navigation",
+  "H1": "Home lead",
+  "H3": "First shelf",
+  "H6": "Additional shelf",
+  "body": "Page content",
+  "card": "Inside a shelf",
+  "footer": "After content"
+}

@@ -1,0 +1,65 @@
+{
+  "kind": "snippet",
+  "id": "badge",
+  "purpose": "Choose one verified status",
+  "aliases": {
+    "en": [
+      "Product label",
+      "sale label"
+    ],
+    "zh": [
+      "商品标签",
+      "促销角标"
+    ]
+  },
+  "modules": [
+    "C05"
+  ],
+  "slots": [
+    "card"
+  ],
+  "pages": [
+    "index"
+  ],
+  "parents": [
+    "_product-card"
+  ],
+  "children": [],
+  "sources": {
+    "available": "product.available",
+    "sale": "product.compare_at_price",
+    "stock": "product.variants.first.inventory_quantity",
+    "threshold": "settings.low_stock_threshold",
+    "inventory": "product.variants.first.inventory_management",
+    "policy": "product.variants.first.inventory_policy"
+  },
+  "requires": {
+    "all": [
+      "sold out, sale or tracked low stock"
+    ]
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 22,
+    "joy": 22
+  },
+  "conflicts": [
+    "other card label"
+  ],
+  "priority": [
+    "sold out",
+    "sale",
+    "low stock"
+  ],
+  "ai": {
+    "may": [
+      "adjust label shape"
+    ],
+    "ask": [
+      "changing the low stock threshold"
+    ],
+    "never": [
+      "claim scarcity without inventory"
+    ]
+  }
+}

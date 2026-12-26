@@ -1,0 +1,54 @@
+{
+  "kind": "block",
+  "id": "image",
+  "purpose": "Show a merchant image",
+  "aliases": {
+    "en": [
+      "Image",
+      "photo"
+    ],
+    "zh": [
+      "图片",
+      "照片"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "body"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "content",
+    "_blocks",
+    "group"
+  ],
+  "children": [],
+  "sources": {
+    "image": "block.settings.image"
+  },
+  "requires": {
+    "all": [
+      "image"
+    ]
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust responsive sizing"
+    ],
+    "ask": [
+      "replacing photography"
+    ],
+    "never": [
+      "crop product information"
+    ]
+  }
+}

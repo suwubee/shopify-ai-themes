@@ -1,0 +1,30 @@
+{% doc %}
+  Show a single linked item from closest.product. No parameters.
+{% enddoc %}
+{% assign item = closest.product %}
+{% if item != blank %}
+  <a class="card{% unless item.featured_image %} card-compact{% endunless %}" href="{{ item.url }}" {{ block.shopify_attributes }}>
+    {% if item.featured_image %}
+      <div class="picture">
+        {{ item.featured_image | image_url: width: 800 | image_tag: widths: '200, 360, 540, 800', sizes: '(min-width: 1080px) 16vw, (min-width: 680px) 25vw, 50vw', alt: '' }}
+      </div>
+    {% else %}
+      <div class="no-photo">{% render 'icon', name: 'box' %} {{ 'product.photo' | t }}</div>
+    {% endif %}
+    <div class="card-copy">
+      {% if settings.show_badges %}{% render 'badge', product: item %}{% endif %}
+      <h3>{{ item.title | escape }}</h3>
+      {% render 'price', product: item %}
+      {% if settings.show_ratings %}{% render 'rating', product: item %}{% endif %}
+    </div>
+    {% unless item.featured_image %}{% render 'icon', name: 'arrow' %}{% endunless %}
+  </a>
+{% endif %}
+
+{% schema %}
+{
+  "name": "t:components._product-card",
+  "settings": [],
+  "tag": null
+}
+{% endschema %}

@@ -1,0 +1,48 @@
+{
+  "kind": "snippet",
+  "id": "mark",
+  "purpose": "Add a decorative store signature",
+  "aliases": {
+    "en": [
+      "Brand mark",
+      "logo detail"
+    ],
+    "zh": [
+      "品牌标记",
+      "品牌装饰"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "header"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "header"
+  ],
+  "children": [],
+  "sources": {},
+  "requires": {
+    "all": []
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "draw an original decorative mark"
+    ],
+    "ask": [
+      "using a brand asset"
+    ],
+    "never": [
+      "change links or add claims"
+    ]
+  }
+}

@@ -1,0 +1,331 @@
+{
+  "name": "Formday",
+  "products": [
+    {
+      "handle": "mug1",
+      "title": "Coast Striped Mug",
+      "category": "Kitchen",
+      "price": 2400,
+      "featured_image": {
+        "src": "images/mug1.svg",
+        "width": 400,
+        "height": 400,
+        "alt": "Coast Striped Mug"
+      },
+      "available": true
+    },
+    {
+      "handle": "lamp1",
+      "title": "Dome Table Lamp",
+      "category": "Lighting",
+      "price": 8900,
+      "featured_image": {
+        "src": "images/lamp1.svg",
+        "width": 400,
+        "height": 400,
+        "alt": "Dome Table Lamp"
+      },
+      "available": true
+    },
+    {
+      "handle": "speaker1",
+      "title": "Pocket Speaker",
+      "category": "Audio",
+      "price": 6800,
+      "featured_image": {
+        "src": "images/speaker1.svg",
+        "width": 400,
+        "height": 400,
+        "alt": "Pocket Speaker"
+      },
+      "available": true
+    },
+    {
+      "handle": "jug1",
+      "title": "Pebble Pitcher",
+      "category": "Kitchen",
+      "price": 3800,
+      "featured_image": {
+        "src": "images/jug1.svg",
+        "width": 400,
+        "height": 400,
+        "alt": "Pebble Pitcher"
+      },
+      "available": true
+    },
+    {
+      "handle": "clock1",
+      "title": "Loop Alarm Clock",
+      "category": "Living",
+      "price": 4200,
+      "featured_image": {
+        "src": "images/clock1.svg",
+        "width": 400,
+        "height": 400,
+        "alt": "Loop Alarm Clock"
+      },
+      "available": true
+    },
+    {
+      "handle": "tote1",
+      "title": "Canvas Day Tote",
+      "category": "Travel",
+      "price": 3200,
+      "featured_image": {
+        "src": "images/tote1.svg",
+        "width": 400,
+        "height": 400,
+        "alt": "Canvas Day Tote"
+      },
+      "available": true
+    },
+    {
+      "handle": "bottle1",
+      "title": "Trail Bottle",
+      "category": "Travel",
+      "price": 2900,
+      "featured_image": {
+        "src": "images/bottle1.svg",
+        "width": 400,
+        "height": 400,
+        "alt": "Trail Bottle"
+      },
+      "available": true
+    },
+    {
+      "handle": "book1",
+      "title": "Linen Notebook",
+      "category": "Stationery",
+      "price": 1600,
+      "featured_image": {
+        "src": "images/book1.svg",
+        "width": 400,
+        "height": 400,
+        "alt": "Linen Notebook"
+      },
+      "available": true
+    },
+    {
+      "handle": "stool1",
+      "title": "Low Oak Stool",
+      "category": "Living",
+      "price": 11900,
+      "featured_image": {
+        "src": "images/stool1.svg",
+        "width": 400,
+        "height": 400,
+        "alt": "Low Oak Stool"
+      },
+      "available": true
+    },
+    {
+      "handle": "camera1",
+      "title": "Half Frame Camera",
+      "category": "Travel",
+      "price": 14500,
+      "featured_image": {
+        "src": "images/camera1.svg",
+        "width": 400,
+        "height": 400,
+        "alt": "Half Frame Camera"
+      },
+      "available": true
+    },
+    {
+      "handle": "tin1",
+      "title": "Pantry Canister",
+      "category": "Kitchen",
+      "price": 2800,
+      "featured_image": {
+        "src": "images/tin1.svg",
+        "width": 400,
+        "height": 400,
+        "alt": "Pantry Canister"
+      },
+      "available": true
+    },
+    {
+      "handle": "flask1",
+      "title": "Cedar Bath Oil",
+      "category": "Living",
+      "price": 3600,
+      "featured_image": {
+        "src": "images/flask1.svg",
+        "width": 400,
+        "height": 400,
+        "alt": "Cedar Bath Oil"
+      },
+      "available": true
+    },
+    {
+      "handle": "mug2",
+      "title": "Coast Striped Mug II",
+      "category": "Kitchen",
+      "price": 2400,
+      "featured_image": {
+        "src": "images/mug2.svg",
+        "width": 400,
+        "height": 400,
+        "alt": "Coast Striped Mug"
+      },
+      "available": true
+    },
+    {
+      "handle": "lamp2",
+      "title": "Dome Table Lamp II",
+      "category": "Lighting",
+      "price": 8900,
+      "featured_image": {
+        "src": "images/lamp2.svg",
+        "width": 400,
+        "height": 400,
+        "alt": "Dome Table Lamp"
+      },
+      "available": true
+    },
+    {
+      "handle": "speaker2",
+      "title": "Pocket Speaker II",
+      "category": "Audio",
+      "price": 6800,
+      "featured_image": {
+        "src": "images/speaker2.svg",
+        "width": 400,
+        "height": 400,
+        "alt": "Pocket Speaker"
+      },
+      "available": true
+    },
+    {
+      "handle": "jug2",
+      "title": "Pebble Pitcher II",
+      "category": "Kitchen",
+      "price": 3800,
+      "featured_image": {
+        "src": "images/jug2.svg",
+        "width": 400,
+        "height": 400,
+        "alt": "Pebble Pitcher"
+      },
+      "available": true
+    },
+    {
+      "handle": "clock2",
+      "title": "Loop Alarm Clock II",
+      "category": "Living",
+      "price": 4200,
+      "featured_image": {
+        "src": "images/clock2.svg",
+        "width": 400,
+        "height": 400,
+        "alt": "Loop Alarm Clock"
+      },
+      "available": true
+    },
+    {
+      "handle": "tote2",
+      "title": "Canvas Day Tote II",
+      "category": "Travel",
+      "price": 3200,
+      "featured_image": {
+        "src": "images/tote2.svg",
+        "width": 400,
+        "height": 400,
+        "alt": "Canvas Day Tote"
+      },
+      "available": true
+    },
+    {
+      "handle": "bottle2",
+      "title": "Trail Bottle II",
+      "category": "Travel",
+      "price": 2900,
+      "featured_image": {
+        "src": "images/bottle2.svg",
+        "width": 400,
+        "height": 400,
+        "alt": "Trail Bottle"
+      },
+      "available": true
+    },
+    {
+      "handle": "book2",
+      "title": "Linen Notebook II",
+      "category": "Stationery",
+      "price": 1600,
+      "featured_image": {
+        "src": "images/book2.svg",
+        "width": 400,
+        "height": 400,
+        "alt": "Linen Notebook"
+      },
+      "available": true
+    },
+    {
+      "handle": "stool2",
+      "title": "Low Oak Stool II",
+      "category": "Living",
+      "price": 11900,
+      "featured_image": {
+        "src": "images/stool2.svg",
+        "width": 400,
+        "height": 400,
+        "alt": "Low Oak Stool"
+      },
+      "available": true
+    },
+    {
+      "handle": "camera2",
+      "title": "Half Frame Camera II",
+      "category": "Travel",
+      "price": 14500,
+      "featured_image": {
+        "src": "images/camera2.svg",
+        "width": 400,
+        "height": 400,
+        "alt": "Half Frame Camera"
+      },
+      "available": true
+    },
+    {
+      "handle": "tin2",
+      "title": "Pantry Canister II",
+      "category": "Kitchen",
+      "price": 2800,
+      "featured_image": {
+        "src": "images/tin2.svg",
+        "width": 400,
+        "height": 400,
+        "alt": "Pantry Canister"
+      },
+      "available": true
+    },
+    {
+      "handle": "flask2",
+      "title": "Cedar Bath Oil II",
+      "category": "Living",
+      "price": 3600,
+      "featured_image": {
+        "src": "images/flask2.svg",
+        "width": 400,
+        "height": 400,
+        "alt": "Cedar Bath Oil"
+      },
+      "available": true
+    }
+  ],
+  "collections": [
+    "Kitchen",
+    "Lighting",
+    "Audio",
+    "Living",
+    "Travel",
+    "Stationery"
+  ],
+  "hero": {
+    "src": "images/desk.svg",
+    "width": 900,
+    "height": 400,
+    "alt": "A tangerine lamp with a portable speaker and a striped cup"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "sections": {
+    "lead": {
+      "type": "hero",
+      "settings": {}
+    },
+    "shelf": {
+      "type": "featured-products",
+      "settings": {},
+      "blocks": {
+        "card": {
+          "type": "_product-card",
+          "static": true,
+          "settings": {}
+        }
+      }
+    }
+  },
+  "order": [
+    "lead",
+    "shelf"
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "kind": "snippet",
+  "id": "rating",
+  "purpose": "Show a score together with its count",
+  "aliases": {
+    "en": [
+      "Review score",
+      "review stars"
+    ],
+    "zh": [
+      "评分",
+      "评价星级"
+    ]
+  },
+  "modules": [
+    "C07"
+  ],
+  "slots": [
+    "card"
+  ],
+  "pages": [
+    "index"
+  ],
+  "parents": [
+    "_product-card"
+  ],
+  "children": [],
+  "sources": {
+    "score": "product.metafields.reviews.rating.value",
+    "count": "product.metafields.reviews.rating_count.value"
+  },
+  "requires": {
+    "all": [
+      "score",
+      "positive review count"
+    ]
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 19,
+    "joy": 19
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "change rating visibility"
+    ],
+    "ask": [
+      "changing the rating source"
+    ],
+    "never": [
+      "invent a score or count"
+    ]
+  }
+}

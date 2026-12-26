@@ -1,0 +1,55 @@
+{
+  "kind": "section",
+  "id": "content",
+  "purpose": "Compose merchant content and apps",
+  "aliases": {
+    "en": [
+      "Custom content",
+      "page builder"
+    ],
+    "zh": [
+      "自定义内容",
+      "自定义排版"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "body"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "*"
+  ],
+  "children": [
+    "@theme",
+    "@app"
+  ],
+  "sources": {
+    "tone": "section.settings.tone"
+  },
+  "requires": {
+    "all": [
+      "enabled content"
+    ]
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "arrange theme blocks"
+    ],
+    "ask": [
+      "adding or removing an app"
+    ],
+    "never": [
+      "edit app internals"
+    ]
+  }
+}

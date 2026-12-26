@@ -1,0 +1,55 @@
+{
+  "kind": "section",
+  "id": "_blocks",
+  "purpose": "Host generated blocks and apps",
+  "aliases": {
+    "en": [
+      "Theme blocks",
+      "generated section"
+    ],
+    "zh": [
+      "主题区块",
+      "生成的区块"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "body"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "*"
+  ],
+  "children": [
+    "@theme",
+    "@app"
+  ],
+  "sources": {
+    "tone": "section.settings.tone"
+  },
+  "requires": {
+    "all": [
+      "enabled content"
+    ]
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "compose theme blocks"
+    ],
+    "ask": [
+      "adding or removing an app"
+    ],
+    "never": [
+      "restrict generated block placement"
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{% doc %}
+  Size a merchant image for a content region. No parameters.
+{% enddoc %}
+{% if block.settings.image != blank %}
+  <div {{ block.shopify_attributes }}>
+    {{ block.settings.image | image_url: width: 1600 | image_tag: widths: '400, 800, 1200, 1600' }}
+  </div>
+{% elsif request.design_mode %}
+  <span {{ block.shopify_attributes }}>{{ 'editor.empty' | t }}</span>
+{% endif %}
+
+{% schema %}
+{
+  "name": "t:components.image",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:fields.image",
+      "info": "t:help.image"
+    }
+  ],
+  "tag": null,
+  "presets": [
+    {
+      "name": "t:components.image"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,54 @@
+{
+  "kind": "block",
+  "id": "_product-card",
+  "purpose": "Link one item with its price and evidence",
+  "aliases": {
+    "en": [
+      "Product card",
+      "product tile"
+    ],
+    "zh": [
+      "商品卡片",
+      "商品格"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "card"
+  ],
+  "pages": [
+    "index"
+  ],
+  "parents": [
+    "featured-products"
+  ],
+  "children": [],
+  "sources": {
+    "item": "closest.product",
+    "ratings": "settings.show_ratings",
+    "badges": "settings.show_badges"
+  },
+  "requires": {
+    "all": [
+      "product"
+    ]
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 270,
+    "joy": 270
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "change spacing or badge visibility"
+    ],
+    "ask": [
+      "changing product links"
+    ],
+    "never": [
+      "duplicate promotional labels"
+    ]
+  }
+}

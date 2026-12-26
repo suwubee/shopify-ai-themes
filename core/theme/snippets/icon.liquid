@@ -1,0 +1,14 @@
+{% doc %}
+  Draw a decorative symbol. The caller supplies an accessible label.
+  @param {string} name - menu, search, bag, box, star or arrow.
+{% enddoc %}
+<svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+  {% case name %}
+    {% when 'menu' %}<path d="M3 6h18M3 12h18M3 18h18"/>
+    {% when 'search' %}<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+    {% when 'bag' %}<path d="M4 7h16l1 14H3L4 7Zm4 2V6a4 4 0 0 1 8 0v3"/>
+    {% when 'box' %}<path d="m12 2 9 5v10l-9 5-9-5V7Zm0 20V12L3 7m9 5 9-5M7.5 4.5l9 5V13"/>
+    {% when 'star' %}<path fill="currentColor" d="m12 2 3 6.7 7 .8-5.2 5 1.4 7-6.2-3.7-6.2 3.7 1.4-7-5.2-5 7-.8Z"/>
+    {% when 'arrow' %}<path d="M3 12h17m-7-7 7 7-7 7"/>
+  {% endcase %}
+</svg>

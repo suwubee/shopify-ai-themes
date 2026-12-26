@@ -1,0 +1,56 @@
+{
+  "kind": "section",
+  "id": "hero",
+  "purpose": "Introduce a collection with one action",
+  "aliases": {
+    "en": [
+      "Main banner",
+      "cover image"
+    ],
+    "zh": [
+      "主横幅",
+      "首屏大图"
+    ]
+  },
+  "modules": [
+    "B01"
+  ],
+  "slots": [
+    "H1"
+  ],
+  "pages": [
+    "index"
+  ],
+  "parents": [
+    "index"
+  ],
+  "children": [],
+  "sources": {
+    "catalog": "collections.all",
+    "tone": "section.settings.tone",
+    "heading": "section.settings.heading",
+    "image": "section.settings.image",
+    "collection": "section.settings.collection"
+  },
+  "requires": {
+    "all": []
+  },
+  "empty": "welcome message",
+  "heightPx": {
+    "market": 311,
+    "joy": 311
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "shorten the headline and set the tone"
+    ],
+    "ask": [
+      "changing the featured collection"
+    ],
+    "never": [
+      "overlay unprotected text on a photograph"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{% doc %}
+  Arrange nested theme blocks. No parameters.
+{% enddoc %}
+{% capture children %}{% content_for 'blocks' %}{% endcapture %}
+{% assign children = children | strip %}
+{% if children != blank or request.design_mode %}
+  <div class="stack {{ block.settings.direction }}" {{ block.shopify_attributes }}>{{ children }}</div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "t:components.group",
+  "settings": [
+    {
+      "type": "select",
+      "id": "direction",
+      "label": "t:fields.direction",
+      "options": [
+        {
+          "value": "column",
+          "label": "t:choices.column"
+        },
+        {
+          "value": "row",
+          "label": "t:choices.row"
+        }
+      ],
+      "info": "t:help.direction",
+      "default": "column"
+    }
+  ],
+  "tag": null,
+  "blocks": [
+    {
+      "type": "@theme"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:components.group"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,20 @@
+{
+  "name": "Header",
+  "type": "header",
+  "sections": {
+    "header": {
+      "type": "header",
+      "settings": {},
+      "blocks": {
+        "notice": {
+          "type": "_announcement",
+          "static": true,
+          "settings": {}
+        }
+      }
+    }
+  },
+  "order": [
+    "header"
+  ]
+}

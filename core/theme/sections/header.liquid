@@ -1,0 +1,129 @@
+{% content_for 'block', type: '_announcement', id: 'notice' %}
+<header data-tone="{{ section.settings.tone }}">
+  <div class="wrap mast">
+    {% liquid
+      assign menu = section.settings.menu
+      assign count = collections.all.products_count | default: 0
+    %}
+    {% if count > 0 or menu.links.size > 0 %}
+      <store-menu{% if menu.links.size > 6 %} class="more-links"{% endif %}>
+        <details>
+          <summary aria-label="{{ 'general.menu' | t }}">{% render 'icon', name: 'menu' %}</summary>
+          <nav class="flyout" aria-label="{{ 'general.menu' | t }}">
+            {% if count > 0 %}<a href="{{ routes.all_products_collection_url }}">{{ 'general.catalog' | t }}</a>{% endif %}
+            {% for item in menu.links %}
+              <a href="{{ item.url | escape }}">{{ item.title | escape }}</a>
+            {% endfor %}
+          </nav>
+        </details>
+      </store-menu>
+    {% endif %}
+    <a class="wordmark" href="{{ routes.root_url }}">
+      {% render 'mark' %}
+      {% if section.settings.logo != blank %}
+        {{ section.settings.logo | image_url: width: 360 | image_tag: alt: shop.name }}
+      {% else %}
+        <span>{{ shop.name | escape }}</span>
+      {% endif %}
+    </a>
+    {% if count > 0 or menu.links.size > 0 %}
+      <nav class="links" aria-label="{{ 'general.menu' | t }}">
+        {% if count > 0 %}<a href="{{ routes.all_products_collection_url }}">{{ 'general.catalog' | t }}</a>{% endif %}
+        {% for item in menu.links limit: 6 %}
+          <a href="{{ item.url | escape }}">{{ item.title | escape }}</a>
+        {% endfor %}
+      </nav>
+    {% endif %}
+    {% if count > 0 %}
+      <a class="utility" href="{{ routes.search_url }}" aria-label="{{ 'general.search' | t }}">{% render 'icon', name: 'search' %}</a>
+    {% endif %}
+    <a class="utility" href="{{ routes.cart_url }}" aria-label="{{ 'general.cart' | t }} ({{ cart.item_count }})">
+      {% render 'icon', name: 'bag' %}
+      {% if cart.item_count > 0 %}<span>{{ cart.item_count }}</span>{% endif %}
+    </a>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "t:components.header",
+  "settings": [
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "t:fields.tone",
+      "options": [
+        {
+          "value": "page",
+          "label": "t:choices.tone_page"
+        },
+        {
+          "value": "soft",
+          "label": "t:choices.tone_soft"
+        },
+        {
+          "value": "ink",
+          "label": "t:choices.tone_ink"
+        },
+        {
+          "value": "brand",
+          "label": "t:choices.tone_brand"
+        },
+        {
+          "value": "accent",
+          "label": "t:choices.tone_accent"
+        },
+        {
+          "value": "tint_1",
+          "label": "t:choices.tone_tint_1"
+        },
+        {
+          "value": "tint_2",
+          "label": "t:choices.tone_tint_2"
+        },
+        {
+          "value": "tint_3",
+          "label": "t:choices.tone_tint_3"
+        },
+        {
+          "value": "tint_4",
+          "label": "t:choices.tone_tint_4"
+        },
+        {
+          "value": "tint_5",
+          "label": "t:choices.tone_tint_5"
+        },
+        {
+          "value": "tint_6",
+          "label": "t:choices.tone_tint_6"
+        }
+      ],
+      "info": "t:help.tone",
+      "default": "page"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "default": "main-menu",
+      "label": "t:fields.menu",
+      "info": "t:help.menu"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "t:fields.logo",
+      "info": "t:help.logo"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "_announcement"
+    }
+  ],
+  "enabled_on": {
+    "groups": [
+      "header"
+    ]
+  }
+}
+{% endschema %}

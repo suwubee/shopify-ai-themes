@@ -1,0 +1,57 @@
+{
+  "kind": "section",
+  "id": "header",
+  "purpose": "Find products and open the cart",
+  "aliases": {
+    "en": [
+      "Store header",
+      "navigation"
+    ],
+    "zh": [
+      "店铺页头",
+      "导航栏"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "header"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "header-group"
+  ],
+  "children": [
+    "_announcement"
+  ],
+  "sources": {
+    "tone": "section.settings.tone",
+    "menu": "section.settings.menu",
+    "logo": "section.settings.logo",
+    "catalog": "collections.all",
+    "name": "shop.name",
+    "cart": "cart.item_count"
+  },
+  "requires": {
+    "all": []
+  },
+  "empty": "store name and navigation",
+  "heightPx": {
+    "market": 60,
+    "joy": 60
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "choose the header tone"
+    ],
+    "ask": [
+      "switching menus or logos"
+    ],
+    "never": [
+      "hide access to the cart"
+    ]
+  }
+}

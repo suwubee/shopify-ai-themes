@@ -1,0 +1,15 @@
+{% doc %}
+  Pair a real score with the number of reviews.
+  @param {product} product - Product with standard review metafields.
+{% enddoc %}
+{% liquid
+  assign reviews = product.metafields.reviews
+  assign score = reviews.rating.value
+  assign count = reviews.rating_count.value
+%}
+{% if count > 0 and score.rating > 0 and score.scale_max >= score.rating %}
+  <span class="rating">
+    <span class="visually-hidden">{{ 'product.score' | t: rating: score.rating, scale: score.scale_max, count: count }}</span>
+    <span aria-hidden="true">{% render 'icon', name: 'star' %} {{ score.rating }}/{{ score.scale_max }} ({{ count }})</span>
+  </span>
+{% endif %}

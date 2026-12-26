@@ -1,0 +1,56 @@
+{
+  "kind": "block",
+  "id": "group",
+  "purpose": "Arrange related content",
+  "aliases": {
+    "en": [
+      "Group",
+      "row or stack"
+    ],
+    "zh": [
+      "组合",
+      "横排或纵排"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "body"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "content",
+    "_blocks",
+    "group"
+  ],
+  "children": [
+    "@theme"
+  ],
+  "sources": {
+    "direction": "block.settings.direction"
+  },
+  "requires": {
+    "all": [
+      "enabled children"
+    ]
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "change the arrangement"
+    ],
+    "ask": [
+      "removing nested content"
+    ],
+    "never": [
+      "change the meaning of child content"
+    ]
+  }
+}

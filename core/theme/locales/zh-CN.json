@@ -1,0 +1,32 @@
+{
+  "general": {
+    "skip": "跳至正文",
+    "menu": "菜单",
+    "search": "搜索",
+    "cart": "购物车",
+    "catalog": "全部商品"
+  },
+  "hero": {
+    "title": "为日常而选",
+    "welcome": "欢迎光临",
+    "soon": "商品即将上架。",
+    "item": "查看商品"
+  },
+  "shelf": {
+    "title": "精选商品",
+    "all": "查看全部",
+    "single": "精选商品"
+  },
+  "product": {
+    "sold": "已售罄",
+    "sale": "促销",
+    "low": "库存紧张",
+    "photo": "暂无图片",
+    "from": "{{ price }} 起",
+    "original": "原价",
+    "score": "{{ count }} 条评价，满分 {{ scale }}，评分 {{ rating }}"
+  },
+  "editor": {
+    "empty": "请为此区块添加内容"
+  }
+}

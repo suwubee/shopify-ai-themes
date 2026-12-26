@@ -1,0 +1,56 @@
+{
+  "kind": "block",
+  "id": "button",
+  "purpose": "Link to a chosen destination",
+  "aliases": {
+    "en": [
+      "Button",
+      "call to action"
+    ],
+    "zh": [
+      "按钮",
+      "行动按钮"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "body"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "content",
+    "_blocks",
+    "group"
+  ],
+  "children": [],
+  "sources": {
+    "label": "block.settings.label",
+    "link": "block.settings.link"
+  },
+  "requires": {
+    "all": [
+      "label",
+      "link"
+    ]
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 44,
+    "joy": 44
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "clarify the action label"
+    ],
+    "ask": [
+      "changing the destination"
+    ],
+    "never": [
+      "show an action without a destination"
+    ]
+  }
+}

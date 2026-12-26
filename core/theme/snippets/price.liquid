@@ -1,0 +1,15 @@
+{% doc %}
+  Display a price range or a single price with a comparable former price.
+  @param {product} product - Item being priced.
+{% enddoc %}
+{% assign amount = product.price | money %}
+<span class="price">
+  {% if product.price_varies %}
+    {{ 'product.from' | t: price: amount }}
+  {% elsif product.compare_at_price > product.price and product.compare_at_price_varies == false %}
+    <strong>{{ amount }}</strong>
+    <s><span class="visually-hidden">{{ 'product.original' | t }}</span> {{ product.compare_at_price | money }}</s>
+  {% else %}
+    {{ amount }}
+  {% endif %}
+</span>

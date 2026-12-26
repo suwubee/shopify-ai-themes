@@ -1,0 +1,54 @@
+{
+  "kind": "block",
+  "id": "heading",
+  "purpose": "Introduce a topic",
+  "aliases": {
+    "en": [
+      "Heading",
+      "section title"
+    ],
+    "zh": [
+      "标题",
+      "小标题"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "body"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "content",
+    "_blocks",
+    "group"
+  ],
+  "children": [],
+  "sources": {
+    "title": "block.settings.title"
+  },
+  "requires": {
+    "all": [
+      "title"
+    ]
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 36,
+    "joy": 36
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "shorten a heading"
+    ],
+    "ask": [
+      "changing claims"
+    ],
+    "never": [
+      "skip heading levels"
+    ]
+  }
+}

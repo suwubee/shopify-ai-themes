@@ -1,0 +1,230 @@
+{
+  "marine": {
+    "name": {
+      "en": "Marine blue",
+      "zh": "海蓝"
+    },
+    "colors": {
+      "surface": "#ffffff",
+      "surface_2": "#f0f3f7",
+      "on_surface": "#19202b",
+      "brand": "#164ad5",
+      "accent": "#b32d24",
+      "tint_1": "#e1edff",
+      "tint_2": "#fde7d9",
+      "tint_3": "#d6ede8",
+      "tint_4": "#fff0b4",
+      "tint_5": "#f0e6f8",
+      "tint_6": "#fae4e7"
+    }
+  },
+  "fennel": {
+    "name": {
+      "en": "Wild fennel",
+      "zh": "茴香"
+    },
+    "colors": {
+      "surface": "#fbfaf4",
+      "surface_2": "#ebeedc",
+      "on_surface": "#202d1c",
+      "brand": "#275839",
+      "accent": "#c45a30",
+      "tint_1": "#cbdfb6",
+      "tint_2": "#f4dca6",
+      "tint_3": "#d4e2dc",
+      "tint_4": "#e5c1a8",
+      "tint_5": "#cfdb8b",
+      "tint_6": "#f8edce"
+    }
+  },
+  "kiln": {
+    "name": {
+      "en": "Fired clay",
+      "zh": "陶土"
+    },
+    "colors": {
+      "surface": "#fff8f2",
+      "surface_2": "#f2dfd0",
+      "on_surface": "#3a2119",
+      "brand": "#993d24",
+      "accent": "#206764",
+      "tint_1": "#e5b89e",
+      "tint_2": "#fad996",
+      "tint_3": "#bed4c8",
+      "tint_4": "#bca79e",
+      "tint_5": "#f2c8c0",
+      "tint_6": "#d8c18e"
+    }
+  },
+  "peony": {
+    "name": {
+      "en": "Peony ink",
+      "zh": "牡丹墨"
+    },
+    "colors": {
+      "surface": "#fffafd",
+      "surface_2": "#f9e8ee",
+      "on_surface": "#36182a",
+      "brand": "#9c1647",
+      "accent": "#605296",
+      "tint_1": "#f8bfd4",
+      "tint_2": "#f2dbab",
+      "tint_3": "#b5e3e1",
+      "tint_4": "#dacaf5",
+      "tint_5": "#ffcdb6",
+      "tint_6": "#e8edc9"
+    }
+  },
+  "nocturne": {
+    "name": {
+      "en": "Night studio",
+      "zh": "夜幕"
+    },
+    "colors": {
+      "surface": "#161723",
+      "surface_2": "#26293b",
+      "on_surface": "#f6f4ff",
+      "brand": "#b5a3ff",
+      "accent": "#fdaa77",
+      "tint_1": "#35375d",
+      "tint_2": "#593858",
+      "tint_3": "#174651",
+      "tint_4": "#604131",
+      "tint_5": "#354766",
+      "tint_6": "#464059"
+    }
+  },
+  "citrus": {
+    "name": {
+      "en": "Lemon press",
+      "zh": "柠檬"
+    },
+    "colors": {
+      "surface": "#fffef8",
+      "surface_2": "#f9f7e2",
+      "on_surface": "#22241c",
+      "brand": "#f9db21",
+      "accent": "#046d58",
+      "tint_1": "#fff6a6",
+      "tint_2": "#e8f5b4",
+      "tint_3": "#fae1a5",
+      "tint_4": "#afdfd0",
+      "tint_5": "#fdc4ac",
+      "tint_6": "#d3e4fa"
+    }
+  },
+  "graphite": {
+    "name": {
+      "en": "Graphite",
+      "zh": "石墨"
+    },
+    "colors": {
+      "surface": "#ffffff",
+      "surface_2": "#f1f1f1",
+      "on_surface": "#181818",
+      "brand": "#262626",
+      "accent": "#545454",
+      "tint_1": "#e7e7e7",
+      "tint_2": "#d3d3d3",
+      "tint_3": "#bfbfbf",
+      "tint_4": "#aeaeae",
+      "tint_5": "#858585",
+      "tint_6": "#414141"
+    }
+  },
+  "lagoon": {
+    "name": {
+      "en": "Sea glass",
+      "zh": "海玻璃"
+    },
+    "colors": {
+      "surface": "#f6fffd",
+      "surface_2": "#def4ef",
+      "on_surface": "#102f35",
+      "brand": "#006976",
+      "accent": "#ff975c",
+      "tint_1": "#c8eddf",
+      "tint_2": "#b0dadd",
+      "tint_3": "#cdebf9",
+      "tint_4": "#e5ecb5",
+      "tint_5": "#fbe0bf",
+      "tint_6": "#e5dff2"
+    }
+  },
+  "plum": {
+    "name": {
+      "en": "Damson",
+      "zh": "李子"
+    },
+    "colors": {
+      "surface": "#281525",
+      "surface_2": "#42223b",
+      "on_surface": "#fff5ed",
+      "brand": "#ffa89f",
+      "accent": "#f7d57b",
+      "tint_1": "#63304a",
+      "tint_2": "#53314d",
+      "tint_3": "#344346",
+      "tint_4": "#553633",
+      "tint_5": "#694438",
+      "tint_6": "#402849"
+    }
+  },
+  "sprint": {
+    "name": {
+      "en": "Track orange",
+      "zh": "赛道橙"
+    },
+    "colors": {
+      "surface": "#faf9f6",
+      "surface_2": "#ecece6",
+      "on_surface": "#1b1b18",
+      "brand": "#fa5614",
+      "accent": "#243ea4",
+      "tint_1": "#fed5ac",
+      "tint_2": "#fbbba7",
+      "tint_3": "#ffe787",
+      "tint_4": "#c3ccfc",
+      "tint_5": "#cbd4db",
+      "tint_6": "#c5e4b5"
+    }
+  },
+  "iris": {
+    "name": {
+      "en": "Summer iris",
+      "zh": "鸢尾"
+    },
+    "colors": {
+      "surface": "#f9f9ff",
+      "surface_2": "#ebeafd",
+      "on_surface": "#252346",
+      "brand": "#5443b5",
+      "accent": "#b51c61",
+      "tint_1": "#ddd6fe",
+      "tint_2": "#f9cbe1",
+      "tint_3": "#c1e6ef",
+      "tint_4": "#f3efbc",
+      "tint_5": "#d2f5df",
+      "tint_6": "#ffdccc"
+    }
+  },
+  "lichen": {
+    "name": {
+      "en": "Electric moss",
+      "zh": "电苔"
+    },
+    "colors": {
+      "surface": "#101c19",
+      "surface_2": "#1d312c",
+      "on_surface": "#ecf8f4",
+      "brand": "#bbea49",
+      "accent": "#76d3ed",
+      "tint_1": "#384f31",
+      "tint_2": "#264841",
+      "tint_3": "#353643",
+      "tint_4": "#633e2e",
+      "tint_5": "#39452e",
+      "tint_6": "#154554"
+    }
+  }
+}

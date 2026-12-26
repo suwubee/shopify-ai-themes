@@ -1,0 +1,27 @@
+{% doc %}
+  Introduce a section of content. No parameters.
+{% enddoc %}
+{% if block.settings.title != blank or request.design_mode %}
+  {% assign hint = 'editor.empty' | t %}
+  <h2 {{ block.shopify_attributes }}>{{ block.settings.title | default: hint | escape }}</h2>
+{% endif %}
+
+{% schema %}
+{
+  "name": "t:components.heading",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:fields.title",
+      "info": "t:help.title"
+    }
+  ],
+  "tag": null,
+  "presets": [
+    {
+      "name": "t:components.heading"
+    }
+  ]
+}
+{% endschema %}

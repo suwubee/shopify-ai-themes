@@ -1,0 +1,48 @@
+{
+  "kind": "snippet",
+  "id": "divider",
+  "purpose": "Separate the footer visually",
+  "aliases": {
+    "en": [
+      "Divider",
+      "section separator"
+    ],
+    "zh": [
+      "分隔线",
+      "分隔线"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "footer"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "footer"
+  ],
+  "children": [],
+  "sources": {},
+  "requires": {
+    "all": []
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "draw a decorative separator"
+    ],
+    "ask": [
+      "adding brand artwork"
+    ],
+    "never": [
+      "add controls or copy"
+    ]
+  }
+}

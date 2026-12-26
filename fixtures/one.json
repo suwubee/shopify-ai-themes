@@ -1,0 +1,14 @@
+{
+  "name": "Formday",
+  "products": [
+    {
+      "handle": "mug1",
+      "title": "Coast Striped Mug",
+      "category": "Kitchen",
+      "price": 2400,
+      "featured_image": null,
+      "available": true
+    }
+  ],
+  "collections": []
+}

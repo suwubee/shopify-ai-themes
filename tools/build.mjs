@@ -1,0 +1,113 @@
+import { createHash } from 'node:crypto'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+import { core, files, isMain, json, pretty, root, safeName } from './lib/files.mjs'
+import { zip } from './lib/zip.mjs'
+import { check } from './lib/validate.mjs'
+
+const hooks = new Set(['snippets/mark.liquid', 'snippets/divider.liquid'])
+export const digest = bytes => createHash('sha256').update(bytes).digest('hex')
+
+function patch(target, changes, path) {
+  for (const [id, value] of Object.entries(changes)) {
+    if (!Object.hasOwn(target, id)) throw Error('Unknown target ' + path + '.' + id)
+    if (value && typeof value === 'object' && !Array.isArray(value)) {
+      patch(target[id], value, path + '.' + id)
+    } else {
+      target[id] = value
+    }
+  }
+}
+
+function overlay(out, dir) {
+  const manifest = json(join(dir, 'theme.json'))
+  const { defaults = {}, locales = {}, compositions = {}, replacements = {} } = manifest
+  for (const key of Object.keys(manifest)) {
+    if (!['name', 'defaults', 'locales', 'compositions', 'replacements'].includes(key)) {
+      throw Error('Unknown manifest key ' + key)
+    }
+  }
+  if (manifest.name?.length > 50) throw Error('Theme name exceeds 50 characters')
+  const paths = files(dir)
+  const replaced = []
+  for (const path of paths) {
+    if (['theme.json', 'design.md', 'skin.css'].includes(path)) continue
+    if (!path.startsWith('files/')) throw Error('Unexpected overlay file ' + path)
+    const file = path.slice(6)
+    if (out.has(file) && !hooks.has(file)) {
+      const pin = replacements[file]
+      if (typeof pin?.reason !== 'string' || !pin.reason.trim()) throw Error('Undeclared replacement or missing reason: ' + file)
+      if (pin.sha256 !== digest(out.get(file))) throw Error('Stale replacement: ' + file)
+      replaced.push(file)
+    }
+    out.set(file, readFileSync(join(dir, path)))
+  }
+  for (const file of Object.keys(replacements)) {
+    if (!replaced.includes(file)) throw Error('Unused replacement: ' + file)
+  }
+  const write = (file, doc) => {
+    if (replaced.includes(file)) throw Error('Conflicting patches: ' + file)
+    out.set(file, Buffer.from(pretty(doc)))
+  }
+  if (Object.keys(defaults).length) {
+    const path = 'config/settings_schema.json'
+    const groups = JSON.parse(out.get(path))
+    for (const [key, value] of Object.entries(defaults)) {
+      const field = groups.flatMap(g => g.settings ?? []).find(f => f.id === key)
+      if (!field) throw Error('Unknown setting ' + key)
+      if (field.type === 'color_palette') patch(field.default, value, key)
+      else field.default = value
+    }
+    write(path, groups)
+  }
+  for (const [key, changes] of Object.entries(locales)) {
+    const file = 'locales/' + key + '.json'
+    if (!out.has(file)) throw Error('Unknown locale ' + key)
+    const doc = JSON.parse(out.get(file))
+    patch(doc, changes, key)
+    write(file, doc)
+  }
+  for (const [file, composition] of Object.entries(compositions)) {
+    if (!/^(templates|sections)\/[\w.-]+\.json$/.test(file) || !out.has(file)) throw Error('Unknown composition ' + file)
+    write(file, composition)
+  }
+  if (paths.includes('skin.css')) {
+    if (replaced.includes('assets/skin.css')) throw Error('Conflicting skins')
+    out.set('assets/skin.css', readFileSync(join(dir, 'skin.css')))
+  }
+  return replaced.map(file => ({ file, reason: replacements[file].reason }))
+}
+
+export function build(name = 'core', { themes = join(root, 'themes'), dist = join(root, 'dist') } = {}) {
+  safeName(name)
+  const out = new Map(files(core).map(path => [path, readFileSync(join(core, path))]))
+  const replacements = name === 'core' ? [] : overlay(out, join(themes, name))
+  const entries = [...out.keys()].sort().map(path => [path, out.get(path)])
+  mkdirSync(dist, { recursive: true })
+  const stage = mkdtempSync(join(dist, '.stage-'))
+  const dir = join(dist, name)
+  try {
+    for (const [path, bytes] of entries) {
+      mkdirSync(dirname(join(stage, path)), { recursive: true })
+      writeFileSync(join(stage, path), bytes)
+    }
+    const archive = zip(entries)
+    const result = check(stage, undefined, archive.length)
+    if (result.errors.length) throw Error(result.errors.map(e => e.file + ': ' + e.message).join('\n'))
+    if (existsSync(dir)) rmSync(dir, { recursive: true })
+    renameSync(stage, dir)
+    writeFileSync(dir + '.zip', archive)
+    return { name, files: entries.length, sha256: digest(archive), replacements, warnings: result.warnings }
+  } finally {
+    if (existsSync(stage)) rmSync(stage, { recursive: true })
+  }
+}
+
+if (isMain(import.meta.url)) {
+  try {
+    console.log(build(process.argv[2]))
+  } catch (error) {
+    console.error(error.message)
+    process.exitCode = 1
+  }
+}

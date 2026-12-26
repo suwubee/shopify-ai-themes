@@ -1,0 +1,59 @@
+{
+  "kind": "section",
+  "id": "featured-products",
+  "purpose": "Compare products in collection order",
+  "aliases": {
+    "en": [
+      "Featured products",
+      "product shelf"
+    ],
+    "zh": [
+      "精选商品",
+      "商品货架"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "H3",
+    "H6"
+  ],
+  "pages": [
+    "index"
+  ],
+  "parents": [
+    "index"
+  ],
+  "children": [
+    "_product-card"
+  ],
+  "sources": {
+    "tone": "section.settings.tone",
+    "heading": "section.settings.heading",
+    "collection": "section.settings.collection",
+    "product_limit": "section.settings.product_limit",
+    "catalog": "collections.all"
+  },
+  "requires": {
+    "all": [
+      "nonempty collection"
+    ]
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 325,
+    "joy": 325
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust the product count and heading"
+    ],
+    "ask": [
+      "changing the featured collection"
+    ],
+    "never": [
+      "describe the list as bestsellers without evidence"
+    ]
+  }
+}

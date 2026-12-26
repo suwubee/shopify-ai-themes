@@ -1,0 +1,54 @@
+{
+  "kind": "block",
+  "id": "text",
+  "purpose": "Explain in rich text",
+  "aliases": {
+    "en": [
+      "Text",
+      "description"
+    ],
+    "zh": [
+      "文字",
+      "说明文案"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "body"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "content",
+    "_blocks",
+    "group"
+  ],
+  "children": [],
+  "sources": {
+    "text": "block.settings.text"
+  },
+  "requires": {
+    "all": [
+      "rich text"
+    ]
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 24,
+    "joy": 24
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "improve readability"
+    ],
+    "ask": [
+      "changing merchant facts"
+    ],
+    "never": [
+      "invent warranties"
+    ]
+  }
+}

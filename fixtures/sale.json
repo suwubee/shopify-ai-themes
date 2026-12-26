@@ -1,0 +1,19 @@
+{
+  "extends": "normal",
+  "updates": {
+    "mug1": {
+      "compare_at_price": 3200
+    },
+    "speaker1": {
+      "available": false,
+      "compare_at_price": 9900
+    },
+    "clock1": {
+      "compare_at_price": 5600
+    },
+    "tote1": {
+      "rating": 4.8,
+      "reviews": 27
+    }
+  }
+}

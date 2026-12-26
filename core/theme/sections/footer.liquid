@@ -1,0 +1,81 @@
+<footer data-tone="{{ section.settings.tone }}">
+  {% render 'divider' %}
+  <div class="wrap foot">
+    <small>&copy; {{ 'now' | date: '%Y' }} {{ shop.name | escape }}</small>
+    {% for item in section.settings.menu.links %}
+      <a href="{{ item.url | escape }}">{{ item.title | escape }}</a>
+    {% endfor %}
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "t:components.footer",
+  "settings": [
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "t:fields.tone",
+      "options": [
+        {
+          "value": "page",
+          "label": "t:choices.tone_page"
+        },
+        {
+          "value": "soft",
+          "label": "t:choices.tone_soft"
+        },
+        {
+          "value": "ink",
+          "label": "t:choices.tone_ink"
+        },
+        {
+          "value": "brand",
+          "label": "t:choices.tone_brand"
+        },
+        {
+          "value": "accent",
+          "label": "t:choices.tone_accent"
+        },
+        {
+          "value": "tint_1",
+          "label": "t:choices.tone_tint_1"
+        },
+        {
+          "value": "tint_2",
+          "label": "t:choices.tone_tint_2"
+        },
+        {
+          "value": "tint_3",
+          "label": "t:choices.tone_tint_3"
+        },
+        {
+          "value": "tint_4",
+          "label": "t:choices.tone_tint_4"
+        },
+        {
+          "value": "tint_5",
+          "label": "t:choices.tone_tint_5"
+        },
+        {
+          "value": "tint_6",
+          "label": "t:choices.tone_tint_6"
+        }
+      ],
+      "info": "t:help.tone",
+      "default": "soft"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "t:fields.menu",
+      "info": "t:help.menu"
+    }
+  ],
+  "enabled_on": {
+    "groups": [
+      "footer"
+    ]
+  }
+}
+{% endschema %}

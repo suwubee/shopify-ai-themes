@@ -1,0 +1,56 @@
+{
+  "kind": "block",
+  "id": "_announcement",
+  "purpose": "Publish one merchant message",
+  "aliases": {
+    "en": [
+      "Announcement",
+      "notice bar"
+    ],
+    "zh": [
+      "公告",
+      "公告条"
+    ]
+  },
+  "modules": [
+    "A01"
+  ],
+  "slots": [
+    "announcement"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "header"
+  ],
+  "children": [],
+  "sources": {
+    "tone": "block.settings.tone",
+    "message": "block.settings.message",
+    "link": "block.settings.link"
+  },
+  "requires": {
+    "all": [
+      "message"
+    ]
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 44,
+    "joy": 44
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "shorten a verified message"
+    ],
+    "ask": [
+      "changing terms or destinations"
+    ],
+    "never": [
+      "invent deadlines or offers"
+    ]
+  }
+}

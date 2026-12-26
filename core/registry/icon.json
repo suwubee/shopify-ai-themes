@@ -1,0 +1,54 @@
+{
+  "kind": "snippet",
+  "id": "icon",
+  "purpose": "Draw a symbol beside an accessible label",
+  "aliases": {
+    "en": [
+      "Icon",
+      "symbol"
+    ],
+    "zh": [
+      "图标",
+      "符号"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "header",
+    "body",
+    "card"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "header",
+    "hero",
+    "featured-products",
+    "rating",
+    "_product-card"
+  ],
+  "children": [],
+  "sources": {},
+  "requires": {
+    "all": []
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 22,
+    "joy": 22
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust stroke weight"
+    ],
+    "ask": [
+      "changing a symbol’s meaning"
+    ],
+    "never": [
+      "replace an accessible label with a symbol alone"
+    ]
+  }
+}

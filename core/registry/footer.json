@@ -1,0 +1,52 @@
+{
+  "kind": "section",
+  "id": "footer",
+  "purpose": "Reach store information",
+  "aliases": {
+    "en": [
+      "Store footer",
+      "bottom links"
+    ],
+    "zh": [
+      "店铺页脚",
+      "底部链接"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "footer"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "footer-group"
+  ],
+  "children": [],
+  "sources": {
+    "tone": "section.settings.tone",
+    "menu": "section.settings.menu",
+    "name": "shop.name"
+  },
+  "requires": {
+    "all": []
+  },
+  "empty": "copyright",
+  "heightPx": {
+    "market": 80,
+    "joy": 80
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust spacing between links"
+    ],
+    "ask": [
+      "replacing a menu"
+    ],
+    "never": [
+      "invent policy links"
+    ]
+  }
+}

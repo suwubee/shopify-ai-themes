@@ -1,0 +1,129 @@
+{% liquid
+  assign shelf = section.settings.collection | default: collections.all
+  assign photo = section.settings.image | default: shelf.image
+  assign count = shelf.products_count | default: 0
+  assign fallback = false
+  if photo == blank and count > 0
+    assign fallback = true
+    assign photo = shelf.products.first.featured_image
+  endif
+  assign title = 'hero.title' | t
+  if count == 0
+    assign title = 'hero.welcome' | t
+  elsif count == 1
+    assign title = shelf.products.first.title
+  endif
+%}
+<div class="wrap lead">
+  <div class="hero{% if photo == blank %} hero-simple{% endif %}" data-tone="{{ section.settings.tone }}">
+    <div class="intro">
+      <h1>{{ section.settings.heading | default: title | escape }}</h1>
+      {% if count == 1 %}
+        <a class="button" href="{{ shelf.products.first.url }}">
+          {{ 'hero.item' | t }} {% render 'icon', name: 'arrow' %}
+        </a>
+      {% elsif count > 0 %}
+        <a class="button" href="{{ shelf.url }}">
+          {% if section.settings.collection == blank %}{{ 'general.catalog' | t }}{% else %}{{ shelf.title | escape }}{% endif %}
+          {% render 'icon', name: 'arrow' %}
+        </a>
+      {% else %}
+        <p>{{ 'hero.soon' | t }}</p>
+      {% endif %}
+    </div>
+    {% if photo != blank %}
+      {% if fallback %}<div class="hero-item">{% endif %}
+      {{ photo | image_url: width: 1680 | image_tag: widths: '400, 800, 1200, 1680', sizes: '(min-width: 760px) 60vw, 100vw', fetchpriority: 'high' }}
+      {% if fallback %}</div>{% endif %}
+    {% endif %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:components.hero",
+  "settings": [
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "t:fields.tone",
+      "options": [
+        {
+          "value": "page",
+          "label": "t:choices.tone_page"
+        },
+        {
+          "value": "soft",
+          "label": "t:choices.tone_soft"
+        },
+        {
+          "value": "ink",
+          "label": "t:choices.tone_ink"
+        },
+        {
+          "value": "brand",
+          "label": "t:choices.tone_brand"
+        },
+        {
+          "value": "accent",
+          "label": "t:choices.tone_accent"
+        },
+        {
+          "value": "tint_1",
+          "label": "t:choices.tone_tint_1"
+        },
+        {
+          "value": "tint_2",
+          "label": "t:choices.tone_tint_2"
+        },
+        {
+          "value": "tint_3",
+          "label": "t:choices.tone_tint_3"
+        },
+        {
+          "value": "tint_4",
+          "label": "t:choices.tone_tint_4"
+        },
+        {
+          "value": "tint_5",
+          "label": "t:choices.tone_tint_5"
+        },
+        {
+          "value": "tint_6",
+          "label": "t:choices.tone_tint_6"
+        }
+      ],
+      "info": "t:help.tone",
+      "default": "soft"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:fields.heading",
+      "info": "t:help.heading"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:fields.image",
+      "info": "t:help.image"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "t:fields.collection",
+      "info": "t:help.collection"
+    }
+  ],
+  "enabled_on": {
+    "templates": [
+      "index"
+    ]
+  },
+  "presets": [
+    {
+      "name": "t:components.hero"
+    }
+  ]
+}
+{% endschema %}

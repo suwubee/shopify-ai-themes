@@ -1,0 +1,85 @@
+{% doc %}
+  Show a merchant message, optionally linked. No parameters.
+{% enddoc %}
+{% if block.settings.message != blank or request.design_mode %}
+  <div class="notice" data-tone="{{ block.settings.tone }}" {{ block.shopify_attributes }}>
+    {% if block.settings.link != blank %}<a href="{{ block.settings.link | escape }}">{% endif %}
+    {% assign hint = 'editor.empty' | t %}
+    {{ block.settings.message | default: hint | escape }}
+    {% if block.settings.link != blank %}</a>{% endif %}
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "t:components._announcement",
+  "settings": [
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "t:fields.tone",
+      "options": [
+        {
+          "value": "page",
+          "label": "t:choices.tone_page"
+        },
+        {
+          "value": "soft",
+          "label": "t:choices.tone_soft"
+        },
+        {
+          "value": "ink",
+          "label": "t:choices.tone_ink"
+        },
+        {
+          "value": "brand",
+          "label": "t:choices.tone_brand"
+        },
+        {
+          "value": "accent",
+          "label": "t:choices.tone_accent"
+        },
+        {
+          "value": "tint_1",
+          "label": "t:choices.tone_tint_1"
+        },
+        {
+          "value": "tint_2",
+          "label": "t:choices.tone_tint_2"
+        },
+        {
+          "value": "tint_3",
+          "label": "t:choices.tone_tint_3"
+        },
+        {
+          "value": "tint_4",
+          "label": "t:choices.tone_tint_4"
+        },
+        {
+          "value": "tint_5",
+          "label": "t:choices.tone_tint_5"
+        },
+        {
+          "value": "tint_6",
+          "label": "t:choices.tone_tint_6"
+        }
+      ],
+      "info": "t:help.tone",
+      "default": "brand"
+    },
+    {
+      "type": "text",
+      "id": "message",
+      "label": "t:fields.message",
+      "info": "t:help.message"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "t:fields.link",
+      "info": "t:help.link"
+    }
+  ],
+  "tag": null
+}
+{% endschema %}

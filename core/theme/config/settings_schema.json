@@ -1,0 +1,187 @@
+[
+  {
+    "name": "t:groups.colors",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "t:help.palette"
+      },
+      {
+        "type": "color_palette",
+        "id": "palette",
+        "default": {
+          "surface": "#ffffff",
+          "surface_2": "#f0f3f7",
+          "on_surface": "#19202b",
+          "brand": "#164ad5",
+          "accent": "#b32d24",
+          "tint_1": "#e1edff",
+          "tint_2": "#fde7d9",
+          "tint_3": "#d6ede8",
+          "tint_4": "#fff0b4",
+          "tint_5": "#f0e6f8",
+          "tint_6": "#fae4e7"
+        }
+      }
+    ]
+  },
+  {
+    "name": "t:groups.type",
+    "settings": [
+      {
+        "type": "select",
+        "id": "heading_font",
+        "label": "t:fields.heading_font",
+        "options": [
+          {
+            "value": "sans",
+            "label": "t:choices.sans"
+          },
+          {
+            "value": "serif",
+            "label": "t:choices.serif"
+          },
+          {
+            "value": "humanist",
+            "label": "t:choices.humanist"
+          }
+        ],
+        "info": "t:help.heading_font",
+        "default": "sans"
+      },
+      {
+        "type": "select",
+        "id": "body_font",
+        "label": "t:fields.body_font",
+        "options": [
+          {
+            "value": "sans",
+            "label": "t:choices.sans"
+          },
+          {
+            "value": "serif",
+            "label": "t:choices.serif"
+          },
+          {
+            "value": "humanist",
+            "label": "t:choices.humanist"
+          }
+        ],
+        "info": "t:help.body_font",
+        "default": "sans"
+      }
+    ]
+  },
+  {
+    "name": "t:groups.layout",
+    "settings": [
+      {
+        "type": "select",
+        "id": "corner_style",
+        "label": "t:fields.corner_style",
+        "options": [
+          {
+            "value": "sharp",
+            "label": "t:choices.sharp"
+          },
+          {
+            "value": "soft",
+            "label": "t:choices.soft"
+          },
+          {
+            "value": "round",
+            "label": "t:choices.round"
+          }
+        ],
+        "info": "t:help.corner_style",
+        "default": "soft"
+      },
+      {
+        "type": "select",
+        "id": "density",
+        "label": "t:fields.density",
+        "options": [
+          {
+            "value": "compact",
+            "label": "t:choices.compact"
+          },
+          {
+            "value": "comfortable",
+            "label": "t:choices.comfortable"
+          }
+        ],
+        "info": "t:help.density",
+        "default": "compact"
+      },
+      {
+        "type": "range",
+        "id": "page_width",
+        "label": "t:fields.page_width",
+        "min": 1080,
+        "max": 1560,
+        "step": 40,
+        "unit": "px",
+        "info": "t:help.page_width",
+        "default": 1320
+      },
+      {
+        "type": "select",
+        "id": "button_style",
+        "label": "t:fields.button_style",
+        "options": [
+          {
+            "value": "fill",
+            "label": "t:choices.fill"
+          },
+          {
+            "value": "outline",
+            "label": "t:choices.outline"
+          }
+        ],
+        "info": "t:help.button_style",
+        "default": "fill"
+      },
+      {
+        "type": "checkbox",
+        "id": "motion",
+        "label": "t:fields.motion",
+        "info": "t:help.motion",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "t:groups.cards",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "show_ratings",
+        "label": "t:fields.show_ratings",
+        "info": "t:help.show_ratings",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "show_badges",
+        "label": "t:fields.show_badges",
+        "info": "t:help.show_badges",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "t:groups.facts",
+    "settings": [
+      {
+        "type": "range",
+        "id": "low_stock_threshold",
+        "label": "t:fields.low_stock_threshold",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "info": "t:help.low_stock_threshold",
+        "default": 0
+      }
+    ]
+  }
+]

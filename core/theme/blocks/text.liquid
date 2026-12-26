@@ -1,0 +1,27 @@
+{% doc %}
+  Publish merchant rich text. No parameters.
+{% enddoc %}
+{% if block.settings.text != blank or request.design_mode %}
+  {% assign hint = 'editor.empty' | t %}
+  <div {{ block.shopify_attributes }}>{{ block.settings.text | default: hint }}</div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "t:components.text",
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:fields.text",
+      "info": "t:help.text"
+    }
+  ],
+  "tag": null,
+  "presets": [
+    {
+      "name": "t:components.text"
+    }
+  ]
+}
+{% endschema %}

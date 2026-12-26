@@ -1,0 +1,54 @@
+{
+  "kind": "snippet",
+  "id": "price",
+  "purpose": "Format the minimum price and comparable original",
+  "aliases": {
+    "en": [
+      "Price",
+      "sale price"
+    ],
+    "zh": [
+      "价格",
+      "促销价"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "card"
+  ],
+  "pages": [
+    "index"
+  ],
+  "parents": [
+    "_product-card"
+  ],
+  "children": [],
+  "sources": {
+    "price": "product.price",
+    "original": "product.compare_at_price",
+    "range": "product.price_varies"
+  },
+  "requires": {
+    "all": [
+      "product price"
+    ]
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 23,
+    "joy": 23
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust emphasis"
+    ],
+    "ask": [
+      "changing the comparison basis"
+    ],
+    "never": [
+      "invent an original price"
+    ]
+  }
+}

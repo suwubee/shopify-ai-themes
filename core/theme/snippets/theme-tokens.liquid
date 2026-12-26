@@ -1,0 +1,118 @@
+{% doc %}
+  Derive complete colour roles at every tone boundary and shared sizing from store settings.
+  No parameters. The palette is opaque and the first colour in color_mix owns the weight.
+{% enddoc %}
+{%- liquid
+  assign palette = settings.palette
+  assign roles = 'page,soft,ink,brand,accent,tint_1,tint_2,tint_3,tint_4,tint_5,tint_6' | split: ','
+  assign fills = 'surface,surface_2,on_surface,brand,accent,tint_1,tint_2,tint_3,tint_4,tint_5,tint_6' | split: ','
+  assign ramps = 'text-muted,link,control-border,action,highlight-text' | split: ','
+  assign brand = palette.brand | color_to_hex
+  assign accent = palette.accent | color_to_hex
+  assign ink = palette.on_surface | color_to_hex
+  assign raised = palette.surface_2 | color_to_hex
+  assign fonts = 'body,heading' | split: ','
+-%}
+<style>
+@layer reset, tokens, base, components, skin;
+@layer tokens {
+  :root {
+    {%- for font in fonts %}
+      {%- assign family = settings.body_font %}
+      {%- if font == 'heading' %}{% assign family = settings.heading_font %}{% endif %}
+      --font-{{ font }}: {% case family %}{% when 'serif' %}Georgia, serif{% when 'humanist' %}'Trebuchet MS', sans-serif{% else %}Arial, sans-serif{% endcase %};
+    {%- endfor %}
+    --radius: {% case settings.corner_style %}{% when 'sharp' %}0{% when 'round' %}24px{% else %}8px{% endcase %};
+    --gap: {% if settings.density == 'compact' %}12px{% else %}18px{% endif %};
+    --page-width: {{ settings.page_width }}px;
+    --duration: {% if settings.motion %}160ms{% else %}0s{% endif %};
+  }
+  {%- for tone in roles %}
+    {%- liquid
+      assign key = fills[forloop.index0]
+      assign bg = palette[key] | color_to_hex
+      assign fg = ink
+      assign ratio = ink | color_contrast: bg
+      if ratio < 4.6
+        assign light = '#ffffff' | color_contrast: bg
+        assign dark = '#000000' | color_contrast: bg
+        assign fg = '#000000'
+        if light > dark
+          assign fg = '#ffffff'
+        endif
+      endif
+    %}
+    {% if tone == 'page' %}:root, [data-tone], {% endif %}[data-tone="{{ tone }}"] {
+      --color-surface: {{ bg }};
+      --color-text: {{ fg }};
+      --color-focus: {{ fg }};
+      --color-border: {{ fg | color_mix: bg, 16 | color_to_hex }};
+      {%- for role in ramps %}
+        {%- liquid
+          assign start = brand
+          assign threshold = 4.6
+          case role
+            when 'text-muted'
+              assign start = fg | color_mix: bg, 65 | color_to_hex
+            when 'control-border'
+              assign start = bg
+              assign threshold = 3.1
+            when 'action'
+              assign threshold = 3.1
+            when 'highlight-text'
+              assign start = accent
+          endcase
+          for step in (0..10)
+            assign weight = step | times: 10
+            assign value = fg | color_mix: start, weight | color_to_hex
+            assign ratio = value | color_contrast: bg
+            if ratio >= threshold
+              break
+            endif
+          endfor
+          if role == 'action'
+            assign action = value
+          endif
+        %}
+        --color-{{ role }}: {{ value }};
+      {%- endfor %}
+      {%- assign panels = 'action,highlight,raised' | split: ',' %}
+      {%- for panel in panels %}
+        {%- liquid
+          assign fill = action
+          if panel == 'highlight'
+            assign fill = accent
+          elsif panel == 'raised'
+            assign fill = raised
+          endif
+          assign text = ink
+          assign ratio = ink | color_contrast: fill
+          if ratio < 4.6
+            assign light = '#ffffff' | color_contrast: fill
+            assign dark = '#000000' | color_contrast: fill
+            assign text = '#000000'
+            if light > dark
+              assign text = '#ffffff'
+            endif
+          endif
+        %}
+        {% unless panel == 'action' %}--color-{{ panel }}: {{ fill }};{% endunless %}
+        --color-on-{{ panel }}: {{ text }};
+        {%- if panel == 'action' %}
+          {%- liquid
+            assign hover = text | color_mix: action, 12 | color_to_hex
+            assign edge = hover | color_contrast: bg
+            assign readability = hover | color_contrast: text
+            if edge < 3.1 or readability < 4.6
+              assign hover = action
+            endif
+          %}
+          --color-action-hover: {{ hover }};
+        {%- endif %}
+      {%- endfor %}
+      --button-fill: {% if settings.button_style == 'outline' %}var(--color-surface){% else %}var(--color-action){% endif %};
+      --button-text: {% if settings.button_style == 'outline' %}var(--color-link){% else %}var(--color-on-action){% endif %};
+    }
+  {%- endfor %}
+}
+</style>

@@ -1,0 +1,32 @@
+{
+  "general": {
+    "skip": "Skip to content",
+    "menu": "Menu",
+    "search": "Search",
+    "cart": "Cart",
+    "catalog": "Shop all"
+  },
+  "hero": {
+    "title": "Everyday by design",
+    "welcome": "Welcome to our store",
+    "soon": "Our collection is coming soon.",
+    "item": "View product"
+  },
+  "shelf": {
+    "title": "Featured products",
+    "all": "View all",
+    "single": "Featured product"
+  },
+  "product": {
+    "sold": "Sold out",
+    "sale": "Sale",
+    "low": "Low stock",
+    "photo": "No image",
+    "from": "From {{ price }}",
+    "original": "Regular price",
+    "score": "Rated {{ rating }} out of {{ scale }} from {{ count }} reviews"
+  },
+  "editor": {
+    "empty": "Add content to this block"
+  }
+}
