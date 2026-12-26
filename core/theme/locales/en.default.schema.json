@@ -3,7 +3,7 @@
     "palette": "Your main colour (primary) is brand. Use accent for offers, surface for pages, surface_2 for panels, on_surface for text and tint_1 to tint_6 for section backgrounds. Text adjusts for readability.",
     "heading_font": "Choose a Shopify font. The store loads it automatically.",
     "body_font": "Choose a Shopify font. The store loads it automatically.",
-    "corner_style": "Shapes photos, cards and buttons.",
+    "corner_style": "Sharp squares all frames, tickets and controls. Colour samples and slider handles stay round.",
     "density": "Compact shows more products at once.",
     "page_width": "Limits how wide content spreads on large screens.",
     "button_style": "Choose solid buttons or a simple outline.",

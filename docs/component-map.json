@@ -248,6 +248,9 @@
     "--tile",
     "--space",
     "--radius",
+    "--radius-pill",
+    "--radius-round",
+    "--corner-mask",
     "--gap",
     "--page-width",
     "--duration",
@@ -301,18 +304,17 @@
       "route": "Theme",
       "status": "shared",
       "rule": {
-        "en": "Name the region, method, currency and threshold. Link the policy.",
-        "zh": "写明地区、配送方式、币种和门槛，链接政策。"
+        "en": "Use the stated threshold in shop currency. Include any stated limits.",
+        "zh": "直接采用商家提供的店铺币种门槛，注明已给出的限制。"
       },
       "components": [
         "commerce-facts"
       ],
-      "needs": "storewide eligible cart total, matching currency and policy",
       "slotZh": "公告或购物车",
       "onByDefault": true,
       "fill": {
-        "en": "Delivery threshold, method and policy",
-        "zh": "门槛、配送方式和政策"
+        "en": "Stated storewide shipping threshold",
+        "zh": "商家给出的全店包邮门槛"
       }
     },
     "A03": {
@@ -1703,14 +1705,14 @@
       "route": "Data",
       "status": "shared",
       "rule": {
-        "en": "Use destination, processing and carrier calendar. Fall back to a policy link.",
-        "zh": "按目的地、处理期和物流日历估算，缺资料就给配送政策链接。"
+        "en": "Use the stated delivery window or link the policy. A calculated arrival date needs a carrier quote.",
+        "zh": "采用商家说明的配送时效或链接配送政策。计算送达日期需物流服务提供数据。"
       },
       "components": [
         "delivery",
         "commerce-facts"
       ],
-      "needs": "published delivery promise or policy, carrier quote for estimates",
+      "needs": "stated delivery window or policy, carrier quote for calculated dates",
       "slotZh": "S6",
       "onByDefault": true,
       "fill": {
@@ -1727,18 +1729,19 @@
       "route": "Theme",
       "status": "built",
       "rule": {
-        "en": "Give up to four verified facts, including service hours and warranty when known. Link applicable policies.",
-        "zh": "当前市场最多列四条已核实的信息，可含客服时间与保修范围，链接适用条款。"
+        "en": "Use stated returns and delivery terms on product pages and in services. Show up to four service facts.",
+        "zh": "商品页和服务栏共用商家给出的退货和配送条款，服务栏最多显示四项。"
       },
       "components": [
         "promises",
-        "services"
+        "services",
+        "commerce-facts"
       ],
       "slotZh": "S6 或 H7",
       "onByDefault": true,
       "fill": {
-        "en": "Verified service facts",
-        "zh": "已核实的服务承诺"
+        "en": "Stated terms, such as a returns window in returns",
+        "zh": "商家给出的条款，如在 returns 填写退货期限"
       }
     },
     "G06": {
@@ -1750,17 +1753,18 @@
       "route": "Theme",
       "status": "built",
       "rule": {
-        "en": "Compare eligible amount with the matching threshold. Recheck after reductions.",
-        "zh": "只比较同口径的合格金额和门槛，减免后重查。"
+        "en": "Set free_shipping from the stated amount. Compare the current total in shop currency in both carts.",
+        "zh": "按商家给出的金额设置 free_shipping。两处购物车均按店铺币种的当前合计计算。"
       },
       "components": [
-        "_free-shipping"
+        "_free-shipping",
+        "commerce-facts"
       ],
       "slotZh": "购物车合计前",
       "onByDefault": true,
       "fill": {
-        "en": "Positive matching-currency threshold",
-        "zh": "同币种正数门槛"
+        "en": "Positive threshold in whole shop currency units",
+        "zh": "以店铺币种为单位的正整数门槛"
       }
     },
     "G07": {
@@ -1768,7 +1772,7 @@
         "en": "Complementary items",
         "zh": "搭配加购"
       },
-      "slot": "S9 / after bag summary",
+      "slot": "S9 / below cart lines",
       "route": "Data",
       "status": "built",
       "rule": {
@@ -1779,7 +1783,7 @@
         "recommendations",
         "add-ons"
       ],
-      "slotZh": "S9 或购物车摘要后",
+      "slotZh": "S9 或购物车商品行下方",
       "onByDefault": true,
       "fill": {
         "en": "Available complementary products",
@@ -1814,19 +1818,19 @@
         "en": "Optional service",
         "zh": "附加服务"
       },
-      "slot": "Bag line",
+      "slot": "Between bag lines and totals",
       "route": "Data",
       "status": "app",
       "rule": {
-        "en": "Link priced service to its item and terms. Allow removal.",
-        "zh": "写清价格和条件，服务关联到商品行，可单独移除。"
+        "en": "Offer gift wrap or protection with price and terms. Require opt-in and allow removal.",
+        "zh": "礼品包装或保障服务须写清价格和条件，顾客主动选择后才添加，可移除。"
       },
       "needs": "Service variant, line linkage and removal rules",
-      "slotZh": "购物车商品行",
+      "slotZh": "购物车商品行与合计之间",
       "why": "Service charges must follow the parent line.",
       "whyZh": "服务收费须跟随主商品。",
       "needsZh": "服务规格、商品行关联及移除规则",
-      "hook": "Bag cart-lines",
+      "hook": "cart / cart-drawer @app (between lines and totals)",
       "effort": "M",
       "provider": "app",
       "priority": 17,
@@ -1975,7 +1979,7 @@
         "en": "Points estimate",
         "zh": "积分预估"
       },
-      "slot": "After bag summary",
+      "slot": "Between bag lines and totals",
       "route": "Data",
       "status": "app",
       "rule": {
@@ -1983,11 +1987,11 @@
         "zh": "会员服务提供规则和合格金额，注明预估。"
       },
       "needs": "Member ledger and eligible subtotal API",
-      "slotZh": "购物车摘要后",
+      "slotZh": "购物车商品行与合计之间",
       "why": "Members need a real balance and earning rules.",
       "whyZh": "积分需要真实余额及规则。",
       "needsZh": "会员账本及合格小计接口",
-      "hook": "Bag cart-summary",
+      "hook": "cart / cart-drawer @app (between lines and totals)",
       "effort": "S",
       "provider": "app",
       "priority": 10,
@@ -2129,7 +2133,7 @@
           "adjust layout"
         ],
         "ask": [
-          "changing merchant data"
+          "missing or conflicting required shop value"
         ],
         "never": [
           "invent claims"
@@ -2250,7 +2254,7 @@
           "shorten a verified message"
         ],
         "ask": [
-          "changing terms or destinations"
+          "missing or conflicting announcement text or required link"
         ],
         "never": [
           "invent deadlines or offers"
@@ -2374,7 +2378,7 @@
           "adjust layout"
         ],
         "ask": [
-          "changing merchant data"
+          "missing or conflicting required shop value"
         ],
         "never": [
           "invent claims"
@@ -2453,7 +2457,7 @@
           "compose theme blocks"
         ],
         "ask": [
-          "adding or removing an app"
+          "missing or conflicting requested app block or placement"
         ],
         "never": [
           "restrict generated block placement"
@@ -2579,7 +2583,7 @@
           "adjust layout"
         ],
         "ask": [
-          "changing merchant data"
+          "missing or conflicting required shop value"
         ],
         "never": [
           "invent claims"
@@ -2652,7 +2656,7 @@
           "adjust layout"
         ],
         "ask": [
-          "changing merchant data"
+          "missing or conflicting required shop value"
         ],
         "never": [
           "repeat automatic policy links"
@@ -2722,7 +2726,7 @@
           "adjust layout"
         ],
         "ask": [
-          "changing merchant data"
+          "missing or conflicting required shop value"
         ],
         "never": [
           "guess contact details"
@@ -2751,13 +2755,15 @@
     {
       "kind": "block",
       "id": "_free-shipping",
-      "purpose": "Compare current total to a published threshold",
+      "purpose": "Compare the cart total to the stated threshold",
       "aliases": {
         "en": [
-          "Free shipping progress"
+          "Free shipping progress",
+          "Free shipping bar"
         ],
         "zh": [
-          "包邮进度"
+          "包邮进度",
+          "包邮门槛"
         ]
       },
       "modules": [
@@ -2775,7 +2781,8 @@
       ],
       "children": [],
       "sources": {
-        "cart_total_price": "cart.total_price"
+        "cart_total_price": "cart.total_price",
+        "facts": "commerce-facts"
       },
       "requires": {
         "all": [
@@ -2793,10 +2800,11 @@
       "priority": [],
       "ai": {
         "may": [
-          "adjust layout"
+          "adjust layout",
+          "set free_shipping to the stated threshold in whole shop units for both carts"
         ],
         "ask": [
-          "changing merchant data"
+          "missing or conflicting shipping threshold in shop currency"
         ],
         "never": [
           "invent claims"
@@ -2866,7 +2874,7 @@
           "adjust layout"
         ],
         "ask": [
-          "changing eligibility or terms"
+          "missing or conflicting offer terms"
         ],
         "never": [
           "invent savings"
@@ -2948,7 +2956,7 @@
           "change spacing or badge visibility"
         ],
         "ask": [
-          "changing product links"
+          "missing or conflicting product destination"
         ],
         "never": [
           "duplicate promotional labels"
@@ -3010,7 +3018,7 @@
           "adjust layout and labels within the slot"
         ],
         "ask": [
-          "confirm the source, scope and permission to publish"
+          "missing or conflicting required content or evidence"
         ],
         "never": [
           "publish incomplete evidence"
@@ -3091,7 +3099,7 @@
           "adjust layout and labels within the slot"
         ],
         "ask": [
-          "confirm the source, scope and permission to publish"
+          "missing or conflicting required content or evidence"
         ],
         "never": [
           "publish incomplete evidence"
@@ -3173,7 +3181,7 @@
           "adjust layout and labels within the slot"
         ],
         "ask": [
-          "confirm the source, scope and permission to publish"
+          "missing or conflicting required content or evidence"
         ],
         "never": [
           "publish incomplete evidence"
@@ -3257,7 +3265,7 @@
           "adjust layout"
         ],
         "ask": [
-          "changing merchant data"
+          "missing or conflicting required shop value"
         ],
         "never": [
           "invent claims"
@@ -3308,7 +3316,7 @@
           "adjust layout"
         ],
         "ask": [
-          "changing merchant data"
+          "missing or conflicting required shop value"
         ],
         "never": [
           "invent claims"
@@ -3438,7 +3446,7 @@
           "adjust label shape"
         ],
         "ask": [
-          "changing the low stock threshold"
+          "missing or conflicting low stock threshold"
         ],
         "never": [
           "claim scarcity without inventory"
@@ -3505,7 +3513,7 @@
           "adjust layout and labels within the slot"
         ],
         "ask": [
-          "confirm the source, scope and permission to publish"
+          "missing or conflicting required content or evidence"
         ],
         "never": [
           "publish incomplete evidence"
@@ -3690,7 +3698,7 @@
           "adjust layout and labels within the slot"
         ],
         "ask": [
-          "ask for missing code or terms only"
+          "missing or conflicting code or terms"
         ],
         "never": [
           "claim that copying applies a discount"
@@ -3873,7 +3881,7 @@
           "adjust layout"
         ],
         "ask": [
-          "changing merchant data"
+          "missing or conflicting required shop value"
         ],
         "never": [
           "invent claims"
@@ -3998,7 +4006,7 @@
           "adjust layout and labels within the slot"
         ],
         "ask": [
-          "confirm the source, scope and permission to publish"
+          "missing or conflicting required content or evidence"
         ],
         "never": [
           "fabricate, extrapolate or reuse another product’s data"
@@ -4123,7 +4131,7 @@
           "clarify the action label"
         ],
         "ask": [
-          "changing the destination"
+          "missing or conflicting link destination"
         ],
         "never": [
           "show an action without a destination"
@@ -4196,7 +4204,7 @@
           "adjust layout"
         ],
         "ask": [
-          "changing merchant data"
+          "missing or conflicting required shop value"
         ],
         "never": [
           "invent claims"
@@ -4261,7 +4269,7 @@
           "adjust layout and labels within the slot"
         ],
         "ask": [
-          "ask for missing code and terms or deadline and label"
+          "missing or conflicting coupon terms and code or deadline and label"
         ],
         "never": [
           "invent claims"
@@ -4303,7 +4311,7 @@
       "requires": {
         "all": []
       },
-      "empty": "omit",
+      "empty": "show the empty cart and onward link, omit apps",
       "heightPx": {
         "market": 0,
         "joy": 0
@@ -4312,13 +4320,15 @@
       "priority": [],
       "ai": {
         "may": [
-          "adjust layout"
+          "adjust layout",
+          "place eligible @app blocks between lines and totals"
         ],
         "ask": [
-          "changing merchant data"
+          "missing or conflicting requested app block or placement"
         ],
         "never": [
-          "invent claims"
+          "invent claims",
+          "preselect extras or nest app forms in checkout"
         ]
       },
       "file": "snippets/cart-body.liquid",
@@ -4330,10 +4340,12 @@
       "purpose": "Check the cart without leaving the page",
       "aliases": {
         "en": [
-          "Cart drawer"
+          "Cart drawer",
+          "Drawer apps"
         ],
         "zh": [
-          "购物车抽屉"
+          "购物车抽屉",
+          "抽屉应用"
         ]
       },
       "modules": [],
@@ -4347,7 +4359,8 @@
         "aside-group"
       ],
       "children": [
-        "_free-shipping"
+        "_free-shipping",
+        "@app"
       ],
       "sources": {
         "tone": "section.settings.tone",
@@ -4356,7 +4369,7 @@
       "requires": {
         "all": []
       },
-      "empty": "omit",
+      "empty": "show the empty cart and onward link, omit apps",
       "heightPx": {
         "market": 0,
         "joy": 0
@@ -4365,13 +4378,15 @@
       "priority": [],
       "ai": {
         "may": [
-          "adjust layout"
+          "adjust layout",
+          "place eligible @app blocks between lines and totals"
         ],
         "ask": [
-          "changing merchant data"
+          "missing or conflicting requested app block or placement"
         ],
         "never": [
-          "invent claims"
+          "invent claims",
+          "preselect extras or nest app forms in checkout"
         ]
       },
       "placementReason": "Persistent drawer lives in the aside group",
@@ -4441,6 +4456,9 @@
         "blocks": [
           {
             "type": "_free-shipping"
+          },
+          {
+            "type": "@app"
           }
         ]
       }
@@ -4488,7 +4506,7 @@
           "adjust title size"
         ],
         "ask": [
-          "change which properties are shown"
+          "missing or conflicting line properties to display"
         ],
         "never": [
           "identify a line using only its variant ID",
@@ -4541,7 +4559,7 @@
           "adjust total typography"
         ],
         "ask": [
-          "change checkout messaging"
+          "missing or conflicting checkout terms"
         ],
         "never": [
           "recalculate checkout discounts",
@@ -4557,10 +4575,12 @@
       "purpose": "Update lines and proceed to checkout",
       "aliases": {
         "en": [
-          "Cart"
+          "Cart",
+          "Cart apps"
         ],
         "zh": [
-          "购物车"
+          "购物车",
+          "购物车应用"
         ]
       },
       "modules": [],
@@ -4574,7 +4594,8 @@
         "cart"
       ],
       "children": [
-        "_free-shipping"
+        "_free-shipping",
+        "@app"
       ],
       "sources": {
         "tone": "section.settings.tone",
@@ -4583,7 +4604,7 @@
       "requires": {
         "all": []
       },
-      "empty": "omit",
+      "empty": "show the empty cart and onward link, omit apps",
       "heightPx": {
         "market": 0,
         "joy": 0
@@ -4592,13 +4613,15 @@
       "priority": [],
       "ai": {
         "may": [
-          "adjust layout"
+          "adjust layout",
+          "place eligible @app blocks between lines and totals"
         ],
         "ask": [
-          "changing merchant data"
+          "missing or conflicting requested app block or placement"
         ],
         "never": [
-          "invent claims"
+          "invent claims",
+          "preselect extras or nest app forms in checkout"
         ]
       },
       "placementReason": "Uses the cart page context and owns its primary content",
@@ -4668,6 +4691,9 @@
         "blocks": [
           {
             "type": "_free-shipping"
+          },
+          {
+            "type": "@app"
           }
         ]
       }
@@ -4714,7 +4740,7 @@
           "adjust layout"
         ],
         "ask": [
-          "changing merchant data"
+          "missing or conflicting required shop value"
         ],
         "never": [
           "invent claims"
@@ -4764,7 +4790,7 @@
           "adjust layout"
         ],
         "ask": [
-          "changing merchant data"
+          "missing or conflicting required shop value"
         ],
         "never": [
           "hide sold-out combinations"
@@ -4822,7 +4848,7 @@
           "adjust layout"
         ],
         "ask": [
-          "changing merchant data"
+          "missing or conflicting required shop value"
         ],
         "never": [
           "invent claims"
@@ -4879,7 +4905,7 @@
           "adjust layout"
         ],
         "ask": [
-          "changing merchant data"
+          "missing or conflicting required shop value"
         ],
         "never": [
           "invent claims"
@@ -4966,18 +4992,22 @@
     {
       "kind": "snippet",
       "id": "commerce-facts",
-      "purpose": "Read published store terms once",
+      "purpose": "Read store terms from one shared setting per fact",
       "aliases": {
         "en": [
-          "Store terms"
+          "Store terms",
+          "Returns"
         ],
         "zh": [
-          "交易信息"
+          "交易信息",
+          "退货"
         ]
       },
       "modules": [
         "A02",
-        "G04"
+        "G04",
+        "G05",
+        "G06"
       ],
       "slots": [
         "H7",
@@ -5012,10 +5042,11 @@
       "priority": [],
       "ai": {
         "may": [
-          "change layout"
+          "change layout",
+          "apply stated free_shipping, returns or delivery_time and give one check afterwards"
         ],
         "ask": [
-          "change delivery, shipping threshold or returns"
+          "missing or conflicting requested delivery, shipping or returns value"
         ],
         "never": [
           "guess a market conversion",
@@ -5085,7 +5116,7 @@
           "adjust layout and labels within the slot"
         ],
         "ask": [
-          "confirm the source, scope and permission to publish"
+          "missing or conflicting required content or evidence"
         ],
         "never": [
           "compare unlike quantities or make an unsupported superiority claim"
@@ -5263,7 +5294,7 @@
           "adjust layout"
         ],
         "ask": [
-          "changing merchant data"
+          "missing or conflicting required shop value"
         ],
         "never": [
           "invent claims"
@@ -5390,7 +5421,7 @@
           "arrange theme blocks"
         ],
         "ask": [
-          "adding or removing an app"
+          "missing or conflicting requested app block or placement"
         ],
         "never": [
           "edit app internals"
@@ -5806,7 +5837,7 @@
           "shorten terms without changing meaning"
         ],
         "ask": [
-          "change code or expiry"
+          "missing or conflicting code or terms"
         ],
         "never": [
           "invent discounts or urgency"
@@ -6018,7 +6049,7 @@
           "adjust layout and labels within the slot"
         ],
         "ask": [
-          "ask for a missing label or real end with offset"
+          "missing or conflicting label or real end with offset"
         ],
         "never": [
           "reset a deadline for each visitor"
@@ -6223,10 +6254,11 @@
       "priority": [],
       "ai": {
         "may": [
-          "adjust layout and labels within the slot"
+          "adjust layout and labels within the slot",
+          "use stated service terms"
         ],
         "ask": [
-          "confirm the source, scope and permission to publish"
+          "missing or conflicting requested service terms"
         ],
         "never": [
           "fabricate, extrapolate or reuse another product’s data"
@@ -6343,7 +6375,7 @@
           "draw a decorative separator"
         ],
         "ask": [
-          "adding brand artwork"
+          "missing or conflicting brand artwork"
         ],
         "never": [
           "add controls or copy"
@@ -6410,7 +6442,7 @@
           "adjust layout and labels within the slot"
         ],
         "ask": [
-          "confirm the source, scope and permission to publish"
+          "missing or conflicting required content or evidence"
         ],
         "never": [
           "publish incomplete evidence"
@@ -6580,7 +6612,7 @@
           "adjust the product count and heading"
         ],
         "ask": [
-          "changing the featured collection"
+          "missing or conflicting collection"
         ],
         "never": [
           "describe the list as bestsellers without evidence"
@@ -6773,7 +6805,7 @@
           "adjust layout"
         ],
         "ask": [
-          "changing merchant data"
+          "missing or conflicting required shop value"
         ],
         "never": [
           "invent claims"
@@ -6837,7 +6869,7 @@
           "adjust spacing between links"
         ],
         "ask": [
-          "replacing a menu"
+          "missing or conflicting menu"
         ],
         "never": [
           "invent policy links"
@@ -7010,7 +7042,7 @@
           "adjust layout"
         ],
         "ask": [
-          "changing merchant data"
+          "missing or conflicting required shop value"
         ],
         "never": [
           "invent claims"
@@ -7073,7 +7105,7 @@
           "shorten the question"
         ],
         "ask": [
-          "remap collections"
+          "missing or conflicting collection mapping"
         ],
         "never": [
           "invent destinations"
@@ -7210,7 +7242,7 @@
           "change the arrangement"
         ],
         "ask": [
-          "removing nested content"
+          "missing or conflicting block to remove"
         ],
         "never": [
           "change the meaning of child content"
@@ -7297,7 +7329,7 @@
           "adjust layout"
         ],
         "ask": [
-          "changing merchant data"
+          "missing or conflicting required shop value"
         ],
         "never": [
           "invent claims"
@@ -7363,7 +7395,7 @@
           "choose the header tone"
         ],
         "ask": [
-          "switching menus or logos"
+          "missing or conflicting menu or logo"
         ],
         "never": [
           "hide access to the cart"
@@ -7541,7 +7573,7 @@
           "shorten a heading"
         ],
         "ask": [
-          "changing claims"
+          "missing or conflicting claim text"
         ],
         "never": [
           "skip heading levels"
@@ -7622,7 +7654,7 @@
           "shorten the headline and set the tone"
         ],
         "ask": [
-          "changing the featured collection"
+          "missing or conflicting collection"
         ],
         "never": [
           "overlay unprotected text on a photograph"
@@ -7817,7 +7849,7 @@
           "adjust stroke weight"
         ],
         "ask": [
-          "changing a symbol’s meaning"
+          "missing or conflicting symbol meaning"
         ],
         "never": [
           "replace an accessible label with a symbol alone"
@@ -7873,7 +7905,7 @@
           "adjust responsive sizing"
         ],
         "ask": [
-          "replacing photography"
+          "missing or conflicting image"
         ],
         "never": [
           "crop product information"
@@ -7940,7 +7972,7 @@
           "adjust layout"
         ],
         "ask": [
-          "changing merchant data"
+          "missing or conflicting required shop value"
         ],
         "never": [
           "invent claims"
@@ -8058,7 +8090,7 @@
           "adjust layout"
         ],
         "ask": [
-          "changing merchant data"
+          "missing or conflicting required shop value"
         ],
         "never": [
           "offer unsupported markets"
@@ -8138,7 +8170,7 @@
           "adjust layout and labels within the slot"
         ],
         "ask": [
-          "confirm the source, scope and permission to publish"
+          "missing or conflicting required content or evidence"
         ],
         "never": [
           "preselect products or imply a combined price"
@@ -8426,7 +8458,7 @@
           "draw an original decorative mark"
         ],
         "ask": [
-          "using a brand asset"
+          "missing or conflicting brand asset"
         ],
         "never": [
           "change links or add claims"
@@ -8480,7 +8512,7 @@
           "adjust layout and labels within the slot"
         ],
         "ask": [
-          "confirm the source, scope and permission to publish"
+          "missing or conflicting required content or evidence"
         ],
         "never": [
           "invent claims"
@@ -8533,7 +8565,7 @@
           "adjust layout"
         ],
         "ask": [
-          "changing merchant data"
+          "missing or conflicting required shop value"
         ],
         "never": [
           "omit parent links"
@@ -8596,7 +8628,7 @@
           "adjust layout and labels within the slot"
         ],
         "ask": [
-          "confirm the source, scope and permission to publish"
+          "missing or conflicting required content or evidence"
         ],
         "never": [
           "assume consent or send mail"
@@ -8741,7 +8773,7 @@
           "adjust layout"
         ],
         "ask": [
-          "changing merchant data"
+          "missing or conflicting required shop value"
         ],
         "never": [
           "invent claims"
@@ -8804,7 +8836,7 @@
           "adjust layout and labels within the slot"
         ],
         "ask": [
-          "confirm the source, scope and permission to publish"
+          "missing or conflicting required content or evidence"
         ],
         "never": [
           "fabricate, extrapolate or reuse another product’s data"
@@ -8925,7 +8957,7 @@
           "adjust layout"
         ],
         "ask": [
-          "changing merchant data"
+          "missing or conflicting required shop value"
         ],
         "never": [
           "invent claims"
@@ -9050,7 +9082,7 @@
           "adjust layout"
         ],
         "ask": [
-          "changing merchant data"
+          "missing or conflicting required shop value"
         ],
         "never": [
           "invent claims"
@@ -9101,7 +9133,7 @@
           "adjust layout"
         ],
         "ask": [
-          "changing merchant data"
+          "missing or conflicting required shop value"
         ],
         "never": [
           "invent claims"
@@ -9214,7 +9246,7 @@
           "adjust layout"
         ],
         "ask": [
-          "changing merchant data"
+          "missing or conflicting required shop value"
         ],
         "never": [
           "promise pickup without availability"
@@ -9264,7 +9296,7 @@
           "adjust layout"
         ],
         "ask": [
-          "changing merchant data"
+          "missing or conflicting required shop value"
         ],
         "never": [
           "show sample products to visitors"
@@ -9317,7 +9349,7 @@
           "adjust layout"
         ],
         "ask": [
-          "changing merchant data"
+          "missing or conflicting required shop value"
         ],
         "never": [
           "invent claims"
@@ -9444,7 +9476,7 @@
           "adjust emphasis"
         ],
         "ask": [
-          "changing the comparison basis"
+          "missing or conflicting price basis"
         ],
         "never": [
           "invent an original price"
@@ -9500,7 +9532,7 @@
           "adjust layout"
         ],
         "ask": [
-          "changing merchant data"
+          "missing or conflicting required shop value"
         ],
         "never": [
           "invent claims"
@@ -9644,7 +9676,7 @@
           "shorten labels"
         ],
         "ask": [
-          "change the default plan"
+          "missing or conflicting selling plan"
         ],
         "never": [
           "enable an unavailable variant",
@@ -9700,7 +9732,7 @@
           "adjust layout and labels within the slot"
         ],
         "ask": [
-          "confirm the source, scope and permission to publish"
+          "missing or conflicting required content or evidence"
         ],
         "never": [
           "invent claims"
@@ -9777,7 +9809,7 @@
           "adjust layout"
         ],
         "ask": [
-          "changing merchant data"
+          "missing or conflicting required shop value"
         ],
         "never": [
           "remove purchase controls"
@@ -9916,7 +9948,7 @@
           "adjust layout and labels within the slot"
         ],
         "ask": [
-          "confirm the source, scope and permission to publish"
+          "missing or conflicting required content or evidence"
         ],
         "never": [
           "publish incomplete evidence"
@@ -10077,7 +10109,7 @@
           "adjust layout"
         ],
         "ask": [
-          "changing merchant data"
+          "missing or conflicting required shop value"
         ],
         "never": [
           "invent claims"
@@ -10129,7 +10161,7 @@
           "adjust layout"
         ],
         "ask": [
-          "changing merchant data"
+          "missing or conflicting required shop value"
         ],
         "never": [
           "invent claims"
@@ -10180,7 +10212,7 @@
           "adjust layout"
         ],
         "ask": [
-          "changing merchant data"
+          "missing or conflicting required shop value"
         ],
         "never": [
           "invent claims"
@@ -10239,7 +10271,7 @@
           "change spacing or badge visibility"
         ],
         "ask": [
-          "changing product links"
+          "missing or conflicting product destination"
         ],
         "never": [
           "duplicate promotional labels"
@@ -10305,7 +10337,7 @@
           "adjust layout and labels within the slot"
         ],
         "ask": [
-          "confirm the source, scope and permission to publish"
+          "missing or conflicting required content or evidence"
         ],
         "never": [
           "treat editorial selection as a sales ranking"
@@ -10481,7 +10513,7 @@
           "change rating visibility"
         ],
         "ask": [
-          "changing the rating source"
+          "missing or conflicting rating source"
         ],
         "never": [
           "invent a score or count"
@@ -10546,7 +10578,7 @@
           "adjust layout and labels within the slot"
         ],
         "ask": [
-          "confirm the source, scope and permission to publish"
+          "missing or conflicting required content or evidence"
         ],
         "never": [
           "send history to a server or bypass consent"
@@ -10690,7 +10722,7 @@
           "adjust layout"
         ],
         "ask": [
-          "changing merchant data"
+          "missing or conflicting required shop value"
         ],
         "never": [
           "prepopulate recipient details"
@@ -10745,7 +10777,7 @@
           "adjust layout"
         ],
         "ask": [
-          "changing merchant data"
+          "missing or conflicting required shop value"
         ],
         "never": [
           "replace missing recommendations with random products"
@@ -10897,7 +10929,7 @@
           "adjust layout and labels within the slot"
         ],
         "ask": [
-          "confirm the source, scope and permission to publish"
+          "missing or conflicting required content or evidence"
         ],
         "never": [
           "fabricate, extrapolate or reuse another product’s data"
@@ -11042,7 +11074,7 @@
           "adjust layout"
         ],
         "ask": [
-          "changing merchant data"
+          "missing or conflicting required shop value"
         ],
         "never": [
           "invent claims"
@@ -11098,7 +11130,7 @@
           "adjust layout"
         ],
         "ask": [
-          "changing merchant data"
+          "missing or conflicting required shop value"
         ],
         "never": [
           "invent claims"
@@ -11178,7 +11210,7 @@
     {
       "kind": "section",
       "id": "services",
-      "purpose": "Repeat published store terms",
+      "purpose": "Repeat the stated store terms",
       "aliases": {
         "en": [
           "Delivery and returns"
@@ -11208,7 +11240,7 @@
       },
       "requires": {
         "all": [
-          "one or more published terms"
+          "one or more stated terms"
         ]
       },
       "empty": "omit",
@@ -11220,10 +11252,11 @@
       "priority": [],
       "ai": {
         "may": [
-          "adjust layout"
+          "adjust layout",
+          "use stated service terms"
         ],
         "ask": [
-          "changing merchant data"
+          "missing or conflicting requested service terms"
         ],
         "never": [
           "invent claims"
@@ -11360,7 +11393,7 @@
           "adjust layout"
         ],
         "ask": [
-          "changing merchant data"
+          "missing or conflicting required shop value"
         ],
         "never": [
           "invent claims"
@@ -11517,7 +11550,7 @@
           "adjust layout and labels within the slot"
         ],
         "ask": [
-          "confirm the source, scope and permission to publish"
+          "missing or conflicting required content or evidence"
         ],
         "never": [
           "invent claims"
@@ -11579,7 +11612,7 @@
           "adjust layout and labels within the slot"
         ],
         "ask": [
-          "confirm the source, scope and permission to publish"
+          "missing or conflicting required content or evidence"
         ],
         "never": [
           "fabricate, extrapolate or reuse another product’s data"
@@ -11723,7 +11756,7 @@
           "adjust layout and labels within the slot"
         ],
         "ask": [
-          "confirm the source, scope and permission to publish"
+          "missing or conflicting required content or evidence"
         ],
         "never": [
           "fabricate, extrapolate or reuse another product’s data"
@@ -11863,7 +11896,7 @@
           "adjust layout and labels within the slot"
         ],
         "ask": [
-          "confirm the source, scope and permission to publish"
+          "missing or conflicting required content or evidence"
         ],
         "never": [
           "publish incomplete evidence"
@@ -12018,7 +12051,7 @@
           "adjust layout"
         ],
         "ask": [
-          "changing merchant data"
+          "missing or conflicting required shop value"
         ],
         "never": [
           "invent claims"
@@ -12066,7 +12099,7 @@
       },
       "requires": {
         "all": [
-          "tracked positive stock within the approved threshold, no oversell"
+          "tracked positive stock within the configured threshold, no oversell"
         ]
       },
       "empty": "omit, editor guidance only",
@@ -12083,7 +12116,7 @@
           "adjust layout and labels within the slot"
         ],
         "ask": [
-          "confirm the source, scope and permission to publish"
+          "missing or conflicting required content or evidence"
         ],
         "never": [
           "fabricate, extrapolate or reuse another product’s data"
@@ -12200,7 +12233,7 @@
           "adjust layout"
         ],
         "ask": [
-          "changing merchant data"
+          "missing or conflicting required shop value"
         ],
         "never": [
           "invent claims"
@@ -12254,7 +12287,7 @@
           "adjust layout"
         ],
         "ask": [
-          "changing merchant data"
+          "missing or conflicting required shop value"
         ],
         "never": [
           "infer colour from a name"
@@ -12319,7 +12352,7 @@
           "adjust layout and labels within the slot"
         ],
         "ask": [
-          "confirm permission to use the quote and name"
+          "missing or conflicting authorised quote or public name"
         ],
         "never": [
           "invent a customer or edit out criticism"
@@ -12477,7 +12510,7 @@
           "improve readability"
         ],
         "ask": [
-          "changing merchant facts"
+          "missing or conflicting shop terms"
         ],
         "never": [
           "invent warranties"
@@ -12509,11 +12542,15 @@
       "aliases": {
         "en": [
           "Theme colours and sizing",
-          "primary colour"
+          "primary colour",
+          "square corners",
+          "rounded corners"
         ],
         "zh": [
           "主题配色和尺寸",
-          "主色调"
+          "主色调",
+          "直角",
+          "圆角"
         ]
       },
       "modules": [],
@@ -12552,13 +12589,15 @@
       "priority": [],
       "ai": {
         "may": [
-          "change brand through palette settings"
+          "change brand through palette settings",
+          "set corner_style alone for shop-wide shape"
         ],
         "ask": [
-          "changing the palette keys"
+          "missing or conflicting requested setting or value"
         ],
         "never": [
-          "lower contrast limits"
+          "lower contrast limits",
+          "override shared corner roles in CSS"
         ]
       },
       "file": "snippets/theme-tokens.liquid",
@@ -12610,7 +12649,7 @@
           "adjust layout"
         ],
         "ask": [
-          "changing merchant data"
+          "missing or conflicting required shop value"
         ],
         "never": [
           "infer measurement units"
@@ -12674,7 +12713,7 @@
           "adjust layout and labels within the slot"
         ],
         "ask": [
-          "confirm the source, scope and permission to publish"
+          "missing or conflicting required content or evidence"
         ],
         "never": [
           "autoplay a video with sound"
@@ -12833,7 +12872,7 @@
           "adjust layout and labels within the slot"
         ],
         "ask": [
-          "confirm the source, scope and permission to publish"
+          "missing or conflicting required content or evidence"
         ],
         "never": [
           "fabricate, extrapolate or reuse another product’s data"
@@ -12916,7 +12955,7 @@
         "palette": "Your main colour (primary) is brand. Use accent for offers, surface for pages, surface_2 for panels, on_surface for text and tint_1 to tint_6 for section backgrounds. Text adjusts for readability.",
         "heading_font": "Choose a Shopify font. The store loads it automatically.",
         "body_font": "Choose a Shopify font. The store loads it automatically.",
-        "corner_style": "Shapes photos, cards and buttons.",
+        "corner_style": "Sharp squares all frames, tickets and controls. Colour samples and slider handles stay round.",
         "density": "Compact shows more products at once.",
         "page_width": "Limits how wide content spreads on large screens.",
         "button_style": "Choose solid buttons or a simple outline.",
@@ -13278,7 +13317,7 @@
         "palette": "主色调为 brand。优惠用 accent，页面用 surface，面板用 surface_2，文字用 on_surface，分区背景用 tint_1 至 tint_6。文字颜色会自动调整以便阅读。",
         "heading_font": "选择 Shopify 字体，店铺会自动加载。",
         "body_font": "选择 Shopify 字体，店铺会自动加载。",
-        "corner_style": "调整图片、卡片和按钮。",
+        "corner_style": "直角会应用到图片、票券和控件。色样和滑块手柄保留圆形。",
         "density": "紧凑布局能同时展示更多商品。",
         "page_width": "限制大屏幕上的内容宽度。",
         "button_style": "选择实心或描边按钮。",

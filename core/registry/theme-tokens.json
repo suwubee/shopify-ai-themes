@@ -5,11 +5,15 @@
   "aliases": {
     "en": [
       "Theme colours and sizing",
-      "primary colour"
+      "primary colour",
+      "square corners",
+      "rounded corners"
     ],
     "zh": [
       "主题配色和尺寸",
-      "主色调"
+      "主色调",
+      "直角",
+      "圆角"
     ]
   },
   "modules": [],
@@ -48,13 +52,15 @@
   "priority": [],
   "ai": {
     "may": [
-      "change brand through palette settings"
+      "change brand through palette settings",
+      "set corner_style alone for shop-wide shape"
     ],
     "ask": [
-      "changing the palette keys"
+      "missing or conflicting requested setting or value"
     ],
     "never": [
-      "lower contrast limits"
+      "lower contrast limits",
+      "override shared corner roles in CSS"
     ]
   }
 }

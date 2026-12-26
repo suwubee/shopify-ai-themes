@@ -31,7 +31,7 @@
   "requires": {
     "all": []
   },
-  "empty": "omit",
+  "empty": "show the empty cart and onward link, omit apps",
   "heightPx": {
     "market": 0,
     "joy": 0
@@ -40,13 +40,15 @@
   "priority": [],
   "ai": {
     "may": [
-      "adjust layout"
+      "adjust layout",
+      "place eligible @app blocks between lines and totals"
     ],
     "ask": [
-      "changing merchant data"
+      "missing or conflicting requested app block or placement"
     ],
     "never": [
-      "invent claims"
+      "invent claims",
+      "preselect extras or nest app forms in checkout"
     ]
   }
 }

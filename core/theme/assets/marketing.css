@@ -47,7 +47,7 @@
     position: absolute;
     left: clamp(4px, var(--x) - 22px, 100% - 48px);
     top: clamp(4px, var(--y) - 22px, 100% - 48px);
-    border-radius: 50%;
+    border-radius: var(--radius-round);
     background: var(--color-action);
     color: var(--color-on-action);
     border: 2px solid var(--color-on-action);
@@ -270,7 +270,7 @@
     .stage .film summary img, .stage .film .play { grid-area: 2/1; }
     .stage .film summary img { inline-size: 100%; block-size: auto; aspect-ratio: 16/8; max-block-size: 560px; object-fit: cover; }
     .stage .film summary > span:first-of-type { font: var(--heading-weight) clamp(1.6rem,3.4cqi,3rem)/1.15 var(--font-heading); }
-    .stage .film summary .play { justify-self: center; z-index: 1; margin: 0; aspect-ratio: 1; border-radius: 50%; background: var(--color-action); color: var(--color-on-action); padding: 18px; border: 2px solid var(--color-on-action); }
+    .stage .film summary .play { justify-self: center; z-index: 1; margin: 0; aspect-ratio: 1; border-radius: var(--radius-round); background: var(--color-action); color: var(--color-on-action); padding: 18px; border: 2px solid var(--color-on-action); }
     .stage .film .play svg { inline-size: clamp(24px, 4cqi, 52px); block-size: auto; }
     .stage .film .play span { position: absolute; clip-path: inset(50%); }
     .stage .film[open] summary img, .stage .film[open] summary .play { display: none; }

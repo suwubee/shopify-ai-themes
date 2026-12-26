@@ -64,7 +64,7 @@
       "adjust stroke weight"
     ],
     "ask": [
-      "changing a symbol’s meaning"
+      "missing or conflicting symbol meaning"
     ],
     "never": [
       "replace an accessible label with a symbol alone"

@@ -46,6 +46,21 @@ test('maps and marked source guides are current and cover the public contract', 
   }
 })
 
+test('registry distinguishes stated shop terms from missing values and third-party services', () => {
+  const { components, modules } = catalog()
+  const component = id => components.find(c => c.id === id)
+  for (const c of components) {
+    for (const rule of c.ai.ask) assert.match(rule, /missing|conflict|contradict/i, c.id)
+  }
+  assert.match(component('_free-shipping').ai.may.join(' '), /free_shipping.*stated/)
+  assert.match(component('commerce-facts').ai.may.join(' '), /stated.*returns/)
+  assert.ok(modules.G05.components.includes('commerce-facts'))
+  for (const id of ['G09', 'H06']) {
+    assert.equal(modules[id].status, 'app')
+    assert.match(modules[id].hook, /cart .*cart-drawer @app/)
+  }
+})
+
 test('ten pulled themes, formatting, named preset, preserved references, conflicts and a dry run', t => {
   const dir = sandbox(t)
   const colors = json(join(registry, 'palettes.json')).marine.colors

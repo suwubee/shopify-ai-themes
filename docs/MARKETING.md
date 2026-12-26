@@ -2,7 +2,7 @@
 
 [简体中文](MARKETING.zh-CN.md) · [Design method](METHOD.md) · [Lessons](LESSONS.md)
 
-Start with a question the shopper can answer. “Does this qualify for free shipping?” needs a destination, a method, a threshold and an eligible amount. A progress bar needs all four too. If only the policy is known, link to it. If nothing is known, omit the component.
+Act on the merchant’s stated facts about their shop. Apply the requested display change, then say in one line what to check. Ask only if a required value is missing or two statements conflict. For a stated 30-day return window, set `returns` and check the product page and services strip. Keep the supplied terms intact.
 
 The slots, priorities, evidence checks and proposed fields below are **our conventions**. Links to Shopify describe platform behaviour. The catalogue covers 80 ways to serve a need. Check [the registry](../core/registry/) and the component schema before promising that a particular theme already supports one.
 
@@ -15,6 +15,8 @@ Write down the question, page, parent, source, eligibility, expiry, height and e
 - On product pages, follow media S0, identity and price S1, evidence S2, offer S3, choices S4 and purchase S5 with fulfilment S6, reviews S7, details S8, complements S9 and alternatives S10. Use the cart or drawer (“bag”) to confirm costs. Never place an upsell between total and checkout.
 
 These are positions in a design. A single section can cover several. For a new integration, check the allowed host and remeasure the [first screen](METHOD.md) with the longest terms. [Shopify app blocks](https://shopify.dev/docs/storefronts/themes/architecture/blocks/app-blocks) require host support. Reserve space for them only where their output helps the current decision.
+
+The cart page and drawer each accept `@app` between lines and totals in a nonempty cart. The page uses a JSON template. The drawer uses an `aside` [section group](https://shopify.dev/docs/storefronts/themes/architecture/section-groups). Both are dynamic. Shopify excludes statically rendered sections. Check the app's [template and group restrictions](https://shopify.dev/docs/apps/build/online-store/theme-app-extensions/configuration) for each placement. Keep app forms separate from checkout. Test opt-in, removal and reinitialisation after section refresh. An installed app supplies protection, gift wrap or points.
 
 ### Pick the first eligible message
 
@@ -41,7 +43,7 @@ The base [offer block](../core/theme/blocks/_offer.liquid) checks D03, then D07 
 
 **Check the arithmetic with a sample cart.** Suppose a verified price schedule quotes USD 48.00 for one unit and USD 38.40 each for three. Three cost USD 115.20. If one is already in the cart at USD 48.00 and the rule reprices all three, choosing a target of three adds **two** units and increases the total by **USD 67.20**. Savings against three at the regular price are **USD 28.80**. Label quantity added, amount added, final total and saving separately. This example assumes the rule counts items already in the cart.
 
-For shipping progress confirm whether the threshold uses eligible goods before or after discounts. Exclude ineligible lines according to the actual rule. Recheck when the destination or cart changes. The base [shipping display](../core/theme/snippets/commerce-facts.liquid) compares the cart total to a shop-currency setting. Enable that simple display only when this matches the policy. For other currencies or complex rules, obtain a matching quote or show the policy alone.
+The [shipping display](../core/theme/snippets/commerce-facts.liquid) compares the current cart total after discounts with `free_shipping` in whole shop currency units. For “free shipping at $80” in a USD shop, save 80 immediately. Then give one check, for example “Compare the cart page and drawer at $79 and $80 against checkout.” The bar hides for other currencies, an empty cart or a zero threshold. If the merchant specifies exclusions or a different calculation, the simple bar cannot express them. Use the policy link or a matching rate service. A theme edit leaves Shopify rates unchanged.
 
 ## Decide who supplies the data
 
@@ -101,7 +103,7 @@ For specifications, box contents and origin, the selected variant takes preceden
 
 A coupon without an end has no urgency. Show any supplied absolute end, check the offset across daylight saving and enforce eligibility in Shopify. Show the date in the storefront language with its UTC offset. A running deadline shows digits only during the last 14 days. Without scripts the date stays visible until the next request. For a testimonial use a permitted quote and public name. Include the original link if provided.
 
-Update related readings together. If the source cannot guarantee a coherent snapshot, use one structured record. For an AI edit, ask the merchant for missing terms or proof. Leave the feature off until verified.
+Update related readings together. If the source cannot guarantee a coherent snapshot, use one structured record. A shop policy can come from the merchant. Live readings still need a real data source. Never restart a timer for each visitor or invent stock, views or sales.
 
 ## What the theme cannot do on its own
 
@@ -118,7 +120,7 @@ Update related readings together. If the source cannot guarantee a coherent snap
 | ID | Module | Slot | Route | How to serve it |
 | --- | --- | --- | --- | --- |
 | A01 | Single announcement | Announcement | Theme | One verified message for this market. Remove when empty. |
-| A02 | Free shipping terms | Announcement / bag | Theme | Name the region, method, currency and threshold. Link the policy. |
+| A02 | Free shipping terms | Announcement / bag | Theme | Use the stated threshold in shop currency. Include any stated limits. |
 | A03 | Campaign link | Header / L4 | Theme | Use an active collection and fixed end. Restore ordinary navigation on expiry. |
 | A04 | Seasonal gift navigation | Header / H2 | Theme | Link stocked ranges by occasion. Fall back to evergreen categories. |
 | A05 | First order benefit | H4 / bag | Data | State eligibility and code. Only personalise with verified customer status. |
@@ -180,19 +182,19 @@ Update related readings together. If the source cannot guarantee a coherent snap
 | G01 | Add to cart | S5 / H1 | Theme | Submit the selected variant and quantity once. Confirm from the response. |
 | G02 | Accelerated checkout | After S5 / bag | Theme | Use available payment controls with complete choices. Keep the main action clear. |
 | G03 | Sticky purchase | Mobile S5 mirror | Theme | Share the form and yield to the original button, keyboard and footer. |
-| G04 | Delivery estimate | S6 | Data | Use destination, processing and carrier calendar. Fall back to a policy link. |
-| G05 | Service and returns | S6 / H7 | Theme | Give up to four verified facts, including service hours and warranty when known. Link applicable policies. |
-| G06 | Shipping progress | Before bag total | Theme | Compare eligible amount with the matching threshold. Recheck after reductions. |
-| G07 | Complementary items | S9 / after bag summary | Data | Show one or two compatible, available extras absent from the cart. Opt in. |
+| G04 | Delivery estimate | S6 | Data | Use the stated delivery window or link the policy. A calculated arrival date needs a carrier quote. |
+| G05 | Service and returns | S6 / H7 | Theme | Use stated returns and delivery terms on product pages and in services. Show up to four service facts. |
+| G06 | Shipping progress | Before bag total | Theme | Set free_shipping from the stated amount. Compare the current total in shop currency in both carts. |
+| G07 | Complementary items | S9 / below cart lines | Data | Show one or two compatible, available extras absent from the cart. Opt in. |
 | G08 | Alternatives | S10 / sold out | Data | Explain the difference from an available substitute. Keep it out of the cart. |
-| G09 | Optional service | Bag line | Data | Link priced service to its item and terms. Allow removal. |
+| G09 | Optional service | Between bag lines and totals | Data | Offer gift wrap or protection with price and terms. Require opt-in and allow removal. |
 | G10 | Discount breakdown | Bag summary | Theme | Show confirmed line and cart discounts once with currency and total. |
 | H01 | Recently viewed | After L5 / late home | Data | Use permitted history with a clear action to erase it. |
 | H02 | Wishlist | Card / saved list | Data | Persist item IDs with permission. Retain sold-out choices. |
 | H03 | Back in stock | Beside sold-out S4 | Data | Collect separate consent for a specific variant and notification channel. |
 | H04 | Price alert | Saved list | Data | Bind consent to a real price change. Limit frequency and allow cancellation. |
 | H05 | Replenishment reminder | Account / after purchase | Outside | A reminder service uses purchase date, expected use and permission. No charge. |
-| H06 | Points estimate | After bag summary | Data | Read member rules and eligible amount. Label estimates clearly. |
+| H06 | Points estimate | Between bag lines and totals | Data | Read member rules and eligible amount. Label estimates clearly. |
 | H07 | Post-purchase pairing | Thank you / order status | Outside | An extension offers a separate choice without silently changing the order. |
 | H08 | Buy again | Account orders | Outside | Resolve historical variants against current prices and stock before confirmation. |
 | H09 | Referral reward | Confirmation / account | Outside | A referral service checks terms and eligibility. Sharing is voluntary. |

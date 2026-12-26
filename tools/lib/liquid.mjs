@@ -11,7 +11,7 @@ const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('"', '
 const attributes = options => Object.entries(options).map(([k, v]) => `${k}="${escape(v)}"`).join(' ')
 
 // Only expose the dialect exercised by the theme. Null denotes a known, empty field.
-export function renderer({ dir = core, fixture = 'normal', locale = 'en', settings = {}, designMode, path = '/', state, prefix = '' } = {}) {
+export function renderer({ dir = core, fixture = 'normal', locale = 'en', settings = {}, designMode, path = '/', state, prefix = '', appBlocks = {} } = {}) {
   const url = new URL(path, 'http://localhost')
   const store = loadShop(fixture, url.searchParams)
   const page = pageContext(store, url, state)
@@ -191,6 +191,11 @@ export function renderer({ dir = core, fixture = 'normal', locale = 'en', settin
   }
   function component(kind, id, entry, parent = {}) {
     if (entry.disabled) return ''
+    if (kind === 'block' && entry.type.startsWith('shopify://apps/')) {
+      const renderApp = appBlocks[entry.type]
+      if (!renderApp) throw Error('Missing preview stub for app block ' + entry.type)
+      return renderApp({ id, settings: entry.settings, section: parent.section, cart: globals.cart })
+    }
     const { template, fields } = source(kind + 's/' + safeName(entry.type))
     const values = defaults(fields)
     if (entry.type === 'shortcuts') values.destinations = { links: entry.settings?.link_style === 'pills' ? store.data.occasions ?? [] : [] }

@@ -1,6 +1,7 @@
 {% doc %}
   Keep the drawer and page on the same cart snapshot.
   @param {string} progress - Static shipping block.
+  @param {string} apps - Optional app blocks with their own controls.
   @param {boolean} drawer - Compact presentation.
   @param {string} section_id - Section for recommendations.
 {% enddoc %}
@@ -18,18 +19,22 @@
       <a class="button" href="{% if collections.all.products_count > 0 %}{{ routes.all_products_collection_url }}{% else %}{{ routes.root_url }}{% endif %}">{{ 'cart.continue' | t }}</a>
     </div>
   {% else %}
-    <form class="basket" action="{{ routes.cart_url }}" method="post">
+    {% assign form_id = 'CartForm-' | append: section_id %}
+    <div class="basket">
       <div class="lines">
-        {{ progress }}
-        {% render 'cart-lines' %}
-        {% if settings.cart_note %}
-          <label class="note">{{ 'cart.note' | t }}<textarea name="note" rows="2">{{ cart.note | escape }}</textarea></label>
-        {% endif %}
-        <button class="update" name="update" type="submit">{{ 'cart.update' | t }}</button>
+        <form id="{{ form_id }}" action="{{ routes.cart_url }}" method="post">
+          {{ progress }}
+          {% render 'cart-lines' %}
+          {% if settings.cart_note %}
+            <label class="note">{{ 'cart.note' | t }}<textarea name="note" rows="2">{{ cart.note | escape }}</textarea></label>
+          {% endif %}
+          <button class="update" name="update" type="submit">{{ 'cart.update' | t }}</button>
+        </form>
+        {% if apps != blank %}<div class="cart-apps">{{ apps }}</div>{% endif %}
         {% unless drawer %}{% render 'add-ons', section_id: section_id, intent: 'complementary' %}{% endunless %}
       </div>
-      {% render 'cart-summary' %}
-    </form>
+      {% render 'cart-summary', form_id: form_id %}
+    </div>
   {% endif %}
   <div role="alert" class="error" data-cart-error></div>
 </div>

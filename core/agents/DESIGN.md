@@ -3,7 +3,7 @@
 <!-- BEGIN TOKENS -->
 ## Token index
 
-`--font-body` · `--font-heading` · `--heading-weight` · `--body-weight` · `--picture-fit` · `--tile` · `--space` · `--radius` · `--gap` · `--page-width` · `--duration` · `--color-surface` · `--color-text` · `--color-focus` · `--color-border` · `--color-text-muted` · `--color-link` · `--color-control-border` · `--color-action` · `--color-highlight-text` · `--color-on-action` · `--color-action-hover` · `--color-highlight` · `--color-on-highlight` · `--color-raised` · `--color-on-raised` · `--button-fill` · `--button-text`
+`--font-body` · `--font-heading` · `--heading-weight` · `--body-weight` · `--picture-fit` · `--tile` · `--space` · `--radius` · `--radius-pill` · `--radius-round` · `--corner-mask` · `--gap` · `--page-width` · `--duration` · `--color-surface` · `--color-text` · `--color-focus` · `--color-border` · `--color-text-muted` · `--color-link` · `--color-control-border` · `--color-action` · `--color-highlight-text` · `--color-on-action` · `--color-action-hover` · `--color-highlight` · `--color-on-highlight` · `--color-raised` · `--color-on-raised` · `--button-fill` · `--button-text`
 
 ## Tone to palette key
 

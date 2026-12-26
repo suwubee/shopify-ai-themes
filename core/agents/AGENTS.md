@@ -4,7 +4,7 @@
 
 1. Identify the live template, instance ID, market, language and current saved value before editing. Different templates can share a section file. A file change affects every instance. Keep a copy and preview changes on an unpublished theme.
 2. Change the narrowest setting that expresses the request. Preserve other settings, dynamic sources, IDs, app blocks and merchant copy. Replacing a template can erase configuration that has no equivalent in code.
-3. Get approval before changing prices, policy, eligibility, dates, default plans, claims, tracking, apps, customer data or publication. Ask for the authoritative source, scope, destination and permission to use it. An example or a design brief cannot establish a commercial fact.
+3. **Act on the merchant’s stated facts about their own shop.** Apply the requested display change, then give one line saying what to check. Ask only if a required value is missing or two statements conflict. A stated policy is enough. A design example is not evidence. Stay within the request. Never change Shopify rates, discounts, policies, plans, tracking, apps or customer data as a side effect.
 4. Render nothing when evidence is absent, incomplete, stale or inapplicable. Empty wrappers consume scarce space. Use setup guidance only in request.design_mode. Never seed totals, scarcity, savings, reviews, people or countdowns.
 5. Preserve the purchase sequence and native actions. Removing a form, its fields or the only link can strand a shopper when enhancement fails. Never intercept checkout to add an offer.
 
@@ -19,7 +19,7 @@ Write new copy in the shop’s primary language. Read existing merchant copy or 
 | Urgency, countdown, 倒计时 | deadline | Label in benefit or terms and a genuine ends_at with offset. Ask for missing facts and stop. |
 | Only X left, 仅剩 | stock | Use tracked variant inventory under low_stock_threshold, no overselling. Never hardcode X. |
 | Coupon, 优惠码 | coupon section after first shelf or coupon block | code + terms suffice. An undated offer has no timer. |
-| Free shipping bar, 包邮 | _free-shipping in both carts | Set free_shipping in shop units. Check eligibility and currency. |
+| Free shipping bar, 包邮 | _free-shipping in both carts | A stated threshold suffices. Use whole shop currency units. |
 | Trust badges, 保障 | promises + _promise or services | Document the commitments. No invented seals. |
 | Reviews, 评价 | review-summary or testimonial | Valid count and score or permitted quote and name. Include source if given. |
 | Bundle, buy more save more, 满件折扣 | _offer → quantity-breaks | Shopify tiers. A real bundle needs inventory integration. |
@@ -34,11 +34,13 @@ Write new copy in the shop’s primary language. Read existing merchant copy or 
 | Newsletter, 订阅 | newsletter | Signup title, consent and unsubscribe route. |
 | Recently viewed, 最近浏览 | recently-viewed | remember_products and preference consent. |
 | Wishlist, 收藏 | No saved list yet | Requires explicit storage permission. Offer recently-viewed for history only. |
-| Points, 积分 | Loyalty app | Requires a member ledger. Link real program terms instead. |
+| Points, 积分 | Loyalty app | Requires a member ledger. Use an eligible cart app block or link the program terms. |
 | Spin-the-wheel, 转盘 | coupon | No auditable prize service. Give fixed terms. |
-| Seasonal look, 节日换肤 | tone, palette and hero | Confirm approved assets and rollback date. |
+| Seasonal look, 节日换肤 | tone, palette and hero | Use supplied assets and record how to roll back. |
 
-For example, when asked to add WELCOME10 after the first home shelf, insert one section with a new stable ID in templates/index.json, with type `coupon` and settings `code` and `terms` from the request. Put the ID immediately after the first featured-products ID in order. Omit unspecified campaign fields. Check the visible code in the storefront. A request for fake urgency ends with a refusal or a question, with no speculative edits.
+For “满 80 美元包邮” in a USD shop, set `current.free_shipping = 80` in config/settings_data.json immediately. Then say “Check the page and drawer at $79 and $80 against your shipping rate.” For “30 天无理由退货”, set `current.returns` to the supplied terms. Check the product facts below the buy button and the shared services strip. Do not ask for reconfirmation or edit the shipping or returns policy.
+
+For example, when asked to add WELCOME10 after the first home shelf, insert one section with a new stable ID in templates/index.json, with type `coupon` and settings `code` and `terms` from the request. Put the ID immediately after the first featured-products ID in order. Omit unspecified campaign fields. Check the visible code in the storefront. Refuse restarting timers and invented stock or viewer counts. Offer a real deadline or tracked stock without speculative edits.
 
 ## Ten common requests
 
@@ -46,14 +48,14 @@ For example, when asked to add WELCOME10 after the first home shelf, insert one 
 | --- | --- | --- |
 | Main colour, primary, 主色调 | palette.brand | All actions and links derive from one key. |
 | Fonts, 字体 | heading_font and body_font in the Shopify picker | Real available weights preserve layout. Recheck the first screen. |
-| Rounder or sharper, 圆角、直角 | corner_style sharp, soft or round | Components share one radius. |
+| Rounder or sharper, 圆角、直角 | Save only corner_style (sharp, soft or round) | Shared tokens also shape pills, tickets and quick add. Leave CSS alone. |
 | Denser or airier, 紧凑、宽松 | density compact or comfortable, then page_width if needed | Gaps change together without shrinking targets. |
 | Section mood, 区块氛围 | Instance settings.tone | Every nested region resets the full colour set. |
 | Add marketing, 加营销模块 | Find a public block below, add it under content with its preset children, then supply evidence | The named preset provides the right structure and a safe empty state. |
 | Announcement, 顶部公告 | sections/header-group.json → header → blocks.notice.settings.message and optional link | This single static _announcement is shared by pages. |
-| Free shipping, 包邮门槛 | free_shipping in whole shop currency units, zero disables | commerce-facts compares the confirmed total only in matching currency. Confirm method, region and subtotal rules first. |
+| Free shipping, 包邮门槛 | free_shipping in whole shop currency units, zero disables | commerce-facts compares the current total only in matching currency. |
 | Reorder home, 调整首页顺序 | templates/index.json order, preserving section IDs | A section has saved blocks and settings attached to its ID. |
-| Seasonal look, 节日换肤 | Confirm dates, audience and asset rights, then change tones, palette tints, hero image and copy. Use assets/skin.css in layer skin and snippets/mark or divider only for custom decoration | A reversible edit leaves buying behaviour intact. Record rollback values in DESIGN.md. |
+| Seasonal look, 节日换肤 | Change tones, palette tints, hero image and copy. Use assets/skin.css in layer skin and snippets/mark or divider only for custom decoration | A reversible edit leaves buying behaviour intact. Record rollback values in DESIGN.md. |
 
 Log each decision in DESIGN.md on one line only, using `date | request | files and keys | previous value | check`.
 
@@ -72,6 +74,7 @@ The one color_palette holds surface, surface_2, on_surface, brand, accent and ti
 - One announcement before navigation. H1 lead → H2 shortcuts → H3 first shelf → H4 question or coupon → H5 supported ranking → H6 additional shelf → H7 service or later content. Protect the first product row.
 - L3 filters → L4 results → L5 pagination → L6 recovery → L7 long content. A card gets one signal, in order of sold out, sale, tracked low stock, verified bestseller or new arrival. Hide unsupported statuses.
 - S0 media → S1 identity and price → S2 one evidence line → S3 one offer → S4 choices → S5 quantity and purchase → S6 delivery and returns → S7 reviews → S8 details → S9 complements → S10 alternatives. Use product and product-details for this flow. Controls belong to snippets. Link a size-guide by exact option name. Place @app and @theme content after purchase.
+- Place eligible @app blocks for gift wrap, protection or points in cart (templates/cart.json) or cart-drawer (sections/drawer-group.json), between lines and totals. Preserve the checkout form and require opt-in for extras.
 - In the bag use confirmed costs and at most two relevant complements. Keep total and checkout together. Recheck eligibility after variant, plan, destination or cart changes.
 
 Use display auto (自动) for a marketing block inside an existing section. It stays compact (紧凑) under 600 px and in product decisions and details. A named section preset uses showcase (展示) to retain its heading and composition on phones. Use templates/page.campaign.json for a dedicated campaign page (活动页). Keep the hero, ticket, shelf, steps, comparison, quotes, FAQ and signup in distinct regions. Insert verified content before publishing. A setup hint is visible only to the editor.
@@ -82,17 +85,18 @@ Filter before ranking. Choose D03 real quantity tiers, then D07 verified coupon,
 
 Merchant-supplied code and terms authorize display, including custom.campaign. Optional market accepts comma-separated country codes or blank for all. Optional campaign_id and time_zone are labels. Supply only real dates with seconds and Z or offset. starts_at is optional. Only a deadline needs ends_at. Creating a Shopify discount is separate. Use the actual offset on that date. Use the localised date and offset. A live clock appears only in the final 14 days. Never reset timers on reload.
 
-Read closest.product and its selected variant. Use variant facts before shared product facts. Check stock tracking, denial of overselling and the approved threshold. Show only deduplicated sessions observed under five minutes ago. Check the rating count, scale and distribution. A bad distribution cannot support a histogram. Ask for comparison subjects, matching units, method, date and source. Verify permission for quotes and media. Require net sales, market, period and verified order for ranking. Keep recent history local, optional, erasable and consented.
+Read closest.product and its selected variant. Use variant facts before shared product facts. Check stock tracking, denial of overselling and the configured threshold. Show only deduplicated sessions observed under five minutes ago. Check the rating count, scale and distribution. A bad distribution cannot support a histogram. Require comparison subjects, matching units, method, date and source. Use authorised quotes and media. Require net sales, market, period and verified order for ranking. Keep recent history local, optional, erasable and consented.
 
 ## Implementation contracts
 
 - Public theme blocks have presets. Private names start with an underscore and require an explicit host. Keep sections/_blocks.liquid open to @theme and @app for generated blocks. Stay within 25 sections, 50 dynamic blocks per section and eight nested block levels. Preserve block.shopify_attributes on the editable root. Keep doc headers and escape plain merchant text.
 - Quick add (快速加购) requires a single available variant on a single-variant product, with no plan, gift recipient or customization choice. One remaining size still needs a decision. Keep the product name as the stretched link and the action as its sibling.
 - Read paths from Liquid routes and resource URLs. Build queries with URL.searchParams. A language prefix may have no trailing slash. Parse same-store section responses as documents and adopt nodes. Direct HTML assignment can insert unsafe markup. Let the browser resume a listing. On a cold return fetch fresh pages within the short restore window because prices and stock can change.
+- Use --radius, --radius-pill and --radius-round for corners. Sharp also removes ticket notches. Only colour samples and comparison slider thumbs stay round to identify a colour or drag point.
 - Keep data-fact on product facts for disclosures.css and data-marketing on showcase blocks for marketing.css and marketing.js. Timed readings and coupons use campaign.css and campaign.js. Preserve variant and campaign markers so assets are ready for a new choice. CSS container queries choose the presentation before enhancement, so a change of width needs no rebuild.
 - Native forms, links, details and keyboard access come first. Use plain ES modules and guarded custom elements. Clean up observers, timers and listeners on disconnect because section rendering replaces DOM. Retain variant comment boundaries, discard stale reads, preserve focus and app fields. Send form FormData with sections and sections_url. Never replay writes. Display the server response and recover from line errors.
 - Keep labels, help and choices in en.default.schema and zh-CN.schema. Translate storefront keys in en.default, zh-CN, de, fr, es and ja with identical placeholders. Use the Liquid t filter. Preserve untranslated merchant data.
-- Check phone, tablet and desktop, keyboard, reduced motion, no script, long names, missing data and sold-out variants. At 390 × 844 keep two full home pictures, six listing pictures and the inline purchase button visible on their respective pages. At 1440 × 900 keep six, eight and the button. Check 280 px containers, 44 px targets, every tone, no overflow, editor reloads and the real cart path. Run Shopify Theme Check. In the source repository also regenerate the map, run check, test and build. Report unverified integrations and never publish without approval.
+- Check phone, tablet and desktop, keyboard, reduced motion, no script, long names, missing data and sold-out variants. At 390 × 844 keep two full home pictures, six listing pictures and the inline purchase button visible on their respective pages. At 1440 × 900 keep six, eight and the button. Check 280 px containers, 44 px targets, every tone, no overflow, editor reloads and the real cart path. Run Shopify Theme Check. If unavailable, parse every changed JSON file, compare keys and values with the relevant schema, and report “Theme Check did not run” with the reason. In the source repository also regenerate the map, run check, test and build. Report unverified integrations and never publish without approval.
 
 ## Find a component
 
@@ -106,7 +110,7 @@ Use the file kind and ID below. A snippet is rendered by its caller. Check the h
 - `blocks/_faq` · Question and answer / 常见问题 · S8 · F10
 - `blocks/_footer-menu` · Footer menu / 页脚菜单 · footer
 - `blocks/_footer-text` · Contact information / 联系信息 · footer · A09
-- `blocks/_free-shipping` · Free shipping progress / 包邮进度 · bag · G06
+- `blocks/_free-shipping` · Free shipping progress, Free shipping bar / 包邮进度、包邮门槛 · bag · G06
 - `blocks/_offer` · Primary offer / 主要优惠 · S3 · D01 D03 D07
 - `blocks/_product-card` · Product card, product tile / 商品卡片、商品格 · card · C08 F01
 - `blocks/_promise` · Promise / 承诺 · H7 S6 · G05
@@ -123,15 +127,15 @@ Use the file kind and ID below. A snippet is rendered by its caller. Check the h
 - `snippets/buy-button` · Add to cart / 加入购物车 · S5
 - `snippets/campaign` · Campaign window / 活动时段 · S3 H4 · D06 D07
 - `snippets/cart-body` · Cart content / 购物车内容 · bag
-- `sections/cart-drawer` · Cart drawer / 购物车抽屉 · bag
+- `sections/cart-drawer` · Cart drawer, Drawer apps / 购物车抽屉、抽屉应用 · bag
 - `snippets/cart-lines` · Cart products / 购物车商品 · bag · G10
 - `snippets/cart-summary` · Order total / 订单合计 · bag · G10
-- `sections/cart` · Cart / 购物车 · bag
+- `sections/cart` · Cart, Cart apps / 购物车、购物车应用 · bag
 - `snippets/catalog` · Default shelf / 默认货架 · body
 - `snippets/choices` · Variant picker / 规格选项 · S4
 - `snippets/collection-tile` · Collection preview / 系列预览 · body
 - `sections/collection` · Collection / 商品系列 · L3 L4 L5 L6
-- `snippets/commerce-facts` · Store terms / 交易信息 · H7 S6 bag · A02 G04
+- `snippets/commerce-facts` · Store terms, Returns / 交易信息、退货 · H7 S6 bag · A02 G04 G05 G06
 - `blocks/comparison` · Compare / 对比 · S8 H7 · E10
 - `sections/contact` · Contact form / 联系表单 · body · A09
 - `sections/content` · Custom content, page builder / 自定义内容、自定义排版 · body · B08
@@ -197,7 +201,7 @@ Use the file kind and ID below. A snippet is rendered by its caller. Check the h
 - `snippets/swatch` · Option sample / 色样 · S4 card · F03
 - `blocks/testimonial` · Customer voices / 顾客心声 · S7 H7 · E03
 - `blocks/text` · Text, description / 文字、说明文案 · body
-- `snippets/theme-tokens` · Theme colours and sizing, primary colour / 主题配色和尺寸、主色调 · layout
+- `snippets/theme-tokens` · Theme colours and sizing, primary colour, square corners, rounded corners / 主题配色和尺寸、主色调、直角、圆角 · layout
 - `snippets/unit-price` · Unit price / 单位价格 · bag card S1 · C06
 - `blocks/video` · Video demonstration / 视频演示 · S8 H6 · F07
 - `blocks/viewers` · Current viewers / 实时浏览 · S6 · E08

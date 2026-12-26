@@ -24,4 +24,8 @@ Shopify's [colour palette setting](https://shopify.dev/docs/storefronts/themes/a
 
 Ask “Use forest green #21553b for our primary actions and keep the rest.” Expect an edit to the active palette's brand key. Check the action, focus, text and hover on light and dark regions. Ask what changed and record `date | request | files and keys | previous value | check`. For author-supplied promotions, show the real terms. An expiry needs an absolute time. A theme cannot create a discount. Write new shared copy in the primary shop language, preserving supplied wording.
 
+Use the merchant’s stated shop facts directly, then give one line on what to check. Ask only for a missing required value or contradictory statements. “Free shipping from $80” in a USD store sets `free_shipping` to 80. Compare both carts at the threshold with checkout. A request for square corners changes `corner_style` to `sharp` in the active settings alone.
+
+If Shopify Theme Check is unavailable, parse each changed JSON file, compare keys and values against its schema and report “Theme Check did not run” with the reason. These checks cover only part of a theme review.
+
 Preview phone and desktop, select another variant, add once and inspect cart totals. Verify real policies, discounts and app behaviour in an unpublished shop. The [evaluation runner](../evals/README.md) checks a local command with fixtures. It cannot certify Sidekick, Canvas or a live checkout.

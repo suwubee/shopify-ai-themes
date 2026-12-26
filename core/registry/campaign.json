@@ -54,7 +54,7 @@
       "adjust layout and labels within the slot"
     ],
     "ask": [
-      "ask for missing code and terms or deadline and label"
+      "missing or conflicting coupon terms and code or deadline and label"
     ],
     "never": [
       "invent claims"

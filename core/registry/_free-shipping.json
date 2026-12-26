@@ -1,13 +1,15 @@
 {
   "kind": "block",
   "id": "_free-shipping",
-  "purpose": "Compare current total to a published threshold",
+  "purpose": "Compare the cart total to the stated threshold",
   "aliases": {
     "en": [
-      "Free shipping progress"
+      "Free shipping progress",
+      "Free shipping bar"
     ],
     "zh": [
-      "包邮进度"
+      "包邮进度",
+      "包邮门槛"
     ]
   },
   "modules": [
@@ -25,7 +27,8 @@
   ],
   "children": [],
   "sources": {
-    "cart_total_price": "cart.total_price"
+    "cart_total_price": "cart.total_price",
+    "facts": "commerce-facts"
   },
   "requires": {
     "all": [
@@ -43,10 +46,11 @@
   "priority": [],
   "ai": {
     "may": [
-      "adjust layout"
+      "adjust layout",
+      "set free_shipping to the stated threshold in whole shop units for both carts"
     ],
     "ask": [
-      "changing merchant data"
+      "missing or conflicting shipping threshold in shop currency"
     ],
     "never": [
       "invent claims"

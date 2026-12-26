@@ -11,6 +11,28 @@ const color = /#(?:[a-f\d]{3,4}|[a-f\d]{6}|[a-f\d]{8})\b|\b(?:rgba?|hsla?|hwb|la
 const same = (a, b) => JSON.stringify([...a].sort()) === JSON.stringify([...b].sort())
 const paletteKeys = 'surface surface_2 on_surface brand accent tint_1 tint_2 tint_3 tint_4 tint_5 tint_6'.split(' ')
 
+// Only the colour sample and draggable thumb have an intrinsically round shape.
+// Require an exact selector, so grouping another control cannot exempt it.
+const roundIndicators = new Set([
+  'assets/base.css:.swatch',
+  'assets/marketing.css:.pair input::-webkit-slider-thumb',
+  'assets/marketing.css:.pair input::-moz-range-thumb'
+])
+
+function checkCorners(file, text, fail) {
+  const source = text.replace(/\/\*[^]*?\*\//g, '')
+  for (const match of source.matchAll(/(?:\bborder(?:-[\w-]+)?-radius|--[\w-]*radius[\w-]*)\s*:\s*([^;}"']+)/gi)) {
+    const value = match[1].trim()
+    if (!/(?:^|[^\d.])(?:(?:100|999)px\b|50%)/i.test(value)) continue
+    const before = source.slice(0, match.index)
+    const open = before.lastIndexOf('{')
+    const rules = before.slice(0, open)
+    const selector = rules.slice(Math.max(rules.lastIndexOf('}'), rules.lastIndexOf('{')) + 1).trim()
+    if (match[0].startsWith('border-radius:') && value === '50%' && roundIndicators.has(file + ':' + selector)) continue
+    fail('corner-radius', file, 'Use --radius, --radius-pill or --radius-round for ' + match[0])
+  }
+}
+
 export function packageLimits({ count, codeBytes, zipBytes }, fail) {
   if (count > 100000) fail('limit-files', '.', 'More than 100,000 files')
   if (codeBytes > 250 * 1024 ** 2) fail('code-size', '.', 'Code exceeds 250 MB')
@@ -122,6 +144,7 @@ function inspect(dir, records, fail, warn, archiveSize) {
         source = JSON.stringify(docs.get(file), (_, v) => v?.type === 'color_palette' ? null : v)
       }
       if (file === 'config/settings_data.json') source = JSON.stringify(docs.get(file), (k, v) => k === 'palette' ? null : v)
+      checkCorners(file, source, fail)
       if (hasLiteral(source)) fail('color', file, 'Use palette tokens')
     }
   }
@@ -226,7 +249,7 @@ function inspect(dir, records, fail, warn, archiveSize) {
         fail('tone', file, 'Select and apply a registered tone')
       }
     }
-    if (config.blocks?.some(b => b.type === '@theme') && !/content_for\s+['"]blocks['"]/.test(source)) fail('children', file, 'Render theme blocks')
+    if (config.blocks?.some(b => ['@theme', '@app'].includes(b.type)) && !/content_for\s+['"]blocks['"]/.test(source)) fail('children', file, 'Render dynamic theme and app blocks')
   }
   references(groups)
   for (const g of groups) if (g.name !== 'theme_info') translated(settingsPath, g.name)

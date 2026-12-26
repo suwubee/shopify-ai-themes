@@ -36,8 +36,8 @@ export function statusReport({ modules, declined }, lang) {
   for (const [id, m] of live) row(id, m.name[lang], m.components.join(', '), say(m.slot, m.slotZh),
     m.onByDefault ? say('Yes', '是') : say('No', '否'), m.fill[lang])
   out.push('', say('## 2. Not in the theme yet', '## 2. 暂未实现') + ' (' + (rows.length - live.length) + ')', '',
-    say('Most broadly useful first within each group. S, M and L estimate theme work only, excluding services. Hooks are proposed integration points.',
-      '每组按通用价值排序。S、M、L 仅估算主题工作量，不含外部服务。接入点是未来建议。'))
+    say('Most broadly useful first within each group. S, M and L estimate theme work only, excluding services. The cart page and drawer already accept eligible app blocks. The app supplies the service. Other hooks indicate possible placements.',
+      '每组按通用价值排序。S、M、L 仅估算主题工作量，不含外部服务。购物车页和抽屉已支持兼容的应用区块，服务由应用提供。其余接入点为建议。'))
   for (const path of paths) {
     const group = rows.filter(([, m]) => m.next === path).sort(([, a], [, b]) => a.priority - b.priority)
     out.push('', '### ' + path + ' (' + group.length + ')', '',

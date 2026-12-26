@@ -3,7 +3,7 @@
     "palette": "主色调为 brand。优惠用 accent，页面用 surface，面板用 surface_2，文字用 on_surface，分区背景用 tint_1 至 tint_6。文字颜色会自动调整以便阅读。",
     "heading_font": "选择 Shopify 字体，店铺会自动加载。",
     "body_font": "选择 Shopify 字体，店铺会自动加载。",
-    "corner_style": "调整图片、卡片和按钮。",
+    "corner_style": "直角会应用到图片、票券和控件。色样和滑块手柄保留圆形。",
     "density": "紧凑布局能同时展示更多商品。",
     "page_width": "限制大屏幕上的内容宽度。",
     "button_style": "选择实心或描边按钮。",

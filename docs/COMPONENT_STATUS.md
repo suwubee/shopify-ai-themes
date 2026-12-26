@@ -9,7 +9,7 @@ Generated from the registry. Defaults describe core placements. Data requirement
 | ID | Need | Component | Place | Default | Supply |
 |---|---|---|---|---|---|
 | A01 | Single announcement | _announcement | Announcement | Yes | Announcement text |
-| A02 | Free shipping terms | commerce-facts | Announcement / bag | Yes | Delivery threshold, method and policy |
+| A02 | Free shipping terms | commerce-facts | Announcement / bag | Yes | Stated storewide shipping threshold |
 | A04 | Seasonal gift navigation | navigation, shortcuts | Header / H2 | No | Occasion menu links |
 | A05 | First order benefit | coupon | H4 / bag | No | First order code and terms |
 | A06 | Regional service | localization | Header / footer | Yes | Enable multiple languages or countries |
@@ -56,16 +56,16 @@ Generated from the registry. Defaults describe core placements. Data requirement
 | G02 | Accelerated checkout | product-form | After S5 / bag | Yes | Enable dynamic checkout for eligible product |
 | G03 | Sticky purchase | sticky-buy | Mobile S5 mirror | Yes | Buyable selection and main action out of view |
 | G04 | Delivery estimate | delivery, commerce-facts | S6 | Yes | Delivery window or policy |
-| G05 | Service and returns | promises, services | S6 / H7 | Yes | Verified service facts |
-| G06 | Shipping progress | _free-shipping | Before bag total | Yes | Positive matching-currency threshold |
-| G07 | Complementary items | recommendations, add-ons | S9 / after bag summary | Yes | Available complementary products |
+| G05 | Service and returns | promises, services, commerce-facts | S6 / H7 | Yes | Stated terms, such as a returns window in returns |
+| G06 | Shipping progress | _free-shipping, commerce-facts | Before bag total | Yes | Positive threshold in whole shop currency units |
+| G07 | Complementary items | recommendations, add-ons | S9 / below cart lines | Yes | Available complementary products |
 | G08 | Alternatives | recommendations, add-ons | S10 / sold out | Yes | Available related items |
 | G10 | Discount breakdown | cart-summary, cart-lines | Bag summary | Yes | Applied discounts |
 | H01 | Recently viewed | recently-viewed | After L5 / late home | No | Enable history, grant preference consent and visit products |
 
 ## 2. Not in the theme yet (26)
 
-Most broadly useful first within each group. S, M and L estimate theme work only, excluding services. Hooks are proposed integration points.
+Most broadly useful first within each group. S, M and L estimate theme work only, excluding services. The cart page and drawer already accept eligible app blocks. The app supplies the service. Other hooks indicate possible placements.
 
 ### theme-later (5)
 
@@ -85,14 +85,14 @@ Most broadly useful first within each group. S, M and L estimate theme work only
 | E03 | Written and photo reviews | Review submission and moderation require storage. | Moderated reviews with product, date and photo rights | app | S7 product-details @app | M |
 | D08 | Fixed bundle | Component stock must stay synchronized. | Bundle variant, component ratios and inventory sync | app | S8 product @app | M |
 | D04 | Gift with purchase | Gift eligibility must hold at checkout. | Gift variant inventory and validated discount rule | app | S6 product @app | M |
-| H06 | Points estimate | Members need a real balance and earning rules. | Member ledger and eligible subtotal API | app | Bag cart-summary | S |
+| H06 | Points estimate | Members need a real balance and earning rules. | Member ledger and eligible subtotal API | app | cart / cart-drawer @app (between lines and totals) | S |
 | C02 | Popular searches | The theme has no aggregate search log. | Reviewed anonymous term counts and reporting period | app | Header search-field | S |
 | D09 | Mix and match | The server must reject invalid sets. | Allowed variants, counts, validation and pricing service | app | S6 product @app | L |
 | D05 | Cheapest item deal | A browser cannot allocate a binding discount. | Eligible line set and Shopify discount allocations | app | S3 _offer + bag cart-lines | M |
 | A08 | Member benefits | Membership cannot be inferred from a visit. | Signed-in member tier and current terms | app | Footer @app | S |
 | E07 | Units sold | Gross orders overstate final sales. | Net units after returns by product, period and country | metaobject | S2 custom.net_sales | S |
 | E04 | Customer gallery | Customers can withdraw photo permission. | Revocable licenses and product-linked images | app | S7 product-details @app | M |
-| G09 | Optional service | Service charges must follow the parent line. | Service variant, line linkage and removal rules | app | Bag cart-lines | M |
+| G09 | Optional service | Service charges must follow the parent line. | Service variant, line linkage and removal rules | app | cart / cart-drawer @app (between lines and totals) | M |
 | H04 | Price alert | Price watching needs background events. | Variant price history, consent and delivery frequency | mail service | S6 product @app | M |
 | E06 | Merchant reply | Replies need authenticated authors. | Public reply keyed by moderated review ID | app | S7 product-details @app | S |
 | E05 | Review themes | Summaries need representative evidence. | Review sample, balanced summaries and source links | app | S7 product-details @app | M |

@@ -49,10 +49,11 @@
   "priority": [],
   "ai": {
     "may": [
-      "adjust layout and labels within the slot"
+      "adjust layout and labels within the slot",
+      "use stated service terms"
     ],
     "ask": [
-      "confirm the source, scope and permission to publish"
+      "missing or conflicting requested service terms"
     ],
     "never": [
       "fabricate, extrapolate or reuse another product’s data"

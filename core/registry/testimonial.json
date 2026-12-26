@@ -54,7 +54,7 @@
       "adjust layout and labels within the slot"
     ],
     "ask": [
-      "confirm permission to use the quote and name"
+      "missing or conflicting authorised quote or public name"
     ],
     "never": [
       "invent a customer or edit out criticism"

@@ -19,6 +19,11 @@ const blocks = n => instances(n, () => ({ type: 'heading' }))
 const parent = (children, type = 'content') => ({ type, blocks: children, block_order: Object.keys(children) })
 const page = sections => ({ sections, order: Object.keys(sections) })
 const cases = [
+  ['corner-radius', f => f.append('assets/skin.css', '.buy {border-radius: 100px}')],
+  ['corner-radius', f => f.append('assets/skin.css', ':root { --radius-pill: 100px; }')],
+  ['corner-radius', f => f.append('assets/product.css', '.pill {border-start-end-radius: 999px}')],
+  ['corner-radius', f => f.append(hero, '<style>.hero{ border-radius: 0 50% }</style>')],
+  ['corner-radius', f => f.append('assets/base.css', '.swatch, .buy { border-radius: 50%; }')],
   ['theme-info', f => f.edit(config, doc => { delete doc[0].theme_support_url })],
   ['declined', f => f.record('declined', doc => { delete doc[0].alternative })],
   ['module-shape', f => f.record('modules', doc => { delete doc.H02.hook })],
@@ -88,6 +93,7 @@ const cases = [
   ['app-resource', f => f.schema(host, doc => doc.settings.push(fields('primary'), fields('secondary')))],
   ['app-limit', f => f.schema(host, doc => { doc.blocks[1].limit = 1 })],
   ['generated-host', f => f.schema('sections/_blocks.liquid', doc => { doc.presets = [] })],
+  ['children', f => f.replace('sections/cart-drawer.liquid', "{% content_for 'blocks' %}", '')],
   ['children', f => f.replace(host, "{% content_for 'blocks' %}", '')],
   ['registry-path', f => f.record('hero', doc => { doc.id = 'other' })],
   ['registry-source', f => f.record('hero', doc => { doc.sources.other = 'section.settings.missing' })],

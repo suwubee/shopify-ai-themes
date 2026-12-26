@@ -1,18 +1,22 @@
 {
   "kind": "snippet",
   "id": "commerce-facts",
-  "purpose": "Read published store terms once",
+  "purpose": "Read store terms from one shared setting per fact",
   "aliases": {
     "en": [
-      "Store terms"
+      "Store terms",
+      "Returns"
     ],
     "zh": [
-      "交易信息"
+      "交易信息",
+      "退货"
     ]
   },
   "modules": [
     "A02",
-    "G04"
+    "G04",
+    "G05",
+    "G06"
   ],
   "slots": [
     "H7",
@@ -47,10 +51,11 @@
   "priority": [],
   "ai": {
     "may": [
-      "change layout"
+      "change layout",
+      "apply stated free_shipping, returns or delivery_time and give one check afterwards"
     ],
     "ask": [
-      "change delivery, shipping threshold or returns"
+      "missing or conflicting requested delivery, shipping or returns value"
     ],
     "never": [
       "guess a market conversion",

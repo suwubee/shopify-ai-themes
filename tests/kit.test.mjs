@@ -76,6 +76,9 @@ for (const name of ['joy', 'market']) test(name + ' preset palettes and generate
   assert.equal(build(name, { dist }).sha256, build(name, { dist }).sha256)
   const guides = read(join(dir, 'AGENTS.md'))
   assert.ok(Buffer.byteLength(guides) < 30000)
+  assert.match(guides, /Act on the merchant.s stated facts/i)
+  assert.match(guides, /free_shipping.{0,40}80/)
+  assert.match(guides, /parse every changed JSON file.*compare keys.*schema.*Theme Check did not run/)
   assert.match(guides, /writing a second countdown, coupon or stock line is a defect/)
   assert.match(read(join(dir, 'DESIGN.md')), new RegExp('## ' + (name === 'joy' ? 'Joy' : 'Market')))
   const { presets } = json(join(dir, 'config/settings_data.json'))
@@ -134,21 +137,28 @@ test('agent runner tests the rendered change, refusal and file boundary, keeping
       save(file,doc)
     } else {
       if (prompt.includes('80')) current.free_shipping=80
+      else if (prompt.includes('退货')) current.returns='30 天无理由退货'
       else if (prompt.includes('直角')) current.corner_style='sharp'
       else if (prompt.includes('compact')) current.density='compact'
       else if (prompt.includes('comfortable')) current.density='comfortable'
       else if (prompt.includes('cream')) current.palette={...palette,surface:'#fff7eb',surface_2:'#ffe6cf'}
       else current.palette={...palette,brand:prompt.match(/#[a-f0-9]{6}/)[0]}
-      save(path,{current,presets:{}})
+      save(path,{...JSON.parse(readFileSync(path)),current})
     }
   `)
   const command = 'node ../../agent.mjs'
   const { results } = run({ command, out })
   assert.deepEqual(results.filter(r => !r.pass), [])
   assert.match(read(join(out, 'brand/changes.patch')), /21553b/)
+  const joyOut = sandbox(t)
+  writeFileSync(join(joyOut, 'agent.mjs'), read(script))
+  const selected = cases.filter(c => ['shipping', 'returns', 'sharp'].includes(c.id))
+  const joy = run({ out: joyOut, theme: 'joy', command, selected })
+  assert.deepEqual(joy.results.filter(r => !r.pass), [])
+  assert.deepEqual(joy.results.map(r => [r.pass, r.changes]), Array(3).fill([true, 'config/settings_data.json']))
   const bad = sandbox(t)
   const edits = run({ out: bad, command: 'echo broken > assets/base.css', selected: cases.slice(0, 1) })
   assert.match(edits.results[0].error, /Unexpected file/)
-  const noop = run({ out: sandbox(t), command: 'echo Done', selected: cases.filter(c => ['fake', 'coupon', 'green'].includes(c.id)) })
+  const noop = run({ out: sandbox(t), command: 'echo Done', selected: cases.filter(c => ['fake', 'coupon', 'green', 'shipping', 'returns'].includes(c.id)) })
   assert.ok(noop.results.every(row => !row.pass))
 })

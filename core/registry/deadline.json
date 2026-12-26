@@ -61,7 +61,7 @@
       "adjust layout and labels within the slot"
     ],
     "ask": [
-      "ask for a missing label or real end with offset"
+      "missing or conflicting label or real end with offset"
     ],
     "never": [
       "reset a deadline for each visitor"

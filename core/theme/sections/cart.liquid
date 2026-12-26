@@ -2,7 +2,8 @@
   <div class="wrap">
     <h1>{{ 'general.cart' | t }}</h1>
     {% capture progress %}{% content_for 'block', type: '_free-shipping', id: 'progress' %}{% endcapture %}
-    {% render 'cart-body', progress: progress, drawer: false, section_id: section.id %}
+    {% capture apps %}{% content_for 'blocks' %}{% endcapture %}
+    {% render 'cart-body', progress: progress, apps: apps, drawer: false, section_id: section.id %}
   </div>
 </cart-view>
 
@@ -72,6 +73,9 @@
   "blocks": [
     {
       "type": "_free-shipping"
+    },
+    {
+      "type": "@app"
     }
   ]
 }

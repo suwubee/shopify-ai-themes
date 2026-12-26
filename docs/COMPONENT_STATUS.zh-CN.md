@@ -9,7 +9,7 @@
 | 编号 | 需求 | 组件 | 位置 | 默认 | 填写或满足 |
 |---|---|---|---|---|---|
 | A01 | 单条公告 | _announcement | 公告 | 是 | 公告内容 |
-| A02 | 包邮条件 | commerce-facts | 公告或购物车 | 是 | 门槛、配送方式和政策 |
+| A02 | 包邮条件 | commerce-facts | 公告或购物车 | 是 | 商家给出的全店包邮门槛 |
 | A04 | 节日礼物导航 | navigation, shortcuts | 菜单或 H2 | 否 | 场合菜单链接 |
 | A05 | 首单优惠 | coupon | H4 或购物车 | 否 | 首单码与条件 |
 | A06 | 地区服务 | localization | 页头或页脚 | 是 | 启用多语言或多国家 |
@@ -56,16 +56,16 @@
 | G02 | 快捷结账 | product-form | S5 后或购物车 | 是 | 为支持的商品开启快捷结账 |
 | G03 | 吸底购买栏 | sticky-buy | 手机端同步 S5 | 是 | 选择可售规格且主按钮离开视野 |
 | G04 | 预计送达 | delivery, commerce-facts | S6 | 是 | 配送时效或政策 |
-| G05 | 服务与退换 | promises, services | S6 或 H7 | 是 | 已核实的服务承诺 |
-| G06 | 包邮进度 | _free-shipping | 购物车合计前 | 是 | 同币种正数门槛 |
-| G07 | 搭配加购 | recommendations, add-ons | S9 或购物车摘要后 | 是 | 可售搭配商品 |
+| G05 | 服务与退换 | promises, services, commerce-facts | S6 或 H7 | 是 | 商家给出的条款，如在 returns 填写退货期限 |
+| G06 | 包邮进度 | _free-shipping, commerce-facts | 购物车合计前 | 是 | 以店铺币种为单位的正整数门槛 |
+| G07 | 搭配加购 | recommendations, add-ons | S9 或购物车商品行下方 | 是 | 可售搭配商品 |
 | G08 | 同类替代 | recommendations, add-ons | S10 或缺货提示旁 | 是 | 可售相关商品 |
 | G10 | 减免明细 | cart-summary, cart-lines | 购物车摘要 | 是 | 实际折扣 |
 | H01 | 最近浏览 | recently-viewed | L5 后或首页后段 | 否 | 启用记录、同意偏好存储并浏览商品 |
 
 ## 2. 暂未实现 (26)
 
-每组按通用价值排序。S、M、L 仅估算主题工作量，不含外部服务。接入点是未来建议。
+每组按通用价值排序。S、M、L 仅估算主题工作量，不含外部服务。购物车页和抽屉已支持兼容的应用区块，服务由应用提供。其余接入点为建议。
 
 ### theme-later (5)
 
@@ -85,14 +85,14 @@
 | E03 | 图文评价 | 评价提交及审核需要持久存储。 | 含商品、日期及图片授权的已审核评价 | 应用 | S7 product-details @app | M |
 | D08 | 固定套装 | 组合库存须同步。 | 组合规格、组件比例及库存同步 | 应用 | S8 product @app | M |
 | D04 | 买赠 | 结账时仍需满足赠品条件。 | 赠品规格库存和已验证折扣规则 | 应用 | S6 product @app | M |
-| H06 | 积分预估 | 积分需要真实余额及规则。 | 会员账本及合格小计接口 | 应用 | Bag cart-summary | S |
+| H06 | 积分预估 | 积分需要真实余额及规则。 | 会员账本及合格小计接口 | 应用 | cart / cart-drawer @app (between lines and totals) | S |
 | C02 | 热门搜索词 | 主题没有汇总搜索日志。 | 已审核的匿名词频和统计周期 | 应用 | Header search-field | S |
 | D09 | 自选套装 | 服务端须拒绝无效组合。 | 可选规格、数量、校验与定价服务 | 应用 | S6 product @app | L |
 | D05 | 最低价商品优惠 | 浏览器不能决定实际折扣分摊。 | 合格商品行和 Shopify 折扣分摊 | 应用 | S3 _offer + bag cart-lines | M |
 | A08 | 会员权益入口 | 访问无法证明会员身份。 | 登录会员等级和有效权益 | 应用 | Footer @app | S |
 | E07 | 实际销量 | 订单原量会高估净销量。 | 按商品、时段、国家扣除退货后的净件数 | 元对象 | S2 custom.net_sales | S |
 | E04 | 买家图墙 | 用户可撤回图片授权。 | 可撤销授权及关联商品的图片 | 应用 | S7 product-details @app | M |
-| G09 | 附加服务 | 服务收费须跟随主商品。 | 服务规格、商品行关联及移除规则 | 应用 | Bag cart-lines | M |
+| G09 | 附加服务 | 服务收费须跟随主商品。 | 服务规格、商品行关联及移除规则 | 应用 | cart / cart-drawer @app (between lines and totals) | M |
 | H04 | 降价提醒 | 价格监控依赖后台事件。 | 规格价格历史、授权与发送频率 | 邮件服务 | S6 product @app | M |
 | E06 | 商家回复 | 回复需验证作者。 | 按已审核评价 ID 关联公开回复 | 应用 | S7 product-details @app | S |
 | E05 | 评价要点 | 摘要需有代表性依据。 | 评价样本、平衡摘要及原文链接 | 应用 | S7 product-details @app | M |

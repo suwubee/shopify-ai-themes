@@ -116,6 +116,8 @@ Return to the thesis. A fit-first design could open with model search, use align
 
 For an agent, read the schema for settings and the registry for intent. Prefer settings, composition, `skin.css` and decoration hooks. Keep merchant selections and stable identifiers. Document the reason and original digest for a necessary base replacement. Ask for missing commercial facts before changing terms. A request to change the main colour needs only the palette edit and checks of the resulting states.
 
+The saved `corner_style` sets panel radius, pill and round control roles in `theme-tokens`. Sharp sets all three to zero and removes Joy’s ticket cutouts. Soft uses 8 px throughout. Round uses 24 px, 100 px and 50% respectively. Only the colour sample and draggable comparison thumb retain a circular shape under sharp. Apply these roles in both shared styles and skins.
+
 ### Check the object against its source
 
 A tile sits behind a cutout. Use normal compositing and keep the original ground on every opaque image. For white on white use a fine frame. Choose **contain** to preserve the whole picture. **Cover** crops the frame. The showroom uses transparent versions of the fixture illustrations. Nothing removes a background in the shop.

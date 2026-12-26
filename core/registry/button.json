@@ -47,7 +47,7 @@
       "clarify the action label"
     ],
     "ask": [
-      "changing the destination"
+      "missing or conflicting link destination"
     ],
     "never": [
       "show an action without a destination"

@@ -60,7 +60,7 @@
       "adjust layout and labels within the slot"
     ],
     "ask": [
-      "ask for missing code or terms only"
+      "missing or conflicting code or terms"
     ],
     "never": [
       "claim that copying applies a discount"

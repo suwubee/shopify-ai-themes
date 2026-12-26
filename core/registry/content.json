@@ -48,7 +48,7 @@
       "arrange theme blocks"
     ],
     "ask": [
-      "adding or removing an app"
+      "missing or conflicting requested app block or placement"
     ],
     "never": [
       "edit app internals"

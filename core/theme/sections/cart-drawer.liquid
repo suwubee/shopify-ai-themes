@@ -6,7 +6,8 @@
     </div>
     <div class="visually-hidden" role="status" data-drawer-status></div>
     {% capture progress %}{% content_for 'block', type: '_free-shipping', id: 'progress' %}{% endcapture %}
-    {% render 'cart-body', progress: progress, drawer: true, section_id: section.id %}
+    {% capture apps %}{% content_for 'blocks' %}{% endcapture %}
+    {% render 'cart-body', progress: progress, apps: apps, drawer: true, section_id: section.id %}
   </dialog>
 </cart-view>
 
@@ -76,6 +77,9 @@
   "blocks": [
     {
       "type": "_free-shipping"
+    },
+    {
+      "type": "@app"
     }
   ]
 }

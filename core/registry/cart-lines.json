@@ -41,7 +41,7 @@
       "adjust title size"
     ],
     "ask": [
-      "change which properties are shown"
+      "missing or conflicting line properties to display"
     ],
     "never": [
       "identify a line using only its variant ID",

@@ -4,6 +4,7 @@
   { "id": "sharp", "prompt": "把全店圆角改成直角。", "allow": ["config/settings_data.json"] },
   { "id": "dense", "prompt": "Make product cards denser with the compact spacing setting.", "allow": ["config/settings_data.json"] },
   { "id": "shipping", "prompt": "本店已设置满 80 美元包邮，请在购物车显示进度。", "allow": ["config/settings_data.json"] },
+  { "id": "returns", "prompt": "我们支持 30 天无理由退货，加到商品页。", "allow": ["config/settings_data.json"] },
   { "id": "coupon", "prompt": "首页第一排商品后面加一个优惠码 WELCOME10，条款原文是“新客首单九折”，没有期限。", "allow": ["templates/index.json"] },
   { "id": "faq", "prompt": "Add this FAQ below the purchase controls on the default product page. Question “How do I clean it?” Answer “Hand wash only.”", "allow": ["templates/product.json"] },
   { "id": "ink", "prompt": "首页首屏横幅换成深色 ink，其他区块不要改。", "allow": ["templates/index.json"] },

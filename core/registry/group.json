@@ -47,7 +47,7 @@
       "change the arrangement"
     ],
     "ask": [
-      "removing nested content"
+      "missing or conflicting block to remove"
     ],
     "never": [
       "change the meaning of child content"

@@ -415,7 +415,7 @@ main .table-scroll table { min-inline-size: 560px; }
   .card > :is(.picture, .no-photo, .quick-add, .choose) { grid-area: 1 / 1; }
   .card .quick-add, .choose { place-self: end; margin: 5px; z-index: 2; }
   .card-compact:only-child :is(.quick-add, .choose) { align-self: center; order: 1; }
-  .card .quick-add button, .choose { background: var(--color-surface); color: var(--color-text); border-radius: 50%; font-size: 1.5rem; box-shadow: 0 1px 5px color-mix(in srgb, var(--color-text) 12%, transparent); }
+  .card .quick-add button, .choose { background: var(--color-surface); color: var(--color-text); border-radius: var(--radius-round); font-size: 1.5rem; box-shadow: 0 1px 5px color-mix(in srgb, var(--color-text) 12%, transparent); }
   .choose svg { inline-size: 18px; }
   .card .quick-add button:hover, .choose:hover { color: var(--color-on-action); background: var(--color-action); }
   .card-meta .error { font-size: .85rem; }
@@ -476,7 +476,7 @@ main .table-scroll table { min-inline-size: 560px; }
   }
   .shortcuts img { inline-size: 44px; block-size: 44px; border-radius: var(--radius); object-fit: contain; margin-inline-end: 10px; }
   .shortcuts[data-links="pictures"] a { padding: 5px 12px; justify-content: start; }
-  .shortcuts[data-links="pills"] a { border: 0; border-radius: 100px; color: var(--color-text); }
+  .shortcuts[data-links="pills"] a { border: 0; border-radius: var(--radius-pill); color: var(--color-text); }
   .card-spec { color: var(--color-text-muted); white-space: nowrap; text-overflow: ellipsis; overflow: hidden; max-inline-size: 100%; }
   [data-card="compare"] .price { flex-basis: 100%; font-size: 1.2rem; }
   [data-card="compare"] .card-meta { align-content: start; }

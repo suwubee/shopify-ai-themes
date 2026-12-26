@@ -30,18 +30,17 @@
     "route": "Theme",
     "status": "shared",
     "rule": {
-      "en": "Name the region, method, currency and threshold. Link the policy.",
-      "zh": "写明地区、配送方式、币种和门槛，链接政策。"
+      "en": "Use the stated threshold in shop currency. Include any stated limits.",
+      "zh": "直接采用商家提供的店铺币种门槛，注明已给出的限制。"
     },
     "components": [
       "commerce-facts"
     ],
-    "needs": "storewide eligible cart total, matching currency and policy",
     "slotZh": "公告或购物车",
     "onByDefault": true,
     "fill": {
-      "en": "Delivery threshold, method and policy",
-      "zh": "门槛、配送方式和政策"
+      "en": "Stated storewide shipping threshold",
+      "zh": "商家给出的全店包邮门槛"
     }
   },
   "A03": {
@@ -1432,14 +1431,14 @@
     "route": "Data",
     "status": "shared",
     "rule": {
-      "en": "Use destination, processing and carrier calendar. Fall back to a policy link.",
-      "zh": "按目的地、处理期和物流日历估算，缺资料就给配送政策链接。"
+      "en": "Use the stated delivery window or link the policy. A calculated arrival date needs a carrier quote.",
+      "zh": "采用商家说明的配送时效或链接配送政策。计算送达日期需物流服务提供数据。"
     },
     "components": [
       "delivery",
       "commerce-facts"
     ],
-    "needs": "published delivery promise or policy, carrier quote for estimates",
+    "needs": "stated delivery window or policy, carrier quote for calculated dates",
     "slotZh": "S6",
     "onByDefault": true,
     "fill": {
@@ -1456,18 +1455,19 @@
     "route": "Theme",
     "status": "built",
     "rule": {
-      "en": "Give up to four verified facts, including service hours and warranty when known. Link applicable policies.",
-      "zh": "当前市场最多列四条已核实的信息，可含客服时间与保修范围，链接适用条款。"
+      "en": "Use stated returns and delivery terms on product pages and in services. Show up to four service facts.",
+      "zh": "商品页和服务栏共用商家给出的退货和配送条款，服务栏最多显示四项。"
     },
     "components": [
       "promises",
-      "services"
+      "services",
+      "commerce-facts"
     ],
     "slotZh": "S6 或 H7",
     "onByDefault": true,
     "fill": {
-      "en": "Verified service facts",
-      "zh": "已核实的服务承诺"
+      "en": "Stated terms, such as a returns window in returns",
+      "zh": "商家给出的条款，如在 returns 填写退货期限"
     }
   },
   "G06": {
@@ -1479,17 +1479,18 @@
     "route": "Theme",
     "status": "built",
     "rule": {
-      "en": "Compare eligible amount with the matching threshold. Recheck after reductions.",
-      "zh": "只比较同口径的合格金额和门槛，减免后重查。"
+      "en": "Set free_shipping from the stated amount. Compare the current total in shop currency in both carts.",
+      "zh": "按商家给出的金额设置 free_shipping。两处购物车均按店铺币种的当前合计计算。"
     },
     "components": [
-      "_free-shipping"
+      "_free-shipping",
+      "commerce-facts"
     ],
     "slotZh": "购物车合计前",
     "onByDefault": true,
     "fill": {
-      "en": "Positive matching-currency threshold",
-      "zh": "同币种正数门槛"
+      "en": "Positive threshold in whole shop currency units",
+      "zh": "以店铺币种为单位的正整数门槛"
     }
   },
   "G07": {
@@ -1497,7 +1498,7 @@
       "en": "Complementary items",
       "zh": "搭配加购"
     },
-    "slot": "S9 / after bag summary",
+    "slot": "S9 / below cart lines",
     "route": "Data",
     "status": "built",
     "rule": {
@@ -1508,7 +1509,7 @@
       "recommendations",
       "add-ons"
     ],
-    "slotZh": "S9 或购物车摘要后",
+    "slotZh": "S9 或购物车商品行下方",
     "onByDefault": true,
     "fill": {
       "en": "Available complementary products",
@@ -1543,19 +1544,19 @@
       "en": "Optional service",
       "zh": "附加服务"
     },
-    "slot": "Bag line",
+    "slot": "Between bag lines and totals",
     "route": "Data",
     "status": "app",
     "rule": {
-      "en": "Link priced service to its item and terms. Allow removal.",
-      "zh": "写清价格和条件，服务关联到商品行，可单独移除。"
+      "en": "Offer gift wrap or protection with price and terms. Require opt-in and allow removal.",
+      "zh": "礼品包装或保障服务须写清价格和条件，顾客主动选择后才添加，可移除。"
     },
     "needs": "Service variant, line linkage and removal rules",
-    "slotZh": "购物车商品行",
+    "slotZh": "购物车商品行与合计之间",
     "why": "Service charges must follow the parent line.",
     "whyZh": "服务收费须跟随主商品。",
     "needsZh": "服务规格、商品行关联及移除规则",
-    "hook": "Bag cart-lines",
+    "hook": "cart / cart-drawer @app (between lines and totals)",
     "effort": "M",
     "provider": "app",
     "priority": 17,
@@ -1704,7 +1705,7 @@
       "en": "Points estimate",
       "zh": "积分预估"
     },
-    "slot": "After bag summary",
+    "slot": "Between bag lines and totals",
     "route": "Data",
     "status": "app",
     "rule": {
@@ -1712,11 +1713,11 @@
       "zh": "会员服务提供规则和合格金额，注明预估。"
     },
     "needs": "Member ledger and eligible subtotal API",
-    "slotZh": "购物车摘要后",
+    "slotZh": "购物车商品行与合计之间",
     "why": "Members need a real balance and earning rules.",
     "whyZh": "积分需要真实余额及规则。",
     "needsZh": "会员账本及合格小计接口",
-    "hook": "Bag cart-summary",
+    "hook": "cart / cart-drawer @app (between lines and totals)",
     "effort": "S",
     "provider": "app",
     "priority": 10,

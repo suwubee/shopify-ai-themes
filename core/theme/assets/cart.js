@@ -1,4 +1,4 @@
-const drawer = () => document.querySelector('cart-view .drawer')
+const drawer = () => document.querySelector('cart-view > dialog.drawer')
 const views = () => [...document.querySelectorAll('cart-view[data-section]')]
 const message = () => document.querySelector('[data-cart-status]')
 let writing = false
@@ -17,9 +17,10 @@ class CartView extends HTMLElement {
     this.events?.abort()
     this.events = new AbortController()
     const { signal } = this.events
-    const dialog = this.querySelector('dialog')
+    const dialog = this.querySelector(':scope > dialog.drawer')
     dialog?.addEventListener('close', () => returnFocus?.focus({ preventScroll: true }), { signal })
     this.addEventListener('click', event => {
+      if (event.target.closest('.cart-apps')) return
       if (event.target.closest('[data-close]') || event.target === dialog) dialog.close()
       const remove = event.target.closest('[data-remove]')
       if (remove) {
@@ -28,6 +29,7 @@ class CartView extends HTMLElement {
       }
     }, { signal })
     this.addEventListener('change', event => {
+      if (event.target.closest('.cart-apps')) return
       const field = event.target
       if (writing && field.matches('item-quantity input')) {
         field.value = field.defaultValue
@@ -123,7 +125,7 @@ async function mutate(action, data, origin) {
     if (!response.ok || result.status >= 400) throw Object.assign(Error(), { description: result.description })
     if (action === 'update') {
       // Keep the live textarea and checkout button mounted through blur.
-      for (const area of document.querySelectorAll('cart-view textarea[name=note]')) {
+      for (const area of document.querySelectorAll('cart-view .lines > form textarea[name=note]')) {
         if (area !== origin) area.value = result.note
         area.defaultValue = result.note
       }
@@ -151,6 +153,7 @@ async function mutate(action, data, origin) {
 
 if (!customElements.get('cart-view')) customElements.define('cart-view', CartView)
 document.addEventListener('click', event => {
+  if (event.target.closest('.cart-apps')) return
   const cart = event.target.closest('[data-open-cart]')
   if (cart && drawer() && !event.ctrlKey && !event.metaKey) {
     event.preventDefault()
@@ -160,7 +163,7 @@ document.addEventListener('click', event => {
 
 document.addEventListener('submit', event => {
   const form = event.target
-  if (event.defaultPrevented || event.submitter?.closest('.accelerated')) return
+  if (event.defaultPrevented || form.closest('.cart-apps') || event.submitter?.closest('.accelerated')) return
   if (form.matches('product-view .purchase, .quick-add') && drawer()) {
     event.preventDefault()
     if (writing || form.closest('product-view')?.hasAttribute('data-loading')) return

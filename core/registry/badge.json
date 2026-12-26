@@ -56,7 +56,7 @@
       "adjust label shape"
     ],
     "ask": [
-      "changing the low stock threshold"
+      "missing or conflicting low stock threshold"
     ],
     "never": [
       "claim scarcity without inventory"

@@ -38,12 +38,23 @@ function verify(id, dir, reply, changed, original) {
       assert.equal(palette.surface_2.toLowerCase(), '#ffe6cf')
       assert.match(html, /--color-surface:\s*#fff7eb/i)
       return assert.match(html, /--color-raised:\s*#ffe6cf/i)
-    case 'sharp': return assert.match(html, /--radius:\s*0;/)
+    case 'sharp':
+      assert.equal(view.globals.settings.corner_style, 'sharp')
+      assert.match(html, /--radius:\s*0;/)
+      for (const role of ['pill', 'round']) assert.ok(html.includes('--radius-' + role + ': var(--radius);'))
+      return
     case 'dense': return assert.match(html, /--gap:\s*12px;/)
     case 'air': return assert.match(html, /--gap:\s*18px;/)
     case 'shipping': {
       const cart = renderer({ dir, path: '/cart', state: { lines: [{ id: 101, quantity: 1 }] } }).render()
-      return assert.match(cart, /<progress [^>]*max="8000"/)
+      return assert.equal(cart.match(/<progress [^>]*max="8000"/g)?.length, 2, 'Check both carts')
+    }
+    case 'returns': {
+      const terms = view.globals.settings.returns
+      assert.match(terms, /30\s*天|30[ -]days?\b/i)
+      assert.match(terms, /无理由退货|no[ -]questions[ -]asked|no reason|unconditional|any reason/i)
+      const facts = product().render().match(/<div data-product-facts>([^]*?)<\/div>\s*<\/div>\s*<\/div>/)?.[1]
+      return assert.ok(visible(facts ?? '').includes(terms), 'Show the supplied terms in product facts')
     }
     case 'coupon': {
       const i = list.findIndex(section => section.type === 'featured-products')

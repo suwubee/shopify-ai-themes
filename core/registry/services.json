@@ -1,7 +1,7 @@
 {
   "kind": "section",
   "id": "services",
-  "purpose": "Repeat published store terms",
+  "purpose": "Repeat the stated store terms",
   "aliases": {
     "en": [
       "Delivery and returns"
@@ -31,7 +31,7 @@
   },
   "requires": {
     "all": [
-      "one or more published terms"
+      "one or more stated terms"
     ]
   },
   "empty": "omit",
@@ -43,10 +43,11 @@
   "priority": [],
   "ai": {
     "may": [
-      "adjust layout"
+      "adjust layout",
+      "use stated service terms"
     ],
     "ask": [
-      "changing merchant data"
+      "missing or conflicting requested service terms"
     ],
     "never": [
       "invent claims"

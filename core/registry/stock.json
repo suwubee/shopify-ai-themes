@@ -37,7 +37,7 @@
   },
   "requires": {
     "all": [
-      "tracked positive stock within the approved threshold, no oversell"
+      "tracked positive stock within the configured threshold, no oversell"
     ]
   },
   "empty": "omit, editor guidance only",
@@ -54,7 +54,7 @@
       "adjust layout and labels within the slot"
     ],
     "ask": [
-      "confirm the source, scope and permission to publish"
+      "missing or conflicting required content or evidence"
     ],
     "never": [
       "fabricate, extrapolate or reuse another product’s data"

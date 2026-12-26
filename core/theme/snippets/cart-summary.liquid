@@ -1,5 +1,6 @@
 {% doc %}
-  Use only cart totals and discount applications supplied by checkout. No parameters.
+  Use only cart totals and discount applications supplied by checkout.
+  @param {string} form_id - Native cart form that owns the checkout button.
 {% enddoc %}
 <div class="summary">
   {% for discount in cart.cart_level_discount_applications %}
@@ -7,6 +8,6 @@
   {% endfor %}
   <div class="checkout">
     <div>{{ 'cart.total' | t }} <strong>{{ cart.total_price | money_with_currency }}</strong></div>
-    <button type="submit" name="checkout" class="button">{{ 'cart.checkout' | t }}</button>
+    <button type="submit" form="{{ form_id }}" name="checkout" class="button">{{ 'cart.checkout' | t }}</button>
   </div>
 </div>

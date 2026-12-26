@@ -12,18 +12,20 @@
   .lead { margin-block-start: 12px; }
   .intro h1 { line-height: 1.07; padding-block-end: .15em; }
   .intro .button { padding-inline: 2em; }
-  .button, .pill, .choices select, .badge, .newsletter input, .newsletter button { border-radius: 100px; }
+  .button, .pill, .choices select, .badge, .newsletter input, .newsletter button { border-radius: var(--radius-pill); }
   .badge { font-weight: 700; }
   .card h3 { font-weight: 700; }
   .card .quick-add button:not(:hover), .choose:not(:hover) { color: var(--color-link); }
   .shelf-head h2 { font-size: clamp(1.4rem, 2.5vw, 2.25rem); }
   .offer, .campaign:not(.timing) {
-    mask: radial-gradient(circle at left, transparent 7px, currentColor 8px) left / 51% 100% no-repeat,
+    /* The shared sharp setting disables the notches as well as rounding. */
+    mask: var(--corner-mask, var(--ticket));
+    --ticket: radial-gradient(circle at left, transparent 7px, currentColor 8px) left / 51% 100% no-repeat,
           radial-gradient(circle at right, transparent 7px, currentColor 8px) right / 51% 100% no-repeat;
     padding-inline: 18px;
   }
   .offer { border-radius: calc(.6 * var(--radius)); }
-  .thumbs a, .thumbs img { border-radius: 50%; }
+  .thumbs a, .thumbs img { border-radius: var(--radius-round); }
   footer { border-end-start-radius: 0; border-end-end-radius: 0; margin-block-start: var(--space); }
   @media (min-width: 900px) {
     .identity:not(.wide) h1 { font-size: clamp(2rem, 3vw, 3.25rem); }

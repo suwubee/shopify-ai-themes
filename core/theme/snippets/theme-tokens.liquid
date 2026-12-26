@@ -71,6 +71,9 @@
     --tile: {% if settings.picture_background == 'none' %}transparent{% else %}{{ tile | color_to_hex }}{% endif %};
     --space: clamp(16px, 2vw, 28px);
     --radius: {% case settings.corner_style %}{% when 'sharp' %}0{% when 'round' %}24px{% else %}8px{% endcase %};
+    --radius-pill: {% if settings.corner_style == 'round' %}100px{% else %}var(--radius){% endif %};
+    --radius-round: {% if settings.corner_style == 'round' %}50%{% else %}var(--radius){% endif %};
+    --corner-mask: {% if settings.corner_style == 'sharp' %}none{% else %}initial{% endif %};
     --gap: {% if settings.density == 'compact' %}12px{% else %}18px{% endif %};
     --page-width: {{ settings.page_width }}px;
     --duration: {% if settings.motion %}160ms{% else %}0s{% endif %};
