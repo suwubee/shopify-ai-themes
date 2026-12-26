@@ -1,0 +1,12 @@
+{
+  "extends": "normal",
+  "announcement": "Studio notes are now available",
+  "settings": {
+    "free_shipping": 75,
+    "delivery_time": "3–5 business days",
+    "returns": "Within 30 days",
+    "cart_note": true
+  },
+  "evidence": true,
+  "tiers": true
+}

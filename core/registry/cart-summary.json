@@ -1,0 +1,49 @@
+{
+  "kind": "snippet",
+  "id": "cart-summary",
+  "purpose": "Display actual Shopify allocations and total",
+  "aliases": {
+    "en": [
+      "Order total"
+    ],
+    "zh": [
+      "订单合计"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "bag"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "cart-body"
+  ],
+  "children": [],
+  "sources": {
+    "cart_total_price": "cart.total_price"
+  },
+  "requires": {
+    "all": []
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust total typography"
+    ],
+    "ask": [
+      "change checkout messaging"
+    ],
+    "never": [
+      "recalculate checkout discounts",
+      "hide checkout"
+    ]
+  }
+}

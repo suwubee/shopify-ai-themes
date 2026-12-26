@@ -4,7 +4,13 @@
     "menu": "菜单",
     "search": "搜索",
     "cart": "购物车",
-    "catalog": "全部商品"
+    "catalog": "全部商品",
+    "retry": "操作未完成，请检查购物车后重试。",
+    "missing": "找不到此页面",
+    "home": "返回店铺",
+    "close": "关闭",
+    "copy": "复制优惠码",
+    "copied": "优惠码已复制"
   },
   "hero": {
     "title": "为日常而选",
@@ -15,7 +21,8 @@
   "shelf": {
     "title": "精选商品",
     "all": "查看全部",
-    "single": "精选商品"
+    "single": "精选商品",
+    "more": "更多好物"
   },
   "product": {
     "sold": "已售罄",
@@ -24,9 +31,65 @@
     "photo": "暂无图片",
     "from": "{{ price }} 起",
     "original": "原价",
-    "score": "{{ count }} 条评价，满分 {{ scale }}，评分 {{ rating }}"
+    "score": "{{ count }} 条评价，满分 {{ scale }}，评分 {{ rating }}",
+    "details": "商品详情",
+    "related": "你可能也喜欢",
+    "add": "加入购物车",
+    "delivery": "配送",
+    "returns": "退货",
+    "view": "查看图片 {{ number }}",
+    "subscription": "仅限订阅，自动续订方案",
+    "plan": "购买方式",
+    "once": "单次购买",
+    "tier": "{{ count }} 件起，每件 {{ price }}"
   },
   "editor": {
     "empty": "请为此区块添加内容"
+  },
+  "cart": {
+    "empty": "购物车为空",
+    "continue": "继续购物",
+    "note": "订单备注",
+    "update": "更新购物车",
+    "remove_item": "移除 {{ title }}",
+    "remove": "移除",
+    "total": "合计",
+    "checkout": "结账",
+    "remaining": "还差 {{ amount }} 即可包邮",
+    "reached": "已达到包邮门槛",
+    "shipping": "包邮",
+    "less": "减少数量",
+    "quantity": "数量",
+    "more": "增加数量"
+  },
+  "browse": {
+    "collections": "商品系列",
+    "empty": "暂无结果，请尝试其他选择。",
+    "filter": "筛选",
+    "minimum": "最低",
+    "maximum": "最高",
+    "apply": "应用筛选",
+    "sort": "排序",
+    "pages": "页码",
+    "previous": "上一页",
+    "more": "加载更多"
+  },
+  "forms": {
+    "comments": "评论",
+    "thanks": "感谢您的留言。",
+    "name": "姓名",
+    "email": "电子邮箱",
+    "body": "留言",
+    "post": "发表评论",
+    "send": "发送留言",
+    "password": "店铺密码",
+    "enter": "进入店铺"
+  },
+  "gift": {
+    "title": "礼品卡",
+    "expired": "此礼品卡已过期。",
+    "expires": "有效期至",
+    "disabled": "此礼品卡未激活。",
+    "use": "结账时输入礼品卡代码。"
   }
 }

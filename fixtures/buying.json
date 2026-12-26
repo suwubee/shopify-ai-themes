@@ -1,0 +1,15 @@
+{
+  "colors": [
+    "Ocean",
+    "Clay",
+    "Sand"
+  ],
+  "sizes": [
+    "Small",
+    "Large"
+  ],
+  "plan": "Every 30 days",
+  "details": "<div><h2>Made for the everyday</h2><p>A simple shape with a comfortable grip, made for slow mornings and a busy kitchen.</p><h3>Care</h3><p>Wash with warm soapy water. Allow to dry fully before storing.</p><table><tr><th>Capacity</th><td>320 ml</td></tr><tr><th>Finish</th><td>Satin glaze</td></tr></table></div>",
+  "story": "<div><h2>Objects we live with</h2><p>Our days begin at the kitchen table. The first cup, a book, a radio playing in the next room.</p><p>We choose useful things that feel good in the hand and age well.</p></div>",
+  "wide": "<div><h1>Materials</h1><table><tr><th>Size</th><th>Height</th><th>Width</th><th>Weight</th><th>Capacity</th></tr><tr><td>One</td><td>90 mm</td><td>85 mm</td><td>280 g</td><td>320 ml</td></tr></table></div>"
+}

@@ -4,15 +4,33 @@
     {% liquid
       assign menu = section.settings.menu
       assign count = collections.all.products_count | default: 0
+      assign menu_width = 0
+      assign nested = false
+      assign show_catalog = true
+      for link in menu.links
+        assign menu_width = menu_width | plus: link.title.size
+        if link.links.size > 0
+          assign nested = true
+        endif
+        if link.url == routes.all_products_collection_url
+          assign show_catalog = false
+        endif
+      endfor
     %}
     {% if count > 0 or menu.links.size > 0 %}
-      <store-menu{% if menu.links.size > 6 %} class="more-links"{% endif %}>
+      <store-menu{% if menu.links.size > 6 or menu_width > 54 or nested %} class="more-links"{% endif %}>
         <details>
           <summary aria-label="{{ 'general.menu' | t }}">{% render 'icon', name: 'menu' %}</summary>
           <nav class="flyout" aria-label="{{ 'general.menu' | t }}">
-            {% if count > 0 %}<a href="{{ routes.all_products_collection_url }}">{{ 'general.catalog' | t }}</a>{% endif %}
+            {% if count > 0 and show_catalog %}<a href="{{ routes.all_products_collection_url }}">{{ 'general.catalog' | t }}</a>{% endif %}
             {% for item in menu.links %}
               <a href="{{ item.url | escape }}">{{ item.title | escape }}</a>
+              {% for child in item.links %}
+                <a class="sub-link" href="{{ child.url | escape }}">{{ child.title | escape }}</a>
+                {% for leaf in child.links %}
+                  <a class="sub-link" href="{{ leaf.url | escape }}">{{ leaf.title | escape }}</a>
+                {% endfor %}
+              {% endfor %}
             {% endfor %}
           </nav>
         </details>
@@ -23,23 +41,26 @@
       {% if section.settings.logo != blank %}
         {{ section.settings.logo | image_url: width: 360 | image_tag: alt: shop.name }}
       {% else %}
-        <span>{{ shop.name | escape }}</span>
+        <span class="{% if shop.name.size > 28 %}long{% elsif shop.name.size > 12 %}medium{% endif %}">{{ shop.name | escape }}</span>
       {% endif %}
     </a>
     {% if count > 0 or menu.links.size > 0 %}
       <nav class="links" aria-label="{{ 'general.menu' | t }}">
-        {% if count > 0 %}<a href="{{ routes.all_products_collection_url }}">{{ 'general.catalog' | t }}</a>{% endif %}
+        {% if count > 0 and show_catalog %}<a href="{{ routes.all_products_collection_url }}">{{ 'general.catalog' | t }}</a>{% endif %}
         {% for item in menu.links limit: 6 %}
           <a href="{{ item.url | escape }}">{{ item.title | escape }}</a>
         {% endfor %}
       </nav>
     {% endif %}
     {% if count > 0 %}
-      <a class="utility" href="{{ routes.search_url }}" aria-label="{{ 'general.search' | t }}">{% render 'icon', name: 'search' %}</a>
+      {% if section.settings.search_style == 'field' and count > 6 %}
+        <div class="header-search">{% render 'search-field' %}</div>
+      {% endif %}
+      <a class="utility find" href="{{ routes.search_url }}" aria-label="{{ 'general.search' | t }}">{% render 'icon', name: 'search' %}</a>
     {% endif %}
-    <a class="utility" href="{{ routes.cart_url }}" aria-label="{{ 'general.cart' | t }} ({{ cart.item_count }})">
+    <a class="utility" data-open-cart href="{{ routes.cart_url }}" aria-label="{{ 'general.cart' | t }} ({{ cart.item_count }})">
       {% render 'icon', name: 'bag' %}
-      {% if cart.item_count > 0 %}<span>{{ cart.item_count }}</span>{% endif %}
+      <span data-cart-count data-label="{{ 'general.cart' | t }}">{% if cart.item_count > 0 %}{{ cart.item_count }}{% endif %}</span>
     </a>
   </div>
 </header>
@@ -113,6 +134,23 @@
       "id": "logo",
       "label": "t:fields.logo",
       "info": "t:help.logo"
+    },
+    {
+      "id": "search_style",
+      "type": "select",
+      "label": "t:fields.search_style",
+      "info": "t:help.search_style",
+      "default": "field",
+      "options": [
+        {
+          "value": "field",
+          "label": "t:choices.field"
+        },
+        {
+          "value": "icon",
+          "label": "t:choices.icon"
+        }
+      ]
     }
   ],
   "blocks": [

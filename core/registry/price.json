@@ -17,10 +17,14 @@
     "card"
   ],
   "pages": [
-    "index"
+    "*"
   ],
   "parents": [
-    "_product-card"
+    "buy-button",
+    "_product-card",
+    "add-ons",
+    "predictive-search",
+    "product"
   ],
   "children": [],
   "sources": {

@@ -1,0 +1,22 @@
+{% doc %}
+  Present an uncropped primary photo and direct thumbnail links.
+  @param {product} product - Current listing.
+  @param {variant} variant - Selected option combination.
+{% enddoc %}
+{% assign current = variant.featured_image | default: product.featured_image %}
+{% if current %}
+  <div class="picture specimen">
+    {{ current | image_url: width: 1600 | image_tag: widths: '480, 800, 1200, 1600', sizes: '(min-width: 900px) 50vw, 100vw', loading: 'eager', fetchpriority: 'high' }}
+  </div>
+  {% if product.images.size > 1 %}
+    <div class="thumbs">
+      {% for photo in product.images %}
+        <a href="{{ photo | image_url: width: 1600 }}" data-photo="{{ forloop.index }}" aria-label="{{ 'product.view' | t: number: forloop.index }}"{% if photo.id == current.id %} aria-current="true"{% endif %}>
+          {{ photo | image_url: width: 128 | image_tag: loading: 'eager', fetchpriority: 'low' }}
+        </a>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% else %}
+  <div class="no-photo specimen">{% render 'icon', name: 'box' %} {{ 'product.photo' | t }}</div>
+{% endif %}

@@ -1,0 +1,52 @@
+{
+  "kind": "block",
+  "id": "_faq",
+  "purpose": "Answer a product question",
+  "aliases": {
+    "en": [
+      "Question and answer"
+    ],
+    "zh": [
+      "常见问题"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "S8"
+  ],
+  "pages": [
+    "product"
+  ],
+  "parents": [
+    "product-details"
+  ],
+  "children": [],
+  "sources": {
+    "question": "block.settings.question",
+    "answer": "block.settings.answer"
+  },
+  "requires": {
+    "all": [
+      "question",
+      "answer"
+    ]
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout"
+    ],
+    "ask": [
+      "changing merchant data"
+    ],
+    "never": [
+      "invent claims"
+    ]
+  }
+}

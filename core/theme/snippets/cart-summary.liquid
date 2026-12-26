@@ -1,0 +1,12 @@
+{% doc %}
+  Use only cart totals and discount applications supplied by checkout. No parameters.
+{% enddoc %}
+<div class="summary">
+  {% for discount in cart.cart_level_discount_applications %}
+    <div class="discount">{{ discount.title | escape }} <span>−{{ discount.total_allocated_amount | money }}</span></div>
+  {% endfor %}
+  <div class="checkout">
+    <div>{{ 'cart.total' | t }} <strong>{{ cart.total_price | money_with_currency }}</strong></div>
+    <button type="submit" name="checkout" class="button">{{ 'cart.checkout' | t }}</button>
+  </div>
+</div>

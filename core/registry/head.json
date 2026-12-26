@@ -1,0 +1,51 @@
+{
+  "kind": "snippet",
+  "id": "head",
+  "purpose": "Publish metadata and structured facts",
+  "aliases": {
+    "en": [
+      "Search and sharing"
+    ],
+    "zh": [
+      "搜索与分享"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "layout"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "password",
+    "theme"
+  ],
+  "children": [],
+  "sources": {
+    "settings_favicon": "settings.favicon",
+    "page_title": "page_title",
+    "page_description": "page_description"
+  },
+  "requires": {
+    "all": []
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout"
+    ],
+    "ask": [
+      "changing merchant data"
+    ],
+    "never": [
+      "invent claims"
+    ]
+  }
+}

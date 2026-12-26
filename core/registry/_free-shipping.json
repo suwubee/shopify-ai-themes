@@ -1,0 +1,55 @@
+{
+  "kind": "block",
+  "id": "_free-shipping",
+  "purpose": "Compare current total to a published threshold",
+  "aliases": {
+    "en": [
+      "Free shipping progress"
+    ],
+    "zh": [
+      "包邮进度"
+    ]
+  },
+  "modules": [
+    "G06"
+  ],
+  "slots": [
+    "bag"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "cart",
+    "cart-drawer"
+  ],
+  "children": [],
+  "sources": {
+    "cart_total_price": "cart.total_price"
+  },
+  "requires": {
+    "all": [
+      "nonempty cart",
+      "shop currency",
+      "threshold"
+    ]
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 44,
+    "joy": 44
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout"
+    ],
+    "ask": [
+      "changing merchant data"
+    ],
+    "never": [
+      "invent claims"
+    ]
+  }
+}

@@ -4,7 +4,9 @@
   "private": false,
   "license": "MIT",
   "author": "suwubee",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "type": "module",
   "scripts": {
     "build": "node tools/build.mjs",
@@ -16,6 +18,14 @@
     "shots": "node tools/shots.mjs"
   },
   "devDependencies": {
+    "@fontsource/dm-sans": "6.0.0",
+    "@fontsource/figtree": "6.0.0",
+    "@fontsource/fraunces": "6.0.0",
+    "@fontsource/instrument-sans": "6.0.0",
+    "@fontsource/inter": "6.0.0",
+    "@fontsource/newsreader": "6.0.0",
+    "@fontsource/nunito": "6.0.0",
+    "@fontsource/young-serif": "6.0.0",
     "liquidjs": "10.31.1",
     "playwright-core": "1.63.0"
   }

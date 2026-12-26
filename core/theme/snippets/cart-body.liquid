@@ -1,0 +1,29 @@
+{% doc %}
+  Keep the drawer and page on the same cart snapshot.
+  @param {string} progress - Static shipping block.
+  @param {boolean} drawer - Compact presentation.
+  @param {string} section_id - Section for recommendations.
+{% enddoc %}
+<div data-basket data-count="{{ cart.item_count }}" data-total="{{ cart.total_price | money | escape }}">
+  {% if cart.item_count == 0 %}
+    <div class="empty">
+      {% render 'icon', name: 'bag' %}
+      <p>{{ 'cart.empty' | t }}</p>
+      <a class="button" href="{% if collections.all.products_count > 0 %}{{ routes.all_products_collection_url }}{% else %}{{ routes.root_url }}{% endif %}">{{ 'cart.continue' | t }}</a>
+    </div>
+  {% else %}
+    <form class="basket" action="{{ routes.cart_url }}" method="post">
+      <div class="lines">
+        {{ progress }}
+        {% render 'cart-lines' %}
+        {% if settings.cart_note %}
+          <label class="note">{{ 'cart.note' | t }}<textarea name="note" rows="2">{{ cart.note | escape }}</textarea></label>
+        {% endif %}
+        <button class="update" name="update" type="submit">{{ 'cart.update' | t }}</button>
+        {% unless drawer %}{% render 'add-ons', section_id: section_id %}{% endunless %}
+      </div>
+      {% render 'cart-summary' %}
+    </form>
+  {% endif %}
+  <div role="alert" class="error" data-cart-error></div>
+</div>

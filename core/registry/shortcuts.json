@@ -1,0 +1,51 @@
+{
+  "kind": "section",
+  "id": "shortcuts",
+  "purpose": "Show up to six populated collections",
+  "aliases": {
+    "en": [
+      "Collection links"
+    ],
+    "zh": [
+      "系列快捷入口"
+    ]
+  },
+  "modules": [
+    "B03"
+  ],
+  "slots": [
+    "H2"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "*"
+  ],
+  "children": [],
+  "sources": {
+    "tone": "section.settings.tone",
+    "collections": "collections"
+  },
+  "requires": {
+    "all": []
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 44,
+    "joy": 44
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout"
+    ],
+    "ask": [
+      "changing merchant data"
+    ],
+    "never": [
+      "invent claims"
+    ]
+  }
+}

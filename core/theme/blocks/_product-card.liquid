@@ -1,24 +1,40 @@
 {% doc %}
-  Show a single linked item from closest.product. No parameters.
+  Show a single linked item from closest.product.
+  @param {string} loading - Eager for the initial rows, lazy below.
 {% enddoc %}
 {% assign item = closest.product %}
 {% if item != blank %}
-  <a class="card{% unless item.featured_image %} card-compact{% endunless %}" href="{{ item.url }}" {{ block.shopify_attributes }}>
+  <div class="card{% unless item.featured_image %} card-compact{% endunless %}" {{ block.shopify_attributes }}>
+    <a class="card-link" href="{{ item.url }}" aria-label="{{ item.title | escape }}"></a>
     {% if item.featured_image %}
       <div class="picture">
-        {{ item.featured_image | image_url: width: 800 | image_tag: widths: '200, 360, 540, 800', sizes: '(min-width: 1080px) 16vw, (min-width: 680px) 25vw, 50vw', alt: '' }}
+        {{ item.featured_image | image_url: width: 800 | image_tag: loading: loading, widths: '200, 360, 540, 800', sizes: '(min-width: 1080px) 16vw, (min-width: 680px) 25vw, 50vw', alt: '' }}
       </div>
+      {% if request.page_type == 'collection' or request.page_type == 'search' %}
+        {% assign variant = item.variants.first %}
+        {% if item.has_only_default_variant and variant.available and variant.selling_plan_allocations.size == 0 and item.requires_selling_plan == false %}
+          {% assign quick_id = 'Quick-' | append: section.id | append: '-' | append: item.id %}
+          {% form 'product', item, id: quick_id, class: 'quick-add' %}
+            <input type="hidden" name="id" value="{{ variant.id }}">
+            <input type="hidden" name="quantity" value="{{ variant.quantity_rule.min }}">
+            <button type="submit" aria-label="{{ 'product.add' | t }} {{ item.title | escape }}">+</button>
+          {% endform %}
+        {% endif %}
+      {% endif %}
     {% else %}
       <div class="no-photo">{% render 'icon', name: 'box' %} {{ 'product.photo' | t }}</div>
     {% endif %}
     <div class="card-copy">
       {% if settings.show_badges %}{% render 'badge', product: item %}{% endif %}
       <h3>{{ item.title | escape }}</h3>
-      {% render 'price', product: item %}
-      {% if settings.show_ratings %}{% render 'rating', product: item %}{% endif %}
+      <div class="card-meta">
+        {% render 'price', purchase: false, product: item, variant: nil %}
+        {% if settings.show_ratings %}{% render 'rating', product: item %}{% endif %}
+        <span class="error" role="alert" data-card-error></span>
+      </div>
     </div>
     {% unless item.featured_image %}{% render 'icon', name: 'arrow' %}{% endunless %}
-  </a>
+  </div>
 {% endif %}
 
 {% schema %}

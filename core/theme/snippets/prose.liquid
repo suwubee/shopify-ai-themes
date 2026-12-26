@@ -1,0 +1,5 @@
+{% doc %}
+  Lay out merchant HTML below the page title without a second primary heading.
+  @param {string} content - Trusted rich text from Shopify.
+{% enddoc %}
+<div class="prose">{{ content | replace: '<h1', '<h2' | replace: '</h1>', '</h2>' }}</div>

@@ -1,0 +1,48 @@
+{
+  "kind": "snippet",
+  "id": "sticky-buy",
+  "purpose": "Keep the purchase action reachable",
+  "aliases": {
+    "en": [
+      "Mobile purchase"
+    ],
+    "zh": [
+      "手机购买栏"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "S1"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "product"
+  ],
+  "children": [],
+  "sources": {
+    "product_featured_image": "product.featured_image"
+  },
+  "requires": {
+    "all": []
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout"
+    ],
+    "ask": [
+      "changing merchant data"
+    ],
+    "never": [
+      "invent claims"
+    ]
+  }
+}

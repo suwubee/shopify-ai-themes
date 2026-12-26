@@ -1,0 +1,50 @@
+{
+  "kind": "snippet",
+  "id": "cart-body",
+  "purpose": "Show the same snapshot in both surfaces",
+  "aliases": {
+    "en": [
+      "Cart content"
+    ],
+    "zh": [
+      "购物车内容"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "bag"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "cart",
+    "cart-drawer"
+  ],
+  "children": [],
+  "sources": {
+    "cart_items": "cart.items",
+    "settings_cart_note": "settings.cart_note"
+  },
+  "requires": {
+    "all": []
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout"
+    ],
+    "ask": [
+      "changing merchant data"
+    ],
+    "never": [
+      "invent claims"
+    ]
+  }
+}

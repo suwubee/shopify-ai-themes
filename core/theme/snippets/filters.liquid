@@ -1,0 +1,60 @@
+{% doc %}
+  Submit real Shopify facet names and preserve search context.
+  @param {object} results - Collection or search drop.
+  @param {string} destination - URL without filters.
+{% enddoc %}
+{% if collections.all.products_count > 0 %}
+  <form action="{{ destination | escape }}" class="facets">
+    {% if request.page_type == 'search' %}<input name="q" type="hidden" value="{{ search.terms | escape }}">{% endif %}
+    {% if results.filters.size > 0 %}
+      <details class="sheet">
+        <summary>{{ 'browse.filter' | t }}</summary>
+        <div class="facet-list">
+          <button type="button" data-dismiss hidden>{{ 'general.close' | t }}</button>
+          {% for filter in results.filters %}
+            <details class="facet">
+              <summary>{{ filter.label | escape }}</summary>
+              <div class="panel">
+                {% if filter.type == 'price_range' %}
+                  <label>{{ 'browse.minimum' | t }} ({{ cart.currency.iso_code }})
+                    <input name="{{ filter.min_value.param_name }}" type="number" min="0" step="any"{% if filter.min_value.value %} value="{{ filter.min_value.value | divided_by: 100.0 }}"{% endif %}>
+                  </label>
+                  <label>{{ 'browse.maximum' | t }} ({{ cart.currency.iso_code }})
+                    <input name="{{ filter.max_value.param_name }}" type="number" min="0" step="any"{% if filter.max_value.value %} value="{{ filter.max_value.value | divided_by: 100.0 }}"{% endif %}>
+                  </label>
+                {% else %}
+                  {% for value in filter.values %}
+                    <label>
+                      <input type="checkbox" name="{{ value.param_name }}" value="{{ value.value | escape }}"{% if value.active %} checked{% elsif value.count == 0 %} disabled{% endif %}>
+                      {{ value.label | escape }} ({{ value.count }})
+                    </label>
+                  {% endfor %}
+                {% endif %}
+                <button type="submit" class="button">{{ 'browse.apply' | t }}</button>
+              </div>
+            </details>
+          {% endfor %}
+        </div>
+      </details>
+    {% endif %}
+    {% assign selected = results.sort_by | default: results.default_sort_by %}
+    <select name="sort_by" aria-label="{{ 'browse.sort' | t }}">
+      {% for order in results.sort_options %}
+        <option value="{{ order.value | escape }}"{% if selected == order.value %} selected{% endif %}>{{ order.name | escape }}</option>
+      {% endfor %}
+    </select>
+    <noscript><button>{{ 'browse.apply' | t }}</button></noscript>
+  </form>
+  <div class="active-filters">
+    {%- for filter in results.filters -%}
+      {%- for value in filter.active_values -%}
+        <a href="{{ value.url_to_remove | escape }}">{{ value.label | escape }} ×</a>
+      {%- endfor -%}
+      {%- if filter.type == 'price_range' -%}
+        {%- if filter.min_value.value or filter.max_value.value -%}
+          <a href="{{ filter.url_to_remove | escape }}">{{ filter.label | escape }} ×</a>
+        {%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+{% endif %}

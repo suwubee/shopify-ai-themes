@@ -1,0 +1,5 @@
+{
+  "extends": "normal",
+  "plan": "optional",
+  "tiers": true
+}

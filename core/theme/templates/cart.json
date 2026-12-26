@@ -1,0 +1,18 @@
+{
+  "sections": {
+    "bag": {
+      "type": "cart",
+      "settings": {},
+      "blocks": {
+        "progress": {
+          "type": "_free-shipping",
+          "static": true,
+          "settings": {}
+        }
+      }
+    }
+  },
+  "order": [
+    "bag"
+  ]
+}

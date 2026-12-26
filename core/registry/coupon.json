@@ -1,0 +1,55 @@
+{
+  "kind": "section",
+  "id": "coupon",
+  "purpose": "Copy one verified code after the first shelf",
+  "aliases": {
+    "en": [
+      "Coupon code"
+    ],
+    "zh": [
+      "优惠码"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "H4"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "*"
+  ],
+  "children": [],
+  "sources": {
+    "tone": "section.settings.tone",
+    "code": "section.settings.code",
+    "terms": "section.settings.terms",
+    "ends_at": "section.settings.ends_at"
+  },
+  "requires": {
+    "all": [
+      "verified code",
+      "terms",
+      "future expiry"
+    ]
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 46,
+    "joy": 46
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "shorten terms without changing meaning"
+    ],
+    "ask": [
+      "change code or expiry"
+    ],
+    "never": [
+      "invent discounts or urgency"
+    ]
+  }
+}

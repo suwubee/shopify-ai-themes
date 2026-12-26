@@ -18,10 +18,10 @@
     "H6"
   ],
   "pages": [
-    "index"
+    "*"
   ],
   "parents": [
-    "index"
+    "*"
   ],
   "children": [
     "_product-card"
@@ -31,7 +31,8 @@
     "heading": "section.settings.heading",
     "collection": "section.settings.collection",
     "product_limit": "section.settings.product_limit",
-    "catalog": "collections.all"
+    "catalog": "collections.all",
+    "start_after": "section.settings.start_after"
   },
   "requires": {
     "all": [

@@ -1,0 +1,104 @@
+{% liquid
+  assign chosen = product.selected_or_first_available_variant
+  assign form_id = 'Buy-' | append: section.id
+  assign spec = product.metafields.custom.key_spec.value
+%}
+<div class="region product-main" data-tone="{{ section.settings.tone }}">
+  <product-view class="wrap product" data-section="{{ section.id }}" data-error="{{ 'general.retry' | t }}">
+    <div data-product-media>{% render 'gallery', product: product, variant: chosen %}</div>
+    <div class="decision">
+      <div data-product-controls>
+        <div class="identity{% if product.title.size > 30 %} wide{% endif %}{% if product.title.size > 75 %} lengthy{% endif %}">
+          <h1>{{ product.title | escape }}</h1>
+          {% render 'price', purchase: false, product: product, variant: chosen %}
+        </div>
+        {% capture evidence %}{%- render 'rating', product: product -%}{% if spec != blank %}<span>{{ spec | escape }}</span>{% endif %}{% endcapture %}
+        {% assign evidence = evidence | strip %}
+        {% if evidence != blank %}<div class="evidence">{{ evidence }}</div>{% endif %}
+        {% content_for 'block', type: '_offer', id: 'offer', closest.product: product %}
+        {% render 'product-form', product: product, variant: chosen, form_id: form_id %}
+        {% render 'sticky-buy', product: product, variant: chosen, form_id: form_id %}
+      </div>
+      <p role="alert" class="error" data-buy-error></p>
+      {% render 'commerce-facts', mode: 'product' %}
+      {% content_for 'blocks' %}
+    </div>
+  </product-view>
+</div>
+
+{% schema %}
+{
+  "name": "t:components.product",
+  "settings": [
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "t:fields.tone",
+      "options": [
+        {
+          "value": "page",
+          "label": "t:choices.tone_page"
+        },
+        {
+          "value": "soft",
+          "label": "t:choices.tone_soft"
+        },
+        {
+          "value": "ink",
+          "label": "t:choices.tone_ink"
+        },
+        {
+          "value": "brand",
+          "label": "t:choices.tone_brand"
+        },
+        {
+          "value": "accent",
+          "label": "t:choices.tone_accent"
+        },
+        {
+          "value": "tint_1",
+          "label": "t:choices.tone_tint_1"
+        },
+        {
+          "value": "tint_2",
+          "label": "t:choices.tone_tint_2"
+        },
+        {
+          "value": "tint_3",
+          "label": "t:choices.tone_tint_3"
+        },
+        {
+          "value": "tint_4",
+          "label": "t:choices.tone_tint_4"
+        },
+        {
+          "value": "tint_5",
+          "label": "t:choices.tone_tint_5"
+        },
+        {
+          "value": "tint_6",
+          "label": "t:choices.tone_tint_6"
+        }
+      ],
+      "info": "t:help.tone",
+      "default": "page"
+    }
+  ],
+  "enabled_on": {
+    "templates": [
+      "product"
+    ]
+  },
+  "blocks": [
+    {
+      "type": "_offer"
+    },
+    {
+      "type": "@theme"
+    },
+    {
+      "type": "@app"
+    }
+  ]
+}
+{% endschema %}

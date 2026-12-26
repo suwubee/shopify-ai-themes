@@ -1,0 +1,52 @@
+{
+  "kind": "snippet",
+  "id": "pagination",
+  "purpose": "Navigate result pages",
+  "aliases": {
+    "en": [
+      "Pagination"
+    ],
+    "zh": [
+      "分页"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "listing"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "article",
+    "blog",
+    "collection",
+    "list-collections",
+    "search"
+  ],
+  "children": [],
+  "sources": {
+    "paginate": "paginate"
+  },
+  "requires": {
+    "all": []
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout"
+    ],
+    "ask": [
+      "changing merchant data"
+    ],
+    "never": [
+      "invent claims"
+    ]
+  }
+}

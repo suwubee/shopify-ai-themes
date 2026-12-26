@@ -2,10 +2,19 @@
   {% render 'divider' %}
   <div class="wrap foot">
     <small>&copy; {{ 'now' | date: '%Y' }} {{ shop.name | escape }}</small>
+    {% assign policy_urls = shop.policies | map: 'url' %}
     {% for item in section.settings.menu.links %}
+      {% if policy_urls contains item.url %}{% continue %}{% endif %}
       <a href="{{ item.url | escape }}">{{ item.title | escape }}</a>
     {% endfor %}
   </div>
+  {% if shop.policies.size > 0 %}
+    <div class="wrap policies">
+      {% for policy in shop.policies %}
+        {% if policy != blank %}<a href="{{ policy.url | escape }}">{{ policy.title | escape }}</a>{% endif %}
+      {% endfor %}
+    </div>
+  {% endif %}
 </footer>
 
 {% schema %}

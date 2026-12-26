@@ -1,8 +1,8 @@
 {
   "help": {
     "palette": "主色调为 brand。优惠用 accent，页面用 surface，面板用 surface_2，文字用 on_surface，分区背景用 tint_1 至 tint_6。文字颜色会自动调整以便阅读。",
-    "heading_font": "使用顾客设备上的字体。",
-    "body_font": "使用顾客设备上的字体。",
+    "heading_font": "选择 Shopify 字体，店铺会自动加载。",
+    "body_font": "选择 Shopify 字体，店铺会自动加载。",
     "corner_style": "调整图片、卡片和按钮。",
     "density": "紧凑布局能同时展示更多商品。",
     "page_width": "限制大屏幕上的内容宽度。",
@@ -23,7 +23,23 @@
     "direction": "横排在小屏幕上会换行。",
     "title": "介绍下面的内容。",
     "text": "介绍选品特色。",
-    "label": "说明点击后的操作。"
+    "label": "说明点击后的操作。",
+    "favicon": "使用方形标志或保留购物袋图标。",
+    "picture_background": "将白底或透明图片与页面区分开，浅色背景采用第一种浅色。",
+    "picture_fit": "完整显示商品或裁剪边缘以填满画面。",
+    "search_style": "商品较多时显示搜索框，也可始终使用图标。",
+    "free_shipping": "以商店货币的整数金额填写，仅用于全店通用运费规则。留空或切换币种后隐藏。",
+    "delivery_time": "填写通用配送时间，不含金额。",
+    "returns": "说明实际退货期限。",
+    "cart_note": "顾客可在购物车中留言。",
+    "expanded": "直接显示商品说明。",
+    "note": "填写一项已生效的优惠。数量折扣优先，留空隐藏。",
+    "question": "用顾客熟悉的说法提出简短问题。",
+    "answer": "使用已确认的商品资料。",
+    "code": "放在第一组商品后，发布前在 Shopify 确认折扣有效。",
+    "terms": "注明最低订单金额及排除条件。",
+    "ends_at": "使用带 Z 的 ISO 时间，例如 2027-01-15T12:00:00Z。",
+    "start_after": "让下一组接着显示同一系列的商品。"
   },
   "groups": {
     "colors": "颜色",
@@ -33,9 +49,6 @@
     "facts": "交易信息"
   },
   "choices": {
-    "sans": "现代无衬线",
-    "serif": "经典衬线",
-    "humanist": "人文无衬线",
     "sharp": "直角",
     "soft": "微圆",
     "round": "圆润",
@@ -55,7 +68,14 @@
     "tone_tint_5": "浅色 5",
     "tone_tint_6": "浅色 6",
     "column": "纵排",
-    "row": "横排"
+    "row": "横排",
+    "none": "无",
+    "subtle": "柔和",
+    "tint": "浅色",
+    "contain": "完整显示",
+    "cover": "填满画面",
+    "field": "搜索框",
+    "icon": "图标"
   },
   "fields": {
     "heading_font": "标题字体",
@@ -80,7 +100,23 @@
     "direction": "排列方式",
     "title": "标题内容",
     "text": "文字",
-    "label": "按钮文字"
+    "label": "按钮文字",
+    "favicon": "浏览器标签图标",
+    "picture_background": "图片背景",
+    "picture_fit": "图片比例",
+    "search_style": "桌面搜索",
+    "free_shipping": "包邮门槛",
+    "delivery_time": "配送时间",
+    "returns": "退货政策",
+    "cart_note": "允许订单备注",
+    "expanded": "默认展开详情",
+    "note": "已确认优惠",
+    "question": "问题",
+    "answer": "答案",
+    "code": "折扣码",
+    "terms": "适用条件",
+    "ends_at": "截止时间（UTC）",
+    "start_after": "跳过商品"
   },
   "components": {
     "header": "店铺页头",
@@ -95,6 +131,28 @@
     "heading": "标题",
     "text": "文字",
     "image": "图片",
-    "button": "按钮"
+    "button": "按钮",
+    "product": "商品购买",
+    "product-details": "商品详情",
+    "_offer": "主要优惠",
+    "_faq": "常见问题",
+    "cart": "购物车",
+    "cart-drawer": "购物车抽屉",
+    "_free-shipping": "包邮进度",
+    "collection": "商品系列",
+    "search": "搜索结果",
+    "list-collections": "系列列表",
+    "page": "页面",
+    "blog": "博客",
+    "article": "文章",
+    "password": "密码",
+    "404": "页面未找到",
+    "contact": "联系表单",
+    "predictive-search": "搜索建议",
+    "shortcuts": "系列快捷入口",
+    "services": "配送与退货",
+    "coupon": "优惠码",
+    "gift-finder": "选礼助手",
+    "_answer": "选礼选项"
   }
 }

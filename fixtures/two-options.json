@@ -1,0 +1,7 @@
+{
+  "extends": "normal",
+  "multi": true,
+  "tiers": true,
+  "evidence": true,
+  "announcement": "Read our new journal"
+}

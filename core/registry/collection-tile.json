@@ -1,0 +1,56 @@
+{
+  "kind": "snippet",
+  "id": "collection-tile",
+  "purpose": "Link to a collection with products",
+  "aliases": {
+    "en": [
+      "Collection preview"
+    ],
+    "zh": [
+      "系列预览"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "body"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "list-collections",
+    "search"
+  ],
+  "children": [],
+  "sources": {
+    "count": "group.products_count",
+    "image": "group.image"
+  },
+  "requires": {
+    "all": [
+      "nonempty collection"
+    ]
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [
+    "collection image",
+    "first product image",
+    "placeholder"
+  ],
+  "ai": {
+    "may": [
+      "adjust layout"
+    ],
+    "ask": [
+      "changing merchant data"
+    ],
+    "never": [
+      "invent claims"
+    ]
+  }
+}

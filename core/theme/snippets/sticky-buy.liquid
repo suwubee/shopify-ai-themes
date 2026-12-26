@@ -1,0 +1,11 @@
+{% doc %}
+  Mirror the action on short screens using the original form.
+  @param {product} product - Current product.
+  @param {variant} variant - Current variant.
+  @param {string} form_id - Original purchase form.
+{% enddoc %}
+<div class="sticky-buy" hidden>
+  {% assign photo = variant.featured_image | default: product.featured_image %}
+  {% if photo %}{{ photo | image_url: width: 112 | image_tag: loading: 'eager', fetchpriority: 'low', alt: '' }}{% endif %}
+  {% render 'buy-button', product: product, variant: variant, form_id: form_id %}
+</div>

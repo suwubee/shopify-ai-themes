@@ -1,0 +1,52 @@
+{
+  "kind": "section",
+  "id": "cart",
+  "purpose": "Update lines and proceed to checkout",
+  "aliases": {
+    "en": [
+      "Cart"
+    ],
+    "zh": [
+      "购物车"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "bag"
+  ],
+  "pages": [
+    "cart"
+  ],
+  "parents": [
+    "cart"
+  ],
+  "children": [
+    "_free-shipping"
+  ],
+  "sources": {
+    "tone": "section.settings.tone",
+    "cart_items": "cart.items"
+  },
+  "requires": {
+    "all": []
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout"
+    ],
+    "ask": [
+      "changing merchant data"
+    ],
+    "never": [
+      "invent claims"
+    ]
+  },
+  "placementReason": "Uses the cart page context and owns its primary content"
+}

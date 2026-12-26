@@ -1,0 +1,49 @@
+{
+  "kind": "snippet",
+  "id": "quantity",
+  "purpose": "Respect minimums and increments",
+  "aliases": {
+    "en": [
+      "Quantity"
+    ],
+    "zh": [
+      "数量"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "S1"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "cart-lines",
+    "product-form"
+  ],
+  "children": [],
+  "sources": {
+    "variant_quantity_rule": "variant.quantity_rule"
+  },
+  "requires": {
+    "all": []
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout"
+    ],
+    "ask": [
+      "changing merchant data"
+    ],
+    "never": [
+      "invent claims"
+    ]
+  }
+}

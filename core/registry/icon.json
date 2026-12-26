@@ -22,11 +22,18 @@
     "*"
   ],
   "parents": [
+    "_product-card",
+    "add-ons",
+    "cart-body",
+    "cart-lines",
+    "collection-tile",
+    "featured-products",
+    "gallery",
     "header",
     "hero",
-    "featured-products",
+    "predictive-search",
     "rating",
-    "_product-card"
+    "search-field"
   ],
   "children": [],
   "sources": {},

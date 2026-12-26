@@ -1,0 +1,5 @@
+{
+  "extends": "normal",
+  "limit": 0,
+  "editor": true
+}

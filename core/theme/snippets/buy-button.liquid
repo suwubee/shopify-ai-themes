@@ -1,0 +1,13 @@
+{% doc %}
+  One action for both purchase surfaces.
+  @param {product} product - Subscription policy.
+  @param {variant} variant - Source of unit price.
+  @param {string} form_id - Form owner.
+{% enddoc %}
+<button class="button buy" type="submit" form="{{ form_id }}" data-unit="{{ variant.price }}"{% unless variant.available %} disabled{% endunless %}>
+  {% if variant.available %}
+    {{ 'product.add' | t }} <span data-amount>{% render 'price', product: product, variant: variant, purchase: true %}</span>
+  {% else %}
+    {{ 'product.sold' | t }}
+  {% endif %}
+</button>

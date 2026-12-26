@@ -1,0 +1,52 @@
+{
+  "kind": "section",
+  "id": "collection",
+  "purpose": "Present collection with an onward route",
+  "aliases": {
+    "en": [
+      "Collection"
+    ],
+    "zh": [
+      "商品系列"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "listing"
+  ],
+  "pages": [
+    "collection"
+  ],
+  "parents": [
+    "collection"
+  ],
+  "children": [
+    "_product-card"
+  ],
+  "sources": {
+    "tone": "section.settings.tone",
+    "collection_products": "collection.products"
+  },
+  "requires": {
+    "all": []
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout"
+    ],
+    "ask": [
+      "changing merchant data"
+    ],
+    "never": [
+      "invent claims"
+    ]
+  },
+  "placementReason": "Uses the collection page context and owns its primary content"
+}

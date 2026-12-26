@@ -1,0 +1,49 @@
+{
+  "kind": "snippet",
+  "id": "buy-button",
+  "purpose": "Submit exactly one product form",
+  "aliases": {
+    "en": [
+      "Add to cart"
+    ],
+    "zh": [
+      "加入购物车"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "S1"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "product-form",
+    "sticky-buy"
+  ],
+  "children": [],
+  "sources": {
+    "variant_price": "variant.price"
+  },
+  "requires": {
+    "all": []
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout"
+    ],
+    "ask": [
+      "changing merchant data"
+    ],
+    "never": [
+      "invent claims"
+    ]
+  }
+}

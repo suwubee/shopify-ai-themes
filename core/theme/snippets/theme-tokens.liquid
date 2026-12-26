@@ -11,22 +11,68 @@
   assign accent = palette.accent | color_to_hex
   assign ink = palette.on_surface | color_to_hex
   assign raised = palette.surface_2 | color_to_hex
-  assign fonts = 'body,heading' | split: ','
+  assign heading = settings.heading_font
+  assign body = settings.body_font
+  assign emphasis = heading | font_modify: 'style', 'italic'
+  assign bold = body | font_modify: 'weight', 'bold'
+  assign display = heading | font_modify: 'weight', 'bold'
+  assign first = display | default: heading
+  assign tile = palette.surface_2
+  if settings.picture_background == 'tint'
+    assign tile = palette.tint_1
+  elsif settings.picture_background == 'none'
+    assign tile = palette.surface
+  endif
+  assign lightness = tile | color_contrast: '#000000'
 -%}
+<meta name="theme-color" content="{{ palette.surface | color_to_hex }}">
+{% assign body_file = body | font_url %}
+{% assign heading_file = first | font_url %}
+{{ body_file | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+{% if heading_file != body_file %}{{ heading_file | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}{% endif %}
+<style>
+  {%- liquid
+    assign faces = body | font_face: font_display: 'swap'
+    assign styles = 'bold,heading,display,emphasis' | split: ','
+    for style in styles
+      case style
+        when 'bold'
+          assign face = bold
+        when 'heading'
+          assign face = heading
+        when 'display'
+          assign face = display
+        when 'emphasis'
+          assign face = emphasis
+      endcase
+      if face
+        assign rule = face | font_face: font_display: 'swap'
+        unless faces contains rule
+          assign faces = faces | append: rule
+        endunless
+      endif
+    endfor
+    echo faces
+  -%}
+</style>
 <style>
 @layer reset, tokens, base, components, skin;
 @layer tokens {
   :root {
-    {%- for font in fonts %}
-      {%- assign family = settings.body_font %}
-      {%- if font == 'heading' %}{% assign family = settings.heading_font %}{% endif %}
-      --font-{{ font }}: {% case family %}{% when 'serif' %}Georgia, serif{% when 'humanist' %}'Trebuchet MS', sans-serif{% else %}Arial, sans-serif{% endcase %};
-    {%- endfor %}
+    --font-body: "{{ body.family }}", {{ body.fallback_families }};
+    --font-heading: "{{ heading.family }}", {{ heading.fallback_families }};
+    --heading-weight: {{ first.weight }};
+    --body-weight: {{ body.weight }};
+    --picture-fit: {{ settings.picture_fit }};
+    --tile: {% if settings.picture_background == 'none' %}transparent{% else %}{{ tile | color_to_hex }}{% endif %};
+    --blend: {% if settings.picture_background != 'none' and lightness > 13 %}multiply{% else %}normal{% endif %};
+    --space: clamp(16px, 2vw, 28px);
     --radius: {% case settings.corner_style %}{% when 'sharp' %}0{% when 'round' %}24px{% else %}8px{% endcase %};
     --gap: {% if settings.density == 'compact' %}12px{% else %}18px{% endif %};
     --page-width: {{ settings.page_width }}px;
     --duration: {% if settings.motion %}160ms{% else %}0s{% endif %};
   }
+  {%- capture tones -%}
   {%- for tone in roles %}
     {%- liquid
       assign key = fills[forloop.index0]
@@ -113,6 +159,15 @@
       --button-fill: {% if settings.button_style == 'outline' %}var(--color-surface){% else %}var(--color-action){% endif %};
       --button-text: {% if settings.button_style == 'outline' %}var(--color-link){% else %}var(--color-on-action){% endif %};
     }
+  {%- endfor %}
+  {%- endcapture %}
+  {{ tones | strip_newlines | replace: '  ', '' | replace: ': ', ':' }}
+}
+@layer components {
+  {%- for tone in roles %}
+    {%- unless tone == 'page' %}
+      .shopify-section:has(>.region[data-tone="{{ tone }}"])+.shopify-section>[data-tone="{{ tone }}"].region{padding-block-start:0}
+    {%- endunless %}
   {%- endfor %}
 }
 </style>

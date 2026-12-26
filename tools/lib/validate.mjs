@@ -57,6 +57,7 @@ function inspect(dir, records, fail, warn, archiveSize) {
   }
   for (const file of ['layout/theme.liquid', 'templates/index.json', 'config/settings_schema.json',
     'config/settings_data.json', 'locales/en.default.json', 'locales/en.default.schema.json',
+    'locales/de.json', 'locales/fr.json', 'locales/es.json', 'locales/ja.json',
     'locales/zh-CN.json', 'locales/zh-CN.schema.json', 'sections/_blocks.liquid']) {
     if (!paths.includes(file)) fail('required', file, 'Missing file')
   }
@@ -85,6 +86,9 @@ function inspect(dir, records, fail, warn, archiveSize) {
       }
       const source = text.replace(/{%-?\s*(schema|doc|comment)\s*-?%}[\s\S]*?{%-?\s*end\1\s*-?%}/g, '')
       sources.set(file, source)
+      if (file !== 'snippets/commerce-facts.liquid' && /\bsettings\.(?:free_shipping|delivery_time|returns)\b/.test(source)) {
+        fail('commerce-facts', file, 'Use the shared commerce-facts snippet')
+      }
       for (const [, tag, id] of source.matchAll(/(?:{%[-\s]*|^\s*)(render|section|sections)\s+['"]([\w-]+)['"]/gm)) {
         const target = tag === 'render' ? 'snippets/' + id + '.liquid' : 'sections/' + id + (tag === 'section' ? '.liquid' : '.json')
         if (!paths.includes(target)) fail('missing-' + tag, file, target)
@@ -241,6 +245,9 @@ function inspect(dir, records, fail, warn, archiveSize) {
       ![entry.children, entry.priority, entry.conflicts, entry.modules].every(Array.isArray)) fail('registry-shape', file, entry.id)
     if (!entry.slots?.length || entry.slots.some(s => !Object.hasOwn(slots, s))) fail('registry-slot', file, entry.id)
     const config = configs.get(path)
+    if (config?.enabled_on && !config.enabled_on.templates?.includes('*') && !entry.placementReason?.trim()) {
+      fail('placement-reason', file, 'Explain why the section requires this context')
+    }
     if (entry.kind === 'section' && config?.enabled_on?.templates && !same(entry.pages, config.enabled_on.templates)) {
       fail('registry-pages', file, 'Section templates differ from the registry')
     }

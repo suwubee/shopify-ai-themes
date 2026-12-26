@@ -4,7 +4,13 @@
     "menu": "Menu",
     "search": "Search",
     "cart": "Cart",
-    "catalog": "Shop all"
+    "catalog": "Shop all",
+    "retry": "Something went wrong. Check your cart and try again.",
+    "missing": "We couldn’t find this page",
+    "home": "Back to the store",
+    "close": "Close",
+    "copy": "Copy code",
+    "copied": "Code copied"
   },
   "hero": {
     "title": "Everyday by design",
@@ -15,7 +21,8 @@
   "shelf": {
     "title": "Featured products",
     "all": "View all",
-    "single": "Featured product"
+    "single": "Featured product",
+    "more": "More to explore"
   },
   "product": {
     "sold": "Sold out",
@@ -24,9 +31,65 @@
     "photo": "No image",
     "from": "From {{ price }}",
     "original": "Regular price",
-    "score": "Rated {{ rating }} out of {{ scale }} from {{ count }} reviews"
+    "score": "Rated {{ rating }} out of {{ scale }} from {{ count }} reviews",
+    "details": "Product details",
+    "related": "You may also like",
+    "add": "Add to cart",
+    "delivery": "Delivery",
+    "returns": "Returns",
+    "view": "View image {{ number }}",
+    "subscription": "Subscription required. Recurring plan",
+    "plan": "Purchase options",
+    "once": "One-time purchase",
+    "tier": "{{ count }}+ at {{ price }} each"
   },
   "editor": {
     "empty": "Add content to this block"
+  },
+  "cart": {
+    "empty": "Your cart is empty",
+    "continue": "Continue shopping",
+    "note": "Order note",
+    "update": "Update cart",
+    "remove_item": "Remove {{ title }}",
+    "remove": "Remove",
+    "total": "Total",
+    "checkout": "Checkout",
+    "remaining": "{{ amount }} away from free shipping",
+    "reached": "Free shipping threshold reached",
+    "shipping": "Free shipping",
+    "less": "Decrease quantity",
+    "quantity": "Quantity",
+    "more": "Increase quantity"
+  },
+  "browse": {
+    "collections": "Collections",
+    "empty": "No matches. Try a different selection.",
+    "filter": "Filter",
+    "minimum": "From",
+    "maximum": "To",
+    "apply": "Apply filters",
+    "sort": "Sort by",
+    "pages": "Pages",
+    "previous": "Previous",
+    "more": "Load more"
+  },
+  "forms": {
+    "comments": "Comments",
+    "thanks": "Thank you for your message.",
+    "name": "Name",
+    "email": "Email",
+    "body": "Message",
+    "post": "Post comment",
+    "send": "Send message",
+    "password": "Store password",
+    "enter": "Enter store"
+  },
+  "gift": {
+    "title": "Gift card",
+    "expired": "This gift card has expired.",
+    "expires": "Valid until",
+    "disabled": "This card is inactive.",
+    "use": "Enter the gift card code at checkout."
   }
 }

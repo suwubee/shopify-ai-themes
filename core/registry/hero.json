@@ -52,5 +52,6 @@
     "never": [
       "overlay unprotected text on a photograph"
     ]
-  }
+  },
+  "placementReason": "Provides the home page primary heading"
 }

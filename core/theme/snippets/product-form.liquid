@@ -1,0 +1,53 @@
+{% doc %}
+  Use variant links and a native product form with selling plan support.
+  @param {product} product - Product in this section.
+  @param {variant} variant - Active variant, including unavailable ones.
+  @param {string} form_id - Unique purchase form ID shared by the mobile action.
+{% enddoc %}
+{% unless product.has_only_default_variant %}
+  {% for option in product.options_with_values %}
+    <div class="choices" role="group" aria-label="{{ option.name | escape }}">
+      <strong>{{ option.name | escape }}</strong>
+      {% for choice in option.values %}
+        {% capture combination -%}
+          {%- for group in product.options_with_values -%}
+            {%- if group.position == option.position -%}
+              {{- choice.id -}}
+            {%- else -%}
+              {%- for entry in group.values -%}{% if entry.selected %}{{ entry.id }}{% endif %}{%- endfor -%}
+            {%- endif -%}
+            {%- unless forloop.last -%},{%- endunless -%}
+          {%- endfor -%}
+        {%- endcapture %}
+        <a class="pill" data-choice="{{ choice.id }}" href="{{ product.url }}?{% if choice.variant %}variant={{ choice.variant.id }}{% else %}option_values={{ combination }}{% endif %}"{% if choice.selected %} aria-current="true"{% endif %}>
+          {{ choice.name | escape }}
+          {% unless choice.variant.available %}<small>{{ 'product.sold' | t }}</small>{% endunless %}
+        </a>
+      {% endfor %}
+    </div>
+  {% endfor %}
+{% endunless %}
+{% form 'product', product, id: form_id, class: 'purchase' %}
+  <input type="hidden" name="id" value="{{ variant.id }}">
+  {% if variant.selling_plan_allocations.size > 0 %}
+    {% if product.requires_selling_plan %}
+      {% assign allocation = variant.selling_plan_allocations.first %}
+      <input type="hidden" name="selling_plan" value="{{ allocation.selling_plan.id }}" data-price="{{ allocation.price }}">
+      <p>{{ 'product.subscription' | t }} {{ allocation.selling_plan.name | escape }} · {{ allocation.price | money }}</p>
+    {% else %}
+      <label>{{ 'product.plan' | t }}
+        <select name="selling_plan">
+          <option value="">{{ 'product.once' | t }} · {{ variant.price | money }}</option>
+          {% for plan in variant.selling_plan_allocations %}
+            <option value="{{ plan.selling_plan.id }}" data-price="{{ plan.price }}">{{ plan.selling_plan.name | escape }} · {{ plan.price | money }}</option>
+          {% endfor %}
+        </select>
+      </label>
+    {% endif %}
+  {% endif %}
+  <div class="buy-row">
+    {% render 'quantity', value: variant.quantity_rule.min, variant: variant, name: 'quantity' %}
+    {% render 'buy-button', variant: variant, product: product, form_id: form_id %}
+  </div>
+  {{ form.errors | default_errors }}
+{% endform %}

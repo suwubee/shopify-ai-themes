@@ -4,6 +4,10 @@
       "type": "hero",
       "settings": {}
     },
+    "links": {
+      "type": "shortcuts",
+      "settings": {}
+    },
     "shelf": {
       "type": "featured-products",
       "settings": {},
@@ -14,10 +18,30 @@
           "settings": {}
         }
       }
+    },
+    "more": {
+      "type": "featured-products",
+      "settings": {
+        "start_after": 12
+      },
+      "blocks": {
+        "card": {
+          "type": "_product-card",
+          "static": true,
+          "settings": {}
+        }
+      }
+    },
+    "services": {
+      "type": "services",
+      "settings": {}
     }
   },
   "order": [
     "lead",
-    "shelf"
+    "links",
+    "shelf",
+    "more",
+    "services"
   ]
 }

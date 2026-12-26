@@ -1,0 +1,92 @@
+<div class="region" data-tone="{{ section.settings.tone }}">
+  <browse-results class="wrap" data-section="{{ section.id }}">
+    <h1 class="page-title">{{ collection.title | escape }}</h1>
+    {% render 'filters', results: collection, destination: collection.url %}
+    {% if collection.products_count > 0 and collection.description != blank %}{% render 'prose', content: collection.description %}{% endif %}
+    {% paginate collection.products by 12 %}
+      {% if collection.products.size > 0 %}
+        <div class="grid">
+          {% for item in collection.products %}
+            {% assign loading = 'lazy' %}
+            {% if paginate.current_page == 1 %}{% assign loading = 'eager' %}{% endif %}
+            {% content_for 'block', type: '_product-card', id: 'card', closest.product: item, loading: loading %}
+          {% endfor %}
+        </div>
+        {% render 'pagination', pager: paginate %}
+      {% else %}
+        {% render 'no-results' %}
+      {% endif %}
+    {% endpaginate %}
+  </browse-results>
+</div>
+
+{% schema %}
+{
+  "name": "t:components.collection",
+  "settings": [
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "t:fields.tone",
+      "options": [
+        {
+          "value": "page",
+          "label": "t:choices.tone_page"
+        },
+        {
+          "value": "soft",
+          "label": "t:choices.tone_soft"
+        },
+        {
+          "value": "ink",
+          "label": "t:choices.tone_ink"
+        },
+        {
+          "value": "brand",
+          "label": "t:choices.tone_brand"
+        },
+        {
+          "value": "accent",
+          "label": "t:choices.tone_accent"
+        },
+        {
+          "value": "tint_1",
+          "label": "t:choices.tone_tint_1"
+        },
+        {
+          "value": "tint_2",
+          "label": "t:choices.tone_tint_2"
+        },
+        {
+          "value": "tint_3",
+          "label": "t:choices.tone_tint_3"
+        },
+        {
+          "value": "tint_4",
+          "label": "t:choices.tone_tint_4"
+        },
+        {
+          "value": "tint_5",
+          "label": "t:choices.tone_tint_5"
+        },
+        {
+          "value": "tint_6",
+          "label": "t:choices.tone_tint_6"
+        }
+      ],
+      "info": "t:help.tone",
+      "default": "page"
+    }
+  ],
+  "enabled_on": {
+    "templates": [
+      "collection"
+    ]
+  },
+  "blocks": [
+    {
+      "type": "_product-card"
+    }
+  ]
+}
+{% endschema %}

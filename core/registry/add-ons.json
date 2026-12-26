@@ -1,0 +1,49 @@
+{
+  "kind": "snippet",
+  "id": "add-ons",
+  "purpose": "Offer related items outside the purchase controls",
+  "aliases": {
+    "en": [
+      "Related items"
+    ],
+    "zh": [
+      "关联商品"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "body"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "cart-body",
+    "product-details"
+  ],
+  "children": [],
+  "sources": {
+    "recommendations_products": "recommendations.products"
+  },
+  "requires": {
+    "all": []
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout"
+    ],
+    "ask": [
+      "changing merchant data"
+    ],
+    "never": [
+      "invent claims"
+    ]
+  }
+}

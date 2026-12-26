@@ -1,0 +1,49 @@
+{
+  "kind": "snippet",
+  "id": "catalog",
+  "purpose": "Prefer curated home products, then a substantial collection",
+  "aliases": {
+    "en": [
+      "Default shelf"
+    ],
+    "zh": [
+      "默认货架"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "body"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "featured-products",
+    "hero"
+  ],
+  "children": [],
+  "sources": {
+    "collections": "collections"
+  },
+  "requires": {
+    "all": []
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout"
+    ],
+    "ask": [
+      "changing merchant data"
+    ],
+    "never": [
+      "invent claims"
+    ]
+  }
+}

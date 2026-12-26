@@ -1,0 +1,48 @@
+{
+  "kind": "snippet",
+  "id": "gallery",
+  "purpose": "Inspect variant images",
+  "aliases": {
+    "en": [
+      "Gallery"
+    ],
+    "zh": [
+      "图库"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "S1"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "product"
+  ],
+  "children": [],
+  "sources": {
+    "product_images": "product.images"
+  },
+  "requires": {
+    "all": []
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout"
+    ],
+    "ask": [
+      "changing merchant data"
+    ],
+    "never": [
+      "invent claims"
+    ]
+  }
+}

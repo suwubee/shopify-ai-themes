@@ -1,0 +1,18 @@
+{
+  "sections": {
+    "main": {
+      "type": "collection",
+      "settings": {},
+      "blocks": {
+        "card": {
+          "type": "_product-card",
+          "static": true,
+          "settings": {}
+        }
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

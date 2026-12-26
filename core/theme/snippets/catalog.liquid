@@ -1,0 +1,13 @@
+{% doc %}
+  Return a collection handle for unconfigured shelves and banners. No parameters.
+{% enddoc %}
+{%- liquid
+  assign chosen = collections['frontpage']
+  if chosen.products_count < 4 or chosen == blank
+    assign chosen = collections | sort: 'products_count' | last | default: collections.all
+    if chosen.products_count < 8 or chosen == blank
+      assign chosen = collections.all
+    endif
+  endif
+  echo chosen.handle
+-%}

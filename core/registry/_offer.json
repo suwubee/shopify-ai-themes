@@ -1,0 +1,61 @@
+{
+  "kind": "block",
+  "id": "_offer",
+  "purpose": "Choose one verified offer",
+  "aliases": {
+    "en": [
+      "Primary offer"
+    ],
+    "zh": [
+      "主要优惠"
+    ]
+  },
+  "modules": [
+    "D03",
+    "D01"
+  ],
+  "slots": [
+    "S3"
+  ],
+  "pages": [
+    "product"
+  ],
+  "parents": [
+    "product"
+  ],
+  "children": [],
+  "sources": {
+    "note": "block.settings.note",
+    "closest_product": "closest.product",
+    "D03": "variant.quantity_price_breaks",
+    "D01": "block.settings.note"
+  },
+  "requires": {
+    "all": [
+      "available variant"
+    ]
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 44,
+    "joy": 44
+  },
+  "conflicts": [
+    "another primary offer"
+  ],
+  "priority": [
+    "D03",
+    "D01"
+  ],
+  "ai": {
+    "may": [
+      "adjust layout"
+    ],
+    "ask": [
+      "changing eligibility or terms"
+    ],
+    "never": [
+      "invent savings"
+    ]
+  }
+}

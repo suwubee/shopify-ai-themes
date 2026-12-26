@@ -1,0 +1,54 @@
+{
+  "kind": "snippet",
+  "id": "prose",
+  "purpose": "Preserve merchant content and heading hierarchy",
+  "aliases": {
+    "en": [
+      "Rich text"
+    ],
+    "zh": [
+      "富文本"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "body"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "_faq",
+    "article",
+    "collection",
+    "page",
+    "password",
+    "product-details",
+    "text"
+  ],
+  "children": [],
+  "sources": {
+    "content": "content"
+  },
+  "requires": {
+    "all": []
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout"
+    ],
+    "ask": [
+      "changing merchant data"
+    ],
+    "never": [
+      "invent claims"
+    ]
+  }
+}

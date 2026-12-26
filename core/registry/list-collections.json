@@ -1,0 +1,50 @@
+{
+  "kind": "section",
+  "id": "list-collections",
+  "purpose": "Present collections with an onward route",
+  "aliases": {
+    "en": [
+      "Collections"
+    ],
+    "zh": [
+      "系列列表"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "body"
+  ],
+  "pages": [
+    "list-collections"
+  ],
+  "parents": [
+    "list-collections"
+  ],
+  "children": [],
+  "sources": {
+    "tone": "section.settings.tone",
+    "collections": "collections"
+  },
+  "requires": {
+    "all": []
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout"
+    ],
+    "ask": [
+      "changing merchant data"
+    ],
+    "never": [
+      "invent claims"
+    ]
+  },
+  "placementReason": "Uses the list-collections page context and owns its primary content"
+}

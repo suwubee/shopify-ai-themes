@@ -1,0 +1,25 @@
+{% doc %}
+  Render only published terms. Monetary thresholds apply in shop currency.
+  @param {string} mode - product, services or shipping.
+{% enddoc %}
+{% if mode == 'shipping' %}
+  {% if settings.free_shipping > 0 and cart.currency.iso_code == shop.currency and cart.item_count > 0 %}
+    {% assign threshold = settings.free_shipping | times: 100 %}
+    {% assign remaining = threshold | minus: cart.total_price | money %}
+    <div class="shipping">
+      {% if threshold > cart.total_price %}
+        {{ 'cart.remaining' | t: amount: remaining }}
+      {% else %}
+        {{ 'cart.reached' | t }}
+      {% endif %}
+      <progress aria-label="{{ 'cart.shipping' | t }}" max="{{ threshold }}" value="{{ cart.total_price | at_most: threshold }}"></progress>
+    </div>
+  {% endif %}
+{% else %}
+  {% if settings.delivery_time != blank or settings.returns != blank %}
+    <div class="facts">
+      {% if settings.delivery_time != blank %}<div><strong>{{ 'product.delivery' | t }}</strong> {{ settings.delivery_time | escape }}</div>{% endif %}
+      {% if settings.returns != blank %}<div><strong>{{ 'product.returns' | t }}</strong> {{ settings.returns | escape }}</div>{% endif %}
+    </div>
+  {% endif %}
+{% endif %}

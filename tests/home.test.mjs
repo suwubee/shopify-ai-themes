@@ -31,7 +31,7 @@ function measure() {
     header: rect(document.querySelector('header')).height,
     hero: rect(document.querySelector('.hero')).height,
     complete: [...document.querySelectorAll('.card img')].filter(img => visible(img) && img.complete && img.naturalWidth > 0).length,
-    broken: [...document.images].filter(img => !img.naturalWidth).map(img => img.src),
+    broken: [...document.images].filter(img => (img.complete || visible(img)) && !img.naturalWidth).map(img => img.src),
     small: undersized.map(node => node.outerHTML.slice(0, 100)),
     colors: ['body', '.hero', '.button', '.sale', '.no-photo'].map(colors).filter(Boolean),
     text: document.body.innerText
@@ -39,7 +39,7 @@ function measure() {
 }
 
 test('Chromium home pages', async t => {
-  const browser = await chromium.launch()
+  const browser = await chromium.launch({ args: ["--no-sandbox"] })
   t.after(() => browser.close())
   for (const fixture of shops) {
     const site = await serve({ fixture })
@@ -56,6 +56,11 @@ test('Chromium home pages', async t => {
           const m = await page.evaluate(measure)
           assert.deepEqual(errors, [])
           assert.deepEqual(m.broken, [])
+          // Check deferred files too, after measuring the unmodified first screen.
+          await page.evaluate(() => Promise.all([...document.images].map(img => {
+            img.loading = 'eager'
+            return img.decode()
+          })))
           assert.doesNotMatch(m.text, /Liquid (?:syntax )?error|translation missing|missing translation|undefined variable/i)
           assert.equal(m.overflow, 0)
           assert.ok(width === 390 ? m.header === 60 : m.header <= 82 && m.header >= 44)

@@ -1,0 +1,11 @@
+{% doc %}
+  Share the same native quantity rules across product and cart forms.
+  @param {number} value - Initial quantity.
+  @param {variant} variant - Source of increments and limits.
+  @param {string} name - Field submitted to Shopify.
+{% enddoc %}
+<item-quantity>
+  <button type="button" data-step="-1" aria-label="{{ 'cart.less' | t }}" hidden>−</button>
+  <input type="number" name="{{ name }}" aria-label="{{ 'cart.quantity' | t }}" required value="{{ value }}" min="{{ variant.quantity_rule.min | default: 1 }}" step="{{ variant.quantity_rule.increment | default: 1 }}"{% if variant.quantity_rule.max %} max="{{ variant.quantity_rule.max }}"{% endif %}>
+  <button type="button" data-step="1" aria-label="{{ 'cart.more' | t }}" hidden>+</button>
+</item-quantity>

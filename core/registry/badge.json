@@ -19,7 +19,7 @@
     "card"
   ],
   "pages": [
-    "index"
+    "*"
   ],
   "parents": [
     "_product-card"

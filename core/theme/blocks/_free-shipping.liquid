@@ -1,0 +1,14 @@
+{% doc %}
+  Display progress using the same terms in the drawer and cart. No parameters.
+{% enddoc %}
+{% capture message %}{% render 'commerce-facts', mode: 'shipping' %}{% endcapture %}
+{% assign message = message | strip %}
+{% if message != blank %}<div {{ block.shopify_attributes }}>{{ message }}</div>{% endif %}
+
+{% schema %}
+{
+  "name": "t:components._free-shipping",
+  "settings": [],
+  "tag": null
+}
+{% endschema %}

@@ -1,0 +1,11 @@
+{% doc %}
+  Link to adjacent pages with optional incremental loading.
+  @param {paginate} pager - Pagination for this resource.
+{% enddoc %}
+{% if pager.pages > 1 %}
+  <nav class="pagination" aria-label="{{ 'browse.pages' | t }}">
+    {% if pager.previous %}<a href="{{ pager.previous.url | escape }}">{{ 'browse.previous' | t }}</a>{% endif %}
+    <span>{{ pager.current_page }} / {{ pager.pages }}</span>
+    {% if pager.next %}<a class="button" data-next href="{{ pager.next.url | escape }}">{{ 'browse.more' | t }}</a>{% endif %}
+  </nav>
+{% endif %}

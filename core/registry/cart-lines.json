@@ -1,0 +1,49 @@
+{
+  "kind": "snippet",
+  "id": "cart-lines",
+  "purpose": "Edit individual line keys",
+  "aliases": {
+    "en": [
+      "Cart products"
+    ],
+    "zh": [
+      "购物车商品"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "bag"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "cart-body"
+  ],
+  "children": [],
+  "sources": {
+    "cart_items": "cart.items"
+  },
+  "requires": {
+    "all": []
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust title size"
+    ],
+    "ask": [
+      "change which properties are shown"
+    ],
+    "never": [
+      "identify a line using only its variant ID",
+      "invent discounts"
+    ]
+  }
+}

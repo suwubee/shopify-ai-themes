@@ -1,0 +1,53 @@
+{
+  "kind": "section",
+  "id": "page",
+  "purpose": "Present page with an onward route",
+  "aliases": {
+    "en": [
+      "Page"
+    ],
+    "zh": [
+      "页面"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "body"
+  ],
+  "pages": [
+    "page"
+  ],
+  "parents": [
+    "page"
+  ],
+  "children": [
+    "@theme",
+    "@app"
+  ],
+  "sources": {
+    "tone": "section.settings.tone",
+    "page_content": "page.content"
+  },
+  "requires": {
+    "all": []
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout"
+    ],
+    "ask": [
+      "changing merchant data"
+    ],
+    "never": [
+      "invent claims"
+    ]
+  },
+  "placementReason": "Owns the primary heading and body of a merchant page"
+}

@@ -1,0 +1,95 @@
+{
+  "general": {
+    "skip": "Ir al contenido",
+    "menu": "Menú",
+    "search": "Buscar",
+    "cart": "Carrito",
+    "catalog": "Ver todo",
+    "retry": "Revisa el carrito e inténtalo de nuevo.",
+    "missing": "Página no encontrada",
+    "home": "Volver a la tienda",
+    "close": "Cerrar",
+    "copy": "Copiar código",
+    "copied": "Código copiado"
+  },
+  "hero": {
+    "title": "Para cada día",
+    "welcome": "Te damos la bienvenida",
+    "soon": "Próximamente.",
+    "item": "Ver producto"
+  },
+  "shelf": {
+    "title": "Destacados",
+    "all": "Ver todo",
+    "single": "Destacado",
+    "more": "Más productos"
+  },
+  "product": {
+    "sold": "Agotado",
+    "sale": "Oferta",
+    "low": "Quedan pocos",
+    "photo": "Sin imagen",
+    "from": "Desde {{ price }}",
+    "original": "Precio habitual",
+    "score": "{{ rating }} de {{ scale }} en {{ count }} reseñas",
+    "details": "Detalles del producto",
+    "related": "También te puede gustar",
+    "add": "Añadir al carrito",
+    "delivery": "Entrega",
+    "returns": "Devoluciones",
+    "view": "Ver imagen {{ number }}",
+    "subscription": "Requiere suscripción. Plan recurrente",
+    "plan": "Opciones de compra",
+    "once": "Compra única",
+    "tier": "Desde {{ count }}, {{ price }} por unidad"
+  },
+  "editor": {
+    "empty": "Añadir contenido"
+  },
+  "cart": {
+    "empty": "Tu carrito está vacío",
+    "continue": "Seguir comprando",
+    "note": "Nota del pedido",
+    "update": "Actualizar carrito",
+    "remove_item": "Eliminar {{ title }}",
+    "remove": "Eliminar",
+    "total": "Total",
+    "checkout": "Finalizar compra",
+    "remaining": "Faltan {{ amount }} para el envío gratis",
+    "reached": "Has alcanzado el mínimo para el envío gratis",
+    "shipping": "Envío gratis",
+    "less": "Reducir cantidad",
+    "quantity": "Cantidad",
+    "more": "Aumentar cantidad"
+  },
+  "browse": {
+    "collections": "Colecciones",
+    "empty": "Sin resultados. Prueba otra selección.",
+    "filter": "Filtrar",
+    "minimum": "Desde",
+    "maximum": "Hasta",
+    "apply": "Aplicar filtros",
+    "sort": "Ordenar por",
+    "pages": "Páginas",
+    "previous": "Anterior",
+    "more": "Cargar más"
+  },
+  "forms": {
+    "comments": "Comentarios",
+    "thanks": "Gracias por tu mensaje.",
+    "name": "Nombre",
+    "email": "Correo electrónico",
+    "body": "Mensaje",
+    "post": "Publicar comentario",
+    "send": "Enviar mensaje",
+    "password": "Contraseña de la tienda",
+    "enter": "Entrar"
+  },
+  "gift": {
+    "title": "Tarjeta regalo",
+    "expired": "Esta tarjeta ha caducado.",
+    "expires": "Válida hasta",
+    "disabled": "Esta tarjeta está inactiva.",
+    "use": "Introduce el código al pagar."
+  }
+}

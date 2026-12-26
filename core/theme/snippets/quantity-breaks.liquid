@@ -1,0 +1,10 @@
+{% doc %}
+  Show Shopify volume prices and expose exact minimum quantities.
+  @param {variant} variant - Active variant with quantity breaks.
+{% enddoc %}
+{% for tier in variant.quantity_price_breaks %}
+  {% assign amount = tier.price | money %}
+  <span data-break="{{ tier.minimum_quantity }}" data-price="{{ tier.price }}">
+    {{ 'product.tier' | t: count: tier.minimum_quantity, price: amount }}
+  </span>
+{% endfor %}

@@ -1,0 +1,48 @@
+{
+  "kind": "snippet",
+  "id": "placeholders",
+  "purpose": "Illustrate layout in the editor",
+  "aliases": {
+    "en": [
+      "Editor samples"
+    ],
+    "zh": [
+      "编辑器示意图"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "body"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "featured-products"
+  ],
+  "children": [],
+  "sources": {
+    "request_design_mode": "request.design_mode"
+  },
+  "requires": {
+    "all": []
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout"
+    ],
+    "ask": [
+      "changing merchant data"
+    ],
+    "never": [
+      "show sample products to visitors"
+    ]
+  }
+}

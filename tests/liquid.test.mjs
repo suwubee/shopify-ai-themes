@@ -45,3 +45,29 @@ test('static export and loopback preview agree', async t => {
   }
   assert.equal((await fetch(site.url + '/config/settings_data.json')).status, 404)
 })
+
+test('preview returns section maps, suggestion formats and keyed cart updates', async t => {
+  const site = await serve({ fixture: 'bag' })
+  t.after(site.close)
+  const get = path => fetch(site.url + path)
+  const post = (path, data) => fetch(site.url + path, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data)
+  })
+  const { bag, drawer, missing } = await (await get('/cart?sections=bag,drawer,missing')).json()
+  assert.match(bag, /class="basket"/)
+  assert.match(drawer, /<dialog/)
+  assert.equal(missing, null)
+  assert.match(await (await get('/search/suggest?q=mug&section_id=predictive-search')).text(), /\$24.00/)
+  const suggestions = await (await get('/search/suggest.json?q=mug')).json()
+  assert.equal(suggestions.resources.results.products[0].price, '24.00')
+  const related = await (await get('/recommendations/products.json?product_id=1&limit=2')).json()
+  assert.equal(related.products.length, 2)
+  assert.ok(related.products.every(item => item.id !== 1))
+  const cart = await (await get('/cart.js')).json()
+  const key = cart.items[0].key
+  const changed = await (await post('/cart/update.js', { updates: { [key]: 4 } })).json()
+  assert.equal(changed.items[0].quantity, 4)
+  assert.equal((await post('/cart/change.js', { id: key, quantity: 18 })).status, 422)
+  assert.equal((await (await get('/cart.js')).json()).items[0].quantity, 4)
+  assert.equal((await (await post('/cart/clear.js', {})).json()).item_count, 0)
+})

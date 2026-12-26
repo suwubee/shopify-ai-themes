@@ -19,10 +19,11 @@
     "card"
   ],
   "pages": [
-    "index"
+    "*"
   ],
   "parents": [
-    "_product-card"
+    "_product-card",
+    "product"
   ],
   "children": [],
   "sources": {

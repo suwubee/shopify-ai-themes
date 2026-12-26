@@ -20,8 +20,8 @@
     "*"
   ],
   "parents": [
-    "theme",
-    "password"
+    "password",
+    "theme"
   ],
   "children": [],
   "sources": {
@@ -32,7 +32,9 @@
     "density": "settings.density",
     "page_width": "settings.page_width",
     "corner_style": "settings.corner_style",
-    "button_style": "settings.button_style"
+    "button_style": "settings.button_style",
+    "picture_fit": "settings.picture_fit",
+    "picture_background": "settings.picture_background"
   },
   "requires": {
     "all": []

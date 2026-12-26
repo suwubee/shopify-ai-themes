@@ -3,18 +3,25 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>{{ page_title | escape }}</title>
-    <link rel="canonical" href="{{ canonical_url | escape }}">
+    {% render 'head' %}
     {{ content_for_header }}
     {% render 'theme-tokens' %}
     {{ 'base.css' | asset_url | stylesheet_tag }}
+    {{ 'cart.css' | asset_url | stylesheet_tag }}
+    {% if request.page_type == 'product' %}{{ 'product.css' | asset_url | stylesheet_tag }}{% endif %}
+    {% if request.page_type == 'collection' or request.page_type == 'search' %}{{ 'browse.css' | asset_url | stylesheet_tag }}{% endif %}
     {{ 'skin.css' | asset_url | stylesheet_tag }}
     <script type="module" src="{{ 'theme.js' | asset_url }}"></script>
+    <script type="module" src="{{ 'cart.js' | asset_url }}"></script>
+    <script type="module" src="{{ 'browse.js' | asset_url }}"></script>
+    {% if request.page_type == 'product' %}<script type="module" src="{{ 'product.js' | asset_url }}"></script>{% endif %}
   </head>
-  <body>
+  <body data-money="{{ 123456789 | money | strip_html | escape }}">
     <a class="skip" href="#main">{{ 'general.skip' | t }}</a>
     {% sections 'header-group' %}
     <main id="main" tabindex="-1">{{ content_for_layout }}</main>
     {% sections 'footer-group' %}
+    {% sections 'drawer-group' %}
+    <div class="visually-hidden" data-cart-status data-root="{{ routes.root_url }}" data-error="{{ 'general.retry' | t }}" role="status" aria-live="polite"></div>
   </body>
 </html>

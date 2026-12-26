@@ -1,0 +1,95 @@
+{
+  "general": {
+    "skip": "本文へ",
+    "menu": "メニュー",
+    "search": "検索",
+    "cart": "カート",
+    "catalog": "すべての商品",
+    "retry": "カートを確認してもう一度お試しください。",
+    "missing": "ページが見つかりません",
+    "home": "ストアに戻る",
+    "close": "閉じる",
+    "copy": "コードをコピー",
+    "copied": "コピーしました"
+  },
+  "hero": {
+    "title": "日々の暮らしに",
+    "welcome": "ようこそ",
+    "soon": "まもなくオープンします。",
+    "item": "商品を見る"
+  },
+  "shelf": {
+    "title": "おすすめ商品",
+    "all": "すべて見る",
+    "single": "おすすめ商品",
+    "more": "その他の商品"
+  },
+  "product": {
+    "sold": "売り切れ",
+    "sale": "セール",
+    "low": "残りわずか",
+    "photo": "画像なし",
+    "from": "{{ price }} から",
+    "original": "通常価格",
+    "score": "{{ count }}件の評価で{{ scale }}点中{{ rating }}点",
+    "details": "商品詳細",
+    "related": "こちらもおすすめ",
+    "add": "カートに入れる",
+    "delivery": "お届け",
+    "returns": "返品",
+    "view": "画像 {{ number }} を見る",
+    "subscription": "定期購入のみ。自動更新プラン",
+    "plan": "購入方法",
+    "once": "通常購入",
+    "tier": "{{ count }}点以上で1点 {{ price }}"
+  },
+  "editor": {
+    "empty": "コンテンツを追加"
+  },
+  "cart": {
+    "empty": "カートは空です",
+    "continue": "買い物を続ける",
+    "note": "注文メモ",
+    "update": "カートを更新",
+    "remove_item": "{{ title }}を削除",
+    "remove": "削除",
+    "total": "合計",
+    "checkout": "ご購入手続きへ",
+    "remaining": "あと{{ amount }}で送料無料",
+    "reached": "送料無料の金額に達しました",
+    "shipping": "送料無料",
+    "less": "数量を減らす",
+    "quantity": "数量",
+    "more": "数量を増やす"
+  },
+  "browse": {
+    "collections": "コレクション",
+    "empty": "該当する結果がありません。条件を変えてください。",
+    "filter": "絞り込み",
+    "minimum": "下限",
+    "maximum": "上限",
+    "apply": "適用する",
+    "sort": "並べ替え",
+    "pages": "ページ",
+    "previous": "前へ",
+    "more": "もっと見る"
+  },
+  "forms": {
+    "comments": "コメント",
+    "thanks": "メッセージありがとうございます。",
+    "name": "お名前",
+    "email": "メールアドレス",
+    "body": "メッセージ",
+    "post": "コメントを送信",
+    "send": "送信する",
+    "password": "ストアのパスワード",
+    "enter": "入店する"
+  },
+  "gift": {
+    "title": "ギフトカード",
+    "expired": "有効期限が切れています。",
+    "expires": "有効期限",
+    "disabled": "このカードは無効です。",
+    "use": "購入手続きでコードを入力してください。"
+  }
+}

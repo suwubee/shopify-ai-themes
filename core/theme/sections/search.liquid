@@ -1,0 +1,109 @@
+<div class="region" data-tone="{{ section.settings.tone }}">
+  <browse-results class="wrap" data-section="{{ section.id }}">
+    <h1 class="page-title">{{ 'general.search' | t }}{% if search.performed %} “{{ search.terms | escape }}”{% endif %}</h1>
+    <div class="query">{% render 'search-field' %}</div>
+    {% if search.performed %}
+      {% render 'filters', results: search, destination: routes.search_url %}
+      {% paginate search.results by 12 %}
+        {% if search.results.size > 0 %}
+          <div class="grid">
+            {% for item in search.results %}
+              {% if item.object_type == 'product' %}
+                {% assign loading = 'lazy' %}
+                {% if paginate.current_page == 1 %}{% assign loading = 'eager' %}{% endif %}
+                {% content_for 'block', type: '_product-card', id: 'card', closest.product: item, loading: loading %}
+              {% else %}
+                <a class="panel" href="{{ item.url }}">{{ item.title | escape }}</a>
+              {% endif %}
+            {% endfor %}
+          </div>
+          {% render 'pagination', pager: paginate %}
+        {% else %}
+          {% render 'no-results' %}
+        {% endif %}
+      {% endpaginate %}
+    {% else %}
+      {% if collections.all.products_count > 0 %}
+        <div class="tiles">
+          {% for group in collections limit: 6 %}
+            {% render 'collection-tile', group: group %}
+          {% endfor %}
+        </div>
+        <a href="{{ routes.all_products_collection_url }}">{{ 'general.catalog' | t }}</a>
+      {% else %}
+        <a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a>
+      {% endif %}
+    {% endif %}
+  </browse-results>
+</div>
+
+{% schema %}
+{
+  "name": "t:components.search",
+  "settings": [
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "t:fields.tone",
+      "options": [
+        {
+          "value": "page",
+          "label": "t:choices.tone_page"
+        },
+        {
+          "value": "soft",
+          "label": "t:choices.tone_soft"
+        },
+        {
+          "value": "ink",
+          "label": "t:choices.tone_ink"
+        },
+        {
+          "value": "brand",
+          "label": "t:choices.tone_brand"
+        },
+        {
+          "value": "accent",
+          "label": "t:choices.tone_accent"
+        },
+        {
+          "value": "tint_1",
+          "label": "t:choices.tone_tint_1"
+        },
+        {
+          "value": "tint_2",
+          "label": "t:choices.tone_tint_2"
+        },
+        {
+          "value": "tint_3",
+          "label": "t:choices.tone_tint_3"
+        },
+        {
+          "value": "tint_4",
+          "label": "t:choices.tone_tint_4"
+        },
+        {
+          "value": "tint_5",
+          "label": "t:choices.tone_tint_5"
+        },
+        {
+          "value": "tint_6",
+          "label": "t:choices.tone_tint_6"
+        }
+      ],
+      "info": "t:help.tone",
+      "default": "page"
+    }
+  ],
+  "enabled_on": {
+    "templates": [
+      "search"
+    ]
+  },
+  "blocks": [
+    {
+      "type": "_product-card"
+    }
+  ]
+}
+{% endschema %}

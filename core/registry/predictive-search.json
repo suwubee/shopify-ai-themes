@@ -1,0 +1,52 @@
+{
+  "kind": "section",
+  "id": "predictive-search",
+  "purpose": "Link live product matches",
+  "aliases": {
+    "en": [
+      "Search suggestions"
+    ],
+    "zh": [
+      "搜索建议"
+    ]
+  },
+  "modules": [
+    "C01"
+  ],
+  "slots": [
+    "listing"
+  ],
+  "pages": [
+    "search"
+  ],
+  "parents": [
+    "search"
+  ],
+  "children": [],
+  "sources": {
+    "tone": "section.settings.tone",
+    "predictive_search_resources_products": "predictive_search.resources.products"
+  },
+  "requires": {
+    "all": []
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout"
+    ],
+    "ask": [
+      "changing merchant data"
+    ],
+    "never": [
+      "invent claims"
+    ]
+  },
+  "placementReason": "Rendered by the predictive search endpoint"
+}

@@ -1,0 +1,50 @@
+{
+  "kind": "section",
+  "id": "404",
+  "purpose": "Present page not found with an onward route",
+  "aliases": {
+    "en": [
+      "Page not found"
+    ],
+    "zh": [
+      "页面未找到"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "body"
+  ],
+  "pages": [
+    "404"
+  ],
+  "parents": [
+    "404"
+  ],
+  "children": [],
+  "sources": {
+    "tone": "section.settings.tone",
+    "routes_root_url": "routes.root_url"
+  },
+  "requires": {
+    "all": []
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout"
+    ],
+    "ask": [
+      "changing merchant data"
+    ],
+    "never": [
+      "invent claims"
+    ]
+  },
+  "placementReason": "Uses the 404 page context and owns its primary content"
+}

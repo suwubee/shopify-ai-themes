@@ -1,0 +1,52 @@
+{
+  "kind": "section",
+  "id": "search",
+  "purpose": "Present search results with an onward route",
+  "aliases": {
+    "en": [
+      "Search results"
+    ],
+    "zh": [
+      "搜索结果"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "listing"
+  ],
+  "pages": [
+    "search"
+  ],
+  "parents": [
+    "search"
+  ],
+  "children": [
+    "_product-card"
+  ],
+  "sources": {
+    "tone": "section.settings.tone",
+    "search_results": "search.results"
+  },
+  "requires": {
+    "all": []
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout"
+    ],
+    "ask": [
+      "changing merchant data"
+    ],
+    "never": [
+      "invent claims"
+    ]
+  },
+  "placementReason": "Uses the search page context and owns its primary content"
+}

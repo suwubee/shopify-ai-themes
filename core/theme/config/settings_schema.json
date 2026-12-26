@@ -22,6 +22,12 @@
           "tint_5": "#f0e6f8",
           "tint_6": "#fae4e7"
         }
+      },
+      {
+        "id": "favicon",
+        "type": "image_picker",
+        "label": "t:fields.favicon",
+        "info": "t:help.favicon"
       }
     ]
   },
@@ -29,46 +35,18 @@
     "name": "t:groups.type",
     "settings": [
       {
-        "type": "select",
         "id": "heading_font",
+        "type": "font_picker",
         "label": "t:fields.heading_font",
-        "options": [
-          {
-            "value": "sans",
-            "label": "t:choices.sans"
-          },
-          {
-            "value": "serif",
-            "label": "t:choices.serif"
-          },
-          {
-            "value": "humanist",
-            "label": "t:choices.humanist"
-          }
-        ],
         "info": "t:help.heading_font",
-        "default": "sans"
+        "default": "instrument_sans_n4"
       },
       {
-        "type": "select",
         "id": "body_font",
+        "type": "font_picker",
         "label": "t:fields.body_font",
-        "options": [
-          {
-            "value": "sans",
-            "label": "t:choices.sans"
-          },
-          {
-            "value": "serif",
-            "label": "t:choices.serif"
-          },
-          {
-            "value": "humanist",
-            "label": "t:choices.humanist"
-          }
-        ],
         "info": "t:help.body_font",
-        "default": "sans"
+        "default": "instrument_sans_n4"
       }
     ]
   },
@@ -166,6 +144,44 @@
         "label": "t:fields.show_badges",
         "info": "t:help.show_badges",
         "default": true
+      },
+      {
+        "id": "picture_background",
+        "type": "select",
+        "label": "t:fields.picture_background",
+        "info": "t:help.picture_background",
+        "default": "subtle",
+        "options": [
+          {
+            "value": "none",
+            "label": "t:choices.none"
+          },
+          {
+            "value": "subtle",
+            "label": "t:choices.subtle"
+          },
+          {
+            "value": "tint",
+            "label": "t:choices.tint"
+          }
+        ]
+      },
+      {
+        "id": "picture_fit",
+        "type": "select",
+        "label": "t:fields.picture_fit",
+        "info": "t:help.picture_fit",
+        "default": "contain",
+        "options": [
+          {
+            "value": "contain",
+            "label": "t:choices.contain"
+          },
+          {
+            "value": "cover",
+            "label": "t:choices.cover"
+          }
+        ]
       }
     ]
   },
@@ -181,6 +197,31 @@
         "step": 1,
         "info": "t:help.low_stock_threshold",
         "default": 0
+      },
+      {
+        "id": "free_shipping",
+        "type": "number",
+        "label": "t:fields.free_shipping",
+        "info": "t:help.free_shipping"
+      },
+      {
+        "id": "delivery_time",
+        "type": "text",
+        "label": "t:fields.delivery_time",
+        "info": "t:help.delivery_time"
+      },
+      {
+        "id": "returns",
+        "type": "text",
+        "label": "t:fields.returns",
+        "info": "t:help.returns"
+      },
+      {
+        "id": "cart_note",
+        "type": "checkbox",
+        "label": "t:fields.cart_note",
+        "info": "t:help.cart_note",
+        "default": true
       }
     ]
   }

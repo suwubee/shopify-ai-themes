@@ -1,25 +1,33 @@
-{% assign shelf = section.settings.collection | default: collections.all %}
-{% if shelf.products_count > 0 %}
-  <section data-tone="{{ section.settings.tone }}">
+{% capture fallback_handle %}{% render 'catalog' %}{% endcapture %}
+{% assign shelf = section.settings.collection | default: collections[fallback_handle] %}
+{% if shelf.products_count > section.settings.start_after %}
+  <section class="region" data-tone="{{ section.settings.tone }}">
     <div class="wrap shelf">
       <div class="shelf-head">
         {% if shelf.products_count == 1 %}
           {% assign title = 'shelf.single' | t %}
+        {% elsif section.settings.start_after > 0 %}
+          {% assign title = 'shelf.more' | t %}
         {% else %}
           {% assign title = 'shelf.title' | t %}
         {% endif %}
         <h2>{{ section.settings.heading | default: title | escape }}</h2>
-        {% if shelf.products_count > section.settings.product_limit %}
+        {% assign last_shown = section.settings.start_after | plus: section.settings.product_limit %}
+        {% if shelf.products_count > last_shown %}
           <a href="{{ shelf.url }}">{{ 'shelf.all' | t }} {% render 'icon', name: 'arrow' %}</a>
         {% endif %}
       </div>
       <div class="grid">
-        {% for item in shelf.products limit: section.settings.product_limit %}
-          {% content_for 'block', type: '_product-card', id: 'card', closest.product: item %}
+        {% for item in shelf.products offset: section.settings.start_after limit: section.settings.product_limit %}
+          {% assign loading = 'lazy' %}
+          {% if section.settings.start_after == 0 and forloop.index <= 8 %}{% assign loading = 'eager' %}{% endif %}
+          {% content_for 'block', type: '_product-card', id: 'card', closest.product: item, loading: loading %}
         {% endfor %}
       </div>
     </div>
   </section>
+{% elsif request.design_mode and section.settings.start_after == 0 %}
+  <div class="region" data-tone="{{ section.settings.tone }}">{% render 'placeholders' %}</div>
 {% endif %}
 
 {% schema %}
@@ -100,6 +108,16 @@
       "step": 1,
       "info": "t:help.product_limit",
       "default": 12
+    },
+    {
+      "id": "start_after",
+      "type": "range",
+      "label": "t:fields.start_after",
+      "info": "t:help.start_after",
+      "min": 0,
+      "max": 24,
+      "step": 1,
+      "default": 0
     }
   ],
   "blocks": [
@@ -109,7 +127,7 @@
   ],
   "enabled_on": {
     "templates": [
-      "index"
+      "*"
     ]
   },
   "presets": [

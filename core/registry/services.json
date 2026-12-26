@@ -1,0 +1,50 @@
+{
+  "kind": "section",
+  "id": "services",
+  "purpose": "Repeat published store terms",
+  "aliases": {
+    "en": [
+      "Delivery and returns"
+    ],
+    "zh": [
+      "配送与退货"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "body"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "*"
+  ],
+  "children": [],
+  "sources": {
+    "tone": "section.settings.tone"
+  },
+  "requires": {
+    "all": [
+      "published delivery or returns"
+    ]
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout"
+    ],
+    "ask": [
+      "changing merchant data"
+    ],
+    "never": [
+      "invent claims"
+    ]
+  }
+}

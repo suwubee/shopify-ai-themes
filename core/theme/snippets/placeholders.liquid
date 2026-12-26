@@ -1,0 +1,16 @@
+{% doc %}
+  Illustrate future product placement in the editor only. No parameters.
+{% enddoc %}
+<div class="wrap grid preview-cards" aria-hidden="true">
+  {% for i in (1..6) %}
+    <div class="picture">
+      <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2">
+        {% case i %}
+          {% when 1, 4 %}<path d="M25 33h42v34a10 10 0 0 1-10 10H35a10 10 0 0 1-10-10zM67 39c20-1 20 23 0 22M25 52h42"/>
+          {% when 2, 5 %}<path d="M16 53a34 31 0 0 1 68 0zM50 53v25M33 78h34M70 53v10"/>
+          {% else %}<path d="M21 36h58l-4 43H25zM38 48V32a12 12 0 0 1 24 0v16"/>
+        {% endcase %}
+      </svg>
+    </div>
+  {% endfor %}
+</div>

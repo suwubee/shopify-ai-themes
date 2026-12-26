@@ -1,0 +1,95 @@
+{
+  "general": {
+    "skip": "Aller au contenu",
+    "menu": "Menu",
+    "search": "Recherche",
+    "cart": "Panier",
+    "catalog": "Tous les produits",
+    "retry": "Vérifiez votre panier et réessayez.",
+    "missing": "Page introuvable",
+    "home": "Retour à la boutique",
+    "close": "Fermer",
+    "copy": "Copier le code",
+    "copied": "Code copié"
+  },
+  "hero": {
+    "title": "Au quotidien",
+    "welcome": "Bienvenue en boutique",
+    "soon": "Ouverture prochaine.",
+    "item": "Voir le produit"
+  },
+  "shelf": {
+    "title": "Notre sélection",
+    "all": "Tout voir",
+    "single": "À découvrir",
+    "more": "À découvrir"
+  },
+  "product": {
+    "sold": "Épuisé",
+    "sale": "Promo",
+    "low": "Stock limité",
+    "photo": "Sans image",
+    "from": "Dès {{ price }}",
+    "original": "Prix habituel",
+    "score": "{{ rating }} sur {{ scale }} pour {{ count }} avis",
+    "details": "Détails du produit",
+    "related": "Vous aimerez aussi",
+    "add": "Ajouter au panier",
+    "delivery": "Livraison",
+    "returns": "Retours",
+    "view": "Voir l’image {{ number }}",
+    "subscription": "Abonnement obligatoire. Formule récurrente",
+    "plan": "Options d’achat",
+    "once": "Achat unique",
+    "tier": "Dès {{ count }}, {{ price }} par article"
+  },
+  "editor": {
+    "empty": "Ajouter du contenu"
+  },
+  "cart": {
+    "empty": "Votre panier est vide",
+    "continue": "Continuer les achats",
+    "note": "Note de commande",
+    "update": "Actualiser le panier",
+    "remove_item": "Retirer {{ title }}",
+    "remove": "Retirer",
+    "total": "Total",
+    "checkout": "Payer",
+    "remaining": "Encore {{ amount }} pour la livraison offerte",
+    "reached": "Seuil de livraison offerte atteint",
+    "shipping": "Livraison offerte",
+    "less": "Réduire la quantité",
+    "quantity": "Quantité",
+    "more": "Augmenter la quantité"
+  },
+  "browse": {
+    "collections": "Collections",
+    "empty": "Aucun résultat. Modifiez votre sélection.",
+    "filter": "Filtrer",
+    "minimum": "De",
+    "maximum": "À",
+    "apply": "Appliquer",
+    "sort": "Trier par",
+    "pages": "Pages",
+    "previous": "Précédent",
+    "more": "Voir plus"
+  },
+  "forms": {
+    "comments": "Commentaires",
+    "thanks": "Merci pour votre message.",
+    "name": "Nom",
+    "email": "E-mail",
+    "body": "Message",
+    "post": "Publier un commentaire",
+    "send": "Envoyer",
+    "password": "Mot de passe",
+    "enter": "Entrer"
+  },
+  "gift": {
+    "title": "Carte-cadeau",
+    "expired": "Cette carte a expiré.",
+    "expires": "Valable jusqu’au",
+    "disabled": "Cette carte est inactive.",
+    "use": "Saisissez le code au moment du paiement."
+  }
+}

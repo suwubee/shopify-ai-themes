@@ -1,0 +1,95 @@
+{
+  "general": {
+    "skip": "Zum Inhalt",
+    "menu": "Menü",
+    "search": "Suche",
+    "cart": "Warenkorb",
+    "catalog": "Alle Produkte",
+    "retry": "Bitte prüfen Sie Ihren Warenkorb und versuchen Sie es erneut.",
+    "missing": "Seite nicht gefunden",
+    "home": "Zurück zum Shop",
+    "close": "Schließen",
+    "copy": "Code kopieren",
+    "copied": "Code kopiert"
+  },
+  "hero": {
+    "title": "Für jeden Tag",
+    "welcome": "Willkommen im Shop",
+    "soon": "Bald erhältlich.",
+    "item": "Zum Produkt"
+  },
+  "shelf": {
+    "title": "Unsere Auswahl",
+    "all": "Alle anzeigen",
+    "single": "Unser Tipp",
+    "more": "Mehr entdecken"
+  },
+  "product": {
+    "sold": "Ausverkauft",
+    "sale": "Angebot",
+    "low": "Fast ausverkauft",
+    "photo": "Kein Bild",
+    "from": "Ab {{ price }}",
+    "original": "Regulärer Preis",
+    "score": "{{ rating }} von {{ scale }} aus {{ count }} Bewertungen",
+    "details": "Produktdetails",
+    "related": "Das könnte Ihnen gefallen",
+    "add": "In den Warenkorb",
+    "delivery": "Lieferung",
+    "returns": "Rückgabe",
+    "view": "Bild {{ number }} ansehen",
+    "subscription": "Nur im Abo. Wiederkehrender Tarif",
+    "plan": "Kaufoptionen",
+    "once": "Einmalkauf",
+    "tier": "Ab {{ count }} Stück je {{ price }}"
+  },
+  "editor": {
+    "empty": "Inhalt hinzufügen"
+  },
+  "cart": {
+    "empty": "Ihr Warenkorb ist leer",
+    "continue": "Weiter einkaufen",
+    "note": "Anmerkung zur Bestellung",
+    "update": "Warenkorb aktualisieren",
+    "remove_item": "{{ title }} entfernen",
+    "remove": "Entfernen",
+    "total": "Gesamt",
+    "checkout": "Zur Kasse",
+    "remaining": "Noch {{ amount }} bis zum kostenlosen Versand",
+    "reached": "Versandfreigrenze erreicht",
+    "shipping": "Kostenloser Versand",
+    "less": "Menge verringern",
+    "quantity": "Menge",
+    "more": "Menge erhöhen"
+  },
+  "browse": {
+    "collections": "Kollektionen",
+    "empty": "Keine Treffer. Ändern Sie Ihre Auswahl.",
+    "filter": "Filtern",
+    "minimum": "Von",
+    "maximum": "Bis",
+    "apply": "Filter anwenden",
+    "sort": "Sortieren nach",
+    "pages": "Seiten",
+    "previous": "Zurück",
+    "more": "Mehr laden"
+  },
+  "forms": {
+    "comments": "Kommentare",
+    "thanks": "Vielen Dank für Ihre Nachricht.",
+    "name": "Name",
+    "email": "E-Mail",
+    "body": "Nachricht",
+    "post": "Kommentar senden",
+    "send": "Nachricht senden",
+    "password": "Shop-Passwort",
+    "enter": "Zum Shop"
+  },
+  "gift": {
+    "title": "Geschenkgutschein",
+    "expired": "Dieser Gutschein ist abgelaufen.",
+    "expires": "Gültig bis",
+    "disabled": "Dieser Gutschein ist inaktiv.",
+    "use": "Geben Sie den Gutscheincode an der Kasse ein."
+  }
+}

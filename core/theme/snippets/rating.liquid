@@ -10,6 +10,6 @@
 {% if count > 0 and score.rating > 0 and score.scale_max >= score.rating %}
   <span class="rating">
     <span class="visually-hidden">{{ 'product.score' | t: rating: score.rating, scale: score.scale_max, count: count }}</span>
-    <span aria-hidden="true">{% render 'icon', name: 'star' %} {{ score.rating }}/{{ score.scale_max }} ({{ count }})</span>
+    <span aria-hidden="true">{% render 'icon', name: 'star' %} {{ score.rating }}<span{% if score.scale_max == 5 %} class="rating-scale"{% endif %}>/{{ score.scale_max }}</span><span class="rating-count"> ({{ count }})</span></span>
   </span>
 {% endif %}

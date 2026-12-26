@@ -1,0 +1,60 @@
+{
+  "kind": "section",
+  "id": "gift-finder",
+  "purpose": "Route shoppers to collections after the first shelf",
+  "aliases": {
+    "en": [
+      "Gift finder"
+    ],
+    "zh": [
+      "选礼助手"
+    ]
+  },
+  "modules": [
+    "B07"
+  ],
+  "slots": [
+    "H4"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "*"
+  ],
+  "children": [
+    "_answer"
+  ],
+  "sources": {
+    "tone": "section.settings.tone",
+    "question": "section.settings.question"
+  },
+  "requires": {
+    "all": [
+      "question",
+      "1–3 labelled collections with products"
+    ]
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 44,
+    "joy": 46
+  },
+  "conflicts": [
+    "duplicate finder"
+  ],
+  "priority": [
+    "merchant order"
+  ],
+  "ai": {
+    "may": [
+      "shorten the question"
+    ],
+    "ask": [
+      "remap collections"
+    ],
+    "never": [
+      "invent destinations"
+    ]
+  }
+}

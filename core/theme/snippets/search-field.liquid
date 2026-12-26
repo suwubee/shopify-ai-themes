@@ -1,0 +1,10 @@
+{% doc %}
+  A native search form with live product matches. No parameters.
+{% enddoc %}
+<store-search data-suggest="{{ routes.predictive_search_url }}">
+  <form action="{{ routes.search_url }}" role="search">
+    <input type="search" name="q" value="{{ search.terms | escape }}" aria-label="{{ 'general.search' | t }}" placeholder="{{ 'general.search' | t }}" autocomplete="off">
+    <button aria-label="{{ 'general.search' | t }}">{% render 'icon', name: 'search' %}</button>
+  </form>
+  <div class="suggest panel" hidden aria-live="polite"></div>
+</store-search>

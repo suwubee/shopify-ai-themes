@@ -17,10 +17,12 @@
     "card"
   ],
   "pages": [
-    "index"
+    "*"
   ],
   "parents": [
-    "featured-products"
+    "featured-products",
+    "collection",
+    "search"
   ],
   "children": [],
   "sources": {

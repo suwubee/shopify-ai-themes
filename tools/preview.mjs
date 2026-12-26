@@ -1,3 +1,5 @@
+import { loadShop, basket } from './lib/shop.mjs'
+import { fontFile } from './lib/fonts.mjs'
 import { createServer } from 'node:http'
 import { mkdirSync, writeFileSync, readFileSync } from 'node:fs'
 import { dirname, extname, join, resolve } from 'node:path'
@@ -5,7 +7,7 @@ import { parseArgs } from 'node:util'
 import { core, files, isMain, root } from './lib/files.mjs'
 import { renderer } from './lib/liquid.mjs'
 
-const media = { '.svg': 'image/svg+xml', '.css': 'text/css', '.js': 'text/javascript', '.html': 'text/html' }
+const media = { '.woff2': 'font/woff2', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.css': 'text/css', '.js': 'text/javascript', '.html': 'text/html' }
 
 function resources({ dir = core, ...options }) {
   const entries = new Map([['index.html', Buffer.from(renderer({ dir, ...options }).home())]])
@@ -13,6 +15,9 @@ function resources({ dir = core, ...options }) {
     for (const file of files(join(base, folder))) {
       entries.set(folder + '/' + file, readFileSync(join(base, folder, file)))
     }
+  }
+  for (const [, file] of entries.get('index.html').toString().matchAll(/\/fonts\/([\w.-]+)/g)) {
+    entries.set('fonts/' + file, fontFile(file))
   }
   return entries
 }
@@ -25,16 +30,122 @@ export function writeStatic(out, options = {}) {
   }
 }
 
+function changeCart(store, state, path, body) {
+  const next = structuredClone(state)
+  const find = id => store.products.flatMap(p => p.variants).find(v => v.id === Number(id))
+  const invalid = () => { throw Object.assign(Error('Quantity unavailable'), { status: 422 }) }
+  if (path.endsWith('/add')) {
+    for (const item of body.items ?? [body]) {
+      const variant = find(item.id)
+      const plan = Number(item.selling_plan) || undefined
+      const product = store.products.find(p => p.variants.includes(variant))
+      if (!variant?.available || (product.requires_selling_plan && !plan) ||
+          (plan && !variant.selling_plan_allocations.some(a => a.selling_plan.id === plan))) invalid()
+      const existing = next.lines.find(line => line.id === variant.id && line.selling_plan === plan)
+      const quantity = Number(item.quantity ?? 1)
+      if (!Number.isInteger(quantity) || quantity < 1) invalid()
+      if (existing) existing.quantity += quantity
+      else next.lines.push({ id: variant.id, quantity, selling_plan: plan })
+    }
+  } else if (path.endsWith('/change')) {
+    const line = body.line ? next.lines[Number(body.line) - 1] :
+      next.lines.find(row => row.id + ':' + (row.selling_plan ?? 0) === body.id || row.id === Number(body.id))
+    if (!line) invalid()
+    line.quantity = Number(body.quantity)
+  } else if (path.endsWith('/clear')) next.lines = []
+  else {
+    if (body.note !== undefined) next.note = body.note
+    const updates = body.updates ?? body['updates[]']
+    if (updates) next.lines.forEach((line, i) => {
+      const key = line.id + ':' + (line.selling_plan ?? 0)
+      const value = Array.isArray(updates) ? updates[i] : updates[key] ?? updates[line.id]
+      if (value != null) line.quantity = Number(value)
+    })
+  }
+  if (next.lines.some(row => !Number.isInteger(row.quantity) || row.quantity < 0 ||
+    row.quantity > find(row.id).inventory_quantity)) invalid()
+  next.lines = next.lines.filter(line => line.quantity)
+  Object.assign(state, next)
+}
+
+function cartJson(cart) {
+  return { ...cart, currency: cart.currency.iso_code, items: cart.items.map(line => ({
+    ...line, title: line.product.title, product_title: line.product.title, image: line.image?.src ?? null,
+    variant_id: line.id, price: line.variant.price, line_price: line.final_line_price
+  })) }
+}
+
 export async function serve(options = {}) {
   const entries = resources(options)
-  const server = createServer((req, res) => {
-    const path = req.url.split('?')[0].slice(1) || 'index.html'
-    if (!entries.has(path)) return res.writeHead(404).end()
-    res.setHeader('Content-Type', (media[extname(path)] ?? 'application/octet-stream') + '; charset=utf-8')
-    res.end(entries.get(path))
+  const store = loadShop(options.fixture)
+  const state = { lines: structuredClone(store.data.cart ?? []), note: '' }
+  const page = path => renderer({ ...options, path, state })
+  const server = createServer(async (req, res) => {
+    const url = new URL(req.url, 'http://localhost')
+    const path = url.pathname
+    const params = url.searchParams
+    const send = (data, status = 200) => {
+      const json = typeof data !== 'string'
+      res.writeHead(status, { 'Content-Type': (json ? 'application/json' : 'text/html') + '; charset=utf-8', 'Cache-Control': 'no-store' })
+      res.end(json ? JSON.stringify(data) : data)
+    }
+    const sections = (request, ids) => Object.fromEntries(
+      (Array.isArray(ids) ? ids : ids.split(',')).slice(0, 5).map(id => [id, request.section(id)]))
+    try {
+      if (/^\/(assets|images|fonts)\//.test(path)) {
+        const file = path.slice(1)
+        if (!entries.has(file)) return res.writeHead(404).end()
+        res.setHeader('Content-Type', media[extname(file)] ?? 'application/octet-stream')
+        return res.end(entries.get(file))
+      }
+      if (path === '/cart.js') return send(cartJson(basket(store, state)))
+      if (req.method === 'POST' || path === '/cart/change') {
+        let raw = ''
+        for await (const chunk of req) raw += chunk
+        const form = new URLSearchParams(raw || url.search)
+        const body = req.headers['content-type']?.includes('application/json') ? JSON.parse(raw) : Object.fromEntries(form)
+        if (form.has('updates[]')) body['updates[]'] = form.getAll('updates[]')
+        if (path.startsWith('/cart')) {
+          changeCart(store, state, path.replace(/\.js$/, ''), body)
+          if (path.endsWith('.js')) {
+            const cart = cartJson(basket(store, state))
+            const result = path === '/cart/add.js' ? { items: cart.items.filter(row =>
+              (body.items ?? [body]).some(item => Number(item.id) === row.id)) } : cart
+            if (body.sections) result.sections = sections(page(body.sections_url ?? '/cart'), body.sections)
+            return send(result)
+          }
+          return res.writeHead(303, { Location: '/cart' }).end()
+        }
+        const target = path === '/contact' ? '/pages/contact' : path.replace(/\/comments$/, '')
+        return res.writeHead(303, { Location: target + '?posted=1' }).end()
+      }
+      const request = page(req.url === '/index.html' ? '/' : req.url)
+      if (path === '/search/suggest' && !params.has('section_id') && !params.has('sections')) {
+        return send(request.section('predictive-search'))
+      }
+      if (path === '/recommendations/products.json') {
+        return send({ products: request.globals.recommendations.products })
+      }
+      if (path === '/search/suggest.json') {
+        const products = request.globals.predictive_search.resources.products
+        return send({ resources: { results: { products: products.map(p => ({
+          title: p.title, url: p.url, price: (p.price / 100).toFixed(2), image: p.featured_image?.src ?? null
+        })) } } })
+      }
+      if (params.has('sections')) return send(sections(request, params.get('sections')))
+      if (params.has('section_id')) {
+        const body = request.section(params.get('section_id'))
+        return send(body ?? '', body === null ? 404 : 200)
+      }
+      return send(request.render(), request.globals.request.page_type === '404' && path !== '/404' ? 404 : 200)
+    } catch (error) {
+      if (error.status) return send({ status: error.status, description: error.message }, error.status)
+      console.error(error.message)
+      return send('Liquid error: ' + error.message, 500)
+    }
   })
   await new Promise((ok, fail) => server.once('error', fail).listen(0, '127.0.0.1', ok))
-  return { url: 'http://127.0.0.1:' + server.address().port, close: () => new Promise(done => server.close(done)) }
+  return { url: 'http://127.0.0.1:' + server.address().port, state, close: () => new Promise(done => server.close(done)) }
 }
 
 export const previewOptions = {

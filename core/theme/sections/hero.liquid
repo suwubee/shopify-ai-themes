@@ -1,5 +1,6 @@
+{% capture fallback_handle %}{% render 'catalog' %}{% endcapture %}
 {% liquid
-  assign shelf = section.settings.collection | default: collections.all
+  assign shelf = section.settings.collection | default: collections[fallback_handle]
   assign photo = section.settings.image | default: shelf.image
   assign count = shelf.products_count | default: 0
   assign fallback = false
@@ -15,7 +16,7 @@
   endif
 %}
 <div class="wrap lead">
-  <div class="hero{% if photo == blank %} hero-simple{% endif %}" data-tone="{{ section.settings.tone }}">
+  <div class="hero{% if photo == blank and count > 0 %} hero-simple{% endif %}" data-tone="{{ section.settings.tone }}">
     <div class="intro">
       <h1>{{ section.settings.heading | default: title | escape }}</h1>
       {% if count == 1 %}
@@ -33,8 +34,10 @@
     </div>
     {% if photo != blank %}
       {% if fallback %}<div class="hero-item">{% endif %}
-      {{ photo | image_url: width: 1680 | image_tag: widths: '400, 800, 1200, 1680', sizes: '(min-width: 760px) 60vw, 100vw', fetchpriority: 'high' }}
+      {{ photo | image_url: width: 1680 | image_tag: widths: '400, 800, 1200, 1680', sizes: '(min-width: 760px) 60vw, 100vw', loading: 'eager', fetchpriority: 'high' }}
       {% if fallback %}</div>{% endif %}
+    {% elsif count == 0 %}
+      {% render 'storefront' %}
     {% endif %}
   </div>
 </div>

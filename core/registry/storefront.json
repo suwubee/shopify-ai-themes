@@ -1,0 +1,48 @@
+{
+  "kind": "snippet",
+  "id": "storefront",
+  "purpose": "Welcome visitors before opening",
+  "aliases": {
+    "en": [
+      "Shop illustration"
+    ],
+    "zh": [
+      "店铺插画"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "H1"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "blog",
+    "hero",
+    "password"
+  ],
+  "children": [],
+  "sources": {},
+  "requires": {
+    "all": []
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout"
+    ],
+    "ask": [
+      "changing merchant data"
+    ],
+    "never": [
+      "invent claims"
+    ]
+  }
+}

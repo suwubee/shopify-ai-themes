@@ -1,0 +1,49 @@
+{
+  "kind": "snippet",
+  "id": "filters",
+  "purpose": "Narrow the current results",
+  "aliases": {
+    "en": [
+      "Filters"
+    ],
+    "zh": [
+      "筛选"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "listing"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "collection",
+    "search"
+  ],
+  "children": [],
+  "sources": {
+    "results_filters": "results.filters"
+  },
+  "requires": {
+    "all": []
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout"
+    ],
+    "ask": [
+      "changing merchant data"
+    ],
+    "never": [
+      "invent claims"
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "kind": "snippet",
+  "id": "search-field",
+  "purpose": "Submit search terms or open a match",
+  "aliases": {
+    "en": [
+      "Find products"
+    ],
+    "zh": [
+      "搜索商品"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "header"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "header",
+    "search"
+  ],
+  "children": [],
+  "sources": {
+    "search_terms": "search.terms"
+  },
+  "requires": {
+    "all": []
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout"
+    ],
+    "ask": [
+      "changing merchant data"
+    ],
+    "never": [
+      "invent claims"
+    ]
+  }
+}

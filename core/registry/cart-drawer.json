@@ -1,0 +1,52 @@
+{
+  "kind": "section",
+  "id": "cart-drawer",
+  "purpose": "Check the cart without leaving the page",
+  "aliases": {
+    "en": [
+      "Cart drawer"
+    ],
+    "zh": [
+      "购物车抽屉"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "bag"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "aside-group"
+  ],
+  "children": [
+    "_free-shipping"
+  ],
+  "sources": {
+    "tone": "section.settings.tone",
+    "cart_items": "cart.items"
+  },
+  "requires": {
+    "all": []
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout"
+    ],
+    "ask": [
+      "changing merchant data"
+    ],
+    "never": [
+      "invent claims"
+    ]
+  },
+  "placementReason": "Persistent drawer lives in the aside group"
+}

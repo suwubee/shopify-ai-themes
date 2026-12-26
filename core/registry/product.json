@@ -1,0 +1,65 @@
+{
+  "kind": "section",
+  "id": "product",
+  "purpose": "Keep selection, price and purchase together",
+  "aliases": {
+    "en": [
+      "Product purchase"
+    ],
+    "zh": [
+      "商品购买"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "S1"
+  ],
+  "pages": [
+    "product"
+  ],
+  "parents": [
+    "product"
+  ],
+  "children": [
+    "_offer",
+    "@theme",
+    "@app"
+  ],
+  "sources": {
+    "tone": "section.settings.tone",
+    "product_selected_or_first_available_variant": "product.selected_or_first_available_variant",
+    "product_metafields_custom_key_spec_value": "product.metafields.custom.key_spec.value"
+  },
+  "requires": {
+    "all": [
+      "product"
+    ]
+  },
+  "empty": "retain unavailable variant",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [
+    "identity",
+    "evidence",
+    "offer",
+    "options",
+    "purchase",
+    "facts",
+    "extensions"
+  ],
+  "ai": {
+    "may": [
+      "adjust layout"
+    ],
+    "ask": [
+      "changing merchant data"
+    ],
+    "never": [
+      "remove purchase controls"
+    ]
+  },
+  "placementReason": "Uses the product page context and owns its primary content"
+}

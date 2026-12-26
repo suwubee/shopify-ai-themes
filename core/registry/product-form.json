@@ -1,0 +1,51 @@
+{
+  "kind": "snippet",
+  "id": "product-form",
+  "purpose": "Submit a variant and selling plan",
+  "aliases": {
+    "en": [
+      "Purchase form"
+    ],
+    "zh": [
+      "购买表单"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "S1"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "product"
+  ],
+  "children": [],
+  "sources": {
+    "product_options_with_values": "product.options_with_values"
+  },
+  "requires": {
+    "all": [
+      "product"
+    ]
+  },
+  "empty": "unavailable combination disables purchase",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "shorten labels"
+    ],
+    "ask": [
+      "change the default plan"
+    ],
+    "never": [
+      "enable an unavailable variant",
+      "omit a required selling plan"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "sections": {
+    "purchase": {
+      "type": "product",
+      "settings": {
+        "tone": "soft"
+      },
+      "blocks": {
+        "offer": {
+          "type": "_offer",
+          "static": true,
+          "settings": {}
+        }
+      }
+    },
+    "details": {
+      "type": "product-details",
+      "settings": {
+        "expanded": true
+      }
+    }
+  },
+  "order": [
+    "purchase",
+    "details"
+  ]
+}

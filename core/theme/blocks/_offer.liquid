@@ -1,0 +1,27 @@
+{% doc %}
+  Prefer verified quantity prices over a single merchant message. No parameters.
+{% enddoc %}
+{% assign item = closest.product %}
+{% assign variant = item.selected_or_first_available_variant %}
+{% if variant.available %}
+  {% if variant.quantity_price_breaks.size > 0 and item.requires_selling_plan == false %}
+    <div class="offer" {{ block.shopify_attributes }}>{% render 'quantity-breaks', variant: variant %}</div>
+  {% elsif block.settings.note != blank %}
+    <p class="offer" {{ block.shopify_attributes }}>{{ block.settings.note | escape }}</p>
+  {% endif %}
+{% endif %}
+
+{% schema %}
+{
+  "name": "t:components._offer",
+  "settings": [
+    {
+      "id": "note",
+      "type": "text",
+      "label": "t:fields.note",
+      "info": "t:help.note"
+    }
+  ],
+  "tag": null
+}
+{% endschema %}

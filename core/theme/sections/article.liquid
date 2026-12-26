@@ -1,0 +1,91 @@
+<div class="region" data-tone="{{ section.settings.tone }}">
+  <article class="wrap reading">
+    <a href="{{ blog.url }}">{{ blog.title | escape }}</a>
+    <h1>{{ article.title | escape }}</h1>
+    {% if article.image %}{{ article.image | image_url: width: 1520 | image_tag }}{% endif %}
+    {% render 'prose', content: article.content %}
+    {% if blog.comments_enabled? %}
+      <h2>{{ 'forms.comments' | t }}</h2>
+      {% paginate article.comments by 10 %}
+        {% for entry in article.comments %}
+          <div class="panel"><strong>{{ entry.author | escape }}</strong>{{ entry.content }}</div>
+        {% endfor %}
+        {% render 'pagination', pager: paginate %}
+      {% endpaginate %}
+      {% form 'new_comment', article, class: 'fields' %}
+        {% if form.posted_successfully? %}<p role="status">{{ 'forms.thanks' | t }}</p>{% endif %}
+        {{ form.errors | default_errors }}
+        <label>{{ 'forms.name' | t }}<input name="comment[author]" autocomplete="name" value="{{ form.author | escape }}" required></label>
+        <label>{{ 'forms.email' | t }}<input name="comment[email]" autocomplete="email" type="email" value="{{ form.email | escape }}" required></label>
+        <label>{{ 'forms.body' | t }}<textarea name="comment[body]" required>{{ form.body | escape }}</textarea></label>
+        <button class="button">{{ 'forms.post' | t }}</button>
+      {% endform %}
+    {% endif %}
+  </article>
+</div>
+
+{% schema %}
+{
+  "name": "t:components.article",
+  "settings": [
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "t:fields.tone",
+      "options": [
+        {
+          "value": "page",
+          "label": "t:choices.tone_page"
+        },
+        {
+          "value": "soft",
+          "label": "t:choices.tone_soft"
+        },
+        {
+          "value": "ink",
+          "label": "t:choices.tone_ink"
+        },
+        {
+          "value": "brand",
+          "label": "t:choices.tone_brand"
+        },
+        {
+          "value": "accent",
+          "label": "t:choices.tone_accent"
+        },
+        {
+          "value": "tint_1",
+          "label": "t:choices.tone_tint_1"
+        },
+        {
+          "value": "tint_2",
+          "label": "t:choices.tone_tint_2"
+        },
+        {
+          "value": "tint_3",
+          "label": "t:choices.tone_tint_3"
+        },
+        {
+          "value": "tint_4",
+          "label": "t:choices.tone_tint_4"
+        },
+        {
+          "value": "tint_5",
+          "label": "t:choices.tone_tint_5"
+        },
+        {
+          "value": "tint_6",
+          "label": "t:choices.tone_tint_6"
+        }
+      ],
+      "info": "t:help.tone",
+      "default": "page"
+    }
+  ],
+  "enabled_on": {
+    "templates": [
+      "article"
+    ]
+  }
+}
+{% endschema %}

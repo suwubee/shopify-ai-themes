@@ -1,8 +1,8 @@
 {
   "help": {
     "palette": "Your main colour (primary) is brand. Use accent for offers, surface for pages, surface_2 for panels, on_surface for text and tint_1 to tint_6 for section backgrounds. Text adjusts for readability.",
-    "heading_font": "Uses fonts already on the shopper’s device.",
-    "body_font": "Uses fonts already on the shopper’s device.",
+    "heading_font": "Choose a Shopify font. The store loads it automatically.",
+    "body_font": "Choose a Shopify font. The store loads it automatically.",
     "corner_style": "Shapes photos, cards and buttons.",
     "density": "Compact shows more products at once.",
     "page_width": "Limits how wide content spreads on large screens.",
@@ -23,7 +23,23 @@
     "direction": "Rows wrap on small screens.",
     "title": "Introduce the next part of the page.",
     "text": "Describe what makes your selection special.",
-    "label": "Say what happens next."
+    "label": "Say what happens next.",
+    "favicon": "Use a square logo or keep the shopping bag icon.",
+    "picture_background": "Separate white or transparent pictures from the page. Tint uses your first tint colour.",
+    "picture_fit": "Show the whole product or crop the edges to fill the tile.",
+    "search_style": "Show a field for larger catalogues or keep the search icon.",
+    "free_shipping": "Shop currency, whole units. Use only for a storewide rate and leave blank to hide. Hidden in other currencies.",
+    "delivery_time": "Use your usual delivery window without prices.",
+    "returns": "Summarise your actual return window.",
+    "cart_note": "Let shoppers leave a message in their cart.",
+    "expanded": "Show the description before shoppers expand it.",
+    "note": "Describe one active offer. Quantity prices take priority. Leave blank to hide.",
+    "question": "Use a short question in your customer’s words.",
+    "answer": "Use confirmed product information.",
+    "code": "Place after the first shelf. Confirm the discount in Shopify before publishing.",
+    "terms": "State the minimum order and exclusions.",
+    "ends_at": "Use an ISO date and time with Z, for example 2027-01-15T12:00:00Z.",
+    "start_after": "Continue the same collection on the next shelf."
   },
   "groups": {
     "colors": "Colours",
@@ -33,9 +49,6 @@
     "facts": "Commerce facts"
   },
   "choices": {
-    "sans": "Modern sans serif",
-    "serif": "Classic serif",
-    "humanist": "Humanist sans serif",
     "sharp": "Square",
     "soft": "Soft",
     "round": "Round",
@@ -55,7 +68,14 @@
     "tone_tint_5": "Tint 5",
     "tone_tint_6": "Tint 6",
     "column": "Stack",
-    "row": "Row"
+    "row": "Row",
+    "none": "None",
+    "subtle": "Subtle",
+    "tint": "Tint",
+    "contain": "Show entire picture",
+    "cover": "Fill frame",
+    "field": "Search field",
+    "icon": "Icon"
   },
   "fields": {
     "heading_font": "Headings",
@@ -80,7 +100,23 @@
     "direction": "Arrange content",
     "title": "Heading text",
     "text": "Text",
-    "label": "Button text"
+    "label": "Button text",
+    "favicon": "Browser tab icon",
+    "picture_background": "Picture background",
+    "picture_fit": "Picture fit",
+    "search_style": "Search on desktop",
+    "free_shipping": "Free shipping from",
+    "delivery_time": "Delivery estimate",
+    "returns": "Return policy",
+    "cart_note": "Allow order notes",
+    "expanded": "Open details on arrival",
+    "note": "Verified offer",
+    "question": "Question",
+    "answer": "Answer",
+    "code": "Discount code",
+    "terms": "Offer terms",
+    "ends_at": "Expiry in UTC",
+    "start_after": "Skip products"
   },
   "components": {
     "header": "Store header",
@@ -95,6 +131,28 @@
     "heading": "Heading",
     "text": "Text",
     "image": "Image",
-    "button": "Button"
+    "button": "Button",
+    "product": "Product purchase",
+    "product-details": "Product details",
+    "_offer": "Primary offer",
+    "_faq": "Question and answer",
+    "cart": "Cart",
+    "cart-drawer": "Cart drawer",
+    "_free-shipping": "Free shipping progress",
+    "collection": "Collection",
+    "search": "Search results",
+    "list-collections": "Collections",
+    "page": "Page",
+    "blog": "Blog",
+    "article": "Article",
+    "password": "Password",
+    "404": "Page not found",
+    "contact": "Contact form",
+    "predictive-search": "Search suggestions",
+    "shortcuts": "Collection links",
+    "services": "Delivery and returns",
+    "coupon": "Coupon code",
+    "gift-finder": "Gift finder",
+    "_answer": "Gift choice"
   }
 }

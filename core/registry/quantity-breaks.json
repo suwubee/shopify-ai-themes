@@ -1,0 +1,48 @@
+{
+  "kind": "snippet",
+  "id": "quantity-breaks",
+  "purpose": "Read variant quantity breaks",
+  "aliases": {
+    "en": [
+      "Volume pricing"
+    ],
+    "zh": [
+      "数量折扣"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "S3"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "_offer"
+  ],
+  "children": [],
+  "sources": {
+    "variant_quantity_price_breaks": "variant.quantity_price_breaks"
+  },
+  "requires": {
+    "all": []
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout"
+    ],
+    "ask": [
+      "changing merchant data"
+    ],
+    "never": [
+      "invent claims"
+    ]
+  }
+}

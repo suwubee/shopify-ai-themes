@@ -1,7 +1,7 @@
 {% capture children %}{% content_for 'blocks' %}{% endcapture %}
 {% assign children = children | strip %}
 {% if children != blank or request.design_mode %}
-  <div data-tone="{{ section.settings.tone }}">
+  <div class="region" data-tone="{{ section.settings.tone }}">
     <div class="wrap stack content">{{ children }}</div>
   </div>
 {% endif %}

@@ -1,0 +1,13 @@
+{
+  "extends": "normal",
+  "cart": [
+    {
+      "id": 101,
+      "quantity": 1
+    }
+  ],
+  "currency": "EUR",
+  "settings": {
+    "free_shipping": 50
+  }
+}

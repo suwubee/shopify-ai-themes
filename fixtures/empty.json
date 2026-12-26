@@ -1,0 +1,5 @@
+{
+  "extends": "normal",
+  "limit": 5,
+  "noImages": true
+}

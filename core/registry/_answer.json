@@ -1,0 +1,52 @@
+{
+  "kind": "block",
+  "id": "_answer",
+  "purpose": "Link a choice to a live collection",
+  "aliases": {
+    "en": [
+      "Gift choice"
+    ],
+    "zh": [
+      "选礼选项"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "H4"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "gift-finder"
+  ],
+  "children": [],
+  "sources": {
+    "label": "block.settings.label",
+    "collection": "block.settings.collection"
+  },
+  "requires": {
+    "all": [
+      "label",
+      "nonempty collection"
+    ]
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout"
+    ],
+    "ask": [
+      "changing merchant data"
+    ],
+    "never": [
+      "invent claims"
+    ]
+  }
+}

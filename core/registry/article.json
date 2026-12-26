@@ -1,0 +1,50 @@
+{
+  "kind": "section",
+  "id": "article",
+  "purpose": "Present article with an onward route",
+  "aliases": {
+    "en": [
+      "Article"
+    ],
+    "zh": [
+      "文章"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "body"
+  ],
+  "pages": [
+    "article"
+  ],
+  "parents": [
+    "article"
+  ],
+  "children": [],
+  "sources": {
+    "tone": "section.settings.tone",
+    "article_content": "article.content"
+  },
+  "requires": {
+    "all": []
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout"
+    ],
+    "ask": [
+      "changing merchant data"
+    ],
+    "never": [
+      "invent claims"
+    ]
+  },
+  "placementReason": "Uses the article page context and owns its primary content"
+}

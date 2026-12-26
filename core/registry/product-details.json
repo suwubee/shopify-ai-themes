@@ -1,0 +1,55 @@
+{
+  "kind": "section",
+  "id": "product-details",
+  "purpose": "Disclose specifications and related items",
+  "aliases": {
+    "en": [
+      "Product details"
+    ],
+    "zh": [
+      "商品详情"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "S8"
+  ],
+  "pages": [
+    "product"
+  ],
+  "parents": [
+    "product"
+  ],
+  "children": [
+    "_faq",
+    "@theme",
+    "@app"
+  ],
+  "sources": {
+    "tone": "section.settings.tone",
+    "expanded": "section.settings.expanded",
+    "product_description": "product.description"
+  },
+  "requires": {
+    "all": []
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout"
+    ],
+    "ask": [
+      "changing merchant data"
+    ],
+    "never": [
+      "invent claims"
+    ]
+  },
+  "placementReason": "Needs the product description and recommendation seed"
+}

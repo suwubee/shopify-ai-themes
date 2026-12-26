@@ -31,7 +31,8 @@
     "logo": "section.settings.logo",
     "catalog": "collections.all",
     "name": "shop.name",
-    "cart": "cart.item_count"
+    "cart": "cart.item_count",
+    "search_style": "section.settings.search_style"
   },
   "requires": {
     "all": []
@@ -53,5 +54,6 @@
     "never": [
       "hide access to the cart"
     ]
-  }
+  },
+  "placementReason": "Owns the site navigation in the header group"
 }

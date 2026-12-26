@@ -1,0 +1,51 @@
+{
+  "kind": "snippet",
+  "id": "no-results",
+  "purpose": "Keep an onward route when results are empty",
+  "aliases": {
+    "en": [
+      "No matches"
+    ],
+    "zh": [
+      "无结果"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "listing"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "blog",
+    "collection",
+    "list-collections",
+    "search"
+  ],
+  "children": [],
+  "sources": {
+    "routes_root_url": "routes.root_url"
+  },
+  "requires": {
+    "all": []
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout"
+    ],
+    "ask": [
+      "changing merchant data"
+    ],
+    "never": [
+      "invent claims"
+    ]
+  }
+}

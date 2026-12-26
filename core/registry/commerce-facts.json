@@ -1,0 +1,54 @@
+{
+  "kind": "snippet",
+  "id": "commerce-facts",
+  "purpose": "Read published store terms once",
+  "aliases": {
+    "en": [
+      "Store terms"
+    ],
+    "zh": [
+      "交易信息"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "body"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "_free-shipping",
+    "product",
+    "services"
+  ],
+  "children": [],
+  "sources": {
+    "settings_delivery_time": "settings.delivery_time",
+    "settings_returns": "settings.returns",
+    "settings_free_shipping": "settings.free_shipping",
+    "shop_currency": "shop.currency"
+  },
+  "requires": {
+    "all": []
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "change layout"
+    ],
+    "ask": [
+      "change delivery, shipping threshold or returns"
+    ],
+    "never": [
+      "guess a market conversion",
+      "invent store policies"
+    ]
+  }
+}

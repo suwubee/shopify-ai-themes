@@ -1,0 +1,26 @@
+{% doc %}
+  Load related products using Shopify recommendations for a cart or product.
+  @param {string} section_id - Host section.
+{% enddoc %}
+{% assign seed = product %}
+{% if seed == blank and cart.item_count > 0 %}{% assign seed = cart.items.first.product %}{% endif %}
+{% if seed or recommendations.performed %}
+  <related-items data-url="{{ routes.product_recommendations_url }}?product_id={{ seed.id }}&amp;section_id={{ section_id }}&amp;limit=4">
+    {% if recommendations.performed and recommendations.products_count > 0 %}
+      {% assign in_cart = cart.items | map: 'product_id' %}
+      {% capture links %}
+        {% for item in recommendations.products %}
+          {% unless in_cart contains item.id %}
+            <a class="mini" href="{{ item.url }}">
+              {% if item.featured_image %}{{ item.featured_image | image_url: width: 144 | image_tag: alt: '' }}{% else %}{% render 'icon', name: 'box' %}{% endif %}
+              <span>{{ item.title | escape }}</span>
+              {% render 'price', purchase: false, product: item, variant: nil %}
+            </a>
+          {% endunless %}
+        {% endfor %}
+      {% endcapture %}
+      {% assign links = links | strip %}
+      {% if links != blank %}<h2>{{ 'product.related' | t }}</h2>{{ links }}{% endif %}
+    {% endif %}
+  </related-items>
+{% endif %}
