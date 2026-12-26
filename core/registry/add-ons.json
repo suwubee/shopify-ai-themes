@@ -19,7 +19,7 @@
   ],
   "parents": [
     "cart-body",
-    "product-details"
+    "recommendations"
   ],
   "children": [],
   "sources": {

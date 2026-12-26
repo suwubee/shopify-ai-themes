@@ -12,11 +12,21 @@
           <h1>{{ product.title | escape }}</h1>
           {% render 'price', purchase: false, product: product, variant: chosen %}
         </div>
+        {% if cart.taxes_included or cart.duties_included or shop.shipping_policy != blank %}
+          <div class="price-note">
+            {% if cart.taxes_included %}<span>{{ 'product.tax' | t }}</span>{% endif %}
+            {% if cart.duties_included %}<span>{{ 'product.duty' | t }}</span>{% endif %}
+            {% if shop.shipping_policy != blank and chosen.requires_shipping %}
+              <a href="{{ shop.shipping_policy.url | escape }}">{{ shop.shipping_policy.title | escape }}</a>
+            {% endif %}
+          </div>
+        {% endif %}
         {% capture evidence %}{%- render 'rating', product: product -%}{% if spec != blank %}<span>{{ spec | escape }}</span>{% endif %}{% endcapture %}
         {% assign evidence = evidence | strip %}
         {% if evidence != blank %}<div class="evidence">{{ evidence }}</div>{% endif %}
         {% content_for 'block', type: '_offer', id: 'offer', closest.product: product %}
         {% render 'product-form', product: product, variant: chosen, form_id: form_id %}
+        {% render 'pickup', variant: chosen %}
         {% render 'sticky-buy', product: product, variant: chosen, form_id: form_id %}
       </div>
       <p role="alert" class="error" data-buy-error></p>

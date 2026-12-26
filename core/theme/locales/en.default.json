@@ -10,7 +10,14 @@
     "home": "Back to the store",
     "close": "Close",
     "copy": "Copy code",
-    "copied": "Code copied"
+    "copied": "Code copied",
+    "region": "Country or region",
+    "language": "Language",
+    "apply": "Update",
+    "account": "Account",
+    "instagram": "Instagram",
+    "facebook": "Facebook",
+    "youtube": "YouTube"
   },
   "hero": {
     "title": "Everyday by design",
@@ -22,7 +29,9 @@
     "title": "Featured products",
     "all": "View all",
     "single": "Featured product",
-    "more": "More to explore"
+    "more": "More to explore",
+    "previous": "Previous products",
+    "next": "Next products"
   },
   "product": {
     "sold": "Sold out",
@@ -41,7 +50,16 @@
     "subscription": "Subscription required. Recurring plan",
     "plan": "Purchase options",
     "once": "One-time purchase",
-    "tier": "{{ count }}+ at {{ price }} each"
+    "tier": "{{ count }}+ at {{ price }} each",
+    "choose": "Choose options",
+    "zoom": "Enlarge image",
+    "pickup": "Store pickup",
+    "no_pickup": "Pickup unavailable",
+    "tax": "Tax included.",
+    "duty": "Duties included.",
+    "pair": "Pairs well with",
+    "previous_media": "Previous media",
+    "next_media": "Next media"
   },
   "editor": {
     "empty": "Add content to this block"
@@ -60,7 +78,9 @@
     "shipping": "Free shipping",
     "less": "Decrease quantity",
     "quantity": "Quantity",
-    "more": "Increase quantity"
+    "more": "Increase quantity",
+    "single": "1 item in your cart, total {{ total }}.",
+    "summary": "{{ count }} items in your cart, total {{ total }}."
   },
   "browse": {
     "collections": "Collections",
@@ -83,13 +103,21 @@
     "post": "Post comment",
     "send": "Send message",
     "password": "Store password",
-    "enter": "Enter store"
+    "enter": "Enter store",
+    "news": "Stay in touch",
+    "subscribe": "Subscribe",
+    "subscribed": "Thanks for signing up.",
+    "consent": "By subscribing, you agree to receive marketing emails. Unsubscribe at any time."
   },
   "gift": {
     "title": "Gift card",
     "expired": "This gift card has expired.",
     "expires": "Valid until",
     "disabled": "This card is inactive.",
-    "use": "Enter the gift card code at checkout."
+    "use": "Enter the gift card code at checkout.",
+    "send": "Send as a gift",
+    "email": "Recipient email",
+    "name": "Recipient name (optional)",
+    "date": "Send on (optional)"
   }
 }

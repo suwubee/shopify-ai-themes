@@ -4,7 +4,29 @@
   "sections": {
     "footer": {
       "type": "footer",
-      "settings": {}
+      "settings": {},
+      "blocks": {
+        "primary": {
+          "type": "_footer-menu",
+          "static": true,
+          "settings": {}
+        },
+        "secondary": {
+          "type": "_footer-menu",
+          "static": true,
+          "settings": {}
+        },
+        "tertiary": {
+          "type": "_footer-menu",
+          "static": true,
+          "settings": {}
+        },
+        "contact": {
+          "type": "_footer-text",
+          "static": true,
+          "settings": {}
+        }
+      }
     }
   },
   "order": [

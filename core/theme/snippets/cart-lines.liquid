@@ -28,6 +28,7 @@
       <div>
         {% if line.original_line_price > line.final_line_price %}<s>{{ line.original_line_price | money }}</s>{% endif %}
         <strong>{{ line.final_line_price | money }}</strong>
+        {% render 'unit-price', item: line %}
       </div>
     </div>
     <div role="alert" class="error" data-line-error></div>

@@ -32,7 +32,10 @@
     "catalog": "collections.all",
     "name": "shop.name",
     "cart": "cart.item_count",
-    "search_style": "section.settings.search_style"
+    "search_style": "section.settings.search_style",
+    "account": "shop.customer_accounts_enabled",
+    "languages": "localization.available_languages",
+    "countries": "localization.available_countries"
   },
   "requires": {
     "all": []

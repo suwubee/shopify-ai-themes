@@ -1,0 +1,15 @@
+{% doc %}
+  Show pickup availability and actual preparation times for the selected variant.
+  @param {variant} variant - Current selection.
+{% enddoc %}
+{% assign locations = variant.store_availabilities | where: 'pick_up_enabled', true %}
+{% if locations.size > 0 %}
+  <div class="pickup">
+    <strong>{{ 'product.pickup' | t }}</strong>
+    {% for place in locations %}
+      <p>{{ place.location.name | escape }}
+        <span>{% if place.available %}{{ place.pick_up_time | escape }}{% else %}{{ 'product.no_pickup' | t }}{% endif %}</span>
+      </p>
+    {% endfor %}
+  </div>
+{% endif %}

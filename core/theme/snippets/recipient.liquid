@@ -1,0 +1,16 @@
+{% doc %}
+  Collect the optional Shopify gift recipient properties inside a product form. No parameters.
+{% enddoc %}
+<gift-recipient>
+  <label class="recipient-toggle">
+    <input type="checkbox" name="properties[__shopify_send_gift_card_to_recipient]" value="true">
+    {{ 'gift.send' | t }}
+  </label>
+  <div class="fields">
+    <input type="hidden" name="properties[__shopify_offset]" disabled>
+    <label>{{ 'gift.email' | t }}<input type="email" name="properties[Recipient email]" autocomplete="off"></label>
+    <label>{{ 'gift.name' | t }}<input name="properties[Recipient name]" maxlength="255" autocomplete="off"></label>
+    <label>{{ 'forms.body' | t }}<textarea name="properties[Message]" maxlength="200" rows="3"></textarea></label>
+    <label>{{ 'gift.date' | t }}<input type="date" name="properties[Send on]"></label>
+  </div>
+</gift-recipient>

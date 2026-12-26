@@ -28,7 +28,10 @@
   "sources": {
     "tone": "section.settings.tone",
     "product_selected_or_first_available_variant": "product.selected_or_first_available_variant",
-    "product_metafields_custom_key_spec_value": "product.metafields.custom.key_spec.value"
+    "product_metafields_custom_key_spec_value": "product.metafields.custom.key_spec.value",
+    "tax": "cart.taxes_included",
+    "duty": "cart.duties_included",
+    "policy": "shop.shipping_policy"
   },
   "requires": {
     "all": [

@@ -39,7 +39,18 @@
     "code": "放在第一组商品后，发布前在 Shopify 确认折扣有效。",
     "terms": "注明最低订单金额及排除条件。",
     "ends_at": "使用带 Z 的 ISO 时间，例如 2027-01-15T12:00:00Z。",
-    "start_after": "让下一组接着显示同一系列的商品。"
+    "start_after": "让下一组接着显示同一系列的商品。",
+    "dynamic_checkout": "在加入购物车下方为单次购买显示支持的付款方式。",
+    "card_hover": "鼠标停在商品上时展示另一个角度。",
+    "card_swatches": "显示第一个带色样选项中的最多四个样本。",
+    "show_collection_image": "有系列图片时将其显示在标题上方。",
+    "rail": "将商品排成一行，顾客可横向滑动。",
+    "empty_only": "购物车有商品或搜索有结果时隐藏本区块。",
+    "newsletter": "邀请顾客订阅营销邮件。开启前请先发布隐私政策。",
+    "intent": "选择搭配商品或相似商品。在 Search & Discovery 中设置搭配商品。",
+    "instagram": "填写公开主页链接。留空即隐藏。",
+    "facebook": "填写公开主页链接。留空即隐藏。",
+    "youtube": "填写公开主页链接。留空即隐藏。"
   },
   "groups": {
     "colors": "颜色",
@@ -75,7 +86,9 @@
     "contain": "完整显示",
     "cover": "填满画面",
     "field": "搜索框",
-    "icon": "图标"
+    "icon": "图标",
+    "related": "相似商品",
+    "complementary": "搭配商品"
   },
   "fields": {
     "heading_font": "标题字体",
@@ -116,7 +129,18 @@
     "code": "折扣码",
     "terms": "适用条件",
     "ends_at": "截止时间（UTC）",
-    "start_after": "跳过商品"
+    "start_after": "跳过商品",
+    "dynamic_checkout": "快捷结账",
+    "card_hover": "悬停显示第二张图片",
+    "card_swatches": "颜色样本",
+    "show_collection_image": "系列横幅",
+    "rail": "横向滑动货架",
+    "empty_only": "仅在空白状态显示",
+    "newsletter": "邮件订阅",
+    "intent": "推荐方式",
+    "instagram": "Instagram",
+    "facebook": "Facebook",
+    "youtube": "YouTube"
   },
   "components": {
     "header": "店铺页头",
@@ -153,6 +177,9 @@
     "services": "配送与退货",
     "coupon": "优惠码",
     "gift-finder": "选礼助手",
-    "_answer": "选礼选项"
+    "_answer": "选礼选项",
+    "_footer-menu": "页脚菜单",
+    "_footer-text": "联系方式与营业时间",
+    "recommendations": "商品推荐"
   }
 }

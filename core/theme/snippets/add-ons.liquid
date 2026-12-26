@@ -1,12 +1,13 @@
 {% doc %}
   Load related products using Shopify recommendations for a cart or product.
+  @param {string} intent - Related or complementary suggestions.
   @param {string} section_id - Host section.
 {% enddoc %}
 {% assign seed = product %}
 {% if seed == blank and cart.item_count > 0 %}{% assign seed = cart.items.first.product %}{% endif %}
-{% if seed or recommendations.performed %}
-  <related-items data-url="{{ routes.product_recommendations_url }}?product_id={{ seed.id }}&amp;section_id={{ section_id }}&amp;limit=4">
-    {% if recommendations.performed and recommendations.products_count > 0 %}
+{% if seed or recommendations.performed? %}
+  <related-items data-intent="{{ intent }}" {% if seed %}data-url="{{ routes.product_recommendations_url }}?product_id={{ seed.id }}&amp;section_id={{ section_id }}&amp;intent={{ intent }}&amp;limit=4"{% endif %}>
+    {% if recommendations.performed? and recommendations.products_count > 0 %}
       {% assign in_cart = cart.items | map: 'product_id' %}
       {% capture links %}
         {% for item in recommendations.products %}
@@ -20,7 +21,7 @@
         {% endfor %}
       {% endcapture %}
       {% assign links = links | strip %}
-      {% if links != blank %}<h2>{{ 'product.related' | t }}</h2>{{ links }}{% endif %}
+      {% if links != blank %}<h2>{% if intent == 'complementary' %}{{ 'product.pair' | t }}{% else %}{{ 'product.related' | t }}{% endif %}</h2>{{ links }}{% endif %}
     {% endif %}
   </related-items>
 {% endif %}

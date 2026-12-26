@@ -10,7 +10,14 @@
     "home": "Zurück zum Shop",
     "close": "Schließen",
     "copy": "Code kopieren",
-    "copied": "Code kopiert"
+    "copied": "Code kopiert",
+    "region": "Land oder Region",
+    "language": "Sprache",
+    "apply": "Übernehmen",
+    "account": "Konto",
+    "instagram": "Instagram",
+    "facebook": "Facebook",
+    "youtube": "YouTube"
   },
   "hero": {
     "title": "Für jeden Tag",
@@ -22,7 +29,9 @@
     "title": "Unsere Auswahl",
     "all": "Alle anzeigen",
     "single": "Unser Tipp",
-    "more": "Mehr entdecken"
+    "more": "Mehr entdecken",
+    "previous": "Vorherige Produkte",
+    "next": "Nächste Produkte"
   },
   "product": {
     "sold": "Ausverkauft",
@@ -41,7 +50,16 @@
     "subscription": "Nur im Abo. Wiederkehrender Tarif",
     "plan": "Kaufoptionen",
     "once": "Einmalkauf",
-    "tier": "Ab {{ count }} Stück je {{ price }}"
+    "tier": "Ab {{ count }} Stück je {{ price }}",
+    "choose": "Optionen wählen",
+    "zoom": "Bild vergrößern",
+    "pickup": "Abholung im Geschäft",
+    "no_pickup": "Keine Abholung möglich",
+    "tax": "Inkl. Steuern.",
+    "duty": "Inkl. Zollgebühren.",
+    "pair": "Passt dazu",
+    "previous_media": "Vorheriges Medium",
+    "next_media": "Nächstes Medium"
   },
   "editor": {
     "empty": "Inhalt hinzufügen"
@@ -60,7 +78,9 @@
     "shipping": "Kostenloser Versand",
     "less": "Menge verringern",
     "quantity": "Menge",
-    "more": "Menge erhöhen"
+    "more": "Menge erhöhen",
+    "single": "1 Artikel im Warenkorb, insgesamt {{ total }}.",
+    "summary": "{{ count }} Artikel im Warenkorb, insgesamt {{ total }}."
   },
   "browse": {
     "collections": "Kollektionen",
@@ -83,13 +103,21 @@
     "post": "Kommentar senden",
     "send": "Nachricht senden",
     "password": "Shop-Passwort",
-    "enter": "Zum Shop"
+    "enter": "Zum Shop",
+    "news": "Auf dem Laufenden bleiben",
+    "subscribe": "Abonnieren",
+    "subscribed": "Danke für die Anmeldung.",
+    "consent": "Mit der Anmeldung stimmen Sie dem Erhalt von Werbe-E-Mails zu. Sie können sich jederzeit abmelden."
   },
   "gift": {
     "title": "Geschenkgutschein",
     "expired": "Dieser Gutschein ist abgelaufen.",
     "expires": "Gültig bis",
     "disabled": "Dieser Gutschein ist inaktiv.",
-    "use": "Geben Sie den Gutscheincode an der Kasse ein."
+    "use": "Geben Sie den Gutscheincode an der Kasse ein.",
+    "send": "Als Geschenk senden",
+    "email": "E-Mail des Empfängers",
+    "name": "Name des Empfängers (optional)",
+    "date": "Versanddatum (optional)"
   }
 }

@@ -25,7 +25,8 @@
   "children": [],
   "sources": {
     "tone": "section.settings.tone",
-    "collections": "collections"
+    "collections": "collections",
+    "empty_only": "section.settings.empty_only"
   },
   "requires": {
     "all": []

@@ -22,19 +22,28 @@
   "parents": [
     "footer-group"
   ],
-  "children": [],
+  "children": [
+    "_footer-menu",
+    "_footer-text",
+    "@app"
+  ],
   "sources": {
     "tone": "section.settings.tone",
-    "menu": "section.settings.menu",
-    "name": "shop.name"
+    "newsletter": "section.settings.newsletter",
+    "instagram": "section.settings.instagram",
+    "facebook": "section.settings.facebook",
+    "youtube": "section.settings.youtube",
+    "name": "shop.name",
+    "payments": "shop.enabled_payment_types",
+    "policies": "shop.policies"
   },
   "requires": {
     "all": []
   },
   "empty": "copyright",
   "heightPx": {
-    "market": 80,
-    "joy": 80
+    "market": 260,
+    "joy": 260
   },
   "conflicts": [],
   "priority": [],

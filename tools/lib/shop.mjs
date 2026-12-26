@@ -21,14 +21,40 @@ function productFor(item, index, data, params, items) {
       Object.assign(images[0], { width, height, src: '/images/' + item.handle + '-studio.' + (item.handle === 'clock1' ? 'svg' : 'jpg') })
     }
   }
+  if (data.media && index === 0) {
+    for (const entry of items) {
+      const photo = entry.featured_image
+      if (!photo || images.some(image => image.src === '/' + photo.src)) continue
+      images.push({ ...photo, src: '/' + photo.src, id: 1000 + images.length })
+      if (images.length === 12) break
+    }
+  }
+  const media = images.map(photo => ({ ...photo, media_type: 'image', preview_image: photo }))
+  if (data.media && index === 0) {
+    for (const [i, type] of ['video', 'external_video', 'model'].entries()) {
+      media.push({ media_type: type, id: 2000 + i, preview_image: images[i], alt: p.title })
+    }
+  }
   const options = index === 0 && data.products.length > 1
   const variants = []
-  const colors = options ? sample.colors : ['Default Title']
+  const colors = options ? [...sample.colors] : ['Default Title']
+  if (options && data.values) {
+    while (colors.length < data.values) colors.push('Finish ' + (colors.length + 1))
+  } else if (options && data.swatches) colors.push('Mint', 'Sun', 'Berry')
   for (const [i, color] of colors.entries()) {
     for (const size of data.multi && options ? sample.sizes : [null]) {
       const price = p.price + (p.compare_at_price ? 0 : i * 200)
-      const available = p.available && i !== 2
+      const available = p.available && i !== 2 && (!options || !data.lastVariant || i === 1)
+      const unit = data.unit ? { unit_price: Math.round(price / 4),
+        unit_price_measurement: { reference_value: 100, reference_unit: 'ml' } }
+        : { unit_price: null, unit_price_measurement: null }
       variants.push({
+        ...unit, requires_selling_plan: data.plan === 'required', requires_shipping: !data.gift,
+        featured_media: media[i % 2] ?? media[0] ?? null,
+        store_availabilities: data.pickup ? [
+          { pick_up_enabled: true, available: i === 0, pick_up_time: 'Ready in 2 hours', location: { name: 'Studio North' } },
+          { pick_up_enabled: false, available: true, pick_up_time: '', location: { name: 'Warehouse' } }
+        ] : [],
         id: id * 100 + variants.length + 1, price, available, compare_at_price: p.compare_at_price ?? null,
         title: [color, size].filter(Boolean).join(' / '), options: [color, size].filter(Boolean),
         inventory_quantity: available ? 12 : 0, inventory_management: 'shopify', inventory_policy: 'deny',
@@ -38,19 +64,24 @@ function productFor(item, index, data, params, items) {
       })
     }
   }
-  const chosen = variants.find(v => v.id === Number(params.get('variant'))) ?? variants[0]
+  const chosen = variants.find(v => v.id === Number(params.get('variant'))) ?? variants.find(v => v.available) ?? variants[0]
   const groups = options ? [colors, ...(data.multi ? [sample.sizes] : [])] : []
   const rating = p.rating ?? (data.evidence && options ? 4.8 : null)
   return {
     object_type: 'product', id, title: data.title ?? p.title, url: '/products/' + p.handle, handle: p.handle,
+    media, featured_media: media[0] ?? null, variants_count: variants.length, 'gift_card?': Boolean(data.gift), price_max: variants.at(-1).price,
     images, featured_image: images[0] ?? null, price: p.price, price_varies: options && !p.compare_at_price,
     compare_at_price: p.compare_at_price ?? null, compare_at_price_varies: false,
-    description: options ? sample.details + (data.evidence ? sample.wide : '') : sample.story,
+    description: data.brief ? '' : options ? sample.details + (data.evidence ? sample.wide : '') : sample.story,
     available: p.available, has_only_default_variant: !options, variants, selected_or_first_available_variant: chosen,
     requires_selling_plan: data.plan === 'required',
     options_with_values: groups.map((group, n) => ({
-      name: n ? 'Size' : 'Colour', position: n + 1,
+      name: n ? "Size" : "Colour", selected_value: chosen.options[n], position: n + 1,
       values: group.map((name, i) => ({
+        swatch: data.swatches && n === 0 ? {
+          color: ['#294d81', null, '#d3bda2', '#92c2b7', '#edbe46', '#923548'][i],
+          image: i === 1 ? images[1] : null
+        } : null,
         id: n * 10 + i + 1, name, selected: chosen.options[n] === name,
         variant: variants.find(v => v.options.every((x, j) => x === (n === j ? name : chosen.options[j]))) ?? null
       }))
@@ -81,7 +112,7 @@ export function loadShop(name = 'normal', params = new URLSearchParams()) {
     const handle = title.toLowerCase()
     const url = '/collections/' + handle
     const list = handle === 'all' ? products : products.filter((_, i) => items[i % items.length].category === title)
-    const group = { title, url, handle, products: list, products_count: list.length, image: null,
+    const group = { title, url, handle, products: list, products_count: list.length, image: data.navigation ? list[0]?.featured_image ?? null : null,
       description: '<p>Useful objects and simple forms for the kitchen, the desk and the spaces in between.</p>' }
     collections[handle] = group
     if (handle !== 'all') {
@@ -92,15 +123,29 @@ export function loadShop(name = 'normal', params = new URLSearchParams()) {
   collections.frontpage = null
   if (data.menu) links.push({ title: 'The journal', url: '/blogs/journal',
     links: [{ title: 'A quieter morning', url: '/blogs/journal/morning', links: [] }] })
-  return { data, products, collections, menu: { links },
+  if (data.navigation) {
+    links[0].links = [{ title: 'Tableware', url: links[0].url, links: [
+      { title: products[0].title, url: products[0].url, links: [] }
+    ] }]
+    links[1].links = [{ title: 'Table lamps', url: products[1].url, links: [] }]
+  }
+  const countries = [{ iso_code: 'US', name: 'United States', currency: { iso_code: 'USD' } }]
+  const languages = [{ iso_code: 'en', endonym_name: 'English' }]
+  if (data.international) {
+    countries.push({ iso_code: 'FR', name: 'France', currency: { iso_code: 'EUR' } })
+    languages.push({ iso_code: 'fr', endonym_name: 'Français' }, { iso_code: 'ja', endonym_name: '日本語' })
+  }
+  const policy = data.policy || data.menu ? { title: 'Delivery policy', url: '/policies/shipping-policy' } : null
+  return { data, products, collections, menu: { links, title: 'Shop' }, countries, languages,
     shop: { name: data.name, description: null, url: '/', currency: 'USD', password_message: null,
-      policies: data.menu ? [{ title: 'Delivery policy', url: '/policies/shipping-policy' }] : [] },
+      policies: policy ? [policy] : [], shipping_policy: policy, customer_accounts_enabled: Boolean(data.navigation),
+      enabled_payment_types: data.international ? ['visa', 'master'] : [] },
     image: data.hero && products.length && !data.noImages ? { ...data.hero, src: '/' + data.hero.src } : null }
 }
 
 export function basket(store, state) {
   const data = store.data
-  const items = (state?.lines ?? data.cart ?? []).map(({ id, quantity, selling_plan }, index) => {
+  const items = (state?.lines ?? data.cart ?? []).map(({ id, quantity, selling_plan, properties, key }, index) => {
     const product = store.products.find(p => p.variants.some(v => v.id === id))
     const variant = product.variants.find(v => v.id === id)
     const plan = variant.selling_plan_allocations.find(a => a.selling_plan.id === selling_plan)
@@ -108,18 +153,20 @@ export function basket(store, state) {
     const original = (plan?.price ?? tier?.price ?? variant.price) * quantity
     const discount = data.discounts && id === 101 ? 400 : 0
     return {
-      key: id + ':' + (selling_plan ?? 0), quantity, id, variant, product, product_id: product.id,
+      key: key ?? (id + ':' + (selling_plan ?? 0)), quantity, id, variant, product, product_id: product.id,
       image: variant.featured_image, url: product.url + '?variant=' + id, url_to_remove: '/cart/change?line=' + (index + 1) + '&quantity=0',
       original_line_price: original, final_line_price: original - discount,
       line_level_discount_allocations: discount ? [{ amount: discount, discount_application: { title: 'Studio pair' } }] : [],
-      selling_plan_allocation: plan ?? null, properties: []
+      selling_plan_allocation: plan ?? null, properties: Object.entries(properties ?? {}),
+      unit_price: variant.unit_price, unit_price_measurement: variant.unit_price_measurement
     }
   })
   const subtotal = items.reduce((sum, item) => sum + item.final_line_price, 0)
   const savings = data.discounts && subtotal ? Math.min(500, subtotal) : 0
   return {
     items, item_count: items.reduce((sum, line) => sum + line.quantity, 0),
-    note: state?.note ?? '', total_price: subtotal - savings, currency: { iso_code: data.currency ?? 'USD' },
+    taxes_included: Boolean(data.unit), duties_included: Boolean(data.international),
+    note: state?.note ?? '', total_price: subtotal - savings, currency: { iso_code: state?.currency ?? data.currency ?? 'USD' },
     cart_level_discount_applications: savings ? [{ title: 'Workshop credit', total_allocated_amount: savings }] : []
   }
 }
@@ -172,7 +219,8 @@ export function pageContext(store, url, state) {
   const terms = params.get('q') ?? ''
   const matches = products.filter(p => p.title.toLowerCase().includes(terms.toLowerCase()))
   const limit = Math.min(10, Math.max(1, Number(params.get('limit')) || 4))
-  const recs = products.filter(p => p.id !== Number(params.get('product_id'))).slice(0, limit)
+  const intent = params.get('intent') ?? 'related'
+  const recs = products.slice(intent === 'complementary' ? 6 : 0).filter(p => p.id !== Number(params.get('product_id'))).slice(0, limit)
   const type = ({
     '': 'index', 'index.html': 'index', cart: 'cart', products: product ? 'product' : '404',
     search: 'search', collections: !handle ? 'list-collections' : collection ? 'collection' : '404',
@@ -182,9 +230,9 @@ export function pageContext(store, url, state) {
   const globals = {
     product, page, blog, article, cart: basket(store, state),
     collection: collection ? { ...collection, ...listing(collection.products, url) } : null,
-    search: { performed: Boolean(terms), terms, ...listing(matches, url) },
-    predictive_search: { performed: handle === 'suggest', resources: { products: matches.slice(0, 5) } },
-    recommendations: { performed: path === 'recommendations', products_count: recs.length, products: recs },
+    search: { results_count: listing(matches, url).results.length, performed: Boolean(terms), terms, ...listing(matches, url) },
+    predictive_search: { results_count: listing(matches, url).results.length, performed: handle === 'suggest', resources: { products: matches.slice(0, 5) } },
+    recommendations: { intent, 'performed?': path === 'recommendations', products_count: recs.length, products: recs },
     gift_card: { enabled: true, expired: Boolean(store.data.expired), expires_on: '2028-05-01', balance: 7500, code: 'SAMPLE0000000000' },
     page_title: product?.title ?? collection?.title ?? ({ article, blog, page })[type]?.title ?? store.shop.name,
     page_image: product?.featured_image ?? image, page_description: null, canonical_url: url.pathname

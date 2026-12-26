@@ -1,0 +1,49 @@
+{
+  "kind": "block",
+  "id": "_footer-text",
+  "purpose": "Share store hours or contact details",
+  "aliases": {
+    "en": [
+      "Contact information"
+    ],
+    "zh": [
+      "联系信息"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "footer"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "footer"
+  ],
+  "children": [],
+  "sources": {
+    "heading": "block.settings.heading",
+    "text": "block.settings.text"
+  },
+  "requires": {
+    "all": []
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout"
+    ],
+    "ask": [
+      "changing merchant data"
+    ],
+    "never": [
+      "guess contact details"
+    ]
+  }
+}

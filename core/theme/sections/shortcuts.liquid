@@ -8,7 +8,9 @@
     {% endif %}
   {% endfor %}
 {% endcapture %}
-{% if shown > 0 %}
+{% assign visible = true %}
+{% if section.settings.empty_only and search.performed and search.results_count > 0 %}{% assign visible = false %}{% endif %}
+{% if shown > 0 and visible %}
   <div class="region" data-tone="{{ section.settings.tone }}">
     <nav class="wrap shortcuts" aria-label="{{ 'browse.collections' | t }}">{{ links }}</nav>
   </div>
@@ -70,6 +72,13 @@
       ],
       "info": "t:help.tone",
       "default": "page"
+    },
+    {
+      "type": "checkbox",
+      "id": "empty_only",
+      "label": "t:fields.empty_only",
+      "info": "t:help.empty_only",
+      "default": false
     }
   ],
   "enabled_on": {

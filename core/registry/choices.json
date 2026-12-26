@@ -1,0 +1,48 @@
+{
+  "kind": "snippet",
+  "id": "choices",
+  "purpose": "Link to a product combination",
+  "aliases": {
+    "en": [
+      "Variant picker"
+    ],
+    "zh": [
+      "规格选项"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "S1"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "product-form"
+  ],
+  "children": [],
+  "sources": {
+    "options": "product.options_with_values"
+  },
+  "requires": {
+    "all": []
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout"
+    ],
+    "ask": [
+      "changing merchant data"
+    ],
+    "never": [
+      "hide sold-out combinations"
+    ]
+  }
+}

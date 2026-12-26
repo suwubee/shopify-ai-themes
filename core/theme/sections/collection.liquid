@@ -1,6 +1,11 @@
 <div class="region" data-tone="{{ section.settings.tone }}">
   <browse-results class="wrap" data-section="{{ section.id }}">
-    <h1 class="page-title">{{ collection.title | escape }}</h1>
+    <h1 class="page-title">
+      {% if section.settings.show_collection_image and collection.image %}
+        {{ collection.image | image_url: width: 160 | image_tag: alt: '', loading: 'eager' }}
+      {% endif %}
+      {{ collection.title | escape }}
+    </h1>
     {% render 'filters', results: collection, destination: collection.url %}
     {% if collection.products_count > 0 and collection.description != blank %}{% render 'prose', content: collection.description %}{% endif %}
     {% paginate collection.products by 12 %}
@@ -76,6 +81,13 @@
       ],
       "info": "t:help.tone",
       "default": "page"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_collection_image",
+      "label": "t:fields.show_collection_image",
+      "info": "t:help.show_collection_image",
+      "default": false
     }
   ],
   "enabled_on": {

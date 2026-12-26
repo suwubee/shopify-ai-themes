@@ -1,0 +1,34 @@
+{% doc %}
+  Submit region and language changes through Shopify without scripting.
+  @param {string} location - Unique form ID for each placement.
+{% enddoc %}
+{% if localization.available_countries.size > 1 or localization.available_languages.size > 1 %}
+  {% form 'localization', id: location, class: 'locales' %}
+    {% if localization.available_countries.size > 1 %}
+      <span class="select">
+        <select name="country_code" aria-label="{{ 'general.region' | t }}">
+          {% assign last_batch = localization.available_countries.size | minus: 1 | divided_by: 50 %}
+          {% for batch in (0..last_batch) %}
+            {% assign start = batch | times: 50 %}
+            {% assign countries = localization.available_countries | slice: start, 50 %}
+            {% for country in countries %}
+              <option value="{{ country.iso_code }}"{% if country.iso_code == localization.country.iso_code %} selected{% endif %}>{{ country.name | escape }} ({{ country.currency.iso_code }})</option>
+            {% endfor %}
+          {% endfor %}
+        </select>
+        {% render 'icon', name: 'chevron' %}
+      </span>
+    {% endif %}
+    {% if localization.available_languages.size > 1 %}
+      <span class="select">
+        <select name="language_code" aria-label="{{ 'general.language' | t }}">
+          {% for language in localization.available_languages %}
+            <option value="{{ language.iso_code }}"{% if language.iso_code == localization.language.iso_code %} selected{% endif %}>{{ language.endonym_name | escape }}</option>
+          {% endfor %}
+        </select>
+        {% render 'icon', name: 'chevron' %}
+      </span>
+    {% endif %}
+    <button type="submit">{{ 'general.apply' | t }}</button>
+  {% endform %}
+{% endif %}

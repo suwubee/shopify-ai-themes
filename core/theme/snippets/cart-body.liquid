@@ -4,7 +4,13 @@
   @param {boolean} drawer - Compact presentation.
   @param {string} section_id - Section for recommendations.
 {% enddoc %}
-<div data-basket data-count="{{ cart.item_count }}" data-total="{{ cart.total_price | money | escape }}">
+{% assign total = cart.total_price | money | strip_html %}
+{% if cart.item_count == 1 %}
+  {% assign announcement = 'cart.single' | t: total: total %}
+{% else %}
+  {% assign announcement = 'cart.summary' | t: count: cart.item_count, total: total %}
+{% endif %}
+<div data-basket data-count="{{ cart.item_count }}" data-announcement="{{ announcement | escape_once }}">
   {% if cart.item_count == 0 %}
     <div class="empty">
       {% render 'icon', name: 'bag' %}
@@ -20,7 +26,7 @@
           <label class="note">{{ 'cart.note' | t }}<textarea name="note" rows="2">{{ cart.note | escape }}</textarea></label>
         {% endif %}
         <button class="update" name="update" type="submit">{{ 'cart.update' | t }}</button>
-        {% unless drawer %}{% render 'add-ons', section_id: section_id %}{% endunless %}
+        {% unless drawer %}{% render 'add-ons', section_id: section_id, intent: 'related' %}{% endunless %}
       </div>
       {% render 'cart-summary' %}
     </form>

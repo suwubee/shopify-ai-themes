@@ -22,7 +22,9 @@
     "more": {
       "type": "featured-products",
       "settings": {
-        "start_after": 12
+        "start_after": 12,
+        "rail": true,
+        "tone": "soft"
       },
       "blocks": {
         "card": {
@@ -41,7 +43,7 @@
     "lead",
     "links",
     "shelf",
-    "more",
-    "services"
+    "services",
+    "more"
   ]
 }

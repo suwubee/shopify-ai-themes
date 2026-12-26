@@ -10,7 +10,14 @@
     "home": "Volver a la tienda",
     "close": "Cerrar",
     "copy": "Copiar código",
-    "copied": "Código copiado"
+    "copied": "Código copiado",
+    "region": "País o región",
+    "language": "Idioma",
+    "apply": "Aplicar",
+    "account": "Cuenta",
+    "instagram": "Instagram",
+    "facebook": "Facebook",
+    "youtube": "YouTube"
   },
   "hero": {
     "title": "Para cada día",
@@ -22,7 +29,9 @@
     "title": "Destacados",
     "all": "Ver todo",
     "single": "Destacado",
-    "more": "Más productos"
+    "more": "Más productos",
+    "previous": "Productos anteriores",
+    "next": "Productos siguientes"
   },
   "product": {
     "sold": "Agotado",
@@ -41,7 +50,16 @@
     "subscription": "Requiere suscripción. Plan recurrente",
     "plan": "Opciones de compra",
     "once": "Compra única",
-    "tier": "Desde {{ count }}, {{ price }} por unidad"
+    "tier": "Desde {{ count }}, {{ price }} por unidad",
+    "choose": "Elegir opciones",
+    "zoom": "Ampliar imagen",
+    "pickup": "Recogida en tienda",
+    "no_pickup": "Recogida no disponible",
+    "tax": "Impuestos incluidos.",
+    "duty": "Aranceles incluidos.",
+    "pair": "Combina bien con",
+    "previous_media": "Contenido anterior",
+    "next_media": "Contenido siguiente"
   },
   "editor": {
     "empty": "Añadir contenido"
@@ -60,7 +78,9 @@
     "shipping": "Envío gratis",
     "less": "Reducir cantidad",
     "quantity": "Cantidad",
-    "more": "Aumentar cantidad"
+    "more": "Aumentar cantidad",
+    "single": "1 artículo en tu carrito, total {{ total }}.",
+    "summary": "{{ count }} artículos en tu carrito, total {{ total }}."
   },
   "browse": {
     "collections": "Colecciones",
@@ -83,13 +103,21 @@
     "post": "Publicar comentario",
     "send": "Enviar mensaje",
     "password": "Contraseña de la tienda",
-    "enter": "Entrar"
+    "enter": "Entrar",
+    "news": "Mantente al día",
+    "subscribe": "Suscribirme",
+    "subscribed": "Gracias por suscribirte.",
+    "consent": "Al suscribirte, aceptas recibir correos promocionales. Puedes darte de baja cuando quieras."
   },
   "gift": {
     "title": "Tarjeta regalo",
     "expired": "Esta tarjeta ha caducado.",
     "expires": "Válida hasta",
     "disabled": "Esta tarjeta está inactiva.",
-    "use": "Introduce el código al pagar."
+    "use": "Introduce el código al pagar.",
+    "send": "Enviar como regalo",
+    "email": "Correo del destinatario",
+    "name": "Nombre del destinatario (opcional)",
+    "date": "Fecha de envío (opcional)"
   }
 }

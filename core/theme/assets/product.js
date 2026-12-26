@@ -1,3 +1,167 @@
+class MediaGallery extends HTMLElement {
+  connectedCallback() {
+    this.events?.abort()
+    this.events = new AbortController()
+    const { signal } = this.events
+    const track = this.querySelector('.media-track')
+    const slides = [...track.children]
+    const thumbs = [...this.querySelectorAll('[data-photo]')]
+    const position = this.querySelector('[data-position]')
+    const [back, forward] = this.querySelectorAll('.media-index button')
+    let index = slides.findIndex(slide => slide.classList.contains('specimen'))
+    const reveal = i => {
+      if (!slides[i]) return
+      track.scrollLeft = i * track.clientWidth
+      mark(i)
+    }
+    const mark = i => {
+      if (!slides[i]) return
+      if (i !== index) {
+        const previous = slides[index]
+        previous?.querySelector('video')?.pause()
+        const frame = previous?.querySelector('iframe')
+        if (frame) frame.src = frame.src
+      }
+      index = i
+      if (position) {
+        if (position.textContent !== String(i + 1)) position.textContent = i + 1
+        back.disabled = i === 0
+        forward.disabled = i === slides.length - 1
+      }
+      slides.forEach((slide, j) => {
+        slide.classList.toggle('specimen', j === i)
+        slide.inert = j !== i
+        if (j === i) thumbs[j]?.setAttribute('aria-current', 'true')
+        else thumbs[j]?.removeAttribute('aria-current')
+      })
+      const thumb = thumbs[i]
+      if (thumb) {
+        const list = thumb.parentElement
+        const top = thumb.getBoundingClientRect().top - list.getBoundingClientRect().top
+        if (top < 0 || top + thumb.offsetHeight > list.clientHeight) list.scrollTop += top
+      }
+    }
+    if (position) {
+      back.onclick = () => reveal(index - 1)
+      forward.onclick = () => reveal(index + 1)
+    }
+    reveal(Math.max(0, index))
+    this.resize = new ResizeObserver(() => reveal(index))
+    this.resize.observe(track)
+    track.addEventListener('scroll', () => mark(Math.round(track.scrollLeft / track.clientWidth)), { signal })
+    this.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+      const thumb = event.target.closest('[data-photo]')
+      if (thumb) {
+        event.preventDefault()
+        reveal(thumbs.indexOf(thumb))
+      }
+      const photo = event.target.closest('[data-zoom-image]')
+      if (photo && typeof HTMLDialogElement !== 'undefined') {
+        event.preventDefault()
+        this.zoom(photo, slides, reveal)
+      }
+    }, { signal })
+    track.addEventListener('keydown', event => {
+      if (event.target.closest('video, model-viewer')) return
+      if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+        event.preventDefault()
+        reveal(index + (event.key === 'ArrowRight' ? 1 : -1))
+        track.focus({ preventScroll: true })
+      }
+    }, { signal })
+  }
+
+  zoom(photo, slides, reveal) {
+    const photos = [...this.querySelectorAll('[data-zoom-image]')]
+    const modal = document.createElement('dialog')
+    modal.className = 'zoom'
+    modal.setAttribute('aria-label', this.dataset.zoom)
+    const close = document.createElement('button')
+    close.type = 'button'
+    close.textContent = '×'
+    close.setAttribute('aria-label', this.dataset.close)
+    const rail = document.createElement('div')
+    rail.className = 'media-track'
+    for (const link of photos) {
+      const img = new Image()
+      img.loading = 'lazy'
+      img.alt = link.querySelector('img').alt
+      img.src = link.href
+      const frame = document.createElement('figure')
+      frame.append(img)
+      img.onclick = event => {
+        if (!frame.classList.toggle('enlarged')) return
+        const box = frame.getBoundingClientRect()
+        frame.scrollLeft = (event.clientX - box.left) * 2 - box.width / 2
+        frame.scrollTop = (event.clientY - box.top) * 2 - box.height / 2
+      }
+      rail.append(frame)
+    }
+    modal.append(close, rail)
+    this.append(modal)
+    modal.showModal()
+    let current = photos.indexOf(photo)
+    rail.scrollLeft = current * rail.clientWidth
+    // Escape can arrive before a pending scroll event. Read the visible frame
+    // before the dialog closes and the rail loses its layout.
+    const remember = () => {
+      if (rail.clientWidth) current = Math.round(rail.scrollLeft / rail.clientWidth)
+    }
+    modal.oncancel = remember
+    close.onclick = () => {
+      remember()
+      modal.close()
+    }
+    modal.onkeydown = event => {
+      remember()
+      if (event.key === '+' || event.key === '-') {
+        const frame = rail.children[current]
+        frame.classList.toggle('enlarged', event.key === '+')
+        frame.scrollLeft = frame.clientWidth / 2
+        frame.scrollTop = frame.clientHeight / 2
+      }
+      if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return
+      event.preventDefault()
+      rail.scrollLeft += rail.clientWidth * (event.key === 'ArrowRight' ? 1 : -1)
+    }
+    modal.onclose = () => {
+      const link = photos[current] ?? photo
+      modal.remove()
+      reveal(slides.indexOf(link.parentElement))
+      link.focus({ preventScroll: true })
+    }
+  }
+
+  disconnectedCallback() {
+    this.resize.disconnect()
+    this.events.abort()
+  }
+}
+
+class GiftRecipient extends HTMLElement {
+  connectedCallback() {
+    const toggle = this.querySelector('[type=checkbox]')
+    const fields = this.querySelector('.fields')
+    const date = fields.querySelector('[type=date]')
+    const today = new Date()
+    fields.querySelector('[type=hidden]').value = today.getTimezoneOffset()
+    const local = day => [day.getFullYear(), String(day.getMonth() + 1).padStart(2, '0'), String(day.getDate()).padStart(2, '0')].join('-')
+    date.min = local(today)
+    today.setDate(today.getDate() + 90)
+    date.max = local(today)
+    toggle.onchange = () => {
+      fields.hidden = !toggle.checked
+      for (const control of fields.querySelectorAll('input, textarea')) control.disabled = !toggle.checked
+      fields.querySelector('[type=email]').required = toggle.checked
+    }
+    toggle.onchange()
+  }
+}
+
+if (!customElements.get('media-gallery')) customElements.define('media-gallery', MediaGallery)
+if (!customElements.get('gift-recipient')) customElements.define('gift-recipient', GiftRecipient)
+
 class ProductView extends HTMLElement {
   connectedCallback() {
     this.events?.abort()
@@ -9,16 +173,6 @@ class ProductView extends HTMLElement {
       if (choice) {
         event.preventDefault()
         this.select(choice)
-      }
-      const photo = event.target.closest('[data-photo]')
-      if (photo) {
-        event.preventDefault()
-        const main = this.querySelector('.specimen img')
-        main.removeAttribute('srcset')
-        main.src = photo.href
-        main.alt = photo.querySelector('img').alt
-        this.querySelector('[data-photo][aria-current]')?.removeAttribute('aria-current')
-        photo.setAttribute('aria-current', 'true')
       }
     }, { signal })
     for (const name of ['change', 'input']) this.addEventListener(name, () => this.update(), { signal })
@@ -59,6 +213,11 @@ class ProductView extends HTMLElement {
       const selectors = ['[data-product-media]', '[data-product-controls]']
       if (!next?.querySelector('.purchase') || selectors.some(s => !next.querySelector(s))) throw Error()
       const restore = choice === document.activeElement
+      // Preserve merchant and app additions to the form, including file inputs.
+      const oldFields = previous.querySelector('[data-variant-fields]')
+      const newForm = next.querySelector('form.purchase')
+      oldFields.replaceWith(newForm.querySelector('[data-variant-fields]'))
+      newForm.replaceWith(previous)
       for (const selector of selectors) this.querySelector(selector).replaceWith(next.querySelector(selector))
       const { quantity, selling_plan: plans, id } = this.querySelector('form.purchase').elements
       quantity.value = count
@@ -69,7 +228,11 @@ class ProductView extends HTMLElement {
       if (id.value) address.searchParams.set('variant', id.value)
       else address.searchParams.set('option_values', url.searchParams.get('option_values'))
       history.replaceState(history.state, '', address)
-      if (restore) this.querySelector('[data-choice="' + choice.dataset.choice + '"]')?.focus({ preventScroll: true })
+      if (restore) {
+        const selected = this.querySelector('[data-choice="' + choice.dataset.choice + '"]')
+        const target = selected?.closest('details')?.querySelector('summary') ?? selected
+        target?.focus({ preventScroll: true })
+      }
       this.update()
     } catch {
       if (!request.signal.aborted) this.querySelector('[data-buy-error]').textContent = this.dataset.error
@@ -80,6 +243,8 @@ class ProductView extends HTMLElement {
 
   busy(value) {
     this.toggleAttribute('data-loading', value)
+    const accelerated = this.querySelector('.accelerated')
+    if (accelerated) accelerated.inert = value
     for (const button of this.querySelectorAll('.buy:has([data-amount])')) button.disabled = value
   }
 
@@ -101,6 +266,8 @@ class ProductView extends HTMLElement {
         amount.textContent = window.storeMoney(Number(unit) * count)
       }
     }
+    const accelerated = this.querySelector('.accelerated')
+    if (accelerated) accelerated.hidden = Boolean(plan?.value)
     this.position()
   }
 
@@ -111,9 +278,10 @@ class ProductView extends HTMLElement {
     const rect = main.getBoundingClientRect()
     const bottom = document.querySelector('footer')?.getBoundingClientRect().top ?? Infinity
     const typing = document.activeElement?.matches('input:not([type=radio],[type=checkbox]), textarea, select')
+    // Leave room for the bottom gesture area before handing back to the inline button.
     sticky.hidden = innerWidth >= 900 || bottom < innerHeight || typing ||
       Boolean(document.querySelector('store-menu details[open], .suggest:not([hidden])')) ||
-      Boolean(document.querySelector('dialog[open]')) || (rect.bottom > 0 && rect.bottom <= innerHeight)
+      Boolean(document.querySelector('dialog[open]')) || (rect.bottom > 0 && rect.bottom <= innerHeight - 24)
   }
 }
 

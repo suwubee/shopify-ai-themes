@@ -1,20 +1,52 @@
 <footer data-tone="{{ section.settings.tone }}">
   {% render 'divider' %}
-  <div class="wrap foot">
-    <small>&copy; {{ 'now' | date: '%Y' }} {{ shop.name | escape }}</small>
-    {% assign policy_urls = shop.policies | map: 'url' %}
-    {% for item in section.settings.menu.links %}
-      {% if policy_urls contains item.url %}{% continue %}{% endif %}
-      <a href="{{ item.url | escape }}">{{ item.title | escape }}</a>
-    {% endfor %}
-  </div>
-  {% if shop.policies.size > 0 %}
-    <div class="wrap policies">
-      {% for policy in shop.policies %}
-        {% if policy != blank %}<a href="{{ policy.url | escape }}">{{ policy.title | escape }}</a>{% endif %}
-      {% endfor %}
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="signature">
+        <strong>{{ shop.name | escape }}</strong>
+        {% if section.settings.instagram != blank %}<a href="{{ section.settings.instagram | escape }}">{{ 'general.instagram' | t }}</a>{% endif %}
+        {% if section.settings.facebook != blank %}<a href="{{ section.settings.facebook | escape }}">{{ 'general.facebook' | t }}</a>{% endif %}
+        {% if section.settings.youtube != blank %}<a href="{{ section.settings.youtube | escape }}">{{ 'general.youtube' | t }}</a>{% endif %}
+      </div>
+      {% content_for 'block', type: '_footer-menu', id: 'primary' %}
+      {% content_for 'block', type: '_footer-menu', id: 'secondary' %}
+      {% content_for 'block', type: '_footer-menu', id: 'tertiary' %}
+      {% content_for 'block', type: '_footer-text', id: 'contact' %}
+      {% content_for 'blocks' %}
+      {% if section.settings.newsletter %}
+        {% form 'customer', id: 'Newsletter', class: 'newsletter' %}
+          <h2>{{ 'forms.news' | t }}</h2>
+          {% if form.posted_successfully? %}
+            <p role="status">{{ 'forms.subscribed' | t }}</p>
+          {% else %}
+            <input type="hidden" name="contact[tags]" value="newsletter">
+            <div>
+              <input type="email" name="contact[email]" autocomplete="email" aria-label="{{ 'forms.email' | t }}" placeholder="{{ 'forms.email' | t }}" required>
+              <button class="button" aria-label="{{ 'forms.subscribe' | t }}">{% render 'icon', name: 'arrow' %}</button>
+            </div>
+            <small>{{ 'forms.consent' | t }}</small>
+            {% if form.errors %}<div class="error" role="alert">{{ form.errors | default_errors }}</div>{% endif %}
+          {% endif %}
+        {% endform %}
+      {% endif %}
     </div>
-  {% endif %}
+    <div class="foot">
+      <small>&copy; {{ 'now' | date: '%Y' }} {{ shop.name | escape }}</small>
+      {% render 'localization', location: 'FooterLocale' %}
+      {% if shop.enabled_payment_types.size > 0 %}
+        <div class="payments">
+          {% for payment in shop.enabled_payment_types %}{{ payment | payment_type_svg_tag }}{% endfor %}
+        </div>
+      {% endif %}
+    </div>
+    {% if shop.policies.size > 0 %}
+      <div class="policies">
+        {% for policy in shop.policies %}
+          {% if policy != blank %}<a href="{{ policy.url | escape }}">{{ policy.title | escape }}</a>{% endif %}
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
 </footer>
 
 {% schema %}
@@ -75,16 +107,46 @@
       "default": "soft"
     },
     {
-      "type": "link_list",
-      "id": "menu",
-      "label": "t:fields.menu",
-      "info": "t:help.menu"
+      "type": "checkbox",
+      "id": "newsletter",
+      "label": "t:fields.newsletter",
+      "info": "t:help.newsletter",
+      "default": true
+    },
+    {
+      "type": "url",
+      "id": "instagram",
+      "label": "t:fields.instagram",
+      "info": "t:help.instagram"
+    },
+    {
+      "type": "url",
+      "id": "facebook",
+      "label": "t:fields.facebook",
+      "info": "t:help.facebook"
+    },
+    {
+      "type": "url",
+      "id": "youtube",
+      "label": "t:fields.youtube",
+      "info": "t:help.youtube"
     }
   ],
   "enabled_on": {
     "groups": [
       "footer"
     ]
-  }
+  },
+  "blocks": [
+    {
+      "type": "_footer-menu"
+    },
+    {
+      "type": "_footer-text"
+    },
+    {
+      "type": "@app"
+    }
+  ]
 }
 {% endschema %}

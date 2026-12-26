@@ -6,8 +6,12 @@
 {% enddoc %}
 {% liquid
   assign item = variant | default: product
+  assign measured = variant | default: product.selected_or_first_available_variant
   assign value = item.price
-  if variant and product.requires_selling_plan
+  if variant == blank and measured.unit_price and measured.price != value
+    assign measured = product.variants | where: 'price', value | first
+  endif
+  if variant and measured.requires_selling_plan
     assign value = variant.selling_plan_allocations.first.price | default: value
   endif
   assign amount = value | money
@@ -28,5 +32,6 @@
     {% else %}
       {{ amount }}
     {% endif %}
+    {% render 'unit-price', item: measured %}
   </span>
 {% endif %}

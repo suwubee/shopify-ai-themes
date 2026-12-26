@@ -1,7 +1,7 @@
 {
   "kind": "snippet",
   "id": "gallery",
-  "purpose": "Inspect variant images",
+  "purpose": "Inspect variant media and zoom in on photographs",
   "aliases": {
     "en": [
       "Gallery"
@@ -22,12 +22,13 @@
   ],
   "children": [],
   "sources": {
-    "product_images": "product.images"
+    "media": "product.media",
+    "selection": "variant.featured_media"
   },
   "requires": {
     "all": []
   },
-  "empty": "omit",
+  "empty": "no image message",
   "heightPx": {
     "market": 0,
     "joy": 0

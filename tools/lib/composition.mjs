@@ -8,7 +8,7 @@ export function checkHost(file, config, staticSections, fail) {
   if (theme && children.some(block => block.name || block.settings)) fail('mixed-blocks', file, 'Cannot mix theme and local blocks')
   if (app) {
     if ('limit' in app) fail('app-limit', file, 'App blocks cannot have a limit')
-    if (staticSections.has(file) || config.enabled_on?.groups) fail('app-host', file, 'Apps need a template host')
+    if (staticSections.has(file)) fail('app-host', file, 'Apps require a JSON template or section group')
     const seen = new Set()
     for (const { type } of config.settings ?? []) {
       if (!resources.has(type)) continue
@@ -72,7 +72,6 @@ export function composition(file, doc, configs, fail) {
     if (!level) {
       const matches = rules => rules?.[scope]?.some(v => v === '*' || v === page)
       if ((config.enabled_on && !matches(config.enabled_on)) || matches(config.disabled_on)) fail('placement', file, type)
-      if (group && config.blocks?.some(b => b.type === '@app')) fail('app-host', file, type)
     }
     checkValues(file, entry.settings, config.settings, fail)
     const blocks = entry.blocks ?? {}

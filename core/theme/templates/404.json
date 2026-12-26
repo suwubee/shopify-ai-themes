@@ -3,9 +3,24 @@
     "main": {
       "type": "404",
       "settings": {}
+    },
+    "explore": {
+      "type": "featured-products",
+      "settings": {
+        "empty_only": true,
+        "product_limit": 6
+      },
+      "blocks": {
+        "card": {
+          "type": "_product-card",
+          "static": true,
+          "settings": {}
+        }
+      }
     }
   },
   "order": [
-    "main"
+    "main",
+    "explore"
   ]
 }

@@ -20,11 +20,16 @@ export function renderer({ dir = core, fixture = 'normal', locale = 'en', settin
   const config = defaults(data('config/settings_schema').flatMap(group => group.settings ?? []))
   const saved = data('config/settings_data').current
   const globals = {
+    localization: {
+      available_countries: store.countries, available_languages: store.languages,
+      country: store.countries.find(c => c.iso_code === state?.country) ?? store.countries[0],
+      language: store.languages.find(l => l.iso_code === locale) ?? store.languages[0]
+    },
     shop: store.shop, content_for_header: '', collections: store.collections, ...page.globals,
     request: { page_type: page.type, locale: { iso_code: locale }, design_mode: designMode ?? store.data.editor ?? false },
     settings: { ...config, ...saved, ...store.data.settings, ...settings },
     routes: {
-      root_url: '/', cart_url: '/cart', search_url: '/search', all_products_collection_url: '/collections/all',
+      account_url: '/account', root_url: '/', cart_url: '/cart', search_url: '/search', all_products_collection_url: '/collections/all',
       product_recommendations_url: '/recommendations/products', predictive_search_url: '/search/suggest'
     }
   }
@@ -34,7 +39,7 @@ export function renderer({ dir = core, fixture = 'normal', locale = 'en', settin
     strictVariables: true, strictFilters: true
   })
   for (const key of Object.keys(engine.filters)) {
-    if (!'slice downcase strip_html divided_by remove_first truncatewords at_most escape escape_once sort replace strip_newlines default append split times strip date plus minus first last size map join json'.split(' ').includes(key)) {
+    if (!'where slice downcase strip_html divided_by remove_first truncatewords at_most escape escape_once sort replace strip_newlines default append split times strip date plus minus first last size map join json'.split(' ').includes(key)) {
       delete engine.filters[key]
     }
   }
@@ -42,6 +47,15 @@ export function renderer({ dir = core, fixture = 'normal', locale = 'en', settin
   delete engine.tags.block
   const filters = {
     ...colorFilters, ...fontFilters,
+    // Local stand-ins for Shopify-hosted controls and players.
+    payment_button: () => '<div class="shopify-payment-button"><button type="button" disabled>Express checkout</button></div>',
+    payment_type_svg_tag: type => '<svg width="58" height="32" viewBox="0 0 58 32" role="img"><title>' +
+      escape(type) + '</title><text x="3" y="21" font-size="13" fill="currentColor">' + escape(type) + '</text></svg>',
+    unit_price_with_measurement: (value, m) => filters.money(value) + '/' + (m.reference_value === 1 ? '' : m.reference_value) + m.reference_unit,
+    video_tag: item => '<video controls playsinline preload="none" src="/images/studio.webm" poster="' + escape(item.preview_image.src) + '"></video>',
+    external_video_tag: item => '<iframe title="' + escape(item.alt) + '" srcdoc="Video preview"></iframe>',
+    model_viewer_tag: item => '<model-viewer poster="' + escape(item.preview_image.src) + '"><img alt="" src="' +
+      escape(item.preview_image.src) + '"></model-viewer>',
     structured_data: resource => JSON.stringify({ "@context": "https://schema.org", "@type": resource.variants ? "Product" : "Article", name: resource.title }),
     preload_tag: (href, ...args) => '<link rel="preload" ' + attributes({ href, ...Object.fromEntries(args) }) + '>',
     default_errors: errors => errors ? escape(errors) : '',
@@ -97,14 +111,18 @@ export function renderer({ dir = core, fixture = 'normal', locale = 'en', settin
       *render(ctx, emitter) {
         if (tag === 'form') {
           const type = this.args.match(/^'([\w_]+)'/)?.[1]
-          const action = { product: '/cart/add', contact: '/contact', new_comment: url.pathname + '/comments', storefront_password: '/password' }[type]
+          const action = { customer: '/contact', localization: '/localization', product: '/cart/add', contact: '/contact', new_comment: url.pathname + '/comments', storefront_password: '/password' }[type]
           if (!action) throw Error('Unknown form type ' + type)
           const attrs = { method: 'post', action }
           for (const [, name, value] of this.args.matchAll(/(class|id):\s*('[^']+'|\w+)/g)) {
             attrs[name] = value.startsWith("'") ? value.slice(1, -1) : ctx.getSync([value])
           }
+          if (type === 'product') attrs.enctype = 'multipart/form-data'
           emitter.write('<form ' + attributes(attrs) + '>')
-          ctx.push({ form: { errors: null, name: '', body: '', email: '', author: '', 'posted_successfully?': url.searchParams.has('posted') } })
+          emitter.write('<input type="hidden" name="form_type" value="' + type + '">')
+          const newsletter = type === 'customer'
+          const errors = newsletter && url.searchParams.has('signup_error') ? 'Check your email address' : null
+          ctx.push({ form: { errors, name: '', body: '', email: '', author: '', 'posted_successfully?': url.searchParams.has(newsletter ? 'subscribed' : 'posted') } })
         } else {
           const [, key, prop, limit] = this.args.match(/^(\w+)(?:\.(\w+))? by (\d+)$/) ?? []
           if (!key) throw Error('Unsupported pagination ' + this.args)
@@ -144,8 +162,10 @@ export function renderer({ dir = core, fixture = 'normal', locale = 'en', settin
     if (entry.type === '_announcement') values.message = store.data.announcement ?? null
     if (entry.type === 'hero') values.image = store.image
     if (entry.type === 'header') values.menu = store.menu
+    if (entry.type === 'collection' && store.data.navigation) values.show_collection_image = true
     Object.assign(values, entry.settings)
     for (const field of fields) {
+      if (field.type === 'link_list' && typeof values[field.id] === 'string') values[field.id] = store.menu
       if (field.type === 'collection' && typeof values[field.id] === 'string') {
         values[field.id] = store.collections[values[field.id]] ?? null
       }
@@ -203,7 +223,7 @@ export function renderer({ dir = core, fixture = 'normal', locale = 'en', settin
       if (page.type === 'policy') {
         body = '<div class="shopify-policy__container"><div class="shopify-policy__title"><h1>Delivery policy</h1></div><div class="shopify-policy__body"><p>Orders are prepared in the order received.</p><p>Delivery options are shown at checkout.</p></div></div>'
       } else if (page.type === 'recommendations') {
-        return this.section(url.searchParams.get('section_id') ?? 'details')
+        return this.section(url.searchParams.get('section_id') ?? 'related')
       } else body = compose(data('templates/' + page.template))
       const layout = page.type === 'password' ? 'password' : 'theme'
       return engine.renderSync(source('layout/' + layout).template, { content_for_layout: body })

@@ -1,0 +1,48 @@
+{
+  "kind": "snippet",
+  "id": "recipient",
+  "purpose": "Collect gift card delivery instructions",
+  "aliases": {
+    "en": [
+      "Gift recipient"
+    ],
+    "zh": [
+      "礼品卡收件人"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "S1"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "product-form"
+  ],
+  "children": [],
+  "sources": {
+    "gift": "product.gift_card?"
+  },
+  "requires": {
+    "all": []
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout"
+    ],
+    "ask": [
+      "changing merchant data"
+    ],
+    "never": [
+      "prepopulate recipient details"
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{% doc %}
+  Three levels of merchant links with keyboard-operable disclosures.
+  @param {object} menu - Main navigation.
+  @param {boolean} catalog - Include a shop-all link when missing.
+{% enddoc %}
+{% if catalog %}<a href="{{ routes.all_products_collection_url }}">{{ 'general.catalog' | t }}</a>{% endif %}
+{% for item in menu.links %}
+  {% if item.links.size > 0 %}
+    <details class="branch" name="main-navigation">
+      <summary>{{ item.title | escape }} {% render 'icon', name: 'chevron' %}</summary>
+      <div class="submenu">
+        <a href="{{ item.url | escape }}">{{ item.title | escape }} {% render 'icon', name: 'arrow' %}</a>
+        {% for child in item.links %}
+          {% if child.links.size > 0 %}
+            <details class="branch">
+              <summary>{{ child.title | escape }} {% render 'icon', name: 'chevron' %}</summary>
+              <div class="submenu">
+                <a href="{{ child.url | escape }}">{{ child.title | escape }} {% render 'icon', name: 'arrow' %}</a>
+                {% for leaf in child.links %}<a href="{{ leaf.url | escape }}">{{ leaf.title | escape }}</a>{% endfor %}
+              </div>
+            </details>
+          {% else %}
+            <a href="{{ child.url | escape }}">{{ child.title | escape }}</a>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </details>
+  {% else %}
+    <a href="{{ item.url | escape }}">{{ item.title | escape }}</a>
+  {% endif %}
+{% endfor %}

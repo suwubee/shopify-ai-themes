@@ -1,0 +1,7 @@
+{% doc %}
+  Show the supplied price for the merchant's reference quantity.
+  @param {object} item - A variant or a cart line.
+{% enddoc %}
+{% if item.unit_price_measurement and item.unit_price %}
+  <small class="unit">{{ item.unit_price | unit_price_with_measurement: item.unit_price_measurement }}</small>
+{% endif %}

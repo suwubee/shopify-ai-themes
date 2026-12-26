@@ -1,0 +1,50 @@
+{
+  "kind": "section",
+  "id": "recommendations",
+  "purpose": "Present related or complementary products",
+  "aliases": {
+    "en": [
+      "Product recommendations"
+    ],
+    "zh": [
+      "商品推荐"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "S8"
+  ],
+  "pages": [
+    "product"
+  ],
+  "parents": [
+    "product"
+  ],
+  "children": [],
+  "sources": {
+    "tone": "section.settings.tone",
+    "intent": "section.settings.intent"
+  },
+  "requires": {
+    "all": []
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout"
+    ],
+    "ask": [
+      "changing merchant data"
+    ],
+    "never": [
+      "replace missing recommendations with random products"
+    ]
+  },
+  "placementReason": "Needs the current product as a recommendation seed"
+}

@@ -182,6 +182,20 @@
             "label": "t:choices.cover"
           }
         ]
+      },
+      {
+        "type": "checkbox",
+        "id": "card_hover",
+        "label": "t:fields.card_hover",
+        "info": "t:help.card_hover",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "card_swatches",
+        "label": "t:fields.card_swatches",
+        "info": "t:help.card_swatches",
+        "default": true
       }
     ]
   },
@@ -221,6 +235,13 @@
         "type": "checkbox",
         "label": "t:fields.cart_note",
         "info": "t:help.cart_note",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "dynamic_checkout",
+        "label": "t:fields.dynamic_checkout",
+        "info": "t:help.dynamic_checkout",
         "default": true
       }
     ]

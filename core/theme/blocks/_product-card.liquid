@@ -1,5 +1,5 @@
 {% doc %}
-  Show a single linked item from closest.product.
+  Present one linked product and an independent purchase or option action.
   @param {string} loading - Eager for the initial rows, lazy below.
 {% enddoc %}
 {% assign item = closest.product %}
@@ -9,20 +9,26 @@
     {% if item.featured_image %}
       <div class="picture">
         {{ item.featured_image | image_url: width: 800 | image_tag: loading: loading, widths: '200, 360, 540, 800', sizes: '(min-width: 1080px) 16vw, (min-width: 680px) 25vw, 50vw', alt: '' }}
-      </div>
-      {% if request.page_type == 'collection' or request.page_type == 'search' %}
-        {% assign variant = item.variants.first %}
-        {% if item.has_only_default_variant and variant.available and variant.selling_plan_allocations.size == 0 and item.requires_selling_plan == false %}
-          {% assign quick_id = 'Quick-' | append: section.id | append: '-' | append: item.id %}
-          {% form 'product', item, id: quick_id, class: 'quick-add' %}
-            <input type="hidden" name="id" value="{{ variant.id }}">
-            <input type="hidden" name="quantity" value="{{ variant.quantity_rule.min }}">
-            <button type="submit" aria-label="{{ 'product.add' | t }} {{ item.title | escape }}">+</button>
-          {% endform %}
+        {% if settings.card_hover and item.images.size > 1 %}
+          {{ item.images[1] | image_url: width: 640 | image_tag: class: 'alternate', loading: 'lazy', fetchpriority: 'low', alt: '' }}
         {% endif %}
-      {% endif %}
+      </div>
     {% else %}
       <div class="no-photo">{% render 'icon', name: 'box' %} {{ 'product.photo' | t }}</div>
+    {% endif %}
+    {% if item.available %}
+      {% assign available = item.variants | where: 'available', true %}
+      {% assign variant = available.first %}
+      {% if available.size == 1 and item.variants_count <= 250 and variant.selling_plan_allocations.size == 0 and variant.requires_selling_plan == false and item.gift_card? == false %}
+        {% assign quick_id = 'Quick-' | append: section.id | append: '-' | append: item.id %}
+        {% form 'product', item, id: quick_id, class: 'quick-add' %}
+          <input type="hidden" name="id" value="{{ variant.id }}">
+          <input type="hidden" name="quantity" value="{{ variant.quantity_rule.min }}">
+          <button type="submit" aria-label="{{ 'product.add' | t }} {{ item.title | escape }}">+</button>
+        {% endform %}
+      {% else %}
+        <a class="choose" href="{{ item.url }}" aria-label="{{ 'product.choose' | t }} {{ item.title | escape }}" title="{{ 'product.choose' | t }}">{% render 'icon', name: 'options' %}</a>
+      {% endif %}
     {% endif %}
     <div class="card-copy">
       {% if settings.show_badges %}{% render 'badge', product: item %}{% endif %}
@@ -30,10 +36,21 @@
       <div class="card-meta">
         {% render 'price', purchase: false, product: item, variant: nil %}
         {% if settings.show_ratings %}{% render 'rating', product: item %}{% endif %}
+        {% if settings.card_swatches %}
+          {% for option in item.options_with_values %}
+            {% assign samples = option.values | where: 'swatch' %}
+            {% if samples.size > 0 %}
+              <span class="swatches">
+                {% for sample in samples limit: 4 %}{% render 'swatch', choice: sample %}{% endfor %}
+                {% if samples.size > 4 %}+{{ samples.size | minus: 4 }}{% endif %}
+              </span>
+              {% break %}
+            {% endif %}
+          {% endfor %}
+        {% endif %}
         <span class="error" role="alert" data-card-error></span>
       </div>
     </div>
-    {% unless item.featured_image %}{% render 'icon', name: 'arrow' %}{% endunless %}
   </div>
 {% endif %}
 

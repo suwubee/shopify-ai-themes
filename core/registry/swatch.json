@@ -1,0 +1,50 @@
+{
+  "kind": "snippet",
+  "id": "swatch",
+  "purpose": "Show a supplied colour or pattern",
+  "aliases": {
+    "en": [
+      "Option sample"
+    ],
+    "zh": [
+      "色样"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "card",
+    "S1"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "_product-card",
+    "choices"
+  ],
+  "children": [],
+  "sources": {
+    "sample": "choice.swatch"
+  },
+  "requires": {
+    "all": []
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout"
+    ],
+    "ask": [
+      "changing merchant data"
+    ],
+    "never": [
+      "infer colour from a name"
+    ]
+  }
+}

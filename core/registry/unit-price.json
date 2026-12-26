@@ -1,0 +1,51 @@
+{
+  "kind": "snippet",
+  "id": "unit-price",
+  "purpose": "Compare equivalent quantities",
+  "aliases": {
+    "en": [
+      "Unit price"
+    ],
+    "zh": [
+      "单位价格"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "bag",
+    "card",
+    "S1"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "cart-lines",
+    "price"
+  ],
+  "children": [],
+  "sources": {
+    "unit": "item.unit_price_measurement"
+  },
+  "requires": {
+    "all": []
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout"
+    ],
+    "ask": [
+      "changing merchant data"
+    ],
+    "never": [
+      "infer measurement units"
+    ]
+  }
+}

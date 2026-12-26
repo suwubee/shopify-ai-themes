@@ -18,10 +18,24 @@
       "settings": {
         "expanded": false
       }
+    },
+    "complementary": {
+      "type": "recommendations",
+      "settings": {
+        "intent": "complementary"
+      }
+    },
+    "related": {
+      "type": "recommendations",
+      "settings": {
+        "intent": "related"
+      }
     }
   },
   "order": [
     "purchase",
-    "details"
+    "details",
+    "complementary",
+    "related"
   ]
 }

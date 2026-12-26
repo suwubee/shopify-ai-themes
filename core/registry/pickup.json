@@ -1,0 +1,48 @@
+{
+  "kind": "snippet",
+  "id": "pickup",
+  "purpose": "Report pickup for this variant",
+  "aliases": {
+    "en": [
+      "Local pickup"
+    ],
+    "zh": [
+      "到店自提"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "S1"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "product"
+  ],
+  "children": [],
+  "sources": {
+    "locations": "variant.store_availabilities"
+  },
+  "requires": {
+    "all": []
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout"
+    ],
+    "ask": [
+      "changing merchant data"
+    ],
+    "never": [
+      "promise pickup without availability"
+    ]
+  }
+}

@@ -1,7 +1,11 @@
 {% capture fallback_handle %}{% render 'catalog' %}{% endcapture %}
 {% assign shelf = section.settings.collection | default: collections[fallback_handle] %}
-{% if shelf.products_count > section.settings.start_after %}
-  <section class="region" data-tone="{{ section.settings.tone }}">
+{% assign visible = true %}
+{% if section.settings.empty_only and request.page_type == 'search' and search.performed and search.results_count > 0 %}
+  {% assign visible = false %}
+{% endif %}
+{% if visible and shelf.products_count > section.settings.start_after %}
+  <section class="region{% if section.settings.empty_only and request.page_type == 'cart' %} empty-shelf{% endif %}{% if section.settings.rail %} shelf-rail{% endif %}" data-tone="{{ section.settings.tone }}">
     <div class="wrap shelf">
       <div class="shelf-head">
         {% if shelf.products_count == 1 %}
@@ -12,6 +16,12 @@
           {% assign title = 'shelf.title' | t %}
         {% endif %}
         <h2>{{ section.settings.heading | default: title | escape }}</h2>
+        {% if section.settings.rail %}
+          <shelf-controls hidden>
+            <button type="button" aria-label="{{ 'shelf.previous' | t }}">{% render 'icon', name: 'arrow' %}</button>
+            <button type="button" aria-label="{{ 'shelf.next' | t }}">{% render 'icon', name: 'arrow' %}</button>
+          </shelf-controls>
+        {% endif %}
         {% assign last_shown = section.settings.start_after | plus: section.settings.product_limit %}
         {% if shelf.products_count > last_shown %}
           <a href="{{ shelf.url }}">{{ 'shelf.all' | t }} {% render 'icon', name: 'arrow' %}</a>
@@ -26,7 +36,7 @@
       </div>
     </div>
   </section>
-{% elsif request.design_mode and section.settings.start_after == 0 %}
+{% elsif visible and request.design_mode and section.settings.start_after == 0 %}
   <div class="region" data-tone="{{ section.settings.tone }}">{% render 'placeholders' %}</div>
 {% endif %}
 
@@ -118,6 +128,20 @@
       "max": 24,
       "step": 1,
       "default": 0
+    },
+    {
+      "type": "checkbox",
+      "id": "empty_only",
+      "label": "t:fields.empty_only",
+      "info": "t:help.empty_only",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "rail",
+      "label": "t:fields.rail",
+      "info": "t:help.rail",
+      "default": false
     }
   ],
   "blocks": [

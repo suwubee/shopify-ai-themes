@@ -59,13 +59,14 @@ function apply(sections) {
     return { view, body }
   })
   for (const { view, body } of targets) view.querySelector('[data-basket]').replaceWith(body)
-  const { count, total } = targets[0].body.dataset
+  const { count, announcement } = targets[0].body.dataset
   for (const badge of document.querySelectorAll('[data-cart-count]')) {
     badge.textContent = count === '0' ? '' : count
     badge.parentElement.setAttribute('aria-label', badge.dataset.label + ' (' + count + ')')
   }
-  const status = drawer()?.open ? drawer().querySelector('[data-drawer-status]') : message()
-  status.textContent = count + ' · ' + total
+  message().textContent = announcement
+  const live = drawer()?.querySelector('[data-drawer-status]')
+  if (live) live.textContent = announcement
 }
 
 async function mutate(action, data, origin) {
@@ -85,7 +86,17 @@ async function mutate(action, data, origin) {
   const address = new URL(location.href)
   address.searchParams.delete('section_id')
   address.searchParams.delete('sections')
-  const payload = { ...data, sections: targets, sections_url: address.pathname + address.search }
+  const context = address.pathname + address.search
+  const headers = { Accept: 'application/json' }
+  let body
+  if (data instanceof FormData) {
+    data.set('sections', targets.join(','))
+    data.set('sections_url', context)
+    body = data
+  } else {
+    headers['Content-Type'] = 'application/json'
+    body = JSON.stringify({ ...data, sections: targets, sections_url: context })
+  }
   const restoreFocus = () => {
     if (!view || action === 'update') return
     const next = [...view.querySelectorAll('[data-line]')].find(el => el.dataset.line === key)
@@ -105,8 +116,7 @@ async function mutate(action, data, origin) {
   }
   try {
     const response = await fetch(message().dataset.root + 'cart/' + action + '.js', {
-      method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify(payload)
+      method: 'POST', headers, body
     })
     const result = await response.json()
     if (!response.ok || result.status >= 400) throw Object.assign(Error(), { description: result.description })
@@ -149,24 +159,18 @@ document.addEventListener('click', event => {
 
 document.addEventListener('submit', event => {
   const form = event.target
+  if (event.defaultPrevented || event.submitter?.closest('.accelerated')) return
   if (form.matches('product-view .purchase, .quick-add') && drawer()) {
     event.preventDefault()
     if (writing || form.closest('product-view')?.hasAttribute('data-loading')) return
-    if (form.querySelector('button[type=submit]').disabled) return
-    const values = new FormData(form)
-    const item = { id: Number(values.get('id')), quantity: Number(values.get('quantity')) }
-    if (values.get('selling_plan')) item.selling_plan = Number(values.get('selling_plan'))
-    for (const [name, value] of values) {
-      const property = name.match(/^properties\[(.+)\]$/)
-      if (property) (item.properties ??= {})[property[1]] = value
-    }
-    mutate('add', { items: [item] }, form)
+    if (form.querySelector('.buy, .quick-add button')?.disabled) return
+    mutate('add', new FormData(form), form)
   }
 })
 
 class RelatedItems extends HTMLElement {
   async connectedCallback() {
-    if (this.children.length) return
+    if (!this.dataset.url || this.children.length) return
     try {
       const response = await fetch(this.dataset.url)
       if (!response.ok) return

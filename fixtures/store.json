@@ -1,0 +1,13 @@
+{
+  "extends": "normal",
+  "navigation": true,
+  "international": true,
+  "policy": true,
+  "pickup": true,
+  "swatches": true,
+  "unit": true,
+  "media": true,
+  "settings": {
+    "card_hover": true
+  }
+}

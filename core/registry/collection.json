@@ -25,7 +25,8 @@
   ],
   "sources": {
     "tone": "section.settings.tone",
-    "collection_products": "collection.products"
+    "collection_products": "collection.products",
+    "cover": "section.settings.show_collection_image"
   },
   "requires": {
     "all": []

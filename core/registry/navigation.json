@@ -1,0 +1,48 @@
+{
+  "kind": "snippet",
+  "id": "navigation",
+  "purpose": "Expose three levels of links",
+  "aliases": {
+    "en": [
+      "Main menu"
+    ],
+    "zh": [
+      "主菜单"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "header"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "header"
+  ],
+  "children": [],
+  "sources": {
+    "links": "menu.links"
+  },
+  "requires": {
+    "all": []
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout"
+    ],
+    "ask": [
+      "changing merchant data"
+    ],
+    "never": [
+      "omit parent links"
+    ]
+  }
+}

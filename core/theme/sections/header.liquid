@@ -5,33 +5,25 @@
       assign menu = section.settings.menu
       assign count = collections.all.products_count | default: 0
       assign menu_width = 0
-      assign nested = false
       assign show_catalog = true
+      if count == 0
+        assign show_catalog = false
+      endif
       for link in menu.links
         assign menu_width = menu_width | plus: link.title.size
-        if link.links.size > 0
-          assign nested = true
-        endif
         if link.url == routes.all_products_collection_url
           assign show_catalog = false
         endif
       endfor
     %}
-    {% if count > 0 or menu.links.size > 0 %}
-      <store-menu{% if menu.links.size > 6 or menu_width > 54 or nested %} class="more-links"{% endif %}>
+    {% if count > 0 or menu.links.size > 0 or localization.available_countries.size > 1 or localization.available_languages.size > 1 or shop.customer_accounts_enabled %}
+      <store-menu class="mobile-menu{% if menu.links.size > 6 or menu_width > 62 %} more-links{% endif %}">
         <details>
           <summary aria-label="{{ 'general.menu' | t }}">{% render 'icon', name: 'menu' %}</summary>
           <nav class="flyout" aria-label="{{ 'general.menu' | t }}">
-            {% if count > 0 and show_catalog %}<a href="{{ routes.all_products_collection_url }}">{{ 'general.catalog' | t }}</a>{% endif %}
-            {% for item in menu.links %}
-              <a href="{{ item.url | escape }}">{{ item.title | escape }}</a>
-              {% for child in item.links %}
-                <a class="sub-link" href="{{ child.url | escape }}">{{ child.title | escape }}</a>
-                {% for leaf in child.links %}
-                  <a class="sub-link" href="{{ leaf.url | escape }}">{{ leaf.title | escape }}</a>
-                {% endfor %}
-              {% endfor %}
-            {% endfor %}
+            {% render 'navigation', menu: menu, catalog: show_catalog %}
+            {% if shop.customer_accounts_enabled %}<a href="{{ routes.account_url }}">{{ 'general.account' | t }}</a>{% endif %}
+            {% render 'localization', location: 'MenuLocale' %}
           </nav>
         </details>
       </store-menu>
@@ -45,18 +37,20 @@
       {% endif %}
     </a>
     {% if count > 0 or menu.links.size > 0 %}
-      <nav class="links" aria-label="{{ 'general.menu' | t }}">
-        {% if count > 0 and show_catalog %}<a href="{{ routes.all_products_collection_url }}">{{ 'general.catalog' | t }}</a>{% endif %}
-        {% for item in menu.links limit: 6 %}
-          <a href="{{ item.url | escape }}">{{ item.title | escape }}</a>
-        {% endfor %}
-      </nav>
+      <store-menu class="desktop-menu">
+        <nav class="links" aria-label="{{ 'general.menu' | t }}">
+          {% render 'navigation', menu: menu, catalog: show_catalog %}
+        </nav>
+      </store-menu>
     {% endif %}
     {% if count > 0 %}
       {% if section.settings.search_style == 'field' and count > 6 %}
         <div class="header-search">{% render 'search-field' %}</div>
       {% endif %}
       <a class="utility find" href="{{ routes.search_url }}" aria-label="{{ 'general.search' | t }}">{% render 'icon', name: 'search' %}</a>
+    {% endif %}
+    {% if shop.customer_accounts_enabled %}
+      <a class="utility account" href="{{ routes.account_url }}" aria-label="{{ 'general.account' | t }}">{% render 'icon', name: 'account' %}</a>
     {% endif %}
     <a class="utility" data-open-cart href="{{ routes.cart_url }}" aria-label="{{ 'general.cart' | t }} ({{ cart.item_count }})">
       {% render 'icon', name: 'bag' %}

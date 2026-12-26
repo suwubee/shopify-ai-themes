@@ -1,7 +1,7 @@
 {
   "kind": "block",
   "id": "_product-card",
-  "purpose": "Link one item with its price and evidence",
+  "purpose": "Open a product or add the only available variant",
   "aliases": {
     "en": [
       "Product card",
@@ -28,7 +28,9 @@
   "sources": {
     "item": "closest.product",
     "ratings": "settings.show_ratings",
-    "badges": "settings.show_badges"
+    "badges": "settings.show_badges",
+    "hover": "settings.card_hover",
+    "swatches": "settings.card_swatches"
   },
   "requires": {
     "all": [

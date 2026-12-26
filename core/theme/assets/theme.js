@@ -3,16 +3,27 @@ class StoreMenu extends HTMLElement {
     this.controller?.abort()
     this.controller = new AbortController()
     const { signal } = this.controller
-    const menu = this.querySelector('details')
-    this.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && menu.open) {
-        menu.open = false
-        menu.querySelector('summary').focus()
+    const close = () => this.querySelectorAll('details[open]').forEach(item => { item.open = false })
+    this.addEventListener('toggle', event => {
+      const item = event.target
+      if (!item.open) return
+      for (const other of item.parentElement.querySelectorAll(':scope > details[open]')) {
+        if (item !== other) other.open = false
       }
+    }, { capture: true, signal })
+    this.addEventListener('keydown', event => {
+      if (event.key !== 'Escape') return
+      const item = event.target.closest('details[open]')
+      if (item) {
+        item.open = false
+        item.querySelector('summary').focus()
+      } else close()
     }, { signal })
-    document.addEventListener('pointerdown', event => {
-      if (!this.contains(event.target)) menu.open = false
-    }, { signal })
+    for (const name of ['pointerdown', 'focusin']) {
+      document.addEventListener(name, event => {
+        if (!this.contains(event.target)) close()
+      }, { signal })
+    }
   }
 
   disconnectedCallback() {
@@ -74,3 +85,28 @@ class CopyCoupon extends HTMLElement {
   disconnectedCallback() { clearTimeout(this.timer) }
 }
 if (!customElements.get('copy-coupon')) customElements.define('copy-coupon', CopyCoupon)
+
+class ShelfControls extends HTMLElement {
+  connectedCallback() {
+    const rail = this.closest('.shelf').querySelector('.grid')
+    const [previous, next] = this.querySelectorAll('button')
+    const refresh = () => {
+      this.hidden = rail.scrollWidth <= rail.clientWidth
+      previous.disabled = rail.scrollLeft <= 1
+      next.disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 1
+    }
+    const move = direction => {
+      const step = rail.children[1].offsetLeft - rail.children[0].offsetLeft
+      rail.scrollBy({ left: direction * step * Math.max(1, Math.floor(rail.clientWidth / step)) })
+    }
+    previous.onclick = () => move(-1)
+    next.onclick = () => move(1)
+    rail.onscroll = refresh
+    this.resize = new ResizeObserver(refresh)
+    this.resize.observe(rail)
+    refresh()
+  }
+  disconnectedCallback() { this.resize.disconnect() }
+}
+
+if (!customElements.get('shelf-controls')) customElements.define('shelf-controls', ShelfControls)

@@ -41,6 +41,10 @@ for (const [width, height] of [[375, 667], [390, 844], [1440, 900]]) {
     assert.equal((await main.boundingBox()).height, 56)
     assert.ok(await unobscured(width === 375 ? sticky : main))
     if (width > 375) assert.equal(await sticky.isVisible(), false)
+    if (width === 375) {
+      const options = await page.locator('.choices').boundingBox()
+      assert.ok(options.y + options.height <= (await page.locator('.sticky-buy').boundingBox()).y)
+    }
     await page.locator('[data-choice="2"]').click()
     await page.waitForURL(/variant=102/)
     assert.ok(await page.locator('[data-choice="2"]').evaluate(el => el === document.activeElement))

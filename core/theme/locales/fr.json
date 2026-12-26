@@ -10,7 +10,14 @@
     "home": "Retour à la boutique",
     "close": "Fermer",
     "copy": "Copier le code",
-    "copied": "Code copié"
+    "copied": "Code copié",
+    "region": "Pays ou région",
+    "language": "Langue",
+    "apply": "Appliquer",
+    "account": "Compte",
+    "instagram": "Instagram",
+    "facebook": "Facebook",
+    "youtube": "YouTube"
   },
   "hero": {
     "title": "Au quotidien",
@@ -22,7 +29,9 @@
     "title": "Notre sélection",
     "all": "Tout voir",
     "single": "À découvrir",
-    "more": "À découvrir"
+    "more": "À découvrir",
+    "previous": "Produits précédents",
+    "next": "Produits suivants"
   },
   "product": {
     "sold": "Épuisé",
@@ -41,7 +50,16 @@
     "subscription": "Abonnement obligatoire. Formule récurrente",
     "plan": "Options d’achat",
     "once": "Achat unique",
-    "tier": "Dès {{ count }}, {{ price }} par article"
+    "tier": "Dès {{ count }}, {{ price }} par article",
+    "choose": "Choisir les options",
+    "zoom": "Agrandir l’image",
+    "pickup": "Retrait en magasin",
+    "no_pickup": "Retrait indisponible",
+    "tax": "Taxes comprises.",
+    "duty": "Droits inclus.",
+    "pair": "À associer avec",
+    "previous_media": "Média précédent",
+    "next_media": "Média suivant"
   },
   "editor": {
     "empty": "Ajouter du contenu"
@@ -60,7 +78,9 @@
     "shipping": "Livraison offerte",
     "less": "Réduire la quantité",
     "quantity": "Quantité",
-    "more": "Augmenter la quantité"
+    "more": "Augmenter la quantité",
+    "single": "1 article dans votre panier, total {{ total }}.",
+    "summary": "{{ count }} articles dans votre panier, total {{ total }}."
   },
   "browse": {
     "collections": "Collections",
@@ -83,13 +103,21 @@
     "post": "Publier un commentaire",
     "send": "Envoyer",
     "password": "Mot de passe",
-    "enter": "Entrer"
+    "enter": "Entrer",
+    "news": "Gardons le contact",
+    "subscribe": "S’inscrire",
+    "subscribed": "Merci pour votre inscription.",
+    "consent": "En vous inscrivant, vous acceptez de recevoir nos e-mails marketing. Désinscription à tout moment."
   },
   "gift": {
     "title": "Carte-cadeau",
     "expired": "Cette carte a expiré.",
     "expires": "Valable jusqu’au",
     "disabled": "Cette carte est inactive.",
-    "use": "Saisissez le code au moment du paiement."
+    "use": "Saisissez le code au moment du paiement.",
+    "send": "Envoyer en cadeau",
+    "email": "E-mail du destinataire",
+    "name": "Nom du destinataire (facultatif)",
+    "date": "Date d’envoi (facultatif)"
   }
 }

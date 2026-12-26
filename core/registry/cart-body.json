@@ -24,7 +24,9 @@
   "children": [],
   "sources": {
     "cart_items": "cart.items",
-    "settings_cart_note": "settings.cart_note"
+    "settings_cart_note": "settings.cart_note",
+    "quantity": "cart.item_count",
+    "total": "cart.total_price"
   },
   "requires": {
     "all": []

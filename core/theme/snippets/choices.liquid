@@ -1,0 +1,53 @@
+{% doc %}
+  Select a combination through real variant URLs, with compact disclosures for long lists.
+  @param {product} product - Current product.
+{% enddoc %}
+{% unless product.has_only_default_variant %}
+  {% for option in product.options_with_values %}
+    {% comment %}Shopify limits a single for loop to 50 iterations.{% endcomment %}
+    {% assign last_batch = option.values.size | minus: 1 | divided_by: 50 %}
+    {% capture links %}
+      {% for batch in (0..last_batch) %}
+        {% assign start = batch | times: 50 %}
+        {% assign values = option.values | slice: start, 50 %}
+        {% for choice in values %}
+          {% unless choice.variant %}
+            {% capture combination -%}
+              {%- for group in product.options_with_values -%}
+                {%- if group.position == option.position -%}
+                  {{- choice.id -}}
+                {%- else -%}
+                  {%- assign selected = group.values | where: 'selected', true | first -%}
+                  {{- selected.id -}}
+                {%- endif -%}
+                {%- unless forloop.last -%},{%- endunless -%}
+              {%- endfor -%}
+            {%- endcapture %}
+          {% endunless %}
+          <a class="pill" data-choice="{{ choice.id }}" href="{{ product.url }}?{% if choice.variant %}variant={{ choice.variant.id }}{% else %}option_values={{ combination }}{% endif %}"{% if choice.selected %} aria-current="true"{% endif %}>
+            {% render 'swatch', choice: choice %}
+            {{ choice.name | escape }}
+            {% unless choice.variant.available %}<small>{{ 'product.sold' | t }}</small>{% endunless %}
+          </a>
+        {% endfor %}
+      {% endfor %}
+    {% endcapture %}
+    <div class="choices" role="group" aria-label="{{ option.name | escape }}">
+      <strong>{{ option.name | escape }}</strong>
+      {% if option.values.size > 12 %}
+        <details class="choice-list">
+          {% assign selected = option.values | where: 'selected', true | first %}
+          <summary class="pill">
+            {% render 'swatch', choice: selected %}
+            {{ option.selected_value | escape }}
+            {% unless selected.variant.available %}<small>{{ 'product.sold' | t }}</small>{% endunless %}
+            {% render 'icon', name: 'chevron' %}
+          </summary>
+          <div class="choice-values">{{ links }}</div>
+        </details>
+      {% else %}
+        {{ links }}
+      {% endif %}
+    </div>
+  {% endfor %}
+{% endunless %}

@@ -1,0 +1,91 @@
+<div class="suggestions" data-tone="{{ section.settings.tone }}">
+  {% render 'add-ons', section_id: section.id, intent: section.settings.intent %}
+</div>
+
+{% schema %}
+{
+  "name": "t:components.recommendations",
+  "settings": [
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "t:fields.tone",
+      "options": [
+        {
+          "value": "page",
+          "label": "t:choices.tone_page"
+        },
+        {
+          "value": "soft",
+          "label": "t:choices.tone_soft"
+        },
+        {
+          "value": "ink",
+          "label": "t:choices.tone_ink"
+        },
+        {
+          "value": "brand",
+          "label": "t:choices.tone_brand"
+        },
+        {
+          "value": "accent",
+          "label": "t:choices.tone_accent"
+        },
+        {
+          "value": "tint_1",
+          "label": "t:choices.tone_tint_1"
+        },
+        {
+          "value": "tint_2",
+          "label": "t:choices.tone_tint_2"
+        },
+        {
+          "value": "tint_3",
+          "label": "t:choices.tone_tint_3"
+        },
+        {
+          "value": "tint_4",
+          "label": "t:choices.tone_tint_4"
+        },
+        {
+          "value": "tint_5",
+          "label": "t:choices.tone_tint_5"
+        },
+        {
+          "value": "tint_6",
+          "label": "t:choices.tone_tint_6"
+        }
+      ],
+      "info": "t:help.tone",
+      "default": "page"
+    },
+    {
+      "type": "select",
+      "id": "intent",
+      "label": "t:fields.intent",
+      "info": "t:help.intent",
+      "default": "related",
+      "options": [
+        {
+          "value": "related",
+          "label": "t:choices.related"
+        },
+        {
+          "value": "complementary",
+          "label": "t:choices.complementary"
+        }
+      ]
+    }
+  ],
+  "enabled_on": {
+    "templates": [
+      "product"
+    ]
+  },
+  "presets": [
+    {
+      "name": "t:components.recommendations"
+    }
+  ]
+}
+{% endschema %}

@@ -32,7 +32,9 @@
     "collection": "section.settings.collection",
     "product_limit": "section.settings.product_limit",
     "catalog": "collections.all",
-    "start_after": "section.settings.start_after"
+    "start_after": "section.settings.start_after",
+    "rail": "section.settings.rail",
+    "empty_only": "section.settings.empty_only"
   },
   "requires": {
     "all": [

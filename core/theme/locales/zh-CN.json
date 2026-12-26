@@ -10,7 +10,14 @@
     "home": "返回店铺",
     "close": "关闭",
     "copy": "复制优惠码",
-    "copied": "优惠码已复制"
+    "copied": "优惠码已复制",
+    "region": "国家或地区",
+    "language": "语言",
+    "apply": "更新",
+    "account": "账户",
+    "instagram": "Instagram",
+    "facebook": "Facebook",
+    "youtube": "YouTube"
   },
   "hero": {
     "title": "为日常而选",
@@ -22,7 +29,9 @@
     "title": "精选商品",
     "all": "查看全部",
     "single": "精选商品",
-    "more": "更多好物"
+    "more": "更多好物",
+    "previous": "上一组商品",
+    "next": "下一组商品"
   },
   "product": {
     "sold": "已售罄",
@@ -41,7 +50,16 @@
     "subscription": "仅限订阅，自动续订方案",
     "plan": "购买方式",
     "once": "单次购买",
-    "tier": "{{ count }} 件起，每件 {{ price }}"
+    "tier": "{{ count }} 件起，每件 {{ price }}",
+    "choose": "选择规格",
+    "zoom": "放大图片",
+    "pickup": "到店自提",
+    "no_pickup": "暂时无法自提",
+    "tax": "含税。",
+    "duty": "已含关税。",
+    "pair": "推荐搭配",
+    "previous_media": "上一个媒体",
+    "next_media": "下一个媒体"
   },
   "editor": {
     "empty": "请为此区块添加内容"
@@ -60,7 +78,9 @@
     "shipping": "包邮",
     "less": "减少数量",
     "quantity": "数量",
-    "more": "增加数量"
+    "more": "增加数量",
+    "single": "购物车中有 1 件商品，合计 {{ total }}。",
+    "summary": "购物车中有 {{ count }} 件商品，合计 {{ total }}。"
   },
   "browse": {
     "collections": "商品系列",
@@ -83,13 +103,21 @@
     "post": "发表评论",
     "send": "发送留言",
     "password": "店铺密码",
-    "enter": "进入店铺"
+    "enter": "进入店铺",
+    "news": "订阅店铺动态",
+    "subscribe": "订阅",
+    "subscribed": "感谢订阅。",
+    "consent": "订阅即表示您同意接收营销邮件。可随时取消订阅。"
   },
   "gift": {
     "title": "礼品卡",
     "expired": "此礼品卡已过期。",
     "expires": "有效期至",
     "disabled": "此礼品卡未激活。",
-    "use": "结账时输入礼品卡代码。"
+    "use": "结账时输入礼品卡代码。",
+    "send": "作为礼物发送",
+    "email": "收件人邮箱",
+    "name": "收件人姓名（选填）",
+    "date": "发送日期（选填）"
   }
 }

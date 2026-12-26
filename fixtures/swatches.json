@@ -1,0 +1,7 @@
+{
+  "extends": "normal",
+  "swatches": true,
+  "settings": {
+    "card_hover": true
+  }
+}

@@ -39,7 +39,18 @@
     "code": "Place after the first shelf. Confirm the discount in Shopify before publishing.",
     "terms": "State the minimum order and exclusions.",
     "ends_at": "Use an ISO date and time with Z, for example 2027-01-15T12:00:00Z.",
-    "start_after": "Continue the same collection on the next shelf."
+    "start_after": "Continue the same collection on the next shelf.",
+    "dynamic_checkout": "Offer supported payment methods below Add to cart for one-time purchases.",
+    "card_hover": "Show another view when a pointer rests on the product.",
+    "card_swatches": "Show up to four samples from the first option with swatches.",
+    "show_collection_image": "Show the collection image above the title when available.",
+    "rail": "Keep products on one row and let shoppers scroll across.",
+    "empty_only": "On search and cart pages, hide this section when there are items.",
+    "newsletter": "Invite shoppers to receive marketing emails. Publish your privacy policy before switching this on.",
+    "intent": "Choose matching extras or similar items. Set complementary products in Search & Discovery.",
+    "instagram": "Paste your public profile URL. Leave blank to hide.",
+    "facebook": "Paste your public profile URL. Leave blank to hide.",
+    "youtube": "Paste your public profile URL. Leave blank to hide."
   },
   "groups": {
     "colors": "Colours",
@@ -75,7 +86,9 @@
     "contain": "Show entire picture",
     "cover": "Fill frame",
     "field": "Search field",
-    "icon": "Icon"
+    "icon": "Icon",
+    "related": "Similar products",
+    "complementary": "Matching extras"
   },
   "fields": {
     "heading_font": "Headings",
@@ -116,7 +129,18 @@
     "code": "Discount code",
     "terms": "Offer terms",
     "ends_at": "Expiry in UTC",
-    "start_after": "Skip products"
+    "start_after": "Skip products",
+    "dynamic_checkout": "Express checkout",
+    "card_hover": "Second image on hover",
+    "card_swatches": "Colour samples",
+    "show_collection_image": "Collection banner",
+    "rail": "Scrolling shelf",
+    "empty_only": "Only on empty pages",
+    "newsletter": "Email signup",
+    "intent": "Recommendations",
+    "instagram": "Instagram",
+    "facebook": "Facebook",
+    "youtube": "YouTube"
   },
   "components": {
     "header": "Store header",
@@ -153,6 +177,9 @@
     "services": "Delivery and returns",
     "coupon": "Coupon code",
     "gift-finder": "Gift finder",
-    "_answer": "Gift choice"
+    "_answer": "Gift choice",
+    "_footer-menu": "Footer menu",
+    "_footer-text": "Contact and hours",
+    "recommendations": "Product suggestions"
   }
 }

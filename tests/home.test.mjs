@@ -78,7 +78,7 @@ test('Chromium home pages', async t => {
             assert.equal(await page.locator('.rating').count(), 1)
           }
           if (width === 390 && fixture !== 'new') {
-            await page.locator('summary').click()
+            await page.locator('.mobile-menu > details > summary').click()
             assert.deepEqual((await page.evaluate(measure)).small, [])
             await page.keyboard.press('Escape')
             assert.equal(await page.locator('details[open]').count(), 0)

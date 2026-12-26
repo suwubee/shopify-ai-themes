@@ -1,22 +1,55 @@
 {% doc %}
-  Present an uncropped primary photo and direct thumbnail links.
-  @param {product} product - Current listing.
-  @param {variant} variant - Selected option combination.
+  Present product media in a native scroll area with direct links and full-size images.
+  @param {product} product - Current product.
+  @param {variant} variant - Selected combination.
 {% enddoc %}
-{% assign current = variant.featured_image | default: product.featured_image %}
+{% assign current = variant.featured_media | default: product.featured_media %}
 {% if current %}
-  <div class="picture specimen">
-    {{ current | image_url: width: 1600 | image_tag: widths: '480, 800, 1200, 1600', sizes: '(min-width: 900px) 50vw, 100vw', loading: 'eager', fetchpriority: 'high' }}
-  </div>
-  {% if product.images.size > 1 %}
-    <div class="thumbs">
-      {% for photo in product.images %}
-        <a href="{{ photo | image_url: width: 1600 }}" data-photo="{{ forloop.index }}" aria-label="{{ 'product.view' | t: number: forloop.index }}"{% if photo.id == current.id %} aria-current="true"{% endif %}>
-          {{ photo | image_url: width: 128 | image_tag: loading: 'eager', fetchpriority: 'low' }}
-        </a>
+  {% assign last_batch = product.media.size | minus: 1 | divided_by: 50 %}
+  <media-gallery data-close="{{ 'general.close' | t }}" data-zoom="{{ 'product.zoom' | t }}">
+    <div class="media-track" tabindex="0" aria-label="{{ product.title | escape }}">
+      {% for batch in (0..last_batch) %}
+        {% assign start = batch | times: 50 %}
+        {% assign items = product.media | slice: start, 50 %}
+        {% for item in items %}
+          {% assign number = start | plus: forloop.index %}
+          {% assign loading = 'lazy' %}
+          {% if item.id == current.id %}{% assign loading = 'eager' %}{% assign position = number %}{% endif %}
+          <div class="slide{% if item.id == current.id %} specimen{% endif %}" data-media="{{ item.id }}">
+            {% case item.media_type %}
+              {% when 'image' %}
+                <a class="picture" href="{{ item | image_url: width: 3000 }}" data-zoom-image aria-label="{{ 'product.zoom' | t }} {{ number }}">
+                  {{ item | image_url: width: 1600 | image_tag: widths: '480, 800, 1200, 1600', sizes: '(min-width: 900px) 50vw, 100vw', loading: loading }}
+                </a>
+              {% when 'video' %}{{ item | video_tag: controls: true, playsinline: true, preload: 'none' }}
+              {% when 'external_video' %}{{ item | external_video_tag: loading: 'lazy' }}
+              {% when 'model' %}{{ item | model_viewer_tag: reveal: 'interaction', camera-controls: true }}
+            {% endcase %}
+          </div>
+        {% endfor %}
       {% endfor %}
     </div>
-  {% endif %}
+    {% if product.media.size > 1 %}
+      <div class="media-index">
+        <button type="button" aria-label="{{ 'product.previous_media' | t }}">{% render 'icon', name: 'arrow' %}</button>
+        <span aria-live="polite"><span data-position>{{ position }}</span> / {{ product.media.size }}</span>
+        <button type="button" aria-label="{{ 'product.next_media' | t }}">{% render 'icon', name: 'arrow' %}</button>
+      </div>
+      <div class="thumbs">
+        {% for batch in (0..last_batch) %}
+          {% assign start = batch | times: 50 %}
+          {% assign items = product.media | slice: start, 50 %}
+          {% for item in items %}
+            {% assign number = start | plus: forloop.index %}
+            <a href="{{ item.preview_image | image_url: width: 1800 }}" data-photo="{{ item.id }}" aria-label="{{ 'product.view' | t: number: number }}"{% if item.id == current.id %} aria-current="true"{% endif %}>
+              {{ item.preview_image | image_url: width: 128 | image_tag: loading: 'eager', fetchpriority: 'low', alt: '' }}
+              {% unless item.media_type == 'image' %}<span>{% if item.media_type == 'model' %}{% render 'icon', name: 'box' %}{% else %}▶{% endif %}</span>{% endunless %}
+            </a>
+          {% endfor %}
+        {% endfor %}
+      </div>
+    {% endif %}
+  </media-gallery>
 {% else %}
   <div class="no-photo specimen">{% render 'icon', name: 'box' %} {{ 'product.photo' | t }}</div>
 {% endif %}

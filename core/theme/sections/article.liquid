@@ -5,7 +5,7 @@
     {% if article.image %}{{ article.image | image_url: width: 1520 | image_tag }}{% endif %}
     {% render 'prose', content: article.content %}
     {% if blog.comments_enabled? %}
-      <h2>{{ 'forms.comments' | t }}</h2>
+      <h2 class="comments-title">{{ 'forms.comments' | t }}</h2>
       {% paginate article.comments by 10 %}
         {% for entry in article.comments %}
           <div class="panel"><strong>{{ entry.author | escape }}</strong>{{ entry.content }}</div>

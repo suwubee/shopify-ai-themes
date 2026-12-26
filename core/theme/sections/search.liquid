@@ -22,17 +22,8 @@
           {% render 'no-results' %}
         {% endif %}
       {% endpaginate %}
-    {% else %}
-      {% if collections.all.products_count > 0 %}
-        <div class="tiles">
-          {% for group in collections limit: 6 %}
-            {% render 'collection-tile', group: group %}
-          {% endfor %}
-        </div>
-        <a href="{{ routes.all_products_collection_url }}">{{ 'general.catalog' | t }}</a>
-      {% else %}
-        <a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a>
-      {% endif %}
+    {% elsif collections.all.products_count == 0 %}
+      <a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a>
     {% endif %}
   </browse-results>
 </div>

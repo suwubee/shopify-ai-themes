@@ -1,0 +1,30 @@
+{% doc %}
+  Publish merchant contact details or business hours. No parameters.
+{% enddoc %}
+{% if block.settings.text != blank %}
+  <div class="foot-text" {{ block.shopify_attributes }}>
+    {% if block.settings.heading != blank %}<h2>{{ block.settings.heading | escape }}</h2>{% endif %}
+    {{ block.settings.text }}
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "t:components._footer-text",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:fields.heading",
+      "info": "t:help.heading"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:fields.text",
+      "info": "t:help.text"
+    }
+  ],
+  "tag": null
+}
+{% endschema %}

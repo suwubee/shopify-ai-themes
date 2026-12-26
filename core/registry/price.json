@@ -30,7 +30,8 @@
   "sources": {
     "price": "product.price",
     "original": "product.compare_at_price",
-    "range": "product.price_varies"
+    "range": "product.price_varies",
+    "variant": "product.selected_or_first_available_variant"
   },
   "requires": {
     "all": [

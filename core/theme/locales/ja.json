@@ -10,7 +10,14 @@
     "home": "ストアに戻る",
     "close": "閉じる",
     "copy": "コードをコピー",
-    "copied": "コピーしました"
+    "copied": "コピーしました",
+    "region": "国または地域",
+    "language": "言語",
+    "apply": "変更",
+    "account": "アカウント",
+    "instagram": "Instagram",
+    "facebook": "Facebook",
+    "youtube": "YouTube"
   },
   "hero": {
     "title": "日々の暮らしに",
@@ -22,7 +29,9 @@
     "title": "おすすめ商品",
     "all": "すべて見る",
     "single": "おすすめ商品",
-    "more": "その他の商品"
+    "more": "その他の商品",
+    "previous": "前の商品",
+    "next": "次の商品"
   },
   "product": {
     "sold": "売り切れ",
@@ -41,7 +50,16 @@
     "subscription": "定期購入のみ。自動更新プラン",
     "plan": "購入方法",
     "once": "通常購入",
-    "tier": "{{ count }}点以上で1点 {{ price }}"
+    "tier": "{{ count }}点以上で1点 {{ price }}",
+    "choose": "オプションを選択",
+    "zoom": "画像を拡大",
+    "pickup": "店舗受取",
+    "no_pickup": "店舗受取不可",
+    "tax": "税込み。",
+    "duty": "関税込み。",
+    "pair": "一緒におすすめ",
+    "previous_media": "前のメディア",
+    "next_media": "次のメディア"
   },
   "editor": {
     "empty": "コンテンツを追加"
@@ -60,7 +78,9 @@
     "shipping": "送料無料",
     "less": "数量を減らす",
     "quantity": "数量",
-    "more": "数量を増やす"
+    "more": "数量を増やす",
+    "single": "カートに1点、合計{{ total }}。",
+    "summary": "カートに{{ count }}点、合計{{ total }}。"
   },
   "browse": {
     "collections": "コレクション",
@@ -83,13 +103,21 @@
     "post": "コメントを送信",
     "send": "送信する",
     "password": "ストアのパスワード",
-    "enter": "入店する"
+    "enter": "入店する",
+    "news": "最新情報を受け取る",
+    "subscribe": "登録する",
+    "subscribed": "ご登録ありがとうございます。",
+    "consent": "登録すると販促メールの受信に同意したことになります。いつでも解除できます。"
   },
   "gift": {
     "title": "ギフトカード",
     "expired": "有効期限が切れています。",
     "expires": "有効期限",
     "disabled": "このカードは無効です。",
-    "use": "購入手続きでコードを入力してください。"
+    "use": "購入手続きでコードを入力してください。",
+    "send": "ギフトとして送る",
+    "email": "受取人のメールアドレス",
+    "name": "受取人のお名前（任意）",
+    "date": "送信日（任意）"
   }
 }

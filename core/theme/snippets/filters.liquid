@@ -8,12 +8,12 @@
     {% if request.page_type == 'search' %}<input name="q" type="hidden" value="{{ search.terms | escape }}">{% endif %}
     {% if results.filters.size > 0 %}
       <details class="sheet">
-        <summary>{{ 'browse.filter' | t }}</summary>
+        <summary>{{ 'browse.filter' | t }} {% render 'icon', name: 'chevron' %}</summary>
         <div class="facet-list">
           <button type="button" data-dismiss hidden>{{ 'general.close' | t }}</button>
           {% for filter in results.filters %}
             <details class="facet">
-              <summary>{{ filter.label | escape }}</summary>
+              <summary>{{ filter.label | escape }} {% render 'icon', name: 'chevron' %}</summary>
               <div class="panel">
                 {% if filter.type == 'price_range' %}
                   <label>{{ 'browse.minimum' | t }} ({{ cart.currency.iso_code }})
@@ -38,11 +38,11 @@
       </details>
     {% endif %}
     {% assign selected = results.sort_by | default: results.default_sort_by %}
-    <select name="sort_by" aria-label="{{ 'browse.sort' | t }}">
+    <span class="select"><select name="sort_by" aria-label="{{ 'browse.sort' | t }}">
       {% for order in results.sort_options %}
         <option value="{{ order.value | escape }}"{% if selected == order.value %} selected{% endif %}>{{ order.name | escape }}</option>
       {% endfor %}
-    </select>
+    </select>{% render 'icon', name: 'chevron' %}</span>
     <noscript><button>{{ 'browse.apply' | t }}</button></noscript>
   </form>
   <div class="active-filters">

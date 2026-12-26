@@ -22,7 +22,8 @@
   ],
   "children": [],
   "sources": {
-    "product_options_with_values": "product.options_with_values"
+    "checkout": "settings.dynamic_checkout",
+    "plans": "variant.selling_plan_allocations"
   },
   "requires": {
     "all": [

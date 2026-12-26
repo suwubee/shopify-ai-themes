@@ -1,0 +1,9 @@
+{% doc %}
+  Show the merchant's pattern or colour with the option name available to assistive technology.
+  @param {product_option_value} choice - Shopify option value.
+{% enddoc %}
+{% if choice.swatch %}
+  <span class="swatch" title="{{ choice.name | escape }}" role="img" aria-label="{{ choice.name | escape }}"{% if choice.swatch.color %} style="background-color:{{ choice.swatch.color | color_to_hex }}"{% endif %}>
+    {% if choice.swatch.image %}{{ choice.swatch.image | image_url: width: 64 | image_tag: alt: '' }}{% endif %}
+  </span>
+{% endif %}
