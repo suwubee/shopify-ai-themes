@@ -10,7 +10,10 @@
       "主菜单"
     ]
   },
-  "modules": [],
+  "modules": [
+    "A04",
+    "B05"
+  ],
   "slots": [
     "header"
   ],

@@ -30,7 +30,7 @@
         {% render 'sticky-buy', product: product, variant: chosen, form_id: form_id %}
       </div>
       <p role="alert" class="error" data-buy-error></p>
-      {% render 'commerce-facts', mode: 'product' %}
+      <div data-product-facts>{% render 'commerce-facts', mode: 'product', shippable: chosen.requires_shipping %}</div>
       {% content_for 'blocks' %}
     </div>
   </product-view>

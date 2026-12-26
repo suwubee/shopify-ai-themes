@@ -10,9 +10,14 @@
       "关联商品"
     ]
   },
-  "modules": [],
+  "modules": [
+    "G07",
+    "G08"
+  ],
   "slots": [
-    "body"
+    "bag",
+    "S9",
+    "S10"
   ],
   "pages": [
     "*"

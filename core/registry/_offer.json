@@ -11,8 +11,9 @@
     ]
   },
   "modules": [
+    "D01",
     "D03",
-    "D01"
+    "D07"
   ],
   "slots": [
     "S3"
@@ -28,7 +29,8 @@
     "note": "block.settings.note",
     "closest_product": "closest.product",
     "D03": "variant.quantity_price_breaks",
-    "D01": "block.settings.note"
+    "D01": "block.settings.note",
+    "D07": "product.metafields.custom.campaign"
   },
   "requires": {
     "all": [
@@ -45,6 +47,7 @@
   ],
   "priority": [
     "D03",
+    "D07",
     "D01"
   ],
   "ai": {

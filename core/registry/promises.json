@@ -1,0 +1,62 @@
+{
+  "kind": "block",
+  "id": "promises",
+  "purpose": "Add verified service commitments for this market.",
+  "aliases": {
+    "en": [
+      "Service promises"
+    ],
+    "zh": [
+      "服务承诺"
+    ]
+  },
+  "modules": [
+    "G05"
+  ],
+  "slots": [
+    "H7",
+    "S6"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "content",
+    "_blocks",
+    "group",
+    "product-details",
+    "product"
+  ],
+  "children": [
+    "_promise"
+  ],
+  "sources": {
+    "heading": "block.settings.heading",
+    "tone": "block.settings.tone"
+  },
+  "requires": {
+    "all": [
+      "Add verified service commitments for this market."
+    ]
+  },
+  "empty": "omit, editor guidance only",
+  "heightPx": {
+    "market": 62,
+    "joy": 64
+  },
+  "conflicts": [
+    "duplicate facts in the same slot"
+  ],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout and labels within the slot"
+    ],
+    "ask": [
+      "confirm the source, scope and permission to publish"
+    ],
+    "never": [
+      "publish incomplete evidence"
+    ]
+  }
+}

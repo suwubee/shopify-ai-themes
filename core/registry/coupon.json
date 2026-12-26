@@ -10,7 +10,10 @@
       "优惠码"
     ]
   },
-  "modules": [],
+  "modules": [
+    "A05",
+    "D07"
+  ],
   "slots": [
     "H4"
   ],
@@ -23,15 +26,17 @@
   "children": [],
   "sources": {
     "tone": "section.settings.tone",
-    "code": "section.settings.code",
+    "campaign_id": "section.settings.campaign_id",
+    "market": "section.settings.market",
+    "starts_at": "section.settings.starts_at",
+    "ends_at": "section.settings.ends_at",
+    "time_zone": "section.settings.time_zone",
     "terms": "section.settings.terms",
-    "ends_at": "section.settings.ends_at"
+    "code": "section.settings.code"
   },
   "requires": {
     "all": [
-      "verified code",
-      "terms",
-      "future expiry"
+      "verified campaign, eligible country, code and absolute window"
     ]
   },
   "empty": "omit",
@@ -39,7 +44,9 @@
     "market": 46,
     "joy": 46
   },
-  "conflicts": [],
+  "conflicts": [
+    "another primary offer"
+  ],
   "priority": [],
   "ai": {
     "may": [

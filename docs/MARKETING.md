@@ -24,7 +24,7 @@ Filter out incomplete, expired, irrelevant and conflicting records **before** so
 2. For one card use **sold out → sale → tracked low stock → verified bestseller → verified new arrival**. If there is a badge, skip a separate volume chip. Never advertise a whole range based on a different variant's markdown.
 3. For cart costs use the confirmed response. If an estimate disagrees, withdraw it and investigate. Keep checkout available.
 
-The base [offer block](../core/theme/blocks/_offer.liquid) uses the supported subset D03 then D01. The [coupon section](../core/theme/sections/coupon.liquid) is separate. The [card badge](../core/theme/snippets/badge.liquid) covers the first three statuses. Adding an editor setting alone cannot enable a missing offer.
+The base [offer block](../core/theme/blocks/_offer.liquid) checks D03, then D07 for products without plan choices, then D01. The [coupon section](../core/theme/sections/coupon.liquid) is separate. The [card badge](../core/theme/snippets/badge.liquid) covers the first three statuses. Adding an editor setting alone cannot enable a missing offer.
 
 ## Evidence rules
 
@@ -88,6 +88,16 @@ The first six rows are Shopify standard definitions. The remaining `custom` keys
 | `custom.campaign` | `metaobject_reference` | Product or collection | Campaign ID, market, terms, code or gift, start, end and time zone. |
 | `custom.quantity_offers` | `json` | Variant | Optional display mirror with rule ID, scope, tiers, currency and expiry. Empty list opts out. |
 | `custom.shipping_terms` | `list.metaobject_reference` | Shop | Per market and method, include currency, eligible subtotal basis, threshold and policy link. |
+
+### Fields consumed by the blocks
+
+For specifications, box contents and origin, the selected variant takes precedence over shared product facts. Define these fields on the referenced metaobjects.
+
+- Each `custom.specifications` row needs `label`, `value`, `unit` and `method`, each a `single_line_text_field`.
+- `custom.origin_proof` needs `origin` and `subject` (single-line text), `reference` (`url`) and `reviewed_at` (`date`). Name the covered item.
+- Product `custom.campaign` needs `campaign_id`, `market` (two-letter country), `time_zone`, `terms`, `code` (single-line text) and `starts_at` and `ends_at` (`date_time`). Attach only campaigns that cover all buyable variants in that market. Standalone blocks use the same fields. Enter manual dates with seconds and Z or an explicit offset, such as `2028-06-01T09:00:00+08:00`. Match the zone to the offset on that date. A deadline alone needs no code.
+- Pair `custom.live_viewers` with `custom.viewers_updated_at` on the product. Only positive observations less than 300 seconds old qualify. Read rating, count and distribution from the same product.
+- Viewing history defaults off and also requires Shopify preference consent. Store titles and paths in the browser for this language and country, with a clear action. Services can include verified support hours and warranty coverage. Delivery, returns and the shipping threshold remain global commerce facts.
 
 For a campaign record, pair each `date_time` with an explicit business time zone. Store a resolved instant consistently and verify it across daylight saving changes. Check expiry when rendering and again in the browser. Without scripts an open page cannot update itself, so print the absolute deadline and enforce it on the server.
 
@@ -171,7 +181,7 @@ Update related readings together. If the source cannot guarantee a coherent snap
 | G02 | Accelerated checkout | After S5 / bag | Theme | Use available payment controls with complete choices. Keep the main action clear. |
 | G03 | Sticky purchase | Mobile S5 mirror | Theme | Share the form and yield to the original button, keyboard and footer. |
 | G04 | Delivery estimate | S6 | Data | Use destination, processing and carrier calendar. Fall back to a policy link. |
-| G05 | Service and returns | S6 / H7 | Theme | Give up to three verified terms for this market and a policy link. |
+| G05 | Service and returns | S6 / H7 | Theme | Give up to four verified facts, including service hours and warranty when known. Link applicable policies. |
 | G06 | Shipping progress | Before bag total | Theme | Compare eligible amount with the matching threshold. Recheck after reductions. |
 | G07 | Complementary items | S9 / after bag summary | Data | Show one or two compatible, available extras absent from the cart. Opt in. |
 | G08 | Alternatives | S10 / sold out | Data | Explain the difference from an available substitute. Keep it out of the cart. |

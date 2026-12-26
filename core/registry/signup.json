@@ -1,0 +1,54 @@
+{
+  "kind": "snippet",
+  "id": "signup",
+  "purpose": "Gather explicit email consent",
+  "aliases": {
+    "en": [
+      "Email signup"
+    ],
+    "zh": [
+      "邮件注册"
+    ]
+  },
+  "modules": [
+    "A10"
+  ],
+  "slots": [
+    "footer",
+    "H7"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "newsletter",
+    "footer"
+  ],
+  "children": [],
+  "sources": {
+    "title": "title"
+  },
+  "requires": {
+    "all": [
+      "title"
+    ]
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout and labels within the slot"
+    ],
+    "ask": [
+      "confirm the source, scope and permission to publish"
+    ],
+    "never": [
+      "invent claims"
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "kind": "block",
+  "id": "_promise",
+  "purpose": "Write one commitment and its limits.",
+  "aliases": {
+    "en": [
+      "Promise"
+    ],
+    "zh": [
+      "承诺"
+    ]
+  },
+  "modules": [
+    "G05"
+  ],
+  "slots": [
+    "H7",
+    "S6"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "promises"
+  ],
+  "children": [],
+  "sources": {
+    "heading": "block.settings.heading",
+    "promise": "block.settings.promise"
+  },
+  "requires": {
+    "all": [
+      "Write one commitment and its limits."
+    ]
+  },
+  "empty": "omit, editor guidance only",
+  "heightPx": {
+    "market": 62,
+    "joy": 64
+  },
+  "conflicts": [
+    "duplicate facts in the same slot"
+  ],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout and labels within the slot"
+    ],
+    "ask": [
+      "confirm the source, scope and permission to publish"
+    ],
+    "never": [
+      "publish incomplete evidence"
+    ]
+  }
+}

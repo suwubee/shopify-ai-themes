@@ -10,9 +10,13 @@
       "商品推荐"
     ]
   },
-  "modules": [],
+  "modules": [
+    "G07",
+    "G08"
+  ],
   "slots": [
-    "S8"
+    "S9",
+    "S10"
   ],
   "pages": [
     "product"

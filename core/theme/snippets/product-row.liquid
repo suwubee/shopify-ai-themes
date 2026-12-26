@@ -1,0 +1,13 @@
+{% doc %}
+  Link a numbered item with a current price and an explicit product destination.
+  @param {product} item - Catalog product.
+  @param {number} number - Visible position.
+{% enddoc %}
+<li>
+  <a href="{{ item.url }}" class="mini">
+    <b>{{ number }}</b>
+    {% if item.featured_image %}{{ item.featured_image | image_url: width: 128 | image_tag: loading: 'lazy', alt: '' }}{% endif %}
+    <span>{{ item.title | escape }}</span>
+    {% render 'price', product: item, purchase: false, variant: nil %}
+  </a>
+</li>

@@ -1,0 +1,60 @@
+{
+  "kind": "block",
+  "id": "size-guide",
+  "purpose": "Select a size chart page or enter headings and measurements.",
+  "aliases": {
+    "en": [
+      "Size guide"
+    ],
+    "zh": [
+      "尺码指南"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "S4",
+    "S8"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "content",
+    "_blocks",
+    "group",
+    "product-details",
+    "product"
+  ],
+  "children": [],
+  "sources": {
+    "guide": "block.settings.guide",
+    "option_name": "block.settings.option_name",
+    "rows": "block.settings.rows",
+    "tone": "block.settings.tone"
+  },
+  "requires": {
+    "all": [
+      "page or complete table"
+    ]
+  },
+  "empty": "omit, editor guidance only",
+  "heightPx": {
+    "market": 44,
+    "joy": 46
+  },
+  "conflicts": [
+    "duplicate facts in the same slot"
+  ],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout and labels within the slot"
+    ],
+    "ask": [
+      "confirm the source, scope and permission to publish"
+    ],
+    "never": [
+      "fabricate, extrapolate or reuse another product’s data"
+    ]
+  }
+}

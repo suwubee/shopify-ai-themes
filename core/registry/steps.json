@@ -1,0 +1,63 @@
+{
+  "kind": "block",
+  "id": "steps",
+  "purpose": "Describe the process in order.",
+  "aliases": {
+    "en": [
+      "How it works"
+    ],
+    "zh": [
+      "使用步骤"
+    ]
+  },
+  "modules": [
+    "F06"
+  ],
+  "slots": [
+    "S8",
+    "H4",
+    "L7"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "content",
+    "_blocks",
+    "group",
+    "product-details",
+    "product"
+  ],
+  "children": [
+    "_step"
+  ],
+  "sources": {
+    "heading": "block.settings.heading",
+    "tone": "block.settings.tone"
+  },
+  "requires": {
+    "all": [
+      "Describe the process in order."
+    ]
+  },
+  "empty": "omit, editor guidance only",
+  "heightPx": {
+    "market": 47,
+    "joy": 50
+  },
+  "conflicts": [
+    "duplicate facts in the same slot"
+  ],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout and labels within the slot"
+    ],
+    "ask": [
+      "confirm the source, scope and permission to publish"
+    ],
+    "never": [
+      "publish incomplete evidence"
+    ]
+  }
+}

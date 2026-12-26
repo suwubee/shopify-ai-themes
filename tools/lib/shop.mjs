@@ -35,6 +35,8 @@ function productFor(item, index, data, params, items) {
       media.push({ media_type: type, id: 2000 + i, preview_image: images[i], alt: p.title })
     }
   }
+  const custom = Object.fromEntries(['campaign', 'specifications', 'box_contents', 'origin_proof', 'live_viewers',
+    'viewers_updated_at', 'rating_histogram'].map(key => [key, { value: null }]))
   const options = index === 0 && data.products.length > 1
   const variants = []
   const colors = options ? [...sample.colors] : ['Default Title']
@@ -49,7 +51,7 @@ function productFor(item, index, data, params, items) {
         unit_price_measurement: { reference_value: 100, reference_unit: 'ml' } }
         : { unit_price: null, unit_price_measurement: null }
       variants.push({
-        ...unit, requires_selling_plan: data.plan === 'required', requires_shipping: !data.gift,
+        metafields: { custom: structuredClone(custom) }, ...unit, requires_selling_plan: data.plan === 'required', requires_shipping: !data.gift,
         featured_media: media[i % 2] ?? media[0] ?? null,
         store_availabilities: data.pickup ? [
           { pick_up_enabled: true, available: i === 0, pick_up_time: 'Ready in 2 hours', location: { name: 'Studio North' } },
@@ -63,6 +65,16 @@ function productFor(item, index, data, params, items) {
         quantity_price_breaks: data.tiers ? [{ minimum_quantity: 3, price: price - 300 }, { minimum_quantity: 6, price: price - 500 }] : []
       })
     }
+  }
+  if (options && data.facts) {
+    const fields = record => Object.fromEntries(Object.entries(record).map(([key, value]) => [key, { value }]))
+    const facts = data.facts
+    Object.assign(custom, fields({
+      ...facts, viewers_updated_at: new Date(Date.now() - 30000).toISOString(),
+      origin_proof: fields(facts.origin_proof), specifications: facts.specifications.map(fields)
+    }))
+    variants[0].inventory_quantity = 3
+    variants[1].metafields.custom.box_contents.value = 'One mug and a coaster'
   }
   const chosen = variants.find(v => v.id === Number(params.get('variant'))) ?? variants.find(v => v.available) ?? variants[0]
   const groups = options ? [colors, ...(data.multi ? [sample.sizes] : [])] : []
@@ -88,7 +100,7 @@ function productFor(item, index, data, params, items) {
     })),
     metafields: {
       reviews: { rating: { value: rating ? { rating, scale_max: 5 } : null }, rating_count: { value: p.reviews ?? (rating ? 42 : null) } },
-      custom: { key_spec: { value: data.evidence && options ? '320 ml' : null } }
+      custom: { ...custom, requires_customization: { value: Boolean(data.customize) }, key_spec: { value: data.evidence && options ? '320 ml' : null } }
     }
   }
 }

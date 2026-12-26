@@ -1,0 +1,66 @@
+{
+  "kind": "snippet",
+  "id": "campaign",
+  "purpose": "Gate code and deadline by market and absolute time",
+  "aliases": {
+    "en": [
+      "Campaign window"
+    ],
+    "zh": [
+      "活动时段"
+    ]
+  },
+  "modules": [
+    "D06",
+    "D07"
+  ],
+  "slots": [
+    "S3",
+    "H4"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "coupon",
+    "deadline",
+    "_offer"
+  ],
+  "children": [],
+  "sources": {
+    "campaign_id": "campaign_id",
+    "starts_at": "starts_at",
+    "ends_at": "ends_at",
+    "market": "market",
+    "time_zone": "time_zone",
+    "terms": "terms"
+  },
+  "requires": {
+    "all": [
+      "campaign_id",
+      "starts_at",
+      "ends_at",
+      "market",
+      "time_zone",
+      "terms"
+    ]
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout and labels within the slot"
+    ],
+    "ask": [
+      "confirm the source, scope and permission to publish"
+    ],
+    "never": [
+      "invent claims"
+    ]
+  }
+}

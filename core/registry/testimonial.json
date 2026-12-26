@@ -1,0 +1,62 @@
+{
+  "kind": "block",
+  "id": "testimonial",
+  "purpose": "Add a permitted quotation, public name and source.",
+  "aliases": {
+    "en": [
+      "Customer voices"
+    ],
+    "zh": [
+      "顾客心声"
+    ]
+  },
+  "modules": [
+    "E03"
+  ],
+  "slots": [
+    "S7",
+    "H7"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "content",
+    "_blocks",
+    "group",
+    "product-details",
+    "product"
+  ],
+  "children": [],
+  "sources": {
+    "quote": "block.settings.quote",
+    "author": "block.settings.author",
+    "source": "block.settings.source",
+    "tone": "block.settings.tone"
+  },
+  "requires": {
+    "all": [
+      "Add a permitted quotation, public name and source."
+    ]
+  },
+  "empty": "omit, editor guidance only",
+  "heightPx": {
+    "market": 47,
+    "joy": 50
+  },
+  "conflicts": [
+    "duplicate facts in the same slot"
+  ],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout and labels within the slot"
+    ],
+    "ask": [
+      "confirm the source, scope and permission to publish"
+    ],
+    "never": [
+      "invent a customer or edit out criticism"
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "kind": "snippet",
+  "id": "measurements",
+  "purpose": "Keep complete comparable rows",
+  "aliases": {
+    "en": [
+      "Measurement rows"
+    ],
+    "zh": [
+      "测量数据行"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "S4",
+    "S8"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "comparison",
+    "size-guide"
+  ],
+  "children": [],
+  "sources": {
+    "rows": "rows"
+  },
+  "requires": {
+    "all": [
+      "rows"
+    ]
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout and labels within the slot"
+    ],
+    "ask": [
+      "confirm the source, scope and permission to publish"
+    ],
+    "never": [
+      "invent claims"
+    ]
+  }
+}

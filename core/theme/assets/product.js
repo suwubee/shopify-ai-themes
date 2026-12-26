@@ -210,8 +210,10 @@ class ProductView extends HTMLElement {
       const doc = new DOMParser().parseFromString(await response.text(), 'text/html')
       if (request.signal.aborted) return
       const next = doc.querySelector('product-view')
-      const selectors = ['[data-product-media]', '[data-product-controls]']
+      const selectors = ['[data-product-media]', '[data-product-controls]', '[data-product-facts]']
       if (!next?.querySelector('.purchase') || selectors.some(s => !next.querySelector(s))) throw Error()
+      const facts = await variantFacts(this, next, url, request.signal)
+      if (request.signal.aborted) return
       const restore = choice === document.activeElement
       // Preserve merchant and app additions to the form, including file inputs.
       const oldFields = previous.querySelector('[data-variant-fields]')
@@ -219,6 +221,11 @@ class ProductView extends HTMLElement {
       oldFields.replaceWith(newForm.querySelector('[data-variant-fields]'))
       newForm.replaceWith(previous)
       for (const selector of selectors) this.querySelector(selector).replaceWith(next.querySelector(selector))
+      for (const [range, replacement] of facts) {
+        range.deleteContents()
+        range.insertNode(replacement)
+      }
+      this.dispatchEvent(new Event('product:changed', { bubbles: true }))
       const { quantity, selling_plan: plans, id } = this.querySelector('form.purchase').elements
       quantity.value = count
       if (!quantity.validity.valid) quantity.value = quantity.min
@@ -286,3 +293,49 @@ class ProductView extends HTMLElement {
 }
 
 if (!customElements.get('product-view')) customElements.define('product-view', ProductView)
+
+// Comments survive an empty result without leaving a gap. Replace only the
+// variant-dependent ranges, preserving open forms and app-owned siblings.
+function factRanges(root) {
+  const ranges = new Map()
+  const walker = root.ownerDocument.createTreeWalker(root, NodeFilter.SHOW_COMMENT)
+  let start
+  while (walker.nextNode()) {
+    const node = walker.currentNode
+    if (node.data.startsWith('variant:')) start = node
+    if (node.data !== '/variant' || !start) continue
+    const range = root.ownerDocument.createRange()
+    range.setStartAfter(start)
+    range.setEndBefore(node)
+    ranges.set(start.data, range)
+    start = null
+  }
+  return ranges
+}
+
+async function variantFacts(view, next, url, signal) {
+  const changes = []
+  const jobs = []
+  for (const section of document.querySelectorAll('main > .shopify-section')) {
+    const current = factRanges(section)
+    if (!current.size) continue
+    const compare = source => {
+      const updated = factRanges(source)
+      for (const [key, range] of current) {
+        if (!updated.has(key)) throw Error('Missing variant facts')
+        changes.push([range, updated.get(key).cloneContents()])
+      }
+    }
+    if (section.contains(view)) compare(next)
+    else {
+      const target = new URL(url)
+      target.searchParams.set('section_id', section.id.slice('shopify-section-'.length))
+      jobs.push(fetch(target, { signal }).then(async response => {
+        if (!response.ok) throw Error()
+        compare(new DOMParser().parseFromString(await response.text(), 'text/html').body)
+      }))
+    }
+  }
+  await Promise.all(jobs)
+  return changes
+}

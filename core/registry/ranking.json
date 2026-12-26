@@ -1,0 +1,62 @@
+{
+  "kind": "block",
+  "id": "ranking",
+  "purpose": "Select a collection ordered by verified net sales. Give country, basis and period.",
+  "aliases": {
+    "en": [
+      "Top five"
+    ],
+    "zh": [
+      "销量前五"
+    ]
+  },
+  "modules": [
+    "B06"
+  ],
+  "slots": [
+    "H5"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "content",
+    "_blocks",
+    "group",
+    "product-details",
+    "product"
+  ],
+  "children": [],
+  "sources": {
+    "ranked": "block.settings.ranked",
+    "market": "block.settings.market",
+    "basis": "block.settings.basis",
+    "period": "block.settings.period",
+    "tone": "block.settings.tone"
+  },
+  "requires": {
+    "all": [
+      "Select a collection ordered by verified net sales. Give country, basis and period."
+    ]
+  },
+  "empty": "omit, editor guidance only",
+  "heightPx": {
+    "market": 130,
+    "joy": 130
+  },
+  "conflicts": [
+    "duplicate facts in the same slot"
+  ],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout and labels within the slot"
+    ],
+    "ask": [
+      "confirm the source, scope and permission to publish"
+    ],
+    "never": [
+      "treat editorial selection as a sales ranking"
+    ]
+  }
+}

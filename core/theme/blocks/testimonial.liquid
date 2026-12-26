@@ -1,0 +1,105 @@
+{% doc %}
+  Add a permitted quotation, public name and source. No parameters.
+{% enddoc %}
+{% capture panel %}
+  {% if block.settings.quote != blank and block.settings.author != blank and block.settings.source != blank %}
+    <figure>
+      <blockquote>{{ block.settings.quote | escape }}</blockquote>
+      <figcaption class="attribution"><strong>{{ block.settings.author | escape }}</strong><a href="{{ block.settings.source | escape }}">{{ 'marketing.source' | t }}</a></figcaption>
+    </figure>
+  {% endif %}
+{% endcapture %}
+{% assign panel = panel | strip %}
+{% if panel != blank %}
+  <div class="module m-testimonial" data-tone="{{ block.settings.tone }}" {{ block.shopify_attributes }}>{{ panel }}</div>
+{% elsif request.design_mode %}
+  <div class="module module-hint" data-tone="{{ block.settings.tone }}" {{ block.shopify_attributes }}>
+    <strong>{{ 'marketing.testimonial' | t }}</strong>
+    <span>{{ 'guidance.testimonial' | t }}</span>
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "t:components.testimonial",
+  "tag": null,
+  "settings": [
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "t:fields.tone",
+      "options": [
+        {
+          "value": "page",
+          "label": "t:choices.tone_page"
+        },
+        {
+          "value": "soft",
+          "label": "t:choices.tone_soft"
+        },
+        {
+          "value": "ink",
+          "label": "t:choices.tone_ink"
+        },
+        {
+          "value": "brand",
+          "label": "t:choices.tone_brand"
+        },
+        {
+          "value": "accent",
+          "label": "t:choices.tone_accent"
+        },
+        {
+          "value": "tint_1",
+          "label": "t:choices.tone_tint_1"
+        },
+        {
+          "value": "tint_2",
+          "label": "t:choices.tone_tint_2"
+        },
+        {
+          "value": "tint_3",
+          "label": "t:choices.tone_tint_3"
+        },
+        {
+          "value": "tint_4",
+          "label": "t:choices.tone_tint_4"
+        },
+        {
+          "value": "tint_5",
+          "label": "t:choices.tone_tint_5"
+        },
+        {
+          "value": "tint_6",
+          "label": "t:choices.tone_tint_6"
+        }
+      ],
+      "info": "t:help.tone",
+      "default": "page"
+    },
+    {
+      "type": "textarea",
+      "id": "quote",
+      "label": "t:fields.quote",
+      "info": "t:help.quote"
+    },
+    {
+      "type": "text",
+      "id": "author",
+      "label": "t:fields.author",
+      "info": "t:help.author"
+    },
+    {
+      "type": "url",
+      "id": "source",
+      "label": "t:fields.source",
+      "info": "t:help.source"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:components.testimonial"
+    }
+  ]
+}
+{% endschema %}

@@ -14,20 +14,8 @@
       {% content_for 'block', type: '_footer-text', id: 'contact' %}
       {% content_for 'blocks' %}
       {% if section.settings.newsletter %}
-        {% form 'customer', id: 'Newsletter', class: 'newsletter' %}
-          <h2>{{ 'forms.news' | t }}</h2>
-          {% if form.posted_successfully? %}
-            <p role="status">{{ 'forms.subscribed' | t }}</p>
-          {% else %}
-            <input type="hidden" name="contact[tags]" value="newsletter">
-            <div>
-              <input type="email" name="contact[email]" autocomplete="email" aria-label="{{ 'forms.email' | t }}" placeholder="{{ 'forms.email' | t }}" required>
-              <button class="button" aria-label="{{ 'forms.subscribe' | t }}">{% render 'icon', name: 'arrow' %}</button>
-            </div>
-            <small>{{ 'forms.consent' | t }}</small>
-            {% if form.errors %}<div class="error" role="alert">{{ form.errors | default_errors }}</div>{% endif %}
-          {% endif %}
-        {% endform %}
+        {% assign news = 'forms.news' | t %}
+        {% render 'signup', form_id: 'Newsletter', title: news %}
       {% endif %}
     </div>
     <div class="foot">

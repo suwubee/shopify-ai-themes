@@ -1,0 +1,60 @@
+{
+  "kind": "block",
+  "id": "newsletter",
+  "purpose": "Describe what subscribers will receive.",
+  "aliases": {
+    "en": [
+      "Newsletter"
+    ],
+    "zh": [
+      "邮件订阅"
+    ]
+  },
+  "modules": [
+    "A10"
+  ],
+  "slots": [
+    "footer",
+    "H7"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "content",
+    "_blocks",
+    "group",
+    "product-details",
+    "product"
+  ],
+  "children": [],
+  "sources": {
+    "signup": "block.settings.signup",
+    "tone": "block.settings.tone"
+  },
+  "requires": {
+    "all": [
+      "Describe what subscribers will receive."
+    ]
+  },
+  "empty": "omit, editor guidance only",
+  "heightPx": {
+    "market": 44,
+    "joy": 46
+  },
+  "conflicts": [
+    "duplicate facts in the same slot"
+  ],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout and labels within the slot"
+    ],
+    "ask": [
+      "confirm the source, scope and permission to publish"
+    ],
+    "never": [
+      "assume consent or send mail"
+    ]
+  }
+}

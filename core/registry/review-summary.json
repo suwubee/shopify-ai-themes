@@ -1,0 +1,63 @@
+{
+  "kind": "block",
+  "id": "review-summary",
+  "purpose": "Connect a rating and count for the same product.",
+  "aliases": {
+    "en": [
+      "Review summary"
+    ],
+    "zh": [
+      "评价概览"
+    ]
+  },
+  "modules": [
+    "E01",
+    "E02"
+  ],
+  "slots": [
+    "S7"
+  ],
+  "pages": [
+    "product"
+  ],
+  "parents": [
+    "content",
+    "_blocks",
+    "group",
+    "product-details",
+    "product"
+  ],
+  "children": [],
+  "sources": {
+    "tone": "block.settings.tone",
+    "item": "closest.product",
+    "rating": "reviews.rating",
+    "rating_count": "reviews.rating_count",
+    "rating_histogram": "custom.rating_histogram"
+  },
+  "requires": {
+    "all": [
+      "rating and positive count for the same owner"
+    ]
+  },
+  "empty": "omit, editor guidance only",
+  "heightPx": {
+    "market": 98,
+    "joy": 102
+  },
+  "conflicts": [
+    "duplicate facts in the same slot"
+  ],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout and labels within the slot"
+    ],
+    "ask": [
+      "confirm the source, scope and permission to publish"
+    ],
+    "never": [
+      "fabricate, extrapolate or reuse another product’s data"
+    ]
+  }
+}

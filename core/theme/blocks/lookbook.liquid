@@ -1,0 +1,274 @@
+{% doc %}
+  Choose a scene, then place up to five products. No parameters.
+{% enddoc %}
+{% capture panel %}
+  {% if block.settings.scene != blank %}
+    {% assign count = 0 %}
+    {% assign products = '' %}
+    {% assign spots = '' %}
+    {% assign seen = '|' %}
+    {% for i in (1..5) %}
+      {% liquid
+        case i
+          when 1
+            assign item = block.settings.item_1
+            assign x = block.settings.x1
+            assign y = block.settings.y1
+          when 2
+            assign item = block.settings.item_2
+            assign x = block.settings.x2
+            assign y = block.settings.y2
+          when 3
+            assign item = block.settings.item_3
+            assign x = block.settings.x3
+            assign y = block.settings.y3
+          when 4
+            assign item = block.settings.item_4
+            assign x = block.settings.x4
+            assign y = block.settings.y4
+          when 5
+            assign item = block.settings.item_5
+            assign x = block.settings.x5
+            assign y = block.settings.y5
+        endcase
+      %}
+      {% if item != blank and item.available %}
+        {% assign marker = '|' | append: item.id | append: '|' %}
+        {% unless seen contains marker %}
+          {% assign seen = seen | append: marker %}
+          {% assign count = count | plus: 1 %}
+          {% capture spots %}{{ spots }}<a href="{{ item.url }}" aria-label="{{ item.title | escape }}" style="--x:{{ x }}%;--y:{{ y }}%">{{ count }}</a>{% endcapture %}
+          {% capture products %}{{ products }}{% render 'product-row', item: item, number: count %}{% endcapture %}
+        {% endunless %}
+      {% endif %}
+    {% endfor %}
+    {% if count > 0 %}
+      <div class="scene">
+        <div>{{ block.settings.scene | image_url: width: 1400 | image_tag: loading: 'lazy' }}{{ spots }}</div>
+        <ol class="item-list">{{ products }}</ol>
+      </div>
+    {% endif %}
+  {% endif %}
+{% endcapture %}
+{% assign panel = panel | strip %}
+{% if panel != blank %}
+  <div class="module m-lookbook" data-tone="{{ block.settings.tone }}" {{ block.shopify_attributes }}>{{ panel }}</div>
+{% elsif request.design_mode %}
+  <div class="module module-hint" data-tone="{{ block.settings.tone }}" {{ block.shopify_attributes }}>
+    <strong>{{ 'marketing.lookbook' | t }}</strong>
+    <span>{{ 'guidance.lookbook' | t }}</span>
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "t:components.lookbook",
+  "tag": null,
+  "settings": [
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "t:fields.tone",
+      "options": [
+        {
+          "value": "page",
+          "label": "t:choices.tone_page"
+        },
+        {
+          "value": "soft",
+          "label": "t:choices.tone_soft"
+        },
+        {
+          "value": "ink",
+          "label": "t:choices.tone_ink"
+        },
+        {
+          "value": "brand",
+          "label": "t:choices.tone_brand"
+        },
+        {
+          "value": "accent",
+          "label": "t:choices.tone_accent"
+        },
+        {
+          "value": "tint_1",
+          "label": "t:choices.tone_tint_1"
+        },
+        {
+          "value": "tint_2",
+          "label": "t:choices.tone_tint_2"
+        },
+        {
+          "value": "tint_3",
+          "label": "t:choices.tone_tint_3"
+        },
+        {
+          "value": "tint_4",
+          "label": "t:choices.tone_tint_4"
+        },
+        {
+          "value": "tint_5",
+          "label": "t:choices.tone_tint_5"
+        },
+        {
+          "value": "tint_6",
+          "label": "t:choices.tone_tint_6"
+        }
+      ],
+      "info": "t:help.tone",
+      "default": "page"
+    },
+    {
+      "type": "image_picker",
+      "id": "scene",
+      "label": "t:fields.scene",
+      "info": "t:help.scene"
+    },
+    {
+      "type": "product",
+      "id": "item_1",
+      "label": "t:fields.item_1",
+      "info": "t:help.item_1"
+    },
+    {
+      "type": "range",
+      "id": "x1",
+      "label": "t:fields.x1",
+      "info": "t:help.x1",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "y1",
+      "label": "t:fields.y1",
+      "info": "t:help.y1",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 57
+    },
+    {
+      "type": "product",
+      "id": "item_2",
+      "label": "t:fields.item_2",
+      "info": "t:help.item_2"
+    },
+    {
+      "type": "range",
+      "id": "x2",
+      "label": "t:fields.x2",
+      "info": "t:help.x2",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "y2",
+      "label": "t:fields.y2",
+      "info": "t:help.y2",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 32
+    },
+    {
+      "type": "product",
+      "id": "item_3",
+      "label": "t:fields.item_3",
+      "info": "t:help.item_3"
+    },
+    {
+      "type": "range",
+      "id": "x3",
+      "label": "t:fields.x3",
+      "info": "t:help.x3",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "y3",
+      "label": "t:fields.y3",
+      "info": "t:help.y3",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 57
+    },
+    {
+      "type": "product",
+      "id": "item_4",
+      "label": "t:fields.item_4",
+      "info": "t:help.item_4"
+    },
+    {
+      "type": "range",
+      "id": "x4",
+      "label": "t:fields.x4",
+      "info": "t:help.x4",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "y4",
+      "label": "t:fields.y4",
+      "info": "t:help.y4",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 32
+    },
+    {
+      "type": "product",
+      "id": "item_5",
+      "label": "t:fields.item_5",
+      "info": "t:help.item_5"
+    },
+    {
+      "type": "range",
+      "id": "x5",
+      "label": "t:fields.x5",
+      "info": "t:help.x5",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "y5",
+      "label": "t:fields.y5",
+      "info": "t:help.y5",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 57
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:components.lookbook"
+    }
+  ]
+}
+{% endschema %}

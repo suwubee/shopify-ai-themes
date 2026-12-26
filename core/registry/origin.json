@@ -1,0 +1,61 @@
+{
+  "kind": "block",
+  "id": "origin",
+  "purpose": "Connect proof with the covered item and review date.",
+  "aliases": {
+    "en": [
+      "Documented origin"
+    ],
+    "zh": [
+      "产地证明"
+    ]
+  },
+  "modules": [
+    "E09"
+  ],
+  "slots": [
+    "S6",
+    "S8"
+  ],
+  "pages": [
+    "product"
+  ],
+  "parents": [
+    "content",
+    "_blocks",
+    "group",
+    "product-details",
+    "product"
+  ],
+  "children": [],
+  "sources": {
+    "tone": "block.settings.tone",
+    "item": "closest.product",
+    "origin_proof": "custom.origin_proof"
+  },
+  "requires": {
+    "all": [
+      "Connect proof with the covered item and review date."
+    ]
+  },
+  "empty": "omit, editor guidance only",
+  "heightPx": {
+    "market": 29,
+    "joy": 34
+  },
+  "conflicts": [
+    "duplicate facts in the same slot"
+  ],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout and labels within the slot"
+    ],
+    "ask": [
+      "confirm the source, scope and permission to publish"
+    ],
+    "never": [
+      "fabricate, extrapolate or reuse another product’s data"
+    ]
+  }
+}

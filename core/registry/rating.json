@@ -13,9 +13,11 @@
     ]
   },
   "modules": [
-    "C07"
+    "C07",
+    "E01"
   ],
   "slots": [
+    "S2",
     "card"
   ],
   "pages": [
@@ -23,7 +25,8 @@
   ],
   "parents": [
     "_product-card",
-    "product"
+    "product",
+    "review-summary"
   ],
   "children": [],
   "sources": {

@@ -1,0 +1,37 @@
+{% doc %}
+  Add one reviewed instruction. No parameters.
+{% enddoc %}
+{% if block.settings.instruction != blank %}
+  <li {{ block.shopify_attributes }}>
+    {% if block.settings.heading != blank %}<strong>{{ block.settings.heading | escape }}</strong>{% endif %}
+    {{ block.settings.instruction | escape | newline_to_br }}
+  </li>
+{% elsif request.design_mode %}
+  <li {{ block.shopify_attributes }}>{{ 'guidance._step' | t }}</li>
+{% endif %}
+
+{% schema %}
+{
+  "name": "t:components._step",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:fields.heading",
+      "info": "t:help.heading"
+    },
+    {
+      "type": "textarea",
+      "id": "instruction",
+      "label": "t:fields.instruction",
+      "info": "t:help.instruction"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:components._step"
+    }
+  ]
+}
+{% endschema %}

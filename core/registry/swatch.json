@@ -10,10 +10,12 @@
       "色样"
     ]
   },
-  "modules": [],
+  "modules": [
+    "F03"
+  ],
   "slots": [
-    "card",
-    "S1"
+    "S4",
+    "card"
   ],
   "pages": [
     "*"

@@ -1,14 +1,12 @@
-{% liquid
-  assign now = 'now' | date: '%s' | plus: 0
-  assign deadline = section.settings.ends_at | date: '%s' | plus: 0
-%}
-{% if section.settings.code != blank and section.settings.terms != blank and deadline > now %}
-  <div class="region" data-tone="{{ section.settings.tone }}">
-    <copy-coupon class="wrap finder" data-end="{{ deadline }}">
-      <span>{{ section.settings.terms | escape }}</span>
-      <code>{{ section.settings.code | escape }}</code>
-      <button type="button" data-copied="{{ 'general.copied' | t }}" hidden>{{ 'general.copy' | t }}</button>
-    </copy-coupon>
+{% capture deal %}
+  {% render 'campaign', deadline: false, clock: false, campaign_id: section.settings.campaign_id, market: section.settings.market, starts_at: section.settings.starts_at, ends_at: section.settings.ends_at, time_zone: section.settings.time_zone, terms: section.settings.terms, code: section.settings.code %}
+{% endcapture %}
+{% assign deal = deal | strip %}
+{% if deal != blank or request.design_mode %}
+  <div class="region coupon-region" data-tone="{{ section.settings.tone }}">
+    <div class="wrap">
+      {% if deal != blank %}{{ deal }}{% else %}<div class="module-hint"><strong>{{ 'marketing.coupon' | t }}</strong>{{ 'guidance.coupon' | t }}</div>{% endif %}
+    </div>
   </div>
 {% endif %}
 
@@ -70,22 +68,46 @@
       "default": "soft"
     },
     {
-      "id": "code",
       "type": "text",
-      "label": "t:fields.code",
-      "info": "t:help.code"
+      "id": "campaign_id",
+      "label": "t:fields.campaign_id",
+      "info": "t:help.campaign_id"
     },
     {
-      "id": "terms",
       "type": "text",
+      "id": "market",
+      "label": "t:fields.market",
+      "info": "t:help.market"
+    },
+    {
+      "type": "text",
+      "id": "starts_at",
+      "label": "t:fields.starts_at",
+      "info": "t:help.starts_at"
+    },
+    {
+      "type": "text",
+      "id": "ends_at",
+      "label": "t:fields.ends_at",
+      "info": "t:help.ends_at"
+    },
+    {
+      "type": "text",
+      "id": "time_zone",
+      "label": "t:fields.time_zone",
+      "info": "t:help.time_zone"
+    },
+    {
+      "type": "text",
+      "id": "terms",
       "label": "t:fields.terms",
       "info": "t:help.terms"
     },
     {
-      "id": "ends_at",
       "type": "text",
-      "label": "t:fields.ends_at",
-      "info": "t:help.ends_at"
+      "id": "code",
+      "label": "t:fields.code",
+      "info": "t:help.code"
     }
   ],
   "enabled_on": {

@@ -18,7 +18,8 @@ export function renderer({ dir = core, fixture = 'normal', locale = 'en', settin
   const data = path => json(join(dir, path + '.json'))
   const messages = data('locales/' + (locale === 'en' ? 'en.default' : safeName(locale)))
   const config = defaults(data('config/settings_schema').flatMap(group => group.settings ?? []))
-  const saved = data('config/settings_data').current
+  const { current, presets } = data('config/settings_data')
+  const saved = typeof current === 'string' ? presets[current] : current
   const globals = {
     localization: {
       available_countries: store.countries, available_languages: store.languages,
@@ -39,7 +40,7 @@ export function renderer({ dir = core, fixture = 'normal', locale = 'en', settin
     strictVariables: true, strictFilters: true
   })
   for (const key of Object.keys(engine.filters)) {
-    if (!'where slice downcase strip_html divided_by remove_first truncatewords at_most escape escape_once sort replace strip_newlines default append split times strip date plus minus first last size map join json'.split(' ').includes(key)) {
+    if (!'where slice upcase round newline_to_br downcase strip_html divided_by remove_first truncatewords at_most escape escape_once sort replace strip_newlines default append split times strip date plus minus first last size map join json'.split(' ').includes(key)) {
       delete engine.filters[key]
     }
   }
@@ -165,6 +166,16 @@ export function renderer({ dir = core, fixture = 'normal', locale = 'en', settin
     if (entry.type === 'collection' && store.data.navigation) values.show_collection_image = true
     Object.assign(values, entry.settings)
     for (const field of fields) {
+      if (field.type === 'page' && typeof values[field.id] === 'string') {
+        values[field.id] = values[field.id] === 'sizing' ? { content: '<p>Measure across the rim.</p>' } : null
+      }
+      if (typeof values[field.id] === 'string' && ['image_picker', 'video'].includes(field.type)) {
+        const image = values[field.id] === 'studio' ? store.image : store.products.find(item => item.handle === values[field.id])?.featured_image
+        values[field.id] = image && field.type === 'video' ? { preview_image: image, alt: image.alt } : image ?? null
+      }
+      if (field.type === 'product' && typeof values[field.id] === 'string') {
+        values[field.id] = store.products.find(item => item.handle === values[field.id]) ?? null
+      }
       if (field.type === 'link_list' && typeof values[field.id] === 'string') values[field.id] = store.menu
       if (field.type === 'collection' && typeof values[field.id] === 'string') {
         values[field.id] = store.collections[values[field.id]] ?? null
@@ -196,7 +207,7 @@ export function renderer({ dir = core, fixture = 'normal', locale = 'en', settin
     },
     render(ctx) {
       const entry = ctx.getSync(['_entry'])
-      const parent = { section: ctx.getSync(['section']), closest: ctx.environments.closest ?? {} }
+      const parent = { section: ctx.getSync(['section']), closest: ctx.environments.closest ?? { product: globals.product } }
       if (this.product) parent.closest = { product: ctx.getSync(this.product.split('.')) }
       if (this.loading) parent.loading = ctx.getSync([this.loading])
       if (!this.id) {
@@ -207,7 +218,17 @@ export function renderer({ dir = core, fixture = 'normal', locale = 'en', settin
   })
   return {
     engine, globals, compose,
+    document() {
+      const doc = data('templates/' + page.template)
+      if (page.type === 'product' && store.data.showcase) {
+        const blocks = store.data.showcase
+        doc.sections.showcase = { type: 'content', blocks, block_order: Object.keys(blocks) }
+        doc.order.push('showcase')
+      }
+      return doc
+    },
     section(id) {
+      if (id === 'showcase' && store.data.showcase) return component('section', id, this.document().sections.showcase)
       const documents = ['sections/header-group', 'sections/drawer-group', 'sections/footer-group', 'templates/cart', 'templates/product']
       if (!['gift_card', 'policy', 'recommendations'].includes(page.type)) documents.unshift('templates/' + page.template)
       if (id === 'predictive-search') return component('section', id, { type: id })
@@ -224,7 +245,7 @@ export function renderer({ dir = core, fixture = 'normal', locale = 'en', settin
         body = '<div class="shopify-policy__container"><div class="shopify-policy__title"><h1>Delivery policy</h1></div><div class="shopify-policy__body"><p>Orders are prepared in the order received.</p><p>Delivery options are shown at checkout.</p></div></div>'
       } else if (page.type === 'recommendations') {
         return this.section(url.searchParams.get('section_id') ?? 'related')
-      } else body = compose(data('templates/' + page.template))
+      } else body = compose(this.document())
       const layout = page.type === 'password' ? 'password' : 'theme'
       return engine.renderSync(source('layout/' + layout).template, { content_for_layout: body })
     },

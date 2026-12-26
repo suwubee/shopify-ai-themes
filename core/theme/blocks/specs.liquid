@@ -1,0 +1,103 @@
+{% doc %}
+  Connect measured specification rows with units and methods. No parameters.
+{% enddoc %}
+{% if closest.product %}<!--variant:{{ block.id }}-->{% endif %}
+{% capture panel %}
+  {% if closest.product %}
+    {% assign item = closest.product %}
+    {% assign rows = item.selected_or_first_available_variant.metafields.custom.specifications.value | default: item.metafields.custom.specifications.value %}
+    {% capture facts %}
+      {% for row in rows %}
+        {% if row.label.value != blank and row.value.value != blank and row.unit.value != blank and row.method.value != blank %}
+          <div><dt>{{ row.label.value | escape }}</dt><dd>{{ row.value.value | escape }} {{ row.unit.value | escape }}<small>{{ row.method.value | escape }}</small></dd></div>
+        {% endif %}
+      {% endfor %}
+    {% endcapture %}
+    {% assign facts = facts | strip %}
+    {% if facts != blank %}
+      <details class="fold"><summary>{{ 'marketing.specs' | t }}</summary><dl>{{ facts }}</dl></details>
+    {% endif %}
+  {% endif %}
+{% endcapture %}
+{% assign panel = panel | strip %}
+{% if panel != blank %}
+  <div class="module m-specs" data-tone="{{ block.settings.tone }}" {{ block.shopify_attributes }}>{{ panel }}</div>
+{% elsif request.design_mode %}
+  <div class="module module-hint" data-tone="{{ block.settings.tone }}" {{ block.shopify_attributes }}>
+    <strong>{{ 'marketing.specs' | t }}</strong>
+    <span>{{ 'guidance.specs' | t }}</span>
+  </div>
+{% endif %}
+
+{% if closest.product %}<!--/variant-->{% endif %}
+
+{% schema %}
+{
+  "name": "t:components.specs",
+  "tag": null,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:setup.specs"
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "t:fields.tone",
+      "options": [
+        {
+          "value": "page",
+          "label": "t:choices.tone_page"
+        },
+        {
+          "value": "soft",
+          "label": "t:choices.tone_soft"
+        },
+        {
+          "value": "ink",
+          "label": "t:choices.tone_ink"
+        },
+        {
+          "value": "brand",
+          "label": "t:choices.tone_brand"
+        },
+        {
+          "value": "accent",
+          "label": "t:choices.tone_accent"
+        },
+        {
+          "value": "tint_1",
+          "label": "t:choices.tone_tint_1"
+        },
+        {
+          "value": "tint_2",
+          "label": "t:choices.tone_tint_2"
+        },
+        {
+          "value": "tint_3",
+          "label": "t:choices.tone_tint_3"
+        },
+        {
+          "value": "tint_4",
+          "label": "t:choices.tone_tint_4"
+        },
+        {
+          "value": "tint_5",
+          "label": "t:choices.tone_tint_5"
+        },
+        {
+          "value": "tint_6",
+          "label": "t:choices.tone_tint_6"
+        }
+      ],
+      "info": "t:help.tone",
+      "default": "page"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:components.specs"
+    }
+  ]
+}
+{% endschema %}

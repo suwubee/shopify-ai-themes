@@ -1,0 +1,60 @@
+{
+  "kind": "block",
+  "id": "specs",
+  "purpose": "Connect measured specification rows with units and methods.",
+  "aliases": {
+    "en": [
+      "Specifications"
+    ],
+    "zh": [
+      "规格参数"
+    ]
+  },
+  "modules": [
+    "F09"
+  ],
+  "slots": [
+    "S8"
+  ],
+  "pages": [
+    "product"
+  ],
+  "parents": [
+    "content",
+    "_blocks",
+    "group",
+    "product-details",
+    "product"
+  ],
+  "children": [],
+  "sources": {
+    "tone": "block.settings.tone",
+    "item": "closest.product",
+    "specifications": "custom.specifications"
+  },
+  "requires": {
+    "all": [
+      "Connect measured specification rows with units and methods."
+    ]
+  },
+  "empty": "omit, editor guidance only",
+  "heightPx": {
+    "market": 44,
+    "joy": 46
+  },
+  "conflicts": [
+    "duplicate facts in the same slot"
+  ],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout and labels within the slot"
+    ],
+    "ask": [
+      "confirm the source, scope and permission to publish"
+    ],
+    "never": [
+      "fabricate, extrapolate or reuse another product’s data"
+    ]
+  }
+}

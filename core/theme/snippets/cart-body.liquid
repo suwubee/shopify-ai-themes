@@ -26,7 +26,7 @@
           <label class="note">{{ 'cart.note' | t }}<textarea name="note" rows="2">{{ cart.note | escape }}</textarea></label>
         {% endif %}
         <button class="update" name="update" type="submit">{{ 'cart.update' | t }}</button>
-        {% unless drawer %}{% render 'add-ons', section_id: section_id, intent: 'related' %}{% endunless %}
+        {% unless drawer %}{% render 'add-ons', section_id: section_id, intent: 'complementary' %}{% endunless %}
       </div>
       {% render 'cart-summary' %}
     </form>

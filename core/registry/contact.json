@@ -10,7 +10,9 @@
       "联系表单"
     ]
   },
-  "modules": [],
+  "modules": [
+    "A09"
+  ],
   "slots": [
     "body"
   ],

@@ -1,0 +1,57 @@
+{
+  "kind": "block",
+  "id": "_question",
+  "purpose": "Add a question and a verified answer.",
+  "aliases": {
+    "en": [
+      "Question and answer"
+    ],
+    "zh": [
+      "问题与答案"
+    ]
+  },
+  "modules": [
+    "F10"
+  ],
+  "slots": [
+    "S8",
+    "H7",
+    "L7"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "faq"
+  ],
+  "children": [],
+  "sources": {
+    "question": "block.settings.question",
+    "answer": "block.settings.answer"
+  },
+  "requires": {
+    "all": [
+      "Add a question and a verified answer."
+    ]
+  },
+  "empty": "omit, editor guidance only",
+  "heightPx": {
+    "market": 44,
+    "joy": 46
+  },
+  "conflicts": [
+    "duplicate facts in the same slot"
+  ],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout and labels within the slot"
+    ],
+    "ask": [
+      "confirm the source, scope and permission to publish"
+    ],
+    "never": [
+      "publish incomplete evidence"
+    ]
+  }
+}

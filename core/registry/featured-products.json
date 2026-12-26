@@ -15,7 +15,9 @@
   "modules": [],
   "slots": [
     "H3",
-    "H6"
+    "H6",
+    "L6",
+    "bag"
   ],
   "pages": [
     "*"

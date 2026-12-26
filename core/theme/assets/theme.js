@@ -65,27 +65,6 @@ for (const table of document.querySelectorAll('.prose table, .shopify-policy__bo
   scroll.append(table)
 }
 
-class CopyCoupon extends HTMLElement {
-  connectedCallback() {
-    const button = this.querySelector('button')
-    button.hidden = !navigator.clipboard
-    button.onclick = async () => {
-      try {
-        await navigator.clipboard.writeText(this.querySelector('code').textContent.trim())
-        button.textContent = button.dataset.copied
-      } catch { button.hidden = true }
-    }
-    const expire = () => {
-      const remaining = Number(this.dataset.end) * 1000 - Date.now()
-      if (remaining <= 0) this.parentElement.hidden = true
-      else this.timer = setTimeout(expire, Math.min(remaining, 2147483647))
-    }
-    expire()
-  }
-  disconnectedCallback() { clearTimeout(this.timer) }
-}
-if (!customElements.get('copy-coupon')) customElements.define('copy-coupon', CopyCoupon)
-
 class ShelfControls extends HTMLElement {
   connectedCallback() {
     const rail = this.closest('.shelf').querySelector('.grid')
@@ -110,3 +89,8 @@ class ShelfControls extends HTMLElement {
 }
 
 if (!customElements.get('shelf-controls')) customElements.define('shelf-controls', ShelfControls)
+
+// Shopify replaces sections in the editor, so delegate from the document.
+document.addEventListener('change', event => {
+  if (event.target.matches('form.locales select')) event.target.form.requestSubmit()
+})

@@ -1,0 +1,65 @@
+{% doc %}
+  Publish a market-specific campaign during its absolute validity window.
+  @param {string} campaign_id - Verified campaign reference.
+  @param {string} market - Eligible country.
+  @param {string} starts_at - ISO start with offset.
+  @param {string} ends_at - ISO end with offset.
+  @param {string} time_zone - Merchant's time zone.
+  @param {string} terms - Eligibility and exclusions.
+  @param {string} [code] - Discount code for a coupon.
+  @param {boolean} [deadline] - Show the deadline without a code.
+  @param {boolean} [clock] - Include a live count.
+{% enddoc %}
+{% liquid
+  assign country = market | strip | upcase
+  assign now = 'now' | date: '%s' | plus: 0
+  assign start = starts_at | date: '%s' | plus: 0
+  assign finish = ends_at | date: '%s' | plus: 0
+  assign instants = starts_at | append: '|' | append: ends_at | split: '|'
+  assign valid = true
+  for instant in instants
+    assign separator = instant | slice: 10, 1
+    assign zone = instant | slice: 19, 1
+    assign epoch = instant | date: '%s'
+    assign day = instant | slice: 0, 10
+    assign local_day = day | append: ' 12:00:00' | date: '%Y-%m-%d'
+    assign hour = instant | slice: 11, 2 | plus: 0
+    if separator != 'T' or epoch == instant or epoch == blank or local_day != day or hour > 23
+      assign valid = false
+    elsif zone == 'Z'
+      unless instant.size == 20
+        assign valid = false
+      endunless
+    elsif zone == '+' or zone == '-'
+      assign offset = instant | slice: 20, 2 | plus: 0
+      assign minutes = instant | slice: 23, 2 | plus: 0
+      assign colon = instant | slice: 22, 1
+      if offset > 14 or minutes > 59 or offset == 14 and minutes != 0
+        assign valid = false
+      endif
+      unless instant.size == 25 and colon == ':'
+        assign valid = false
+      endunless
+    else
+      assign valid = false
+    endif
+  endfor
+%}
+{% if valid and campaign_id != blank and country == localization.country.iso_code and terms != blank and time_zone != blank and start > 0 and start <= now and finish > now %}
+  {% if deadline or code != blank %}
+    <copy-coupon class="campaign" data-end="{{ finish }}" data-start="{{ start }}">
+      <div>
+        <strong>{{ terms | escape }}</strong>
+        <small>{{ 'marketing.until' | t }} <time datetime="{{ ends_at | escape }}">{{ ends_at | slice: 0, 16 | replace: 'T', ' ' | escape }}{{ ends_at | slice: 19, 6 | replace: 'Z', '' | escape }}</time> · {{ time_zone | escape }}</small>
+      </div>
+      {% if deadline %}
+        {% if clock %}<output data-days="{{ 'marketing.days' | t }}" role="timer" aria-live="off"></output>{% endif %}
+      {% else %}
+        <div class="copy">
+          <code>{{ code | escape }}</code>
+          <button type="button" aria-live="polite" data-copied="{{ 'general.copied' | t }}" hidden>{{ 'general.copy' | t }}</button>
+        </div>
+      {% endif %}
+    </copy-coupon>
+  {% endif %}
+{% endif %}

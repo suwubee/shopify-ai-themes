@@ -1,0 +1,115 @@
+{% doc %}
+  Select a collection ordered by verified net sales. Give country, basis and period. No parameters.
+{% enddoc %}
+{% capture panel %}
+  {% assign country = block.settings.market | strip | upcase %}
+  {% if block.settings.ranked != blank and block.settings.basis != blank and block.settings.period != blank and country == localization.country.iso_code %}
+    {% assign list = block.settings.ranked.products | where: 'available', true %}
+    {% if list.size > 0 %}
+      <div class="rank-heading"><h2>{{ 'marketing.ranking' | t }}</h2><span>{{ country | escape }} · {{ block.settings.period | escape }} · {{ block.settings.basis | escape }}</span></div>
+      <ol class="item-list">
+        {% for item in list limit: 5 %}{% render 'product-row', item: item, number: forloop.index %}{% endfor %}
+      </ol>
+    {% endif %}
+  {% endif %}
+{% endcapture %}
+{% assign panel = panel | strip %}
+{% if panel != blank %}
+  <div class="module m-ranking" data-tone="{{ block.settings.tone }}" {{ block.shopify_attributes }}>{{ panel }}</div>
+{% elsif request.design_mode %}
+  <div class="module module-hint" data-tone="{{ block.settings.tone }}" {{ block.shopify_attributes }}>
+    <strong>{{ 'marketing.ranking' | t }}</strong>
+    <span>{{ 'guidance.ranking' | t }}</span>
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "t:components.ranking",
+  "tag": null,
+  "settings": [
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "t:fields.tone",
+      "options": [
+        {
+          "value": "page",
+          "label": "t:choices.tone_page"
+        },
+        {
+          "value": "soft",
+          "label": "t:choices.tone_soft"
+        },
+        {
+          "value": "ink",
+          "label": "t:choices.tone_ink"
+        },
+        {
+          "value": "brand",
+          "label": "t:choices.tone_brand"
+        },
+        {
+          "value": "accent",
+          "label": "t:choices.tone_accent"
+        },
+        {
+          "value": "tint_1",
+          "label": "t:choices.tone_tint_1"
+        },
+        {
+          "value": "tint_2",
+          "label": "t:choices.tone_tint_2"
+        },
+        {
+          "value": "tint_3",
+          "label": "t:choices.tone_tint_3"
+        },
+        {
+          "value": "tint_4",
+          "label": "t:choices.tone_tint_4"
+        },
+        {
+          "value": "tint_5",
+          "label": "t:choices.tone_tint_5"
+        },
+        {
+          "value": "tint_6",
+          "label": "t:choices.tone_tint_6"
+        }
+      ],
+      "info": "t:help.tone",
+      "default": "page"
+    },
+    {
+      "type": "collection",
+      "id": "ranked",
+      "label": "t:fields.ranked",
+      "info": "t:help.ranked"
+    },
+    {
+      "type": "text",
+      "id": "market",
+      "label": "t:fields.market",
+      "info": "t:help.market"
+    },
+    {
+      "type": "text",
+      "id": "basis",
+      "label": "t:fields.basis",
+      "info": "t:help.basis"
+    },
+    {
+      "type": "text",
+      "id": "period",
+      "label": "t:fields.period",
+      "info": "t:help.period"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:components.ranking"
+    }
+  ]
+}
+{% endschema %}

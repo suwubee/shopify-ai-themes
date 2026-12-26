@@ -61,7 +61,7 @@
   .decision, [data-product-controls], .purchase, [data-variant-fields] { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; align-content: start; }
   .identity, .evidence, .offer, .choices, .buy-row, .sticky-buy { display: flex; align-items: center; gap: 8px; }
   .identity { justify-content: space-between; align-items: baseline; flex-wrap: wrap; }
-  .identity h1 { font-size: clamp(1.42rem, 2.35vw, 2.45rem); letter-spacing: -.028em; }
+  .identity h1 { font-size: clamp(1.42rem, 2.35vw, 2.45rem); letter-spacing: -.018em; word-spacing: .035em; }
   .identity.wide h1 { inline-size: 100%; font-size: clamp(1.25rem, 2vw, 2rem); }
   .identity.lengthy h1 { font-size: clamp(1.08rem, 1.5vw, 1.5rem); }
   .identity .price { font-size: 1.2rem; }

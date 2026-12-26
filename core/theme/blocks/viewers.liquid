@@ -1,0 +1,94 @@
+{% doc %}
+  Supply a deduplicated session count measured in the last five minutes. No parameters.
+{% enddoc %}
+{% capture panel %}
+  {% if closest.product %}
+    {% assign data = closest.product.metafields.custom %}
+    {% assign count = data.live_viewers.value %}
+    {% assign observed = data.viewers_updated_at.value | date: '%s' | plus: 0 %}
+    {% assign age = 'now' | date: '%s' | minus: observed %}
+    {% if count > 0 and observed > 0 and age >= 0 and age < 300 %}
+      <live-reading class="fact" data-start="{{ observed }}" data-end="{{ observed | plus: 300 }}">{{ 'marketing.active' | t: count: count }}</live-reading>
+    {% endif %}
+  {% endif %}
+{% endcapture %}
+{% assign panel = panel | strip %}
+{% if panel != blank %}
+  <div class="module m-viewers" data-tone="{{ block.settings.tone }}" {{ block.shopify_attributes }}>{{ panel }}</div>
+{% elsif request.design_mode %}
+  <div class="module module-hint" data-tone="{{ block.settings.tone }}" {{ block.shopify_attributes }}>
+    <strong>{{ 'marketing.viewers' | t }}</strong>
+    <span>{{ 'guidance.viewers' | t }}</span>
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "t:components.viewers",
+  "tag": null,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:setup.viewers"
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "t:fields.tone",
+      "options": [
+        {
+          "value": "page",
+          "label": "t:choices.tone_page"
+        },
+        {
+          "value": "soft",
+          "label": "t:choices.tone_soft"
+        },
+        {
+          "value": "ink",
+          "label": "t:choices.tone_ink"
+        },
+        {
+          "value": "brand",
+          "label": "t:choices.tone_brand"
+        },
+        {
+          "value": "accent",
+          "label": "t:choices.tone_accent"
+        },
+        {
+          "value": "tint_1",
+          "label": "t:choices.tone_tint_1"
+        },
+        {
+          "value": "tint_2",
+          "label": "t:choices.tone_tint_2"
+        },
+        {
+          "value": "tint_3",
+          "label": "t:choices.tone_tint_3"
+        },
+        {
+          "value": "tint_4",
+          "label": "t:choices.tone_tint_4"
+        },
+        {
+          "value": "tint_5",
+          "label": "t:choices.tone_tint_5"
+        },
+        {
+          "value": "tint_6",
+          "label": "t:choices.tone_tint_6"
+        }
+      ],
+      "info": "t:help.tone",
+      "default": "page"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:components.viewers"
+    }
+  ]
+}
+{% endschema %}

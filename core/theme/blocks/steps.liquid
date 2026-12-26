@@ -1,0 +1,109 @@
+{% doc %}
+  Describe the process in order. No parameters.
+{% enddoc %}
+{% capture panel %}
+  {% capture children %}{% content_for 'blocks' %}{% endcapture %}
+  {% assign children = children | strip %}
+  {% if children != blank %}
+    {% assign title = 'marketing.steps' | t %}
+    <details class="fold">
+      <summary>{{ block.settings.heading | default: title | escape }}</summary>
+      <ol class="entries">{{ children }}</ol>
+    </details>
+  {% endif %}
+{% endcapture %}
+{% assign panel = panel | strip %}
+{% if panel != blank %}
+  <div class="module m-steps" data-tone="{{ block.settings.tone }}" {{ block.shopify_attributes }}>{{ panel }}</div>
+{% elsif request.design_mode %}
+  <div class="module module-hint" data-tone="{{ block.settings.tone }}" {{ block.shopify_attributes }}>
+    <strong>{{ 'marketing.steps' | t }}</strong>
+    <span>{{ 'guidance.steps' | t }}</span>
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "t:components.steps",
+  "tag": null,
+  "settings": [
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "t:fields.tone",
+      "options": [
+        {
+          "value": "page",
+          "label": "t:choices.tone_page"
+        },
+        {
+          "value": "soft",
+          "label": "t:choices.tone_soft"
+        },
+        {
+          "value": "ink",
+          "label": "t:choices.tone_ink"
+        },
+        {
+          "value": "brand",
+          "label": "t:choices.tone_brand"
+        },
+        {
+          "value": "accent",
+          "label": "t:choices.tone_accent"
+        },
+        {
+          "value": "tint_1",
+          "label": "t:choices.tone_tint_1"
+        },
+        {
+          "value": "tint_2",
+          "label": "t:choices.tone_tint_2"
+        },
+        {
+          "value": "tint_3",
+          "label": "t:choices.tone_tint_3"
+        },
+        {
+          "value": "tint_4",
+          "label": "t:choices.tone_tint_4"
+        },
+        {
+          "value": "tint_5",
+          "label": "t:choices.tone_tint_5"
+        },
+        {
+          "value": "tint_6",
+          "label": "t:choices.tone_tint_6"
+        }
+      ],
+      "info": "t:help.tone",
+      "default": "page"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:fields.heading",
+      "info": "t:help.heading"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:components.steps",
+      "blocks": [
+        {
+          "type": "_step"
+        },
+        {
+          "type": "_step"
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "_step"
+    }
+  ]
+}
+{% endschema %}

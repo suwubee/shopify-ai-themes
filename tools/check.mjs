@@ -2,7 +2,8 @@ import { existsSync, mkdtempSync, readdirSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { build } from './build.mjs'
-import { isMain, root } from './lib/files.mjs'
+import { artifacts } from './map.mjs'
+import { isMain, read, root } from './lib/files.mjs'
 import { check } from './lib/validate.mjs'
 
 export { check, packageLimits } from './lib/validate.mjs'
@@ -11,6 +12,17 @@ export { check, packageLimits } from './lib/validate.mjs'
 // without changing an existing distribution during a check.
 export function checkRepository(themes = join(root, 'themes')) {
   const result = { ...check(), replacements: [] }
+  if (!result.errors.length) {
+    try {
+      for (const [path, contents] of artifacts()) {
+        if (!existsSync(path) || read(path) !== contents) result.errors.push({
+          rule: 'map-stale', file: path.slice(root.length), message: 'Regenerate with npm run map'
+        })
+      }
+    } catch (error) {
+      result.errors.push({ rule: 'map', file: 'core/agents', message: error.message })
+    }
+  }
   if (result.errors.length || !existsSync(themes)) return result
   const dist = mkdtempSync(join(tmpdir(), 'theme-validation-'))
   try {

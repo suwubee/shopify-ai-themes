@@ -19,7 +19,7 @@
     {% if item.available %}
       {% assign available = item.variants | where: 'available', true %}
       {% assign variant = available.first %}
-      {% if available.size == 1 and item.variants_count <= 250 and variant.selling_plan_allocations.size == 0 and variant.requires_selling_plan == false and item.gift_card? == false %}
+      {% if item.metafields.custom.requires_customization.value != true and available.size == 1 and item.variants_count <= 250 and variant.selling_plan_allocations.size == 0 and variant.requires_selling_plan == false and item.gift_card? == false %}
         {% assign quick_id = 'Quick-' | append: section.id | append: '-' | append: item.id %}
         {% form 'product', item, id: quick_id, class: 'quick-add' %}
           <input type="hidden" name="id" value="{{ variant.id }}">

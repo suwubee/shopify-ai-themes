@@ -1,0 +1,60 @@
+{
+  "kind": "block",
+  "id": "recently-viewed",
+  "purpose": "Enable permitted viewing history in theme settings. Visit another product.",
+  "aliases": {
+    "en": [
+      "Recently viewed"
+    ],
+    "zh": [
+      "最近浏览"
+    ]
+  },
+  "modules": [
+    "H01"
+  ],
+  "slots": [
+    "L7",
+    "H7"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "content",
+    "_blocks",
+    "group",
+    "product-details",
+    "product"
+  ],
+  "children": [],
+  "sources": {
+    "tone": "block.settings.tone",
+    "remember_products": "settings.remember_products"
+  },
+  "requires": {
+    "all": [
+      "permission and prior local views"
+    ]
+  },
+  "empty": "omit, editor guidance only",
+  "heightPx": {
+    "market": 46,
+    "joy": 46
+  },
+  "conflicts": [
+    "duplicate facts in the same slot"
+  ],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout and labels within the slot"
+    ],
+    "ask": [
+      "confirm the source, scope and permission to publish"
+    ],
+    "never": [
+      "send history to a server or bypass consent"
+    ]
+  }
+}

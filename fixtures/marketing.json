@@ -1,0 +1,259 @@
+{
+  "extends": "normal",
+  "settings": {
+    "remember_products": true,
+    "delivery_time": "3–5 working days",
+    "low_stock_threshold": 5
+  },
+  "updates": {
+    "mug1": {
+      "rating": 4.8,
+      "reviews": 10
+    }
+  },
+  "facts": {
+    "live_viewers": 7,
+    "origin_proof": {
+      "origin": "Portugal",
+      "subject": "Stoneware",
+      "reference": "/pages/studio",
+      "reviewed_at": "2025-06-01"
+    },
+    "rating_histogram": [
+      8,
+      2,
+      0,
+      0,
+      0
+    ],
+    "box_contents": "One stoneware mug\nOne care card",
+    "specifications": [
+      {
+        "label": "Capacity",
+        "value": "320",
+        "unit": "ml",
+        "method": "Filled to rim"
+      },
+      {
+        "label": "Weight",
+        "value": "240",
+        "unit": "g",
+        "method": "Dry"
+      }
+    ]
+  },
+  "showcase": {
+    "coupon": {
+      "type": "coupon",
+      "settings": {
+        "campaign_id": "studio",
+        "market": "US",
+        "terms": "Studio collection · one per customer",
+        "starts_at": "2020-01-01T00:00:00Z",
+        "ends_at": "2099-04-15T17:00:00Z",
+        "time_zone": "UTC",
+        "code": "STUDIO"
+      }
+    },
+    "deadline": {
+      "type": "deadline",
+      "settings": {
+        "campaign_id": "studio",
+        "market": "US",
+        "terms": "Studio collection · one per customer",
+        "starts_at": "2020-01-01T00:00:00Z",
+        "ends_at": "2099-04-15T17:00:00Z",
+        "time_zone": "UTC",
+        "clock": true
+      }
+    },
+    "promises": {
+      "type": "promises",
+      "settings": {},
+      "blocks": {
+        "_promise0": {
+          "type": "_promise",
+          "settings": {
+            "heading": "Repairs",
+            "promise": "Parts available from our studio."
+          }
+        },
+        "_promise1": {
+          "type": "_promise",
+          "settings": {
+            "heading": "Gift orders",
+            "promise": "Prices left off the packing slip."
+          }
+        }
+      },
+      "block_order": [
+        "_promise0",
+        "_promise1"
+      ]
+    },
+    "faq": {
+      "type": "faq",
+      "settings": {
+        "heading": "A few details"
+      },
+      "blocks": {
+        "_question0": {
+          "type": "_question",
+          "settings": {
+            "question": "Can I collect my order?",
+            "answer": "<p>Select pickup at checkout.</p>"
+          }
+        },
+        "_question1": {
+          "type": "_question",
+          "settings": {
+            "question": "How should I wash it?",
+            "answer": "<p>Hand wash with mild soap.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "_question0",
+        "_question1"
+      ]
+    },
+    "steps": {
+      "type": "steps",
+      "settings": {
+        "heading": "Brewing tea"
+      },
+      "blocks": {
+        "_step0": {
+          "type": "_step",
+          "settings": {
+            "heading": "Rinse",
+            "instruction": "Warm the cup with water."
+          }
+        },
+        "_step1": {
+          "type": "_step",
+          "settings": {
+            "heading": "Steep",
+            "instruction": "Leave the tea for three minutes."
+          }
+        },
+        "_step2": {
+          "type": "_step",
+          "settings": {
+            "heading": "Serve",
+            "instruction": "Remove the infuser."
+          }
+        }
+      },
+      "block_order": [
+        "_step0",
+        "_step1",
+        "_step2"
+      ]
+    },
+    "comparison": {
+      "type": "comparison",
+      "settings": {
+        "subject": "Coast",
+        "other": "Bay",
+        "basis": "Measured to rim",
+        "source": "/pages/studio",
+        "as_of": "2025-06-01",
+        "rows": "Volume | 320 ml | 450 ml\nWeight | 240 g | 310 g"
+      }
+    },
+    "before-after": {
+      "type": "before-after",
+      "settings": {
+        "before": "mug1",
+        "after": "mug2",
+        "conditions": "Same light · 1–3 May 2025 · two days apart",
+        "source": "/pages/studio"
+      }
+    },
+    "lookbook": {
+      "type": "lookbook",
+      "settings": {
+        "scene": "studio",
+        "item_1": "speaker1",
+        "x1": 32,
+        "y1": 66,
+        "item_2": "lamp1",
+        "x2": 56,
+        "y2": 31,
+        "item_3": "mug1",
+        "x3": 72,
+        "y3": 72
+      }
+    },
+    "testimonial": {
+      "type": "testimonial",
+      "settings": {
+        "author": "M. Rivers",
+        "quote": "The handle leaves just enough space to wrap both hands around the cup.",
+        "source": "/pages/studio"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "signup": "Notes from the studio"
+      }
+    },
+    "video": {
+      "type": "video",
+      "settings": {
+        "film": "lamp1",
+        "heading": "Inside the workshop"
+      }
+    },
+    "ranking": {
+      "type": "ranking",
+      "settings": {
+        "ranked": "all",
+        "basis": "Net units sold",
+        "period": "May 2025",
+        "market": "US"
+      }
+    },
+    "size-guide": {
+      "type": "size-guide",
+      "settings": {
+        "rows": "Size | Width | Height\nSmall | 8 cm | 9 cm\nLarge | 9 cm | 11 cm",
+        "option_name": "Colour"
+      }
+    },
+    "specs": {
+      "type": "specs",
+      "settings": {}
+    },
+    "box-contents": {
+      "type": "box-contents",
+      "settings": {}
+    },
+    "review-summary": {
+      "type": "review-summary",
+      "settings": {}
+    },
+    "delivery": {
+      "type": "delivery",
+      "settings": {}
+    },
+    "stock": {
+      "type": "stock",
+      "settings": {}
+    },
+    "origin": {
+      "type": "origin",
+      "settings": {}
+    },
+    "viewers": {
+      "type": "viewers",
+      "settings": {}
+    },
+    "recently-viewed": {
+      "type": "recently-viewed",
+      "settings": {}
+    }
+  }
+}

@@ -10,9 +10,11 @@
       "无结果"
     ]
   },
-  "modules": [],
+  "modules": [
+    "C10"
+  ],
   "slots": [
-    "listing"
+    "L6"
   ],
   "pages": [
     "*"

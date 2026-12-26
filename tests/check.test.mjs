@@ -19,6 +19,11 @@ const blocks = n => instances(n, () => ({ type: 'heading' }))
 const parent = (children, type = 'content') => ({ type, blocks: children, block_order: Object.keys(children) })
 const page = sections => ({ sections, order: Object.keys(sections) })
 const cases = [
+  ['file-size', f => f.put('AGENTS.md', 'a'.repeat(30000))],
+  ['module-count', f => f.record('modules', doc => { delete doc.A01 })],
+  ['module-id', f => f.record('faq', doc => { doc.modules.push('X11') })],
+  ['module-component', f => f.record('modules', doc => { doc.F10.components = ['unknown'] })],
+  ['module-shape', f => f.record('modules', doc => { delete doc.E03.needs })],
   ['doc', f => f.put('snippets/icon.liquid', '<svg></svg>')],
   ['missing-render', f => f.append(hero, "{% render 'nowhere' %}")],
   ['missing-section', f => f.append('layout/theme.liquid', "{% section 'absent' %}")],

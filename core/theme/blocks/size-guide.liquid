@@ -1,0 +1,112 @@
+{% doc %}
+  Select a size chart page or enter headings and measurements. No parameters.
+{% enddoc %}
+{% capture panel %}
+  {% capture chart %}
+    {% if block.settings.guide != blank and block.settings.guide.content != blank %}
+      {% render 'prose', content: block.settings.guide.content %}
+    {% else %}
+      {% render 'measurements', subject: '', other: '', rows: block.settings.rows %}
+    {% endif %}
+  {% endcapture %}
+  {% assign chart = chart | strip %}
+  {% if chart != blank %}
+    <size-chart data-option="{{ block.settings.option_name | escape }}" data-close="{{ 'general.close' | t }}">
+      <details class="fold"><summary>{{ 'marketing.size-guide' | t }}</summary><div class="chart">{{ chart }}</div></details>
+    </size-chart>
+  {% endif %}
+{% endcapture %}
+{% assign panel = panel | strip %}
+{% if panel != blank %}
+  <div class="module m-size-guide" data-tone="{{ block.settings.tone }}" {{ block.shopify_attributes }}>{{ panel }}</div>
+{% elsif request.design_mode %}
+  <div class="module module-hint" data-tone="{{ block.settings.tone }}" {{ block.shopify_attributes }}>
+    <strong>{{ 'marketing.size-guide' | t }}</strong>
+    <span>{{ 'guidance.size-guide' | t }}</span>
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "t:components.size-guide",
+  "tag": null,
+  "settings": [
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "t:fields.tone",
+      "options": [
+        {
+          "value": "page",
+          "label": "t:choices.tone_page"
+        },
+        {
+          "value": "soft",
+          "label": "t:choices.tone_soft"
+        },
+        {
+          "value": "ink",
+          "label": "t:choices.tone_ink"
+        },
+        {
+          "value": "brand",
+          "label": "t:choices.tone_brand"
+        },
+        {
+          "value": "accent",
+          "label": "t:choices.tone_accent"
+        },
+        {
+          "value": "tint_1",
+          "label": "t:choices.tone_tint_1"
+        },
+        {
+          "value": "tint_2",
+          "label": "t:choices.tone_tint_2"
+        },
+        {
+          "value": "tint_3",
+          "label": "t:choices.tone_tint_3"
+        },
+        {
+          "value": "tint_4",
+          "label": "t:choices.tone_tint_4"
+        },
+        {
+          "value": "tint_5",
+          "label": "t:choices.tone_tint_5"
+        },
+        {
+          "value": "tint_6",
+          "label": "t:choices.tone_tint_6"
+        }
+      ],
+      "info": "t:help.tone",
+      "default": "page"
+    },
+    {
+      "type": "page",
+      "id": "guide",
+      "label": "t:fields.guide",
+      "info": "t:help.guide"
+    },
+    {
+      "type": "text",
+      "id": "option_name",
+      "label": "t:fields.option_name",
+      "info": "t:help.option_name"
+    },
+    {
+      "type": "textarea",
+      "id": "rows",
+      "label": "t:fields.rows",
+      "info": "t:help.rows"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:components.size-guide"
+    }
+  ]
+}
+{% endschema %}

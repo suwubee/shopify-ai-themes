@@ -1,0 +1,91 @@
+{% doc %}
+  Enable permitted viewing history in theme settings. Visit another product. No parameters.
+{% enddoc %}
+{% capture panel %}
+  {% if settings.remember_products and request.design_mode == false %}
+    <recent-list hidden>
+      <div class="attribution"><h2>{{ 'marketing.recently-viewed' | t }}</h2><button type="button">{{ 'marketing.clear' | t }}</button></div>
+      <ul class="item-list"></ul>
+    </recent-list>
+  {% endif %}
+{% endcapture %}
+{% assign panel = panel | strip %}
+{% if panel != blank %}
+  <div class="module m-recently-viewed" data-tone="{{ block.settings.tone }}" {{ block.shopify_attributes }}>{{ panel }}</div>
+{% elsif request.design_mode %}
+  <div class="module module-hint" data-tone="{{ block.settings.tone }}" {{ block.shopify_attributes }}>
+    <strong>{{ 'marketing.recently-viewed' | t }}</strong>
+    <span>{{ 'guidance.recently-viewed' | t }}</span>
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "t:components.recently-viewed",
+  "tag": null,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:setup.recently-viewed"
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "t:fields.tone",
+      "options": [
+        {
+          "value": "page",
+          "label": "t:choices.tone_page"
+        },
+        {
+          "value": "soft",
+          "label": "t:choices.tone_soft"
+        },
+        {
+          "value": "ink",
+          "label": "t:choices.tone_ink"
+        },
+        {
+          "value": "brand",
+          "label": "t:choices.tone_brand"
+        },
+        {
+          "value": "accent",
+          "label": "t:choices.tone_accent"
+        },
+        {
+          "value": "tint_1",
+          "label": "t:choices.tone_tint_1"
+        },
+        {
+          "value": "tint_2",
+          "label": "t:choices.tone_tint_2"
+        },
+        {
+          "value": "tint_3",
+          "label": "t:choices.tone_tint_3"
+        },
+        {
+          "value": "tint_4",
+          "label": "t:choices.tone_tint_4"
+        },
+        {
+          "value": "tint_5",
+          "label": "t:choices.tone_tint_5"
+        },
+        {
+          "value": "tint_6",
+          "label": "t:choices.tone_tint_6"
+        }
+      ],
+      "info": "t:help.tone",
+      "default": "page"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:components.recently-viewed"
+    }
+  ]
+}
+{% endschema %}

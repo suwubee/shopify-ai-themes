@@ -1,0 +1,63 @@
+{
+  "kind": "block",
+  "id": "before-after",
+  "purpose": "Choose two pictures taken under matching conditions. Give dates and a source.",
+  "aliases": {
+    "en": [
+      "Before and after"
+    ],
+    "zh": [
+      "前后对照"
+    ]
+  },
+  "modules": [
+    "F05"
+  ],
+  "slots": [
+    "S8",
+    "H7"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "content",
+    "_blocks",
+    "group",
+    "product-details",
+    "product"
+  ],
+  "children": [],
+  "sources": {
+    "before": "block.settings.before",
+    "after": "block.settings.after",
+    "conditions": "block.settings.conditions",
+    "source": "block.settings.source",
+    "tone": "block.settings.tone"
+  },
+  "requires": {
+    "all": [
+      "Choose two pictures taken under matching conditions. Give dates and a source."
+    ]
+  },
+  "empty": "omit, editor guidance only",
+  "heightPx": {
+    "market": 47,
+    "joy": 50
+  },
+  "conflicts": [
+    "duplicate facts in the same slot"
+  ],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout and labels within the slot"
+    ],
+    "ask": [
+      "confirm the source, scope and permission to publish"
+    ],
+    "never": [
+      "publish incomplete evidence"
+    ]
+  }
+}

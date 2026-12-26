@@ -10,13 +10,17 @@
     {% if recommendations.performed? and recommendations.products_count > 0 %}
       {% assign in_cart = cart.items | map: 'product_id' %}
       {% capture links %}
+        {% assign shown = 0 %}
         {% for item in recommendations.products %}
+          {% unless item.available %}{% continue %}{% endunless %}
           {% unless in_cart contains item.id %}
             <a class="mini" href="{{ item.url }}">
               {% if item.featured_image %}{{ item.featured_image | image_url: width: 144 | image_tag: alt: '' }}{% else %}{% render 'icon', name: 'box' %}{% endif %}
               <span>{{ item.title | escape }}</span>
               {% render 'price', purchase: false, product: item, variant: nil %}
             </a>
+            {% assign shown = shown | plus: 1 %}
+            {% if intent == 'complementary' and shown == 2 %}{% break %}{% endif %}
           {% endunless %}
         {% endfor %}
       {% endcapture %}

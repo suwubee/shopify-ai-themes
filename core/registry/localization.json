@@ -10,7 +10,9 @@
       "国家与语言"
     ]
   },
-  "modules": [],
+  "modules": [
+    "A06"
+  ],
   "slots": [
     "header",
     "footer"

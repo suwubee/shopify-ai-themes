@@ -12,7 +12,9 @@
       "商品格"
     ]
   },
-  "modules": [],
+  "modules": [
+    "C08"
+  ],
   "slots": [
     "card"
   ],
@@ -30,7 +32,8 @@
     "ratings": "settings.show_ratings",
     "badges": "settings.show_badges",
     "hover": "settings.card_hover",
-    "swatches": "settings.card_swatches"
+    "swatches": "settings.card_swatches",
+    "customization": "product.metafields.custom.requires_customization"
   },
   "requires": {
     "all": [

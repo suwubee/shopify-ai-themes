@@ -12,7 +12,9 @@
       "促销价"
     ]
   },
-  "modules": [],
+  "modules": [
+    "D02"
+  ],
   "slots": [
     "card"
   ],
@@ -20,11 +22,12 @@
     "*"
   ],
   "parents": [
-    "buy-button",
     "_product-card",
     "add-ons",
+    "buy-button",
     "predictive-search",
-    "product"
+    "product",
+    "product-row"
   ],
   "children": [],
   "sources": {

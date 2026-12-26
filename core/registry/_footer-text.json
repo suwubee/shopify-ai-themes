@@ -10,7 +10,9 @@
       "联系信息"
     ]
   },
-  "modules": [],
+  "modules": [
+    "A09"
+  ],
   "slots": [
     "footer"
   ],

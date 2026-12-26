@@ -1,0 +1,67 @@
+{
+  "kind": "block",
+  "id": "coupon",
+  "purpose": "Connect an active code and its eligibility terms.",
+  "aliases": {
+    "en": [
+      "Coupon"
+    ],
+    "zh": [
+      "优惠码"
+    ]
+  },
+  "modules": [
+    "A05",
+    "D07"
+  ],
+  "slots": [
+    "H4",
+    "S3"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "content",
+    "_blocks",
+    "group",
+    "product-details",
+    "product"
+  ],
+  "children": [],
+  "sources": {
+    "campaign_id": "block.settings.campaign_id",
+    "market": "block.settings.market",
+    "starts_at": "block.settings.starts_at",
+    "ends_at": "block.settings.ends_at",
+    "time_zone": "block.settings.time_zone",
+    "terms": "block.settings.terms",
+    "code": "block.settings.code",
+    "tone": "block.settings.tone"
+  },
+  "requires": {
+    "all": [
+      "verified campaign, code and terms in the current market"
+    ]
+  },
+  "empty": "omit, editor guidance only",
+  "heightPx": {
+    "market": 44,
+    "joy": 46
+  },
+  "conflicts": [
+    "another primary offer"
+  ],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout and labels within the slot"
+    ],
+    "ask": [
+      "confirm the source, scope and permission to publish"
+    ],
+    "never": [
+      "claim that copying applies a discount"
+    ]
+  }
+}

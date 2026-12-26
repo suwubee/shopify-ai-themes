@@ -1,0 +1,76 @@
+{
+  "kind": "block",
+  "id": "lookbook",
+  "purpose": "Choose a scene, then place up to five products.",
+  "aliases": {
+    "en": [
+      "Shop the look"
+    ],
+    "zh": [
+      "选购场景商品"
+    ]
+  },
+  "modules": [
+    "B09"
+  ],
+  "slots": [
+    "H6",
+    "S8"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "content",
+    "_blocks",
+    "group",
+    "product-details",
+    "product"
+  ],
+  "children": [],
+  "sources": {
+    "scene": "block.settings.scene",
+    "item_1": "block.settings.item_1",
+    "x1": "block.settings.x1",
+    "y1": "block.settings.y1",
+    "item_2": "block.settings.item_2",
+    "x2": "block.settings.x2",
+    "y2": "block.settings.y2",
+    "item_3": "block.settings.item_3",
+    "x3": "block.settings.x3",
+    "y3": "block.settings.y3",
+    "item_4": "block.settings.item_4",
+    "x4": "block.settings.x4",
+    "y4": "block.settings.y4",
+    "item_5": "block.settings.item_5",
+    "x5": "block.settings.x5",
+    "y5": "block.settings.y5",
+    "tone": "block.settings.tone"
+  },
+  "requires": {
+    "all": [
+      "licensed scene",
+      "at least one available product"
+    ]
+  },
+  "empty": "omit, editor guidance only",
+  "heightPx": {
+    "market": 142,
+    "joy": 142
+  },
+  "conflicts": [
+    "duplicate facts in the same slot"
+  ],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout and labels within the slot"
+    ],
+    "ask": [
+      "confirm the source, scope and permission to publish"
+    ],
+    "never": [
+      "preselect products or imply a combined price"
+    ]
+  }
+}

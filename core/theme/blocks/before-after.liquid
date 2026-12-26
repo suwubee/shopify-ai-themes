@@ -1,0 +1,118 @@
+{% doc %}
+  Choose two pictures taken under matching conditions. Give dates and a source. No parameters.
+{% enddoc %}
+{% capture panel %}
+  {% if block.settings.before != blank and block.settings.after != blank and block.settings.conditions != blank and block.settings.source != blank %}
+    <details class="fold">
+      <summary><span class="preview">{{ block.settings.before | image_url: width: 84 | image_tag: loading: 'lazy', alt: '' }}{{ 'marketing.before-after' | t }}</span></summary>
+      <photo-pair>
+        <div class="pair">
+          <figure>{{ block.settings.before | image_url: width: 1400 | image_tag: loading: 'lazy' }}<figcaption>{{ 'marketing.before' | t }}</figcaption></figure>
+          <figure>{{ block.settings.after | image_url: width: 1400 | image_tag: loading: 'lazy' }}<figcaption>{{ 'marketing.after' | t }}</figcaption></figure>
+        </div>
+        <input type="range" min="0" max="100" value="50" aria-label="{{ 'marketing.comparison' | t }}" hidden>
+      </photo-pair>
+      <div class="attribution"><span>{{ block.settings.conditions | escape }}</span><a href="{{ block.settings.source | escape }}">{{ 'marketing.source' | t }}</a></div>
+    </details>
+  {% endif %}
+{% endcapture %}
+{% assign panel = panel | strip %}
+{% if panel != blank %}
+  <div class="module m-before-after" data-tone="{{ block.settings.tone }}" {{ block.shopify_attributes }}>{{ panel }}</div>
+{% elsif request.design_mode %}
+  <div class="module module-hint" data-tone="{{ block.settings.tone }}" {{ block.shopify_attributes }}>
+    <strong>{{ 'marketing.before-after' | t }}</strong>
+    <span>{{ 'guidance.before-after' | t }}</span>
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "t:components.before-after",
+  "tag": null,
+  "settings": [
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "t:fields.tone",
+      "options": [
+        {
+          "value": "page",
+          "label": "t:choices.tone_page"
+        },
+        {
+          "value": "soft",
+          "label": "t:choices.tone_soft"
+        },
+        {
+          "value": "ink",
+          "label": "t:choices.tone_ink"
+        },
+        {
+          "value": "brand",
+          "label": "t:choices.tone_brand"
+        },
+        {
+          "value": "accent",
+          "label": "t:choices.tone_accent"
+        },
+        {
+          "value": "tint_1",
+          "label": "t:choices.tone_tint_1"
+        },
+        {
+          "value": "tint_2",
+          "label": "t:choices.tone_tint_2"
+        },
+        {
+          "value": "tint_3",
+          "label": "t:choices.tone_tint_3"
+        },
+        {
+          "value": "tint_4",
+          "label": "t:choices.tone_tint_4"
+        },
+        {
+          "value": "tint_5",
+          "label": "t:choices.tone_tint_5"
+        },
+        {
+          "value": "tint_6",
+          "label": "t:choices.tone_tint_6"
+        }
+      ],
+      "info": "t:help.tone",
+      "default": "page"
+    },
+    {
+      "type": "image_picker",
+      "id": "before",
+      "label": "t:fields.before",
+      "info": "t:help.before"
+    },
+    {
+      "type": "image_picker",
+      "id": "after",
+      "label": "t:fields.after",
+      "info": "t:help.after"
+    },
+    {
+      "type": "text",
+      "id": "conditions",
+      "label": "t:fields.conditions",
+      "info": "t:help.conditions"
+    },
+    {
+      "type": "url",
+      "id": "source",
+      "label": "t:fields.source",
+      "info": "t:help.source"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:components.before-after"
+    }
+  ]
+}
+{% endschema %}

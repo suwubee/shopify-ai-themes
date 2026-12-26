@@ -10,7 +10,9 @@
       "订单合计"
     ]
   },
-  "modules": [],
+  "modules": [
+    "G10"
+  ],
   "slots": [
     "bag"
   ],

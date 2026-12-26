@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { core, files, isMain, json, pretty, root, safeName } from './lib/files.mjs'
+import { guides } from './map.mjs'
 import { zip } from './lib/zip.mjs'
 import { check } from './lib/validate.mjs'
 
@@ -82,6 +83,12 @@ export function build(name = 'core', { themes = join(root, 'themes'), dist = joi
   safeName(name)
   const out = new Map(files(core).map(path => [path, readFileSync(join(core, path))]))
   const replacements = name === 'core' ? [] : overlay(out, join(themes, name))
+  const design = join(themes, name, 'design.md')
+  const notes = name !== 'core' && existsSync(design) ? readFileSync(design, 'utf8') : ''
+  for (const [path, text] of Object.entries(guides(undefined, notes))) {
+    if (out.has(path)) throw Error('Theme root guides are generated: ' + path)
+    out.set(path, Buffer.from(text))
+  }
   const entries = [...out.keys()].sort().map(path => [path, out.get(path)])
   mkdirSync(dist, { recursive: true })
   const stage = mkdtempSync(join(dist, '.stage-'))

@@ -21,11 +21,11 @@ test('deterministic clean tree and byte-identical ZIP', t => {
   writeFileSync(join(dir, 'old'), '')
   const b = build('core', options)
   assert.deepEqual(a, b)
-  assert.deepEqual(files(dir), files(core))
+  assert.deepEqual(files(dir), ['AGENTS.md', 'DESIGN.md', ...files(core)].sort())
   for (const path of files(core)) assert.equal(read(join(dir, path)), read(join(core, path)))
   assert.deepEqual(first, readFileSync(dir + '.zip'))
   assert.equal(first.readUInt32LE(0), 0x04034b50)
-  assert.equal(first.readUInt16LE(first.length - 12), files(core).length)
+  assert.equal(first.readUInt16LE(first.length - 12), files(core).length + 2)
 })
 
 test('overlay defaults, locales, compositions, hooks and pinned replacements', t => {

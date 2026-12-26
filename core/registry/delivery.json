@@ -1,0 +1,61 @@
+{
+  "kind": "block",
+  "id": "delivery",
+  "purpose": "Publish the delivery time or shipping policy.",
+  "aliases": {
+    "en": [
+      "Delivery"
+    ],
+    "zh": [
+      "配送"
+    ]
+  },
+  "modules": [
+    "G04"
+  ],
+  "slots": [
+    "S6"
+  ],
+  "pages": [
+    "product"
+  ],
+  "parents": [
+    "content",
+    "_blocks",
+    "group",
+    "product-details",
+    "product"
+  ],
+  "children": [],
+  "sources": {
+    "tone": "block.settings.tone",
+    "item": "closest.product",
+    "commerce-facts": "commerce-facts",
+    "shipping_policy": "shop.shipping_policy"
+  },
+  "requires": {
+    "all": [
+      "Publish the delivery time or shipping policy."
+    ]
+  },
+  "empty": "omit, editor guidance only",
+  "heightPx": {
+    "market": 44,
+    "joy": 46
+  },
+  "conflicts": [
+    "duplicate facts in the same slot"
+  ],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout and labels within the slot"
+    ],
+    "ask": [
+      "confirm the source, scope and permission to publish"
+    ],
+    "never": [
+      "fabricate, extrapolate or reuse another product’s data"
+    ]
+  }
+}

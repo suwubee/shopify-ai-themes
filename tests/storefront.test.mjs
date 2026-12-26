@@ -255,7 +255,7 @@ test('related and complementary sections request different intents and exclude t
   for (const intent of ['complementary', 'related']) {
     const list = page.locator('related-items[data-intent="' + intent + '"]')
     await list.locator('a').first().waitFor()
-    assert.equal(await list.locator('a').count(), 4)
+    assert.equal(await list.locator('a').count(), intent === 'complementary' ? 2 : 4)
     assert.equal(await list.locator('a[href="' + path + '"]').count(), 0)
     assert.equal(new URL(await list.getAttribute('data-url'), page.url()).searchParams.get('intent'), intent)
   }
@@ -375,4 +375,14 @@ test('a touch swipe advances the gallery and its zoom dialog on a phone', async 
   await page.keyboard.press('Escape')
   await page.locator('.zoom').waitFor({ state: 'detached' })
   assert.ok(Number(await page.locator('[data-position]').innerText()) > Number(initial))
+})
+
+test('enhanced market picker submits the new country without a second action', async t => {
+  const { page, site } = await visit(t, 'store', '/')
+  assert.equal(await page.locator('#FooterLocale button').count(), 0)
+  await Promise.all([
+    page.waitForResponse(response => response.url().endsWith('/localization') && response.request().method() === 'POST'),
+    page.selectOption('#FooterLocale [name=country_code]', 'FR')
+  ])
+  assert.equal(site.state.currency, 'EUR')
 })

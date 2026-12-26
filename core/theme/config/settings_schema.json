@@ -196,6 +196,13 @@
         "label": "t:fields.card_swatches",
         "info": "t:help.card_swatches",
         "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "remember_products",
+        "label": "t:fields.remember_products",
+        "info": "t:help.remember_products",
+        "default": false
       }
     ]
   },

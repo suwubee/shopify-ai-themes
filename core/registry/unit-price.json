@@ -10,7 +10,9 @@
       "单位价格"
     ]
   },
-  "modules": [],
+  "modules": [
+    "C06"
+  ],
   "slots": [
     "bag",
     "card",

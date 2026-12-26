@@ -10,9 +10,11 @@
       "配送与退货"
     ]
   },
-  "modules": [],
+  "modules": [
+    "G05"
+  ],
   "slots": [
-    "body"
+    "H7"
   ],
   "pages": [
     "*"
@@ -22,11 +24,14 @@
   ],
   "children": [],
   "sources": {
-    "tone": "section.settings.tone"
+    "tone": "section.settings.tone",
+    "support": "section.settings.support",
+    "warranty": "section.settings.warranty",
+    "facts": "commerce-facts"
   },
   "requires": {
     "all": [
-      "published delivery or returns"
+      "one or more published terms"
     ]
   },
   "empty": "omit",

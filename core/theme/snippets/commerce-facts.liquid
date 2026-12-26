@@ -1,6 +1,9 @@
 {% doc %}
   Render only published terms. Monetary thresholds apply in shop currency.
-  @param {string} mode - product, services or shipping.
+  @param {string} mode - product, services, delivery or shipping.
+  @param {boolean} [shippable] - Selected variant needs delivery.
+  @param {string} [support] - Published service hours.
+  @param {string} [warranty] - Verified warranty scope.
 {% enddoc %}
 {% if mode == 'shipping' %}
   {% if settings.free_shipping > 0 and cart.currency.iso_code == shop.currency and cart.item_count > 0 %}
@@ -15,10 +18,23 @@
       <progress aria-label="{{ 'cart.shipping' | t }}" max="{{ threshold }}" value="{{ cart.total_price | at_most: threshold }}"></progress>
     </div>
   {% endif %}
-{% else %}
-  {% if settings.delivery_time != blank or settings.returns != blank %}
+{% elsif mode == 'services' %}
+  {% if settings.delivery_time != blank or settings.returns != blank or support != blank or warranty != blank %}
     <div class="facts">
-      {% if settings.delivery_time != blank %}<div><strong>{{ 'product.delivery' | t }}</strong> {{ settings.delivery_time | escape }}</div>{% endif %}
+      {% if settings.delivery_time != blank %}<div>{% render 'icon', name: 'truck' %}<span><strong>{{ 'product.delivery' | t }}</strong>{{ settings.delivery_time | escape }}</span></div>{% endif %}
+      {% if settings.returns != blank %}<div>{% render 'icon', name: 'return' %}<span><strong>{{ 'product.returns' | t }}</strong>{{ settings.returns | escape }}</span></div>{% endif %}
+      {% if support != blank %}<div>{% render 'icon', name: 'support' %}<span><strong>{{ 'product.support' | t }}</strong>{{ support | escape }}</span></div>{% endif %}
+      {% if warranty != blank %}<div>{% render 'icon', name: 'warranty' %}<span><strong>{{ 'product.warranty' | t }}</strong>{{ warranty | escape }}</span></div>{% endif %}
+    </div>
+  {% endif %}
+{% elsif mode == 'delivery' %}
+  {% if settings.delivery_time != blank %}{{ settings.delivery_time | escape }}{% endif %}
+{% else %}
+  {% assign estimate = settings.delivery_time %}
+  {% unless shippable %}{% assign estimate = '' %}{% endunless %}
+  {% if estimate != blank or settings.returns != blank %}
+    <div class="facts">
+      {% if estimate != blank %}<div class="delivery-estimate"><strong>{{ 'product.delivery' | t }}</strong> {{ settings.delivery_time | escape }}</div>{% endif %}
       {% if settings.returns != blank %}<div><strong>{{ 'product.returns' | t }}</strong> {{ settings.returns | escape }}</div>{% endif %}
     </div>
   {% endif %}

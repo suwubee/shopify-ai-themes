@@ -10,9 +10,12 @@
       "筛选"
     ]
   },
-  "modules": [],
+  "modules": [
+    "C03",
+    "C04"
+  ],
   "slots": [
-    "listing"
+    "L3"
   ],
   "pages": [
     "*"

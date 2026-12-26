@@ -1,0 +1,53 @@
+{
+  "kind": "snippet",
+  "id": "product-row",
+  "purpose": "Link to one separately priced product",
+  "aliases": {
+    "en": [
+      "Numbered product"
+    ],
+    "zh": [
+      "带序号商品"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "H5",
+    "H6",
+    "S8"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "lookbook",
+    "ranking"
+  ],
+  "children": [],
+  "sources": {
+    "item": "item"
+  },
+  "requires": {
+    "all": [
+      "item"
+    ]
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout and labels within the slot"
+    ],
+    "ask": [
+      "confirm the source, scope and permission to publish"
+    ],
+    "never": [
+      "invent claims"
+    ]
+  }
+}

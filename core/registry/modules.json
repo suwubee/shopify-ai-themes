@@ -1,0 +1,1254 @@
+{
+  "A01": {
+    "name": {
+      "en": "Single announcement",
+      "zh": "单条公告"
+    },
+    "slot": "Announcement",
+    "route": "Theme",
+    "status": "built",
+    "rule": {
+      "en": "One verified message for this market. Remove when empty.",
+      "zh": "当前市场只说一件事，没内容就收起。"
+    },
+    "components": [
+      "_announcement"
+    ]
+  },
+  "A02": {
+    "name": {
+      "en": "Free shipping terms",
+      "zh": "包邮条件"
+    },
+    "slot": "Announcement / bag",
+    "route": "Theme",
+    "status": "shared",
+    "rule": {
+      "en": "Name the region, method, currency and threshold. Link the policy.",
+      "zh": "写明地区、配送方式、币种和门槛，链接政策。"
+    },
+    "components": [
+      "commerce-facts"
+    ],
+    "needs": "storewide eligible cart total, matching currency and policy"
+  },
+  "A03": {
+    "name": {
+      "en": "Campaign link",
+      "zh": "限期活动入口"
+    },
+    "slot": "Header / L4",
+    "route": "Theme",
+    "status": "later",
+    "rule": {
+      "en": "Use an active collection and fixed end. Restore ordinary navigation on expiry.",
+      "zh": "指向有效系列，设定截止时间，到期恢复原菜单。"
+    },
+    "needs": "expiring menu destination"
+  },
+  "A04": {
+    "name": {
+      "en": "Seasonal gift navigation",
+      "zh": "节日礼物导航"
+    },
+    "slot": "Header / H2",
+    "route": "Theme",
+    "status": "shared",
+    "rule": {
+      "en": "Link stocked ranges by occasion. Fall back to evergreen categories.",
+      "zh": "按场合选有货系列，节后换回常规分类。"
+    },
+    "components": [
+      "navigation",
+      "shortcuts"
+    ]
+  },
+  "A05": {
+    "name": {
+      "en": "First order benefit",
+      "zh": "首单优惠"
+    },
+    "slot": "H4 / bag",
+    "route": "Data",
+    "status": "shared",
+    "rule": {
+      "en": "State eligibility and code. Only personalise with verified customer status.",
+      "zh": "讲清资格和优惠码，确认新客身份后才能写“你可用”。"
+    },
+    "components": [
+      "coupon"
+    ]
+  },
+  "A06": {
+    "name": {
+      "en": "Regional service",
+      "zh": "地区服务"
+    },
+    "slot": "Header / footer",
+    "route": "Theme",
+    "status": "built",
+    "rule": {
+      "en": "Offer available countries and languages. Check delivery coverage separately.",
+      "zh": "提供可选地区和语言，另查实际配送范围。"
+    },
+    "components": [
+      "localization"
+    ]
+  },
+  "A07": {
+    "name": {
+      "en": "Campaign greeting",
+      "zh": "渠道欢迎语"
+    },
+    "slot": "Landing title",
+    "route": "Data",
+    "status": "app",
+    "rule": {
+      "en": "Match a trusted campaign to the landing item. Preserve title and price.",
+      "zh": "核对活动来源与落地商品，保留原品名和价格。"
+    },
+    "needs": "campaign attribution"
+  },
+  "A08": {
+    "name": {
+      "en": "Member benefits",
+      "zh": "会员权益入口"
+    },
+    "slot": "Footer / account link",
+    "route": "Data",
+    "status": "app",
+    "rule": {
+      "en": "Use active loyalty terms and membership status for personal benefits.",
+      "zh": "用有效权益条款，个人待遇由会员系统确认。"
+    },
+    "needs": "loyalty membership"
+  },
+  "A09": {
+    "name": {
+      "en": "Help and contact",
+      "zh": "帮助与客服"
+    },
+    "slot": "S6 / footer",
+    "route": "Theme",
+    "status": "shared",
+    "rule": {
+      "en": "Give a working channel and hours. Offer a message form when offline.",
+      "zh": "列真实渠道和服务时间，离线时可留言。"
+    },
+    "components": [
+      "contact",
+      "_footer-text"
+    ]
+  },
+  "A10": {
+    "name": {
+      "en": "Newsletter signup",
+      "zh": "邮件订阅"
+    },
+    "slot": "Footer",
+    "route": "Theme",
+    "status": "built",
+    "rule": {
+      "en": "Show purpose and unsubscribe route. Collect a voluntary signup. Delivery is separate.",
+      "zh": "写清内容和退订方式，主动订阅，另由邮件服务发送。"
+    },
+    "components": [
+      "newsletter",
+      "signup"
+    ]
+  },
+  "B01": {
+    "name": {
+      "en": "Shoppable lead",
+      "zh": "可购主推"
+    },
+    "slot": "H1",
+    "route": "Theme",
+    "status": "built",
+    "rule": {
+      "en": "Link one available product or range. Direct add needs a fully specified item.",
+      "zh": "主推一件有货商品或一个系列，规格明确才可直接加购。"
+    },
+    "components": [
+      "hero"
+    ]
+  },
+  "B02": {
+    "name": {
+      "en": "Split scene",
+      "zh": "场景图文"
+    },
+    "slot": "H1 / feature",
+    "route": "Theme",
+    "status": "shared",
+    "rule": {
+      "en": "Pair a licensed scene with the pictured item. Share the lead action.",
+      "zh": "用获准的实景图对应实际商品，与主推共用按钮。"
+    },
+    "components": [
+      "hero"
+    ]
+  },
+  "B03": {
+    "name": {
+      "en": "Category shortcuts",
+      "zh": "分类捷径"
+    },
+    "slot": "H2 / directory",
+    "route": "Theme",
+    "status": "built",
+    "rule": {
+      "en": "Use populated collections and a way to browse the rest.",
+      "zh": "只列有商品的系列，留一个浏览其余分类的入口。"
+    },
+    "components": [
+      "shortcuts"
+    ]
+  },
+  "B04": {
+    "name": {
+      "en": "Shop by task",
+      "zh": "按用途选购"
+    },
+    "slot": "H2",
+    "route": "Theme",
+    "status": "shared",
+    "rule": {
+      "en": "Map each task to a relevant collection or filter. Start with three.",
+      "zh": "每种用途对应一个系列或筛选条件，先放三个常用项。"
+    },
+    "components": [
+      "gift-finder"
+    ]
+  },
+  "B05": {
+    "name": {
+      "en": "Shop by budget",
+      "zh": "按预算选购"
+    },
+    "slot": "H2",
+    "route": "Theme",
+    "status": "shared",
+    "rule": {
+      "en": "Link current local prices. Test whether the upper bound is included.",
+      "zh": "按当地可售价格筛选，实测边界，分清“低于”和“不超过”。"
+    },
+    "components": [
+      "navigation"
+    ],
+    "needs": "merchant price-filter links with verified bounds"
+  },
+  "B06": {
+    "name": {
+      "en": "Top five",
+      "zh": "热卖前五"
+    },
+    "slot": "H5",
+    "route": "Data",
+    "status": "built",
+    "rule": {
+      "en": "Rank net units for one market and period. Show fewer if needed.",
+      "zh": "按同一市场、同一时段的净销量排序，不足五件就少列。"
+    },
+    "components": [
+      "ranking"
+    ]
+  },
+  "B07": {
+    "name": {
+      "en": "Guided question",
+      "zh": "选购问答"
+    },
+    "slot": "H4",
+    "route": "Theme",
+    "status": "built",
+    "rule": {
+      "en": "Map up to three answers to destinations. Allow skip and back.",
+      "zh": "最多给三个有去处的答案，可以跳过和返回。"
+    },
+    "components": [
+      "gift-finder"
+    ]
+  },
+  "B08": {
+    "name": {
+      "en": "Buying guide",
+      "zh": "选购指南"
+    },
+    "slot": "After H4 / L7",
+    "route": "Theme",
+    "status": "shared",
+    "rule": {
+      "en": "Use reviewed advice and direct links to the relevant products.",
+      "zh": "用审核过的选购建议，保留商品直达链接。"
+    },
+    "components": [
+      "content"
+    ]
+  },
+  "B09": {
+    "name": {
+      "en": "Shop the scene",
+      "zh": "按场景搭配购"
+    },
+    "slot": "Feature / after S8",
+    "route": "Data",
+    "status": "built",
+    "rule": {
+      "en": "Map hotspots to items and separate prices. Add only chosen items.",
+      "zh": "热点对应商品和各自售价，只加顾客勾选的项目。"
+    },
+    "components": [
+      "lookbook"
+    ]
+  },
+  "B10": {
+    "name": {
+      "en": "New arrivals",
+      "zh": "新到货架"
+    },
+    "slot": "H6",
+    "route": "Data",
+    "status": "later",
+    "rule": {
+      "en": "Use first availability, a defined window and current stock. Retire old labels.",
+      "zh": "按首次上架时间、上新期限和库存展示，过期撤标。"
+    },
+    "needs": "first availability records"
+  },
+  "C01": {
+    "name": {
+      "en": "Search suggestions",
+      "zh": "搜索建议"
+    },
+    "slot": "Header search",
+    "route": "Theme",
+    "status": "built",
+    "rule": {
+      "en": "Suggest matching items and categories. Keep full search on failure.",
+      "zh": "显示匹配商品和类别，建议失败仍能提交原词。"
+    },
+    "components": [
+      "predictive-search"
+    ]
+  },
+  "C02": {
+    "name": {
+      "en": "Popular searches",
+      "zh": "热门搜索词"
+    },
+    "slot": "Search focus",
+    "route": "Data",
+    "status": "app",
+    "rule": {
+      "en": "Use reviewed anonymous aggregates. Label fallback categories honestly.",
+      "zh": "只用经审核的匿名汇总，回退到分类时改用分类标题。"
+    },
+    "needs": "anonymous search aggregates"
+  },
+  "C03": {
+    "name": {
+      "en": "Category filters",
+      "zh": "分类筛选"
+    },
+    "slot": "L3",
+    "route": "Theme",
+    "status": "built",
+    "rule": {
+      "en": "Render returned attributes and counts. Hide unavailable controls.",
+      "zh": "按实际返回的属性和数量显示，没条件就收起入口。"
+    },
+    "components": [
+      "filters"
+    ]
+  },
+  "C04": {
+    "name": {
+      "en": "Quick filter",
+      "zh": "一键筛选"
+    },
+    "slot": "L3 / H2",
+    "route": "Theme",
+    "status": "shared",
+    "rule": {
+      "en": "Use one reversible condition. Preserve the query when clearing it.",
+      "zh": "每次加一个可撤销条件，清除时保留搜索词。"
+    },
+    "components": [
+      "filters"
+    ]
+  },
+  "C05": {
+    "name": {
+      "en": "Status badge",
+      "zh": "状态角标"
+    },
+    "slot": "Card image",
+    "route": "Theme",
+    "status": "built",
+    "rule": {
+      "en": "Choose one supported signal for the displayed item. Keep the subject visible.",
+      "zh": "看当前商品的真实状态，只放一个角标，避开主体。"
+    },
+    "components": [
+      "badge",
+      "stock"
+    ]
+  },
+  "C06": {
+    "name": {
+      "en": "Unit and pack price",
+      "zh": "单位价与件数"
+    },
+    "slot": "Card price",
+    "route": "Theme",
+    "status": "built",
+    "rule": {
+      "en": "Use pack count and measured unit. Omit an unsupported unit comparison.",
+      "zh": "核实件数和计量单位，无法比较就不列单位价。"
+    },
+    "components": [
+      "unit-price"
+    ]
+  },
+  "C07": {
+    "name": {
+      "en": "Card rating",
+      "zh": "卡片评分"
+    },
+    "slot": "Card title",
+    "route": "Data",
+    "status": "shared",
+    "rule": {
+      "en": "Read a valid product score, scale and count together.",
+      "zh": "同一商品的评分、量表和条数齐全才显示。"
+    },
+    "components": [
+      "rating"
+    ]
+  },
+  "C08": {
+    "name": {
+      "en": "Quick add",
+      "zh": "快速加购"
+    },
+    "slot": "Card action",
+    "route": "Theme",
+    "status": "built",
+    "rule": {
+      "en": "Require one unambiguous purchase. Otherwise open choices.",
+      "zh": "能唯一确定买哪件才直接加，其他情况先选款。"
+    },
+    "components": [
+      "_product-card"
+    ]
+  },
+  "C09": {
+    "name": {
+      "en": "Compare tray",
+      "zh": "比较栏"
+    },
+    "slot": "L4 bottom",
+    "route": "Data",
+    "status": "later",
+    "rule": {
+      "en": "Keep two comparable items on mobile. Normalise units and allow removal.",
+      "zh": "手机先比两款，同类同单位，可移除。"
+    },
+    "needs": "normalised comparison tray"
+  },
+  "C10": {
+    "name": {
+      "en": "Empty results",
+      "zh": "无结果引导"
+    },
+    "slot": "L6",
+    "route": "Theme",
+    "status": "built",
+    "rule": {
+      "en": "Keep the query, offer a reset and mark alternatives separately.",
+      "zh": "保留原词，提供重置入口，备选商品单列。"
+    },
+    "components": [
+      "no-results"
+    ]
+  },
+  "D01": {
+    "name": {
+      "en": "Offer summary",
+      "zh": "优惠摘要"
+    },
+    "slot": "S3",
+    "route": "Theme",
+    "status": "built",
+    "rule": {
+      "en": "Name the eligible item, condition and where savings are settled.",
+      "zh": "说清适用款、条件和在哪一步结算。"
+    },
+    "components": [
+      "_offer"
+    ]
+  },
+  "D02": {
+    "name": {
+      "en": "Reference price and savings",
+      "zh": "比较价和节省额"
+    },
+    "slot": "S1 / card",
+    "route": "Theme",
+    "status": "built",
+    "rule": {
+      "en": "Use a higher verified price for the same variant and currency.",
+      "zh": "用同款、同币种且确有依据的较高比较价。"
+    },
+    "components": [
+      "price"
+    ]
+  },
+  "D03": {
+    "name": {
+      "en": "Quantity tiers",
+      "zh": "数量阶梯"
+    },
+    "slot": "S3",
+    "route": "Theme",
+    "status": "built",
+    "rule": {
+      "en": "Show supplied break quantities, unit prices and totals. Check the plan and cart basis.",
+      "zh": "按已有档位列件数、单价和总价，核对购买计划与累计口径。"
+    },
+    "components": [
+      "quantity-breaks",
+      "_offer"
+    ]
+  },
+  "D04": {
+    "name": {
+      "en": "Gift with purchase",
+      "zh": "买赠"
+    },
+    "slot": "S3",
+    "route": "Data",
+    "status": "app",
+    "rule": {
+      "en": "Verify gift variant, stock, qualifying rule, selection steps and return terms.",
+      "zh": "核对赠品款式、库存、资格、领取步骤和退货条件。"
+    },
+    "needs": "gift eligibility and stock"
+  },
+  "D05": {
+    "name": {
+      "en": "Cheapest item deal",
+      "zh": "最低价商品优惠"
+    },
+    "slot": "S3",
+    "route": "Data",
+    "status": "app",
+    "rule": {
+      "en": "Identify the eligible set and affected unit. Use actual allocations for savings.",
+      "zh": "列清范围，只有最低价一件享受优惠，减免看实际分摊。"
+    },
+    "needs": "discount allocation service"
+  },
+  "D06": {
+    "name": {
+      "en": "Deadline",
+      "zh": "活动截止"
+    },
+    "slot": "Inside S3 / H4",
+    "route": "Theme",
+    "status": "built",
+    "rule": {
+      "en": "Attach the campaign end and zone to the offer. Hide at expiry.",
+      "zh": "截止时刻和时区跟着优惠走，到点整块收起。"
+    },
+    "components": [
+      "deadline",
+      "campaign"
+    ]
+  },
+  "D07": {
+    "name": {
+      "en": "Copy coupon",
+      "zh": "复制优惠码"
+    },
+    "slot": "H4 / S3",
+    "route": "Theme",
+    "status": "built",
+    "rule": {
+      "en": "Show code and terms. Report clipboard success only.",
+      "zh": "显示码和条件，只反馈是否复制成功。"
+    },
+    "components": [
+      "coupon",
+      "campaign",
+      "_offer"
+    ]
+  },
+  "D08": {
+    "name": {
+      "en": "Fixed bundle",
+      "zh": "固定套装"
+    },
+    "slot": "Purchase area / S8",
+    "route": "Data",
+    "status": "app",
+    "rule": {
+      "en": "Read a sellable bundle with component quantities, price and availability.",
+      "zh": "读取可售套装，逐项核对组成、数量、售价和库存。"
+    },
+    "needs": "bundle inventory and components"
+  },
+  "D09": {
+    "name": {
+      "en": "Mix and match",
+      "zh": "自选套装"
+    },
+    "slot": "Configurator before S5",
+    "route": "Data",
+    "status": "app",
+    "rule": {
+      "en": "Use a bundle service for allowed variants, counts and validation.",
+      "zh": "套装服务提供可选规格和数量，选齐并校验后再提交。"
+    },
+    "needs": "bundle configurator"
+  },
+  "D10": {
+    "name": {
+      "en": "Recurring delivery",
+      "zh": "定期配送"
+    },
+    "slot": "S4 before buy",
+    "route": "Data",
+    "status": "shared",
+    "rule": {
+      "en": "Show plan, interval, renewal price and cancellation. Keep one-time buying when offered.",
+      "zh": "列计划、周期、续费价和取消方式，支持单买就保留单买。"
+    },
+    "components": [
+      "product-form"
+    ],
+    "needs": "subscription app and published renewal terms"
+  },
+  "E01": {
+    "name": {
+      "en": "Rating summary",
+      "zh": "评分摘要"
+    },
+    "slot": "S2",
+    "route": "Data",
+    "status": "built",
+    "rule": {
+      "en": "Use product rating and count. Link only to existing reviews.",
+      "zh": "只用本商品评分和条数，有评价正文才加链接。"
+    },
+    "components": [
+      "rating",
+      "review-summary"
+    ]
+  },
+  "E02": {
+    "name": {
+      "en": "Star distribution",
+      "zh": "星级分布"
+    },
+    "slot": "S7 top",
+    "route": "Data",
+    "status": "built",
+    "rule": {
+      "en": "Reconcile five buckets with the total and mean. Keep only a reliable summary on mismatch.",
+      "zh": "五档与总数、均分对得上才画图，冲突时只留可信摘要。"
+    },
+    "components": [
+      "review-summary"
+    ]
+  },
+  "E03": {
+    "name": {
+      "en": "Written and photo reviews",
+      "zh": "图文评价"
+    },
+    "slot": "S7",
+    "route": "Data",
+    "status": "app",
+    "rule": {
+      "en": "Use authorised reviews with variant and date. Retain criticism.",
+      "zh": "评价要有使用许可、规格和日期，保留负面意见。"
+    },
+    "needs": "review app for full feed, testimonial only quotes a sourced entry",
+    "components": [
+      "testimonial"
+    ]
+  },
+  "E04": {
+    "name": {
+      "en": "Customer gallery",
+      "zh": "买家图墙"
+    },
+    "slot": "S7 / after H3",
+    "route": "Data",
+    "status": "app",
+    "rule": {
+      "en": "Map licensed photos to items. Remove withdrawn images.",
+      "zh": "授权照片对应到商品，撤回授权就下架。"
+    },
+    "needs": "licensed customer media"
+  },
+  "E05": {
+    "name": {
+      "en": "Review themes",
+      "zh": "评价要点"
+    },
+    "slot": "S7",
+    "route": "Data",
+    "status": "app",
+    "rule": {
+      "en": "Link to source reviews, period and sample. Include drawbacks.",
+      "zh": "能追到原评论、时段和样本，优缺点一起说。"
+    },
+    "needs": "balanced review aggregation"
+  },
+  "E06": {
+    "name": {
+      "en": "Merchant reply",
+      "zh": "商家回复"
+    },
+    "slot": "Under review in S7",
+    "route": "Data",
+    "status": "app",
+    "rule": {
+      "en": "Pair a public reply with its review. Remove private details.",
+      "zh": "公开回复跟原评价对应，去掉私人信息。"
+    },
+    "needs": "review reply service"
+  },
+  "E07": {
+    "name": {
+      "en": "Units sold",
+      "zh": "实际销量"
+    },
+    "slot": "S2 / H5",
+    "route": "Data",
+    "status": "app",
+    "rule": {
+      "en": "State item scope, market, net units and period.",
+      "zh": "交代商品范围、市场、净销量单位和统计时段。"
+    },
+    "needs": "net sales data"
+  },
+  "E08": {
+    "name": {
+      "en": "Current viewers",
+      "zh": "实时浏览"
+    },
+    "slot": "S6",
+    "route": "Data",
+    "status": "built",
+    "rule": {
+      "en": "Use fresh deduplicated activity for this item. Hide stale or zero counts.",
+      "zh": "按商品读取去重活跃数据，过期或为零就收起。"
+    },
+    "components": [
+      "viewers"
+    ]
+  },
+  "E09": {
+    "name": {
+      "en": "Origin and certification",
+      "zh": "产地与认证"
+    },
+    "slot": "S6 / S8",
+    "route": "Data",
+    "status": "built",
+    "rule": {
+      "en": "Identify the covered item and valid proof. Separate packaging from contents.",
+      "zh": "逐项核对凭证和有效范围，分开写包装与商品本身。"
+    },
+    "components": [
+      "origin"
+    ],
+    "needs": "origin proof, separate certification data for certificates"
+  },
+  "E10": {
+    "name": {
+      "en": "Brand comparison",
+      "zh": "品牌比较"
+    },
+    "slot": "Late home / S8",
+    "route": "Data",
+    "status": "built",
+    "rule": {
+      "en": "Give subjects, common basis, source and date. Remove unverified rows.",
+      "zh": "写明比较对象、统一口径、来源和日期，没证据的行删去。"
+    },
+    "components": [
+      "comparison"
+    ]
+  },
+  "F01": {
+    "name": {
+      "en": "Key specification",
+      "zh": "关键规格"
+    },
+    "slot": "S2 / card",
+    "route": "Data",
+    "status": "shared",
+    "rule": {
+      "en": "Show the one measured attribute most likely to rule out a bad fit.",
+      "zh": "选最能避免误购的一项实测属性。"
+    },
+    "components": [
+      "product"
+    ]
+  },
+  "F02": {
+    "name": {
+      "en": "Scale reference",
+      "zh": "实物尺度图"
+    },
+    "slot": "S0",
+    "route": "Theme",
+    "status": "shared",
+    "rule": {
+      "en": "Use a calibrated reference and repeat the dimensions in text.",
+      "zh": "用尺寸已知的参照物，另用文字标明尺寸。"
+    },
+    "components": [
+      "gallery"
+    ]
+  },
+  "F03": {
+    "name": {
+      "en": "Swatches",
+      "zh": "色卡与试色"
+    },
+    "slot": "S4 / card",
+    "route": "Theme",
+    "status": "built",
+    "rule": {
+      "en": "Pair the selected colour name, swatch and correct variant image.",
+      "zh": "色样、选中的颜色名称和款式照片同步。"
+    },
+    "components": [
+      "swatch"
+    ]
+  },
+  "F04": {
+    "name": {
+      "en": "Compatibility check",
+      "zh": "适配检查"
+    },
+    "slot": "Before S4",
+    "route": "Data",
+    "status": "later",
+    "rule": {
+      "en": "Match model, protocol and exceptions. Return unknown if incomplete.",
+      "zh": "查型号、协议和例外清单，缺资料就写未知。"
+    },
+    "needs": "compatibility records and lookup"
+  },
+  "F05": {
+    "name": {
+      "en": "Before and after",
+      "zh": "前后效果对照"
+    },
+    "slot": "S8",
+    "route": "Data",
+    "status": "built",
+    "rule": {
+      "en": "Match conditions and record source, dates and elapsed use.",
+      "zh": "核对拍摄条件、来源、日期及使用时长。"
+    },
+    "components": [
+      "before-after"
+    ]
+  },
+  "F06": {
+    "name": {
+      "en": "Instructions",
+      "zh": "使用步骤"
+    },
+    "slot": "S8",
+    "route": "Theme",
+    "status": "built",
+    "rule": {
+      "en": "Use reviewed steps and cautions. Allow reading without sound.",
+      "zh": "步骤和注意事项须经审核，静音也能看懂。"
+    },
+    "components": [
+      "steps"
+    ]
+  },
+  "F07": {
+    "name": {
+      "en": "Short demonstration",
+      "zh": "短视频演示"
+    },
+    "slot": "S0 / S8",
+    "route": "Theme",
+    "status": "built",
+    "rule": {
+      "en": "Use authorised video, poster and captions. Play on request.",
+      "zh": "用获准的视频、封面和字幕，点击才播放。"
+    },
+    "components": [
+      "video"
+    ]
+  },
+  "F08": {
+    "name": {
+      "en": "In the box",
+      "zh": "包装清单"
+    },
+    "slot": "S8 / near S1",
+    "route": "Data",
+    "status": "built",
+    "rule": {
+      "en": "List shipped components and counts. Flag props sold separately.",
+      "zh": "逐项列发货内容和件数，标明另售道具。"
+    },
+    "components": [
+      "box-contents"
+    ]
+  },
+  "F09": {
+    "name": {
+      "en": "Specification table",
+      "zh": "规格对照表"
+    },
+    "slot": "S8 / C09",
+    "route": "Data",
+    "status": "built",
+    "rule": {
+      "en": "Align attributes and units. Mark missing values as unknown.",
+      "zh": "同一属性用同一单位，缺项写未提供。"
+    },
+    "components": [
+      "specs"
+    ]
+  },
+  "F10": {
+    "name": {
+      "en": "Common questions",
+      "zh": "常见问题"
+    },
+    "slot": "S8 / late home",
+    "route": "Theme",
+    "status": "built",
+    "rule": {
+      "en": "Use current policy answers. Repeat purchase restrictions before submission.",
+      "zh": "据有效政策回答，影响购买的限制提前说明。"
+    },
+    "components": [
+      "faq",
+      "_faq"
+    ]
+  },
+  "G01": {
+    "name": {
+      "en": "Add to cart",
+      "zh": "主加购按钮"
+    },
+    "slot": "S5 / H1",
+    "route": "Theme",
+    "status": "built",
+    "rule": {
+      "en": "Submit the selected variant and quantity once. Confirm from the response.",
+      "zh": "按所选款式和数量提交一次，收到确认才报成功。"
+    },
+    "components": [
+      "product-form"
+    ]
+  },
+  "G02": {
+    "name": {
+      "en": "Accelerated checkout",
+      "zh": "快捷结账"
+    },
+    "slot": "After S5 / bag",
+    "route": "Theme",
+    "status": "shared",
+    "rule": {
+      "en": "Use available payment controls with complete choices. Keep the main action clear.",
+      "zh": "选择完整才展示可用支付入口，主次分明。"
+    },
+    "components": [
+      "product-form"
+    ]
+  },
+  "G03": {
+    "name": {
+      "en": "Sticky purchase",
+      "zh": "吸底购买栏"
+    },
+    "slot": "Mobile S5 mirror",
+    "route": "Theme",
+    "status": "built",
+    "rule": {
+      "en": "Share the form and yield to the original button, keyboard and footer.",
+      "zh": "与原按钮共用表单，避开原按钮、键盘和页脚。"
+    },
+    "components": [
+      "sticky-buy"
+    ]
+  },
+  "G04": {
+    "name": {
+      "en": "Delivery estimate",
+      "zh": "预计送达"
+    },
+    "slot": "S6",
+    "route": "Data",
+    "status": "shared",
+    "rule": {
+      "en": "Use destination, processing and carrier calendar. Fall back to a policy link.",
+      "zh": "按目的地、处理期和物流日历估算，缺资料就给配送政策链接。"
+    },
+    "components": [
+      "delivery",
+      "commerce-facts"
+    ],
+    "needs": "published delivery promise or policy, carrier quote for estimates"
+  },
+  "G05": {
+    "name": {
+      "en": "Service and returns",
+      "zh": "服务与退换"
+    },
+    "slot": "S6 / H7",
+    "route": "Theme",
+    "status": "built",
+    "rule": {
+      "en": "Give up to four verified facts, including service hours and warranty when known. Link applicable policies.",
+      "zh": "当前市场最多列四条已核实的信息，可含客服时间与保修范围，链接适用条款。"
+    },
+    "components": [
+      "promises",
+      "services"
+    ]
+  },
+  "G06": {
+    "name": {
+      "en": "Shipping progress",
+      "zh": "包邮进度"
+    },
+    "slot": "Before bag total",
+    "route": "Theme",
+    "status": "built",
+    "rule": {
+      "en": "Compare eligible amount with the matching threshold. Recheck after reductions.",
+      "zh": "只比较同口径的合格金额和门槛，减免后重查。"
+    },
+    "components": [
+      "_free-shipping"
+    ]
+  },
+  "G07": {
+    "name": {
+      "en": "Complementary items",
+      "zh": "搭配加购"
+    },
+    "slot": "S9 / after bag summary",
+    "route": "Data",
+    "status": "built",
+    "rule": {
+      "en": "Show one or two compatible, available extras absent from the cart. Opt in.",
+      "zh": "只推车内没有、适配且有货的一两件，顾客主动加购。"
+    },
+    "components": [
+      "recommendations",
+      "add-ons"
+    ]
+  },
+  "G08": {
+    "name": {
+      "en": "Alternatives",
+      "zh": "同类替代"
+    },
+    "slot": "S10 / sold out",
+    "route": "Data",
+    "status": "built",
+    "rule": {
+      "en": "Explain the difference from an available substitute. Keep it out of the cart.",
+      "zh": "说明有货替代款的差异，购物车里不推替代。"
+    },
+    "components": [
+      "recommendations",
+      "add-ons"
+    ]
+  },
+  "G09": {
+    "name": {
+      "en": "Optional service",
+      "zh": "附加服务"
+    },
+    "slot": "Bag line",
+    "route": "Data",
+    "status": "app",
+    "rule": {
+      "en": "Link priced service to its item and terms. Allow removal.",
+      "zh": "写清价格和条件，服务关联到商品行，可单独移除。"
+    },
+    "needs": "linked paid service"
+  },
+  "G10": {
+    "name": {
+      "en": "Discount breakdown",
+      "zh": "减免明细"
+    },
+    "slot": "Bag summary",
+    "route": "Theme",
+    "status": "built",
+    "rule": {
+      "en": "Show confirmed line and cart discounts once with currency and total.",
+      "zh": "按确认结果列行级和整车减免、币种和合计，避免重复扣减。"
+    },
+    "components": [
+      "cart-summary",
+      "cart-lines"
+    ]
+  },
+  "H01": {
+    "name": {
+      "en": "Recently viewed",
+      "zh": "最近浏览"
+    },
+    "slot": "After L5 / late home",
+    "route": "Data",
+    "status": "built",
+    "rule": {
+      "en": "Use permitted history with a clear action to erase it.",
+      "zh": "只用获准保留的记录，提供清空入口。"
+    },
+    "components": [
+      "recently-viewed"
+    ],
+    "needs": "Shopify preference consent and local storage"
+  },
+  "H02": {
+    "name": {
+      "en": "Wishlist",
+      "zh": "收藏清单"
+    },
+    "slot": "Card / saved list",
+    "route": "Data",
+    "status": "later",
+    "rule": {
+      "en": "Persist item IDs with permission. Retain sold-out choices.",
+      "zh": "经允许保存商品标识，缺货时保留原选择。"
+    },
+    "needs": "consented saved items"
+  },
+  "H03": {
+    "name": {
+      "en": "Back in stock",
+      "zh": "到货通知"
+    },
+    "slot": "Beside sold-out S4",
+    "route": "Data",
+    "status": "app",
+    "rule": {
+      "en": "Collect separate consent for a specific variant and notification channel.",
+      "zh": "针对指定款式和渠道单独征得通知许可。"
+    },
+    "needs": "inventory notification"
+  },
+  "H04": {
+    "name": {
+      "en": "Price alert",
+      "zh": "降价提醒"
+    },
+    "slot": "Saved list",
+    "route": "Data",
+    "status": "app",
+    "rule": {
+      "en": "Bind consent to a real price change. Limit frequency and allow cancellation.",
+      "zh": "按真实价格变化通知，先授权，可取消，限频次。"
+    },
+    "needs": "price tracking and consent"
+  },
+  "H05": {
+    "name": {
+      "en": "Replenishment reminder",
+      "zh": "补货提醒"
+    },
+    "slot": "Account / after purchase",
+    "route": "Outside",
+    "status": "outside",
+    "rule": {
+      "en": "A reminder service uses purchase date, expected use and permission. No charge.",
+      "zh": "提醒服务依购买日期、消耗周期和授权发送，不扣款。"
+    },
+    "needs": "replenishment automation"
+  },
+  "H06": {
+    "name": {
+      "en": "Points estimate",
+      "zh": "积分预估"
+    },
+    "slot": "After bag summary",
+    "route": "Data",
+    "status": "app",
+    "rule": {
+      "en": "Read member rules and eligible amount. Label estimates clearly.",
+      "zh": "会员服务提供规则和合格金额，注明预估。"
+    },
+    "needs": "loyalty ledger"
+  },
+  "H07": {
+    "name": {
+      "en": "Post-purchase pairing",
+      "zh": "购后搭配"
+    },
+    "slot": "Thank you / order status",
+    "route": "Outside",
+    "status": "outside",
+    "rule": {
+      "en": "An extension offers a separate choice without silently changing the order.",
+      "zh": "通过扩展提供单独确认的选择，不能悄悄改原订单。"
+    },
+    "needs": "thank you extension"
+  },
+  "H08": {
+    "name": {
+      "en": "Buy again",
+      "zh": "再次购买"
+    },
+    "slot": "Account orders",
+    "route": "Outside",
+    "status": "outside",
+    "rule": {
+      "en": "Resolve historical variants against current prices and stock before confirmation.",
+      "zh": "核对历史规格和当前价格、库存，变价或缺货先说明。"
+    },
+    "needs": "account orders"
+  },
+  "H09": {
+    "name": {
+      "en": "Referral reward",
+      "zh": "推荐奖励"
+    },
+    "slot": "Confirmation / account",
+    "route": "Outside",
+    "status": "outside",
+    "rule": {
+      "en": "A referral service checks terms and eligibility. Sharing is voluntary.",
+      "zh": "由推荐服务核对奖励条款与资格，顾客主动分享。"
+    },
+    "needs": "referral service"
+  },
+  "H10": {
+    "name": {
+      "en": "Review invitation",
+      "zh": "评价邀请"
+    },
+    "slot": "After fulfilment",
+    "route": "Outside",
+    "status": "outside",
+    "rule": {
+      "en": "A review or mail service uses delivery events and consent. Invite any rating.",
+      "zh": "评价或邮件服务按送达事件和许可邀请，任何评分都接受。"
+    },
+    "needs": "review invitation service"
+  }
+}

@@ -1,0 +1,95 @@
+{% doc %}
+  List shipped items, counts and exclusions on the product. No parameters.
+{% enddoc %}
+{% if closest.product %}<!--variant:{{ block.id }}-->{% endif %}
+{% capture panel %}
+  {% if closest.product %}
+    {% assign item = closest.product %}
+    {% assign contents = item.selected_or_first_available_variant.metafields.custom.box_contents.value | default: item.metafields.custom.box_contents.value %}
+    {% if contents != blank %}
+      <details class="fold"><summary>{{ 'marketing.box-contents' | t }}</summary><p>{{ contents | escape | newline_to_br }}</p></details>
+    {% endif %}
+  {% endif %}
+{% endcapture %}
+{% assign panel = panel | strip %}
+{% if panel != blank %}
+  <div class="module m-box-contents" data-tone="{{ block.settings.tone }}" {{ block.shopify_attributes }}>{{ panel }}</div>
+{% elsif request.design_mode %}
+  <div class="module module-hint" data-tone="{{ block.settings.tone }}" {{ block.shopify_attributes }}>
+    <strong>{{ 'marketing.box-contents' | t }}</strong>
+    <span>{{ 'guidance.box-contents' | t }}</span>
+  </div>
+{% endif %}
+
+{% if closest.product %}<!--/variant-->{% endif %}
+
+{% schema %}
+{
+  "name": "t:components.box-contents",
+  "tag": null,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:setup.box-contents"
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "t:fields.tone",
+      "options": [
+        {
+          "value": "page",
+          "label": "t:choices.tone_page"
+        },
+        {
+          "value": "soft",
+          "label": "t:choices.tone_soft"
+        },
+        {
+          "value": "ink",
+          "label": "t:choices.tone_ink"
+        },
+        {
+          "value": "brand",
+          "label": "t:choices.tone_brand"
+        },
+        {
+          "value": "accent",
+          "label": "t:choices.tone_accent"
+        },
+        {
+          "value": "tint_1",
+          "label": "t:choices.tone_tint_1"
+        },
+        {
+          "value": "tint_2",
+          "label": "t:choices.tone_tint_2"
+        },
+        {
+          "value": "tint_3",
+          "label": "t:choices.tone_tint_3"
+        },
+        {
+          "value": "tint_4",
+          "label": "t:choices.tone_tint_4"
+        },
+        {
+          "value": "tint_5",
+          "label": "t:choices.tone_tint_5"
+        },
+        {
+          "value": "tint_6",
+          "label": "t:choices.tone_tint_6"
+        }
+      ],
+      "info": "t:help.tone",
+      "default": "page"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:components.box-contents"
+    }
+  ]
+}
+{% endschema %}

@@ -167,7 +167,7 @@ test('only complete, current offers, labelled destinations and FAQ answers rende
   const render = (type, settings, blocks = {}) => shop.compose({
     order: ['test'], sections: { test: { type, settings, blocks, block_order: Object.keys(blocks) } }
   })
-  const now = { code: 'SAMPLE', terms: 'First order only', ends_at: '2099-04-02T12:00:00Z' }
+  const now = { campaign_id: 'sample', starts_at: '2020-01-01T00:00:00Z', time_zone: 'UTC', market: 'US', code: 'SAMPLE', terms: 'First order only', ends_at: '2099-04-02T12:00:00Z' }
   assert.match(render('coupon', now), /<copy-coupon/)
   for (const patch of [{ code: '' }, { terms: '' }, { ends_at: '2001-01-01' }, { ends_at: '' }]) {
     assert.doesNotMatch(render('coupon', { ...now, ...patch }), /<copy-coupon/)

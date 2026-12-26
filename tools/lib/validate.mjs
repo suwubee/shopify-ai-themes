@@ -68,7 +68,7 @@ function inspect(dir, records, fail, warn, archiveSize) {
     if (!/^(?:AGENTS\.md|DESIGN\.md|(?:assets|blocks|config|layout|locales|sections|snippets|templates)\/[\w.\/-]+)$/.test(file)) {
       fail('path', file, 'Unexpected theme path')
     }
-    const limit = file.endsWith('.md') ? 49999 : file.endsWith('.liquid') ? 256 * 1024 :
+    const limit = file === 'AGENTS.md' ? 29999 : file.endsWith('.md') ? 49999 : file.endsWith('.liquid') ? 256 * 1024 :
       file.startsWith('locales/') || file === 'config/settings_data.json' ? 1536 * 1024 :
         file.endsWith('.json') && !file.startsWith('assets/') ? 512 * 1024 : Infinity
     if (buffer.length > limit) {
@@ -232,13 +232,19 @@ function inspect(dir, records, fail, warn, archiveSize) {
     }
   }
 
+  const modules = json(join(records, 'modules.json'))
+  const components = []
   const covered = new Set()
   for (const file of files(records)) {
-    if (['slots.json', 'tones.json', 'palettes.json'].includes(file)) continue
+    if (['slots.json', 'tones.json', 'palettes.json', 'modules.json'].includes(file)) continue
     const entry = json(join(records, file))
     const path = entry.kind + 's/' + entry.id + '.liquid'
+    components.push(entry)
+    for (const id of entry.modules ?? []) {
+      if (!Object.hasOwn(modules, id)) fail('module-id', file, id)
+    }
     covered.add(path)
-    if (file !== entry.id + '.json' || !sources.has(path)) fail('registry-path', file, path)
+    if (![entry.id, entry.kind + '.' + entry.id].includes(file.slice(0, -5)) || !sources.has(path)) fail('registry-path', file, path)
     if (!entry.purpose || !entry.aliases?.zh?.length || !entry.aliases?.en?.length || !entry.ai?.may?.length ||
       !entry.ai.ask?.length || !entry.ai.never?.length || !entry.requires?.all || !entry.heightPx ||
       !entry.empty || !entry.pages?.length || !entry.parents?.length || !entry.sources ||
@@ -268,6 +274,19 @@ function inspect(dir, records, fail, warn, archiveSize) {
       const [, owner, key] = match
       const fields = owner ? config?.settings : globalFields
       if ((owner && owner !== entry.kind) || !fields?.some(f => f.id === key)) fail('registry-source', file, source)
+    }
+  }
+  if (Object.keys(modules).length !== 80) fail('module-count', 'modules.json', 'Expected all 80 IDs')
+  for (const [id, item] of Object.entries(modules)) {
+    if (!/^[A-H](0[1-9]|10)$/.test(id) || !item.name?.en || !item.name.zh || !item.slot ||
+      !item.rule?.en || !item.rule.zh || !['built', 'shared', 'app', 'outside', 'later'].includes(item.status) ||
+      (['built', 'shared'].includes(item.status) ? !item.components?.length : !item.needs)) {
+      fail('module-shape', 'modules.json', id)
+    }
+    for (const name of item.components ?? []) {
+      if (!components.some(entry => entry.id === name && entry.modules?.includes(id))) {
+        fail('module-component', 'modules.json', id + ' ' + name)
+      }
     }
   }
   for (const path of sources.keys()) if (component.test(path) && !covered.has(path)) fail('registry-missing', path, 'Missing registry entry')

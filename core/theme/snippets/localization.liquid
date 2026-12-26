@@ -29,6 +29,6 @@
         {% render 'icon', name: 'chevron' %}
       </span>
     {% endif %}
-    <button type="submit">{{ 'general.apply' | t }}</button>
+    <noscript><button type="submit">{{ 'general.apply' | t }}</button></noscript>
   {% endform %}
 {% endif %}

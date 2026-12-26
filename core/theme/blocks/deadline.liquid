@@ -1,0 +1,125 @@
+{% doc %}
+  Add the campaign window, time zone and terms. No parameters.
+{% enddoc %}
+{% capture panel %}
+  {% render 'campaign', code: '', campaign_id: block.settings.campaign_id, market: block.settings.market, starts_at: block.settings.starts_at, ends_at: block.settings.ends_at, time_zone: block.settings.time_zone, terms: block.settings.terms, deadline: true, clock: block.settings.clock %}
+{% endcapture %}
+{% assign panel = panel | strip %}
+{% if panel != blank %}
+  <div class="module m-deadline" data-tone="{{ block.settings.tone }}" {{ block.shopify_attributes }}>{{ panel }}</div>
+{% elsif request.design_mode %}
+  <div class="module module-hint" data-tone="{{ block.settings.tone }}" {{ block.shopify_attributes }}>
+    <strong>{{ 'marketing.deadline' | t }}</strong>
+    <span>{{ 'guidance.deadline' | t }}</span>
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "t:components.deadline",
+  "tag": null,
+  "settings": [
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "t:fields.tone",
+      "options": [
+        {
+          "value": "page",
+          "label": "t:choices.tone_page"
+        },
+        {
+          "value": "soft",
+          "label": "t:choices.tone_soft"
+        },
+        {
+          "value": "ink",
+          "label": "t:choices.tone_ink"
+        },
+        {
+          "value": "brand",
+          "label": "t:choices.tone_brand"
+        },
+        {
+          "value": "accent",
+          "label": "t:choices.tone_accent"
+        },
+        {
+          "value": "tint_1",
+          "label": "t:choices.tone_tint_1"
+        },
+        {
+          "value": "tint_2",
+          "label": "t:choices.tone_tint_2"
+        },
+        {
+          "value": "tint_3",
+          "label": "t:choices.tone_tint_3"
+        },
+        {
+          "value": "tint_4",
+          "label": "t:choices.tone_tint_4"
+        },
+        {
+          "value": "tint_5",
+          "label": "t:choices.tone_tint_5"
+        },
+        {
+          "value": "tint_6",
+          "label": "t:choices.tone_tint_6"
+        }
+      ],
+      "info": "t:help.tone",
+      "default": "page"
+    },
+    {
+      "type": "text",
+      "id": "campaign_id",
+      "label": "t:fields.campaign_id",
+      "info": "t:help.campaign_id"
+    },
+    {
+      "type": "text",
+      "id": "market",
+      "label": "t:fields.market",
+      "info": "t:help.market"
+    },
+    {
+      "type": "text",
+      "id": "starts_at",
+      "label": "t:fields.starts_at",
+      "info": "t:help.starts_at"
+    },
+    {
+      "type": "text",
+      "id": "ends_at",
+      "label": "t:fields.ends_at",
+      "info": "t:help.ends_at"
+    },
+    {
+      "type": "text",
+      "id": "time_zone",
+      "label": "t:fields.time_zone",
+      "info": "t:help.time_zone"
+    },
+    {
+      "type": "text",
+      "id": "terms",
+      "label": "t:fields.terms",
+      "info": "t:help.terms"
+    },
+    {
+      "type": "checkbox",
+      "id": "clock",
+      "label": "t:fields.clock",
+      "info": "t:help.clock",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:components.deadline"
+    }
+  ]
+}
+{% endschema %}

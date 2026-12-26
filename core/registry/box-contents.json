@@ -1,0 +1,60 @@
+{
+  "kind": "block",
+  "id": "box-contents",
+  "purpose": "List shipped items, counts and exclusions on the product.",
+  "aliases": {
+    "en": [
+      "In the box"
+    ],
+    "zh": [
+      "包装清单"
+    ]
+  },
+  "modules": [
+    "F08"
+  ],
+  "slots": [
+    "S8"
+  ],
+  "pages": [
+    "product"
+  ],
+  "parents": [
+    "content",
+    "_blocks",
+    "group",
+    "product-details",
+    "product"
+  ],
+  "children": [],
+  "sources": {
+    "tone": "block.settings.tone",
+    "item": "closest.product",
+    "box_contents": "custom.box_contents"
+  },
+  "requires": {
+    "all": [
+      "List shipped items, counts and exclusions on the product."
+    ]
+  },
+  "empty": "omit, editor guidance only",
+  "heightPx": {
+    "market": 44,
+    "joy": 46
+  },
+  "conflicts": [
+    "duplicate facts in the same slot"
+  ],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout and labels within the slot"
+    ],
+    "ask": [
+      "confirm the source, scope and permission to publish"
+    ],
+    "never": [
+      "fabricate, extrapolate or reuse another product’s data"
+    ]
+  }
+}

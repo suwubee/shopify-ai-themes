@@ -19,11 +19,13 @@
   ],
   "parents": [
     "_faq",
+    "_question",
     "article",
     "collection",
     "page",
     "password",
     "product-details",
+    "size-guide",
     "text"
   ],
   "children": [],

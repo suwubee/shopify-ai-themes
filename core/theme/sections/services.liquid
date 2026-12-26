@@ -1,7 +1,7 @@
-{% capture facts %}{% render 'commerce-facts', mode: 'services' %}{% endcapture %}
+{% capture facts %}{% render 'commerce-facts', mode: 'services', support: section.settings.support, warranty: section.settings.warranty %}{% endcapture %}
 {% assign facts = facts | strip %}
 {% if facts != blank %}
-  <div class="region" data-tone="{{ section.settings.tone }}"><div class="wrap">{{ facts }}</div></div>
+  <div class="region" data-tone="{{ section.settings.tone }}"><div class="wrap services">{{ facts }}</div></div>
 {% endif %}
 
 {% schema %}
@@ -60,6 +60,18 @@
       ],
       "info": "t:help.tone",
       "default": "soft"
+    },
+    {
+      "id": "support",
+      "type": "text",
+      "label": "t:fields.support",
+      "info": "t:help.support"
+    },
+    {
+      "id": "warranty",
+      "type": "text",
+      "label": "t:fields.warranty",
+      "info": "t:help.warranty"
     }
   ],
   "enabled_on": {

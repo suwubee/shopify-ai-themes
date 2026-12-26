@@ -24,7 +24,7 @@
       "settings": {
         "start_after": 12,
         "rail": true,
-        "tone": "soft"
+        "tone": "page"
       },
       "blocks": {
         "card": {

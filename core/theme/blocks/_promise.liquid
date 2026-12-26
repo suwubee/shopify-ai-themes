@@ -1,0 +1,37 @@
+{% doc %}
+  Write one commitment and its limits. No parameters.
+{% enddoc %}
+{% if block.settings.heading != blank and block.settings.promise != blank %}
+  <li {{ block.shopify_attributes }}>
+    {% render 'icon', name: 'warranty' %}
+    <div><strong>{{ block.settings.heading | escape }}</strong>{{ block.settings.promise | escape }}</div>
+  </li>
+{% elsif request.design_mode %}
+  <li {{ block.shopify_attributes }}>{{ 'guidance._promise' | t }}</li>
+{% endif %}
+
+{% schema %}
+{
+  "name": "t:components._promise",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:fields.heading",
+      "info": "t:help.heading"
+    },
+    {
+      "type": "text",
+      "id": "promise",
+      "label": "t:fields.promise",
+      "info": "t:help.promise"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:components._promise"
+    }
+  ]
+}
+{% endschema %}

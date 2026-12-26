@@ -10,6 +10,8 @@
     {{ 'cart.css' | asset_url | stylesheet_tag }}
     {% if request.page_type == 'product' %}{{ 'product.css' | asset_url | stylesheet_tag }}{% endif %}
     {% if request.page_type == 'collection' or request.page_type == 'search' %}{{ 'browse.css' | asset_url | stylesheet_tag }}{% endif %}
+    {{ 'marketing.css' | asset_url | stylesheet_tag }}
+    <script type="module" src="{{ 'marketing.js' | asset_url }}"></script>
     {{ 'skin.css' | asset_url | stylesheet_tag }}
     <script type="module" src="{{ 'theme.js' | asset_url }}"></script>
     <script type="module" src="{{ 'cart.js' | asset_url }}"></script>
@@ -17,6 +19,9 @@
     {% if request.page_type == 'product' %}<script type="module" src="{{ 'product.js' | asset_url }}"></script>{% endif %}
   </head>
   <body data-money="{{ 123456789 | money | strip_html | escape }}">
+    {% if settings.remember_products %}
+      <template data-history="{{ localization.country.iso_code | escape }}"{% if product %} data-path="{{ product.url | escape }}" data-title="{{ product.title | escape }}"{% endif %}></template>
+    {% endif %}
     <a class="skip" href="#main">{{ 'general.skip' | t }}</a>
     {% sections 'header-group' %}
     <main id="main" tabindex="-1">{{ content_for_layout }}</main>

@@ -12,7 +12,9 @@
       "自定义排版"
     ]
   },
-  "modules": [],
+  "modules": [
+    "B08"
+  ],
   "slots": [
     "body"
   ],

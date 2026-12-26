@@ -1,0 +1,61 @@
+{
+  "kind": "block",
+  "id": "video",
+  "purpose": "Choose a captioned demonstration video.",
+  "aliases": {
+    "en": [
+      "Video demonstration"
+    ],
+    "zh": [
+      "视频演示"
+    ]
+  },
+  "modules": [
+    "F07"
+  ],
+  "slots": [
+    "S8",
+    "H6"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "content",
+    "_blocks",
+    "group",
+    "product-details",
+    "product"
+  ],
+  "children": [],
+  "sources": {
+    "film": "block.settings.film",
+    "heading": "block.settings.heading",
+    "tone": "block.settings.tone"
+  },
+  "requires": {
+    "all": [
+      "Choose a captioned demonstration video."
+    ]
+  },
+  "empty": "omit, editor guidance only",
+  "heightPx": {
+    "market": 47,
+    "joy": 52
+  },
+  "conflicts": [
+    "duplicate facts in the same slot"
+  ],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout and labels within the slot"
+    ],
+    "ask": [
+      "confirm the source, scope and permission to publish"
+    ],
+    "never": [
+      "autoplay a video with sound"
+    ]
+  }
+}

@@ -10,15 +10,21 @@
       "交易信息"
     ]
   },
-  "modules": [],
+  "modules": [
+    "A02",
+    "G04"
+  ],
   "slots": [
-    "body"
+    "H7",
+    "S6",
+    "bag"
   ],
   "pages": [
     "*"
   ],
   "parents": [
     "_free-shipping",
+    "delivery",
     "product",
     "services"
   ],

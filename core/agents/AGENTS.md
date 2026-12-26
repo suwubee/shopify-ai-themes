@@ -1,0 +1,164 @@
+# Editing this storefront
+
+## Protect the shop first
+
+1. Identify the live template, instance ID, market, language and current saved value before editing. Different templates can share a section file. A file change affects every instance. Keep a copy and preview changes on an unpublished theme.
+2. Change the narrowest setting that expresses the request. Preserve other settings, dynamic sources, IDs, app blocks and merchant copy. Replacing a template can erase configuration that has no equivalent in code.
+3. Get approval before changing prices, policy, eligibility, dates, default plans, claims, tracking, apps, customer data or publication. Ask for the authoritative source, scope, destination and permission to use it. An example or a design brief cannot establish a commercial fact.
+4. Render nothing when evidence is absent, incomplete, stale or inapplicable. Empty wrappers consume scarce space. Use setup guidance only in request.design_mode. Never seed totals, scarcity, savings, reviews, people or countdowns.
+5. Preserve the purchase sequence and native actions. Removing a form, its fields or the only link can strand a shopper when enhancement fails. Never intercept checkout to add an offer.
+
+## Ten common requests
+
+| Merchant words | Edit | Why |
+| --- | --- | --- |
+| Main colour, primary, 主色调 | palette.brand | All actions and links derive from one key. |
+| Fonts, 字体 | heading_font and body_font in the Shopify picker | Real available weights preserve layout. Recheck the first screen. |
+| Rounder or sharper, 圆角、直角 | corner_style sharp, soft or round | Components share one radius. |
+| Denser or airier, 紧凑、宽松 | density compact or comfortable, then page_width if needed | Gaps change together without shrinking targets. |
+| Section mood, 区块氛围 | Instance settings.tone | Every nested region resets the full colour set. |
+| Add marketing, 加营销模块 | Find a public block below, add it under content with its preset children, then supply evidence | The named preset provides the right structure and a safe empty state. |
+| Announcement, 顶部公告 | sections/header-group.json → header → blocks.notice.settings.message and optional link | This single static _announcement is shared by pages. |
+| Free shipping, 包邮门槛 | free_shipping in whole shop currency units, zero disables | commerce-facts compares the confirmed total only in matching currency. Confirm method, region and subtotal rules first. |
+| Reorder home, 调整首页顺序 | templates/index.json order, preserving section IDs | A section has saved blocks and settings attached to its ID. |
+| Seasonal look, 节日换肤 | Confirm dates, audience and asset rights, then change tones, palette tints, hero image and copy. Use assets/skin.css in layer skin and snippets/mark or divider only for custom decoration | A reversible edit leaves buying behaviour intact. Record rollback values in DESIGN.md. |
+
+## Which file wins
+
+Theme settings live in config/settings_data.json. Resolve current, including a named preset. A saved value beats the default in config/settings_schema.json. Preserve comment headers and untouched keys. Change a default only for a new installation. Keep palette references intact.
+
+Page composition lives in templates/*.json, shared areas in sections/*-group.json. Use sections, order, blocks and block_order. List dynamic IDs once and leave static blocks out of the order. Respect enabled_on and disabled_on. Change settings on the requested instance. Put a reusable behaviour in its section, block, asset or snippet only if all instances should change. Never put personal information, tokens or private evidence in theme files.
+
+## Colour contract
+
+The one color_palette holds surface, surface_2, on_surface, brand, accent and tint_1 through tint_6. Use page, soft, ink, brand, accent or a tint key as data-tone. Each boundary recalculates surface, text, muted text, link, focus, control, raised, highlight and action pairs in snippets/theme-tokens.liquid. Use matching on-action, on-raised and on-highlight foregrounds. Decorative borders are too faint for controls. Hex values belong only in palette data and derivation constants. An independent literal can disappear in a nested tone. Keep text at 4.5 to 1 and controls at 3 to 1 including hover.
+
+## Where a message belongs
+
+- One announcement before navigation. H1 lead → H2 shortcuts → H3 first shelf → H4 question or coupon → H5 supported ranking → H6 additional shelf → H7 service or later content. Protect the first product row.
+- L3 filters → L4 results → L5 pagination → L6 recovery → L7 long content. A card gets one signal, in order of sold out, sale, tracked low stock, verified bestseller or new arrival. Hide unsupported statuses.
+- S0 media → S1 identity and price → S2 one evidence line → S3 one offer → S4 choices → S5 quantity and purchase → S6 delivery and returns → S7 reviews → S8 details → S9 complements → S10 alternatives. Use product and product-details for this flow. Controls belong to snippets. Link a size-guide by exact option name. Place @app and @theme content after purchase.
+- In the bag use confirmed costs and at most two relevant complements. Keep total and checkout together. Recheck eligibility after variant, plan, destination or cart changes.
+
+## Evidence and conflicts
+
+Filter before ranking. Choose D03 real quantity tiers, then D07 verified coupon, then D04 only with a gift integration, then D01 approved note. Stop at one. D06 can describe that same campaign. Keep D02 by the price. Never stack an independent coupon on the product offer. A copy action reports Copied only after clipboard success. Shopify confirms discounts. Keep quantity added, amount added and final total distinct.
+
+For coupons and deadlines require campaign_id, market as a two-letter country, starts_at and ends_at with seconds and Z or numeric offset, time_zone and terms. Confirm the code, expiry, combination rules, variant and plan eligibility. Use the actual offset on that date. Never reset timers on reload.
+
+Read closest.product and its selected variant. Use variant facts before shared product facts. Check stock tracking, denial of overselling and the approved threshold. Show only deduplicated sessions observed under five minutes ago. Check the rating count, scale and distribution. A bad distribution cannot support a histogram. Ask for comparison subjects, matching units, method, date and source. Verify permission for quotes and media. Require net sales, market, period and verified order for ranking. Keep recent history local, optional, erasable and consented.
+
+## Implementation contracts
+
+- Public theme blocks have presets. Private names start with an underscore and require an explicit host. Keep sections/_blocks.liquid open to @theme and @app for generated blocks. Stay within 25 sections, 50 dynamic blocks per section and eight nested block levels. Preserve block.shopify_attributes on the editable root. Keep doc headers and escape plain merchant text.
+- Native forms, links, details and keyboard access come first. Use plain ES modules and guarded custom elements. Clean up observers, timers and listeners on disconnect because section rendering replaces DOM. Retain variant comment boundaries, discard stale reads, preserve focus and app fields. Send form FormData with sections and sections_url. Never replay writes. Display the server response and recover from line errors.
+- Keep labels, help and choices in en.default.schema and zh-CN.schema. Translate storefront keys in en.default, zh-CN, de, fr, es and ja with identical placeholders. Use the Liquid t filter. Preserve untranslated merchant data.
+- Check phone, tablet and desktop, keyboard, reduced motion, no script, long names, missing data and sold-out variants. At 390 × 844 keep two full home pictures, six listing pictures and the inline purchase button visible on their respective pages. At 1440 × 900 keep six, eight and the button. Check 280 px containers, 44 px targets, every tone, no overflow, editor reloads and the real cart path. Run Shopify Theme Check. In the source repository also regenerate the map, run check, test and build. Report unverified integrations and never publish without approval.
+
+## Find a component
+
+Use the file kind and ID below. A snippet is rendered by its caller. Check the host schema before inserting a block. Slot names describe intent. A shared component can have several callers.
+
+<!-- BEGIN INDEX -->
+- `sections/404` · Page not found / 页面未找到 · body
+- `blocks/_announcement` · Announcement, notice bar / 公告、公告条 · announcement · A01
+- `blocks/_answer` · Gift choice / 选礼选项 · H4
+- `sections/_blocks` · Theme blocks, generated section / 主题区块、生成的区块 · body
+- `blocks/_faq` · Question and answer / 常见问题 · S8 · F10
+- `blocks/_footer-menu` · Footer menu / 页脚菜单 · footer
+- `blocks/_footer-text` · Contact information / 联系信息 · footer · A09
+- `blocks/_free-shipping` · Free shipping progress / 包邮进度 · bag · G06
+- `blocks/_offer` · Primary offer / 主要优惠 · S3 · D01 D03 D07
+- `blocks/_product-card` · Product card, product tile / 商品卡片、商品格 · card · C08
+- `blocks/_promise` · Promise / 承诺 · H7 S6 · G05
+- `blocks/_question` · Question and answer / 问题与答案 · S8 H7 L7 · F10
+- `blocks/_step` · Instruction step / 操作步骤 · S8 H4 L7 · F06
+- `snippets/add-ons` · Related items / 关联商品 · bag S9 S10 · G07 G08
+- `sections/article` · Article / 文章 · body
+- `snippets/badge` · Product label, sale label / 商品标签、促销角标 · card · C05
+- `blocks/before-after` · Before and after / 前后对照 · S8 H7 · F05
+- `blocks/coupon` · Coupon / 优惠码 · H4 S3 · A05 D07
+- `sections/blog` · Blog / 博客 · body
+- `blocks/box-contents` · In the box / 包装清单 · S8 · F08
+- `blocks/button` · Button, call to action / 按钮、行动按钮 · body
+- `snippets/buy-button` · Add to cart / 加入购物车 · S5
+- `snippets/campaign` · Campaign window / 活动时段 · S3 H4 · D06 D07
+- `snippets/cart-body` · Cart content / 购物车内容 · bag
+- `sections/cart-drawer` · Cart drawer / 购物车抽屉 · bag
+- `snippets/cart-lines` · Cart products / 购物车商品 · bag · G10
+- `snippets/cart-summary` · Order total / 订单合计 · bag · G10
+- `sections/cart` · Cart / 购物车 · bag
+- `snippets/catalog` · Default shelf / 默认货架 · body
+- `snippets/choices` · Variant picker / 规格选项 · S4
+- `snippets/collection-tile` · Collection preview / 系列预览 · body
+- `sections/collection` · Collection / 商品系列 · L3 L4 L5 L6
+- `snippets/commerce-facts` · Store terms / 交易信息 · H7 S6 bag · A02 G04
+- `blocks/comparison` · Compare / 对比 · S8 H7 · E10
+- `sections/contact` · Contact form / 联系表单 · body · A09
+- `sections/content` · Custom content, page builder / 自定义内容、自定义排版 · body · B08
+- `sections/coupon` · Coupon code / 优惠码 · H4 · A05 D07
+- `blocks/deadline` · Countdown to a real date / 真实活动倒计时 · H4 S3 · D06
+- `blocks/delivery` · Delivery / 配送 · S6 · G04
+- `snippets/divider` · Divider, section separator / 分隔线、分隔线 · footer
+- `blocks/faq` · FAQs, Frequently asked questions / 常见问题 · S8 H7 L7 · F10
+- `sections/featured-products` · Featured products, product shelf / 精选商品、商品货架 · H3 H6 L6 bag
+- `snippets/filters` · Filters / 筛选 · L3 · C03 C04
+- `sections/footer` · Store footer, bottom links / 店铺页脚、底部链接 · footer
+- `snippets/gallery` · Gallery / 图库 · S0 · F02
+- `sections/gift-finder` · Gift finder / 选礼助手 · H4 · B04 B07
+- `blocks/group` · Group, row or stack / 组合、横排或纵排 · body
+- `snippets/head` · Search and sharing / 搜索与分享 · layout
+- `sections/header` · Store header, navigation / 店铺页头、导航栏 · header
+- `blocks/heading` · Heading, section title / 标题、小标题 · body
+- `sections/hero` · Main banner, cover image / 主横幅、首屏大图 · H1 · B01 B02
+- `snippets/icon` · Icon, symbol / 图标、符号 · header body card
+- `blocks/image` · Image, photo / 图片、照片 · body
+- `sections/list-collections` · Collections / 系列列表 · body
+- `snippets/localization` · Country and language / 国家与语言 · header footer · A06
+- `blocks/lookbook` · Shop the look / 选购场景商品 · H6 S8 · B09
+- `snippets/mark` · Brand mark, logo detail / 品牌标记、品牌装饰 · header
+- `snippets/measurements` · Measurement rows / 测量数据行 · S4 S8
+- `snippets/navigation` · Main menu / 主菜单 · header · A04 B05
+- `blocks/newsletter` · Newsletter / 邮件订阅 · footer H7 · A10
+- `snippets/no-results` · No matches / 无结果 · L6 · C10
+- `blocks/origin` · Documented origin / 产地证明 · S6 S8 · E09
+- `sections/page` · Page / 页面 · body
+- `snippets/pagination` · Pagination / 分页 · L5
+- `sections/password` · Password / 密码 · body
+- `snippets/pickup` · Local pickup / 到店自提 · S6
+- `snippets/placeholders` · Editor samples / 编辑器示意图 · body
+- `sections/predictive-search` · Search suggestions / 搜索建议 · listing · C01
+- `snippets/price` · Price, sale price / 价格、促销价 · card · D02
+- `sections/product-details` · Product details / 商品详情 · S8
+- `snippets/product-form` · Purchase form / 购买表单 · S4 S5 · D10 G01 G02
+- `snippets/product-row` · Numbered product / 带序号商品 · H5 H6 S8
+- `sections/product` · Product purchase / 商品购买 · S0 S1 S2 S3 S4 S5 S6 · F01
+- `blocks/promises` · Service promises / 服务承诺 · H7 S6 · G05
+- `snippets/prose` · Rich text / 富文本 · body
+- `snippets/quantity-breaks` · Volume pricing / 数量折扣 · S3 · D03
+- `snippets/quantity` · Quantity / 数量 · S1
+- `blocks/ranking` · Top five / 销量前五 · H5 · B06
+- `snippets/rating` · Review score, review stars / 评分、评价星级 · S2 card · C07 E01
+- `blocks/recently-viewed` · Recently viewed / 最近浏览 · L7 H7 · H01
+- `snippets/recipient` · Gift recipient / 礼品卡收件人 · S4
+- `sections/recommendations` · Product recommendations / 商品推荐 · S9 S10 · G07 G08
+- `blocks/review-summary` · Review summary / 评价概览 · S7 · E01 E02
+- `snippets/search-field` · Find products / 搜索商品 · header
+- `sections/search` · Search results / 搜索结果 · L3 L4 L5 L6
+- `sections/services` · Delivery and returns / 配送与退货 · H7 · G05
+- `sections/shortcuts` · Collection links / 系列快捷入口 · H2 · A04 B03
+- `snippets/signup` · Email signup / 邮件注册 · footer H7 · A10
+- `blocks/size-guide` · Size guide / 尺码指南 · S4 S8
+- `blocks/specs` · Specifications / 规格参数 · S8 · F09
+- `blocks/steps` · How it works / 使用步骤 · S8 H4 L7 · F06
+- `snippets/sticky-buy` · Mobile purchase / 手机购买栏 · S5 · G03
+- `blocks/stock` · Low stock / 库存提醒 · S6 · C05
+- `snippets/storefront` · Shop illustration / 店铺插画 · H1
+- `snippets/swatch` · Option sample / 色样 · S4 card · F03
+- `blocks/testimonial` · Customer voices / 顾客心声 · S7 H7 · E03
+- `blocks/text` · Text, description / 文字、说明文案 · body
+- `snippets/theme-tokens` · Theme colours and sizing, primary colour / 主题配色和尺寸、主色调 · layout
+- `snippets/unit-price` · Unit price / 单位价格 · bag card S1 · C06
+- `blocks/video` · Video demonstration / 视频演示 · S8 H6 · F07
+- `blocks/viewers` · Current viewers / 实时浏览 · S6 · E08
+<!-- END INDEX -->

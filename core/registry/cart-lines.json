@@ -10,7 +10,9 @@
       "购物车商品"
     ]
   },
-  "modules": [],
+  "modules": [
+    "G10"
+  ],
   "slots": [
     "bag"
   ],

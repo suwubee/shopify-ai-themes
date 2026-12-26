@@ -1,0 +1,63 @@
+{
+  "kind": "block",
+  "id": "stock",
+  "purpose": "Use tracked stock and set a low-stock threshold.",
+  "aliases": {
+    "en": [
+      "Low stock"
+    ],
+    "zh": [
+      "库存提醒"
+    ]
+  },
+  "modules": [
+    "C05"
+  ],
+  "slots": [
+    "S6"
+  ],
+  "pages": [
+    "product"
+  ],
+  "parents": [
+    "content",
+    "_blocks",
+    "group",
+    "product-details",
+    "product"
+  ],
+  "children": [],
+  "sources": {
+    "tone": "block.settings.tone",
+    "item": "closest.product",
+    "inventory_quantity": "variant.inventory_quantity",
+    "inventory_policy": "variant.inventory_policy",
+    "inventory_management": "variant.inventory_management",
+    "low_stock_threshold": "settings.low_stock_threshold"
+  },
+  "requires": {
+    "all": [
+      "tracked positive stock within the approved threshold, no oversell"
+    ]
+  },
+  "empty": "omit, editor guidance only",
+  "heightPx": {
+    "market": 48,
+    "joy": 48
+  },
+  "conflicts": [
+    "duplicate facts in the same slot"
+  ],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout and labels within the slot"
+    ],
+    "ask": [
+      "confirm the source, scope and permission to publish"
+    ],
+    "never": [
+      "fabricate, extrapolate or reuse another product’s data"
+    ]
+  }
+}

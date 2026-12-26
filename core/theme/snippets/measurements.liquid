@@ -1,0 +1,38 @@
+{% doc %}
+  Render only complete three-cell rows. A size chart needs headings and at least one data row.
+  @param {string} rows - Lines separated into cells by pipes.
+  @param {string} [subject] - First comparison column.
+  @param {string} [other] - Second comparison column.
+{% enddoc %}
+{% assign headings = '' %}
+{% assign lines = rows | newline_to_br | split: '<br />' %}
+{% capture body %}
+  {% for line in lines %}
+    {% assign cells = line | split: '|' %}
+    {% if cells.size == 3 %}
+      {% assign label = cells[0] | strip %}
+      {% assign a = cells[1] | strip %}
+      {% assign b = cells[2] | strip %}
+      {% if label != blank and a != blank and b != blank %}
+        {% if forloop.first and subject == blank %}
+          {% capture headings %}<th scope="col">{{ label | escape }}</th><th scope="col">{{ a | escape }}</th><th scope="col">{{ b | escape }}</th>{% endcapture %}
+        {% else %}
+          <tr><th scope="row">{{ label | escape }}</th><td>{{ a | escape }}</td><td>{{ b | escape }}</td></tr>
+        {% endif %}
+      {% endif %}
+    {% endif %}
+  {% endfor %}
+{% endcapture %}
+{% assign body = body | strip %}
+{% if body != blank %}
+  {% if subject != blank or headings != blank %}
+    <table class="measurements">
+      <thead><tr>
+        {% if subject != blank %}
+          <th scope="col">{{ 'marketing.feature' | t }}</th><th scope="col">{{ subject | escape }}</th><th scope="col">{{ other | escape }}</th>
+        {% else %}{{ headings }}{% endif %}
+      </tr></thead>
+      <tbody>{{ body }}</tbody>
+    </table>
+  {% endif %}
+{% endif %}
