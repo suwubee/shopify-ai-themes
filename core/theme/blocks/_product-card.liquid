@@ -22,8 +22,13 @@
       <div class="card-meta">
         {% render 'price', purchase: false, product: item, variant: nil %}
         {% if settings.show_ratings %}{% render 'rating', product: item %}{% endif %}
-        {% if settings.card_layout != 'standard' and item.metafields.custom.key_spec.value != blank %}
-          <small class="card-spec">{{ item.metafields.custom.key_spec.value | escape }}</small>
+        {% assign spec = item.metafields.custom.key_spec %}
+        {% if settings.card_layout != 'standard' and spec.value != blank %}
+          {% assign measurements = spec.value %}
+          {% if spec.list? %}
+            {% assign measurements = spec.value | slice: 0, settings.spec_count | join: ' · ' %}
+          {% endif %}
+          <small class="card-spec">{{ measurements | escape }}</small>
         {% endif %}
         {% if settings.card_swatches %}
           {% for option in item.options_with_values %}

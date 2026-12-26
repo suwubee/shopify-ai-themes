@@ -28,7 +28,11 @@
   ],
   "updates": {
     "mug1": {
-      "key_spec": "320 ml",
+      "key_spec": [
+        "320 ml",
+        "210 g",
+        "8 cm"
+      ],
       "rating": 4.8,
       "reviews": 27,
       "campaign": {
@@ -37,27 +41,47 @@
       }
     },
     "lamp1": {
-      "key_spec": "12 W",
+      "key_spec": [
+        "12 W",
+        "400 lm",
+        "35 cm"
+      ],
       "rating": 4.7,
       "reviews": 18
     },
     "speaker1": {
-      "key_spec": "10 h",
+      "key_spec": [
+        "10 h",
+        "320 g",
+        "5 W"
+      ],
       "rating": 4.5,
       "reviews": 32
     },
     "jug1": {
-      "key_spec": "1.2 L",
+      "key_spec": [
+        "1.2 L",
+        "420 g",
+        "22 cm"
+      ],
       "rating": 4.9,
       "reviews": 61
     },
     "clock1": {
-      "key_spec": "12 cm",
+      "key_spec": [
+        "12 cm",
+        "140 g",
+        "1 AA"
+      ],
       "rating": 4.6,
       "reviews": 16
     },
     "tote1": {
-      "key_spec": "18 L",
+      "key_spec": [
+        "18 L",
+        "95 g",
+        "40 cm"
+      ],
       "rating": 4.8,
       "reviews": 24
     }

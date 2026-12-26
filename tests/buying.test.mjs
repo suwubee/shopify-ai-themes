@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { chromium } from 'playwright-core'
 import { versions } from './versions.mjs'
 
-versions(({ name, serve }) => {
+versions(({ serve }) => {
   let browser
   before(async () => { browser = await chromium.launch({ args: ['--no-sandbox'] }) })
   after(() => browser?.close())
@@ -40,9 +40,11 @@ versions(({ name, serve }) => {
       const main = page.locator('.purchase .buy')
       const sticky = page.locator('.sticky-buy .buy')
       assert.equal((await main.boundingBox()).height, 56)
-      assert.ok(await unobscured(width === 375 ? sticky : main))
-      if (width > 375) assert.equal(await sticky.isVisible(), false)
-      if (width === 375) {
+      const box = await main.boundingBox()
+      const needsSticky = width === 375 && box.y + box.height > height - 24
+      assert.ok(await unobscured(needsSticky ? sticky : main))
+      assert.equal(await sticky.isVisible(), needsSticky)
+      if (needsSticky) {
         const options = await page.locator('.choices').boundingBox()
         assert.ok(options.y + options.height <= (await page.locator('.sticky-buy').boundingBox()).y)
       }
@@ -93,8 +95,10 @@ versions(({ name, serve }) => {
     const { page, site } = await open(t, 'normal', product)
     const button = page.locator('.purchase .buy')
     await page.route('**/cart/add.js', route => route.fulfill({ status: 422, json: { description: 'Not enough stock' } }), { times: 1 })
+    const rejected = page.waitForResponse('**/cart/add.js')
     await button.click()
-    await page.locator('[data-buy-error]').waitFor()
+    assert.equal((await rejected).status(), 422)
+    await page.getByText('Not enough stock', { exact: true }).waitFor()
     assert.equal(site.state.lines.length, 0)
     assert.equal(await button.isEnabled(), true)
     await button.click()

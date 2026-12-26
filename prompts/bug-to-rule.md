@@ -6,7 +6,7 @@ Observed and expected results, minimum fictional input, viewport, theme and repr
 
 ## Paste
 
-> Reproduce [defect] in a test that fails first. Identify the shared cause and fix it at its source. Add a LESSONS row for symptom, cause, rule and regression check. Verify core, Joy and Market.
+> Reproduce [defect] in a test that fails first. Identify the shared cause and fix it at its source. Add a LESSONS row for symptom, cause, rule and regression check. Verify core and every theme.
 
 ## Expect
 

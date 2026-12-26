@@ -32,7 +32,7 @@ Keep search, navigation and cart access familiar across pages. A campaign can ad
 
 ### Arrange information for the way it will be read
 
-On a shelf, the eye moves sideways. Use one picture ratio and stable positions for names and prices. Put one or two decisive attributes next to the name. Let the price follow the last real fact. A neighbouring card with reviews should never force a blank review line on this one. Group the selling price, valid reference price and unit. Show a range or a qualified starting price when no single price describes the choices.
+On a shelf, the eye moves sideways. Use one picture ratio and stable positions for names and prices. Use the shortest measurements that decide fit. Compare and Summary cards take one to three values from `custom.key_spec` in order. Use `spec_count` to limit them to what fits on one line. The first value also appears on the product page. Let the price follow the last real fact. A neighbouring card with reviews should never force a blank review line on this one. Group the selling price, valid reference price and unit. Show a range or a qualified starting price when no single price describes the choices.
 
 On a product page, lead with the category and the difference that matters. Write “Outside width including rim” beside the measurement. Leave usable inside width unknown until measured. Put pack size, model and fit in visible text even if the photo shows them. Align units down a comparison table. Make the first sentence of a longer section answer its heading.
 
@@ -112,7 +112,7 @@ Return to the thesis. A fit-first design could open with model search, use align
 | Density | Choose a spacing unit, padding and columns after subtracting any sidebar. Start at 148 px per ordinary card or 280 px per specification row. |
 | One memorable detail | Repeat one useful motif sparingly. A ruler tick can join dimensions to a drawing. A ticket notch can identify a copyable code. |
 
-**Test for a recolour.** Give both designs identical products, hide the marks and turn the screens grey. Point to differences in at least three of five areas — home structure, card composition, gallery, type hierarchy and density. Swap palettes and repeat. If the only clue is the logo, revisit the thesis.
+**Test for a recolour.** Give every theme identical products, hide the marks and turn the screens grey. Point to differences in at least three of five areas — home structure, card composition, gallery, type hierarchy and density. Swap palettes and repeat. If the only clue is the logo, revisit the thesis.
 
 For an agent, read the schema for settings and the registry for intent. Prefer settings, composition, `skin.css` and decoration hooks. Keep merchant selections and stable identifiers. Document the reason and original digest for a necessary base replacement. Ask for missing commercial facts before changing terms. A request to change the main colour needs only the palette edit and checks of the resulting states.
 
@@ -146,8 +146,12 @@ In Chromium, compare a tile with the same unstyled picture at equal scale. Mask 
 
 Turn a defect into a [lesson](LESSONS.md). For example, a collection introduction moves below the grid visually but stays above it in reading order. Appending products now jumps past them. Reproduce with a short introduction. Align reading and visual order, then check the first new card's position and focus. Test with and without the introduction. Run the check against the broken and fixed versions. Look for other pages using the same pattern. Keep the general rule here and the exact dimensions with the style.
 
-## Two ways to apply the method
+## Applying the method to different catalogues
 
-Joy leads with a single purchasable object, a price and a gift menu. Its first shelf ends after six products. A second pair ends with a browse link when there is more to see. Market puts desktop search 10 px from the top in an 84 px two-row header and keeps the catalogue lead within 320 px for ordinary content. A comparison grid gives way to a small-picture list. Both reuse the same card, product form and cart behaviour.
+**Two shelves serve different purposes.** The first gives an overview. Change the rhythm for the next decision with larger pictures, a compact list or a scrolling row. Use populated collections or the real catalogue. For one source, set the second shelf’s `start_after` to the number shown on the first. Reset it to zero for a different collection. Hide a shelf with nothing left. Never invent categories or duplicate products to fill a row.
+
+Joy leads with a single purchasable object, a price and a gift menu. Its first shelf ends after six products. A second pair ends with a browse link when there is more to see. Market puts desktop search 10 px from the top in an 84 px two-row header and keeps the catalogue lead within 320 px for ordinary content. A comparison grid gives way to a small-picture list. Trail puts two measurements above the price and follows its six-item grid with a scrolling shelf. Its full table opens beneath the purchase controls when data exists. Every theme uses the shared card, product form and cart.
+
+The test suite discovers folders under `themes/`. It reads the built templates, section defaults and saved settings to predict shelf counts, image loading and gallery position. A new theme needs no entry in a test file. The same limits on header height, complete pictures and compressed assets apply to every theme.
 
 Measure the built themes after the selected fonts settle. Include saved palettes, long names, real evidence and missing photos. Budget and occasion shortcuts require a menu with working destinations. Without it, show populated collections. A discount code and merchant terms can stand alone. Use an absolute end only for a real deadline.

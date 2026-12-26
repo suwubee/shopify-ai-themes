@@ -7,6 +7,9 @@
     {{ content_for_header }}
     {% render 'theme-tokens' %}
     {{ 'base.css' | asset_url | stylesheet_tag }}
+    {% if request.design_mode or content_for_layout contains 'class="shortcut-row' %}
+      {{ 'shortcuts.css' | asset_url | stylesheet_tag }}
+    {% endif %}
     {{ 'cart.css' | asset_url | stylesheet_tag }}
     {% if request.page_type == 'product' %}{{ 'product.css' | asset_url | stylesheet_tag }}{% endif %}
     {% if request.page_type == 'collection' or request.page_type == 'search' %}{{ 'browse.css' | asset_url | stylesheet_tag }}{% endif %}

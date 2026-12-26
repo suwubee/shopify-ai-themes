@@ -2,7 +2,7 @@
 
 [简体中文](README.zh-CN.md) · [Releases](https://github.com/suwubee/shopify-ai-themes/releases) · [Component status](docs/COMPONENT_STATUS.md) · [Editing with AI](docs/AI_EDITING.md)
 
-Two Shopify Online Store 2.0 themes share one buying path and a vocabulary for changing it. A merchant can ask for a warmer shop, a new shelf or a real offer. The theme gives an editor or coding agent named settings, existing blocks and rules for what to show when evidence is missing.
+Three Shopify Online Store 2.0 themes share one buying path and a vocabulary for changing it. A merchant can ask for a warmer shop, a new shelf or a real offer. The theme gives an editor or coding agent named settings, existing blocks and rules for what to show when evidence is missing.
 
 ## Choose a storefront
 
@@ -14,6 +14,10 @@ Two Shopify Online Store 2.0 themes share one buying path and a vocabulary for c
 
 ![Market with centred search, a category row, thumbnail shortcuts and a six-column comparison grid](docs/images/market.jpg)
 
+**Trail** is for hiking and camping gear. Two short measurements sit above each price. The first six products form a comparison grid, followed by larger pictures in a scrolling shelf. Product pages open the specification table when measurements are available. Choose Pine, Canyon or Night hike.
+
+![Trail in Pine with a tent at sunset, category shortcuts and six gear cards showing capacity or performance and weight](docs/images/trail.jpg)
+
 **Campaign page** combines a ticket, products, steps, a comparison, customer voices, FAQs and signup. The [marketing contract](docs/MARKETING.md) lists what merchants need to supply.
 
 ![Joy campaign page showing a complete offer, product comparison, FAQs and signup](docs/images/campaign.jpg)
@@ -22,11 +26,11 @@ Two Shopify Online Store 2.0 themes share one buying path and a vocabulary for c
 
 ![The same product page with blue, forest green and berry controls](docs/images/brand.jpg)
 
-Screenshots use the fictional showroom and marketing fixtures. Demo inventory, ratings, illustrations and menus stay in the preview. Each theme includes three palette presets. Core is also available as a neutral starting point.
+Screenshots use the fictional showroom, trail and marketing fixtures. Demo inventory, ratings, illustrations and menus stay in the preview. Each theme includes three palette presets. Core is also available as a neutral starting point.
 
 ## For merchants
 
-1. Once a release is published, download its versioned theme ZIP from [Releases](https://github.com/suwubee/shopify-ai-themes/releases), for example **joy-0.1.0.zip** or **market-0.1.0.zip**. Before then, [build it locally](#for-theme-makers). GitHub’s source archive contains the entire project.
+1. Once a release is published, download its versioned theme ZIP from [Releases](https://github.com/suwubee/shopify-ai-themes/releases), for example **joy-0.1.0.zip**, **market-0.1.0.zip** or **trail-0.1.0.zip**. Before then, [build it locally](#for-theme-makers). GitHub’s source archive contains the entire project.
 2. In Shopify admin open **Online Store → Themes → Import theme → Upload zip file**. Keep your current theme. Preview the uploaded draft, choose menus and images and enter only applicable commerce facts.
 3. Try “Use forest green for primary actions and keep the rest of my colours.” Ask Sidekick in a supported editing surface or change the Brand setting in the palette. The [editing guide](docs/AI_EDITING.md) explains classic editor and Canvas differences. Review changes before publishing.
 4. Test a real variant, a sold-out item, shipping, language, cart and checkout handoff on a phone. An offer shown in the theme still needs an active discount in Shopify.
@@ -38,7 +42,7 @@ Screenshots use the fictional showroom and marketing fixtures. Demo inventory, r
 ```text
 Shared Liquid, settings and native forms     Component registry + schemas
                  │                                      │
-      Joy or Market composition              Maps + editing instructions
+      Joy, Market or Trail layout            Maps + editing instructions
                  └─────────────── build ────────────────┘
                                    │
                      Theme folder + upload ZIP
@@ -70,11 +74,23 @@ npm run build -- joy
 npm run preview -- --dir dist/joy --fixture showroom
 ```
 
-Open the printed local URL. Run `npm run build -- market` for Market or `npm run build` for core. Output lives under dist. Start a sibling with `node tools/new-theme.mjs studio --from joy` and `npm run build -- studio`. See [architecture](ARCHITECTURE.md), [method](docs/METHOD.md), [lessons](docs/LESSONS.md), [theme recipe](prompts/new-theme.md) and [release and upgrade steps](docs/RELEASE.md).
+Open the printed local URL. Build Market with `npm run build -- market` or core with `npm run build`. For the outdoor preview, run `npm run build -- trail` followed by `npm run preview -- --dir dist/trail --fixture trail`. Output lives under dist. Start a sibling with `node tools/new-theme.mjs studio --from joy` and `npm run build -- studio`. See [architecture](ARCHITECTURE.md), [method](docs/METHOD.md), [lessons](docs/LESSONS.md), [theme recipe](prompts/new-theme.md) and [release and upgrade steps](docs/RELEASE.md).
+
+**The third theme was built by an agent from the prompt in this repository.** Starting from `818c49f`, a fresh agent used the [new-theme prompt](prompts/new-theme.md) and project documents. In about 25 minutes it produced four theme files, including 3.4 KB of CSS, with no changes to core. It had to edit test lists and expected counts. Integration added automatic discovery, support for several measurements, layout refinements and the outdoor preview.
 
 ## For agents
 
 Read [repository instructions](AGENTS.md) when developing. In a built theme read its own AGENTS.md and DESIGN.md. Find an existing block first. Preserve merchant copy, eligibility, app blocks and native purchase forms. [Run local evaluations](evals/README.md) to test an editing command against English and Chinese requests.
+
+### Local editing trials
+
+Each request ran once with a fresh agent in a built theme folder. The first trial used all 14 cases available then. The follow-ups used selected requests, including sharp corners, stated shipping terms and returns. These single runs do not estimate a general pass rate or test Sidekick.
+
+| Date | Agent | Commit | Theme | Passed / total |
+| --- | --- | --- | --- | --- |
+| 2026-12-26 | Codex, medium effort | `67cde22` | Joy | 12 / 14 |
+| 2026-12-26 | Codex, medium effort | `43480fe` | Joy, selection | 2 / 2 |
+| 2026-12-26 | Codex, medium effort | `43480fe` | Market, selection | 6 / 6 |
 
 ## Verification and licence
 

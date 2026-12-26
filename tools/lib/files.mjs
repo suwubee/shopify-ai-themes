@@ -10,6 +10,12 @@ export const json = path => JSON.parse(read(path))
 export const pretty = data => JSON.stringify(data, null, 2) + '\n'
 export const isMain = url => process.argv[1] && resolve(process.argv[1]) === fileURLToPath(url)
 
+export function themeNames(themes = join(root, 'themes')) {
+  const overlays = readdirSync(themes, { withFileTypes: true })
+    .filter(entry => entry.isDirectory()).map(entry => entry.name).sort()
+  return ['core', ...overlays]
+}
+
 export function files(dir, prefix = '') {
   return readdirSync(join(dir, prefix), { withFileTypes: true }).flatMap(entry => {
     const path = prefix + entry.name

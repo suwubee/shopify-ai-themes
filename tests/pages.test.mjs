@@ -1,9 +1,10 @@
 import { test, before, after } from 'node:test'
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright-core'
-import { versions } from './versions.mjs'
+import { fontFilters } from '../tools/lib/fonts.mjs'
+import { shelfSize, versions } from './versions.mjs'
 
-versions(({ name, serve, renderer }) => {
+versions(({ settings, shelves, shortcuts, serve, renderer }) => {
   const paths = ['/', '/products/mug1', '/products/mug1?view=launch', '/products/mug1?view=bundle',
     '/collections/all', '/search?q=a', '/search?q=nothingfound', '/search', '/collections', '/cart',
     '/pages/campaign', '/pages/about', '/pages/contact', '/blogs/journal', '/blogs/journal/morning', '/password', '/404',
@@ -81,6 +82,7 @@ versions(({ name, serve, renderer }) => {
           await page.evaluate(() => document.fonts.ready)
           const m = await page.evaluate(measure)
           assert.equal(m.overflow, 0, locale + path)
+          if (path === '/') assert.ok(await page.locator('.intro h1').evaluate(el => el.scrollHeight <= el.clientHeight + 1), locale)
           assert.doesNotMatch(m.text, /liquid error|translation missing|undefined variable/i)
         }
       } finally { await site.close() }
@@ -93,23 +95,29 @@ versions(({ name, serve, renderer }) => {
     t.after(async () => { await page.close(); await site.close() })
     await page.goto(site.url)
     await page.evaluate(() => document.fonts.ready)
-    const checks = await page.locator('.grid .card').evaluateAll(nodes => nodes.slice(0, 6).map(node => {
+    const checks = await page.locator('.grid .card').evaluateAll(nodes => Promise.all(nodes.slice(0, 6).map(async node => {
       const img = node.querySelector('img')
+      // Decode without srcset density rounding.
+      const source = new Image()
+      source.src = img.currentSrc
+      await source.decode()
       return {
-        ratio: img.naturalWidth / img.naturalHeight, fit: getComputedStyle(img).objectFit,
+        ratio: source.naturalWidth / source.naturalHeight, fit: getComputedStyle(img).objectFit,
         blend: getComputedStyle(img).mixBlendMode, price: node.querySelector('.price').getBoundingClientRect().top
       }
-    }))
+    })))
     assert.deepEqual(checks.slice(0, 3).map(c => c.ratio), [1, 0.75, 1.5])
     assert.equal(new Set(checks.map(c => c.price)).size, 1)
-    assert.ok(checks.every(c => c.fit === 'contain' && c.blend === 'normal'))
+    assert.ok(checks.every(c => c.fit === settings.picture_fit && c.blend === 'normal'))
   })
 
   test('empty, small, editor, subscription and foreign market states', () => {
     const home = fixture => renderer({ fixture }).home()
     assert.match(home('new-editor'), /preview-cards/)
     assert.doesNotMatch(home('new'), /preview-cards/)
-    for (const [fixture, count] of [['one', 1], ['small', 2], ['few', 5], ['empty', 5], ['short-tail', name === 'joy' ? 8 : 17], ['large', { joy: 8, market: 18, core: 24 }[name]]]) {
+    for (const fixture of ['one', 'small', 'few', 'empty', 'short-tail', 'large']) {
+      const available = renderer({ fixture }).globals.collections.all.products_count
+      const count = shelves.reduce((sum, shelf) => sum + shelfSize(shelf, available), 0)
       assert.equal((home(fixture).match(/class="card(?: card-compact)?"/g) ?? []).length, count)
     }
     assert.doesNotMatch(renderer({ fixture: 'foreign', path: '/cart' }).render(), /class="shipping"/)
@@ -123,8 +131,16 @@ versions(({ name, serve, renderer }) => {
     const html = path => renderer({ path }).render()
     const loading = source => [...source.matchAll(/<img [^>]*loading="(\w+)"/g)].map(m => m[1])
     const home = loading(html('/'))
-    const [eager, lazy] = { core: [9, 16], joy: [7, 2], market: [15, 10] }[name]
-    assert.deepEqual(home, [...Array(eager).fill('eager'), ...Array(lazy).fill('lazy')])
+    const { collections } = renderer().globals
+    const expected = ['eager'] // Hero
+    if (shortcuts?.link_style === 'pictures') {
+      expected.push(...collections.filter(c => c.products_count).slice(0, 6).map(() => 'eager'))
+    }
+    for (const shelf of shelves) {
+      const count = shelfSize(shelf, collections.all.products_count)
+      for (let i = 0; i < count; i++) expected.push(shelf.start_after === 0 && i < 8 ? 'eager' : 'lazy')
+    }
+    assert.deepEqual(home, expected)
     assert.deepEqual(loading(html('/collections/all')), Array(12).fill('eager'))
     assert.deepEqual(loading(html('/collections/all?page=2')), Array(12).fill('lazy'))
     assert.match(html('/products/mug1'), /class="sticky-buy"[^]*loading="eager" fetchpriority="low"/)
@@ -132,8 +148,12 @@ versions(({ name, serve, renderer }) => {
 
   test('font files, guarded missing styles and uncompressed tone budget', async t => {
     const defaults = renderer().tokens()
-    assert.equal(defaults.match(/@font-face/g).length, name === 'joy' ? 4 : 3)
-    assert.equal(defaults.match(/rel="preload"/g).length, 2)
+    const { heading_font: heading, body_font: body } = settings
+    const bold = font => fontFilters.font_modify(font, 'weight', 'bold')
+    const display = heading.family === body.family && bold(heading)
+    const faces = [body, bold(body), heading, display, fontFilters.font_modify(heading, 'style', 'italic')]
+    assert.equal(defaults.match(/@font-face/g).length, new Set(faces.filter(Boolean).map(font => font.file)).size)
+    assert.equal(defaults.match(/rel="preload"/g).length, body.file === (display || heading).file ? 1 : 2)
     assert.ok(Buffer.byteLength(defaults.split('<style>')[2].split('</style>')[0]) < 9000)
     const single = renderer({ settings: { heading_font: 'young_serif_n4' } }).tokens()
     assert.match(single, /young-serif-latin-400-normal/)

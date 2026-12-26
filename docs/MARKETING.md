@@ -72,7 +72,7 @@ The first six rows are Shopify standard definitions. The remaining `custom` keys
 | `descriptors.care_guide` | `multi_line_text_field` | Product or variant | Apparel care instructions. |
 | `shopify--discovery--product_recommendation.complementary_products` | `list.product_reference` | Product | Curated additions (G07). |
 | `shopify--discovery--product_recommendation.related_products` | `list.product_reference` | Product | Curated alternatives (G08). |
-| `custom.key_spec` | `single_line_text_field` | Product | One decisive fact with units, shared by all variants. |
+| `custom.key_spec` | `single_line_text_field` or `list.single_line_text_field` | Product | Short measurements shared by all variants. The first appears on the product page. Compare and Summary cards use `spec_count` (1–3, default 1) in list order. Include units. Long text is truncated on cards. |
 | `custom.specifications` | `list.metaobject_reference` | Product or variant | Ordered rows with label, value, unit and measurement method. |
 | `custom.box_contents` | `multi_line_text_field` | Product or variant | Shipped items, counts and exclusions. |
 | `custom.gift_scene` | `file_reference` | Product | Approved scene image. Restrict to images. |
@@ -169,7 +169,7 @@ Update related readings together. If the source cannot guarantee a coherent snap
 | E08 | Current viewers | S6 | Data | Use fresh deduplicated activity for this item. Hide stale or zero counts. |
 | E09 | Origin and certification | S6 / S8 | Data | Identify the covered item and valid proof. Separate packaging from contents. |
 | E10 | Brand comparison | Late home / S8 | Data | Give subjects, common basis, source and date. Remove unverified rows. |
-| F01 | Key specification | S2 / card | Data | Show the one measured attribute most likely to rule out a bad fit. |
+| F01 | Key specification | S2 / card | Data | Put the decisive measurement first. Compare and Summary cards show up to three short values with units on one line. |
 | F02 | Scale reference | S0 | Theme | Use a calibrated reference and repeat the dimensions in text. |
 | F03 | Swatches | S4 / card | Theme | Pair the selected colour name, swatch and correct variant image. |
 | F04 | Compatibility check | Before S4 | Data | Match model, protocol and exceptions. Return unknown if incomplete. |

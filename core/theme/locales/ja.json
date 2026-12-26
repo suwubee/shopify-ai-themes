@@ -28,6 +28,8 @@
     "count": "全{{ count }}点"
   },
   "shelf": {
+    "previous_links": "前のリンク",
+    "next_links": "次のリンク",
     "title": "おすすめ商品",
     "all": "すべて見る",
     "single": "おすすめ商品",

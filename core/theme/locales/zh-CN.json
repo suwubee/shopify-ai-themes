@@ -28,6 +28,8 @@
     "count": "{{ count }} 件商品"
   },
   "shelf": {
+    "previous_links": "上一组链接",
+    "next_links": "下一组链接",
     "title": "精选商品",
     "all": "查看全部",
     "single": "精选商品",

@@ -4,7 +4,7 @@ import { chromium } from 'playwright-core'
 import { versions } from './versions.mjs'
 import { contrast } from '../tools/lib/color.mjs'
 
-versions(({ serve, name }) => {
+versions(({ serve, header }) => {
   const sizes = [[390, 844, 2], [768, 1024, 6], [1440, 900, 6]]
   const shops = ['normal', 'new', 'one', 'long', 'sale']
 
@@ -35,7 +35,7 @@ versions(({ serve, name }) => {
       overflow: document.documentElement.scrollWidth - innerWidth,
       header: rect(document.querySelector('header')).height,
       hero: rect(document.querySelector('.hero')).height,
-      complete: [...document.querySelectorAll('.card img')].filter(img => visible(img) && img.complete && img.naturalWidth > 0).length,
+      complete: [...document.querySelector('.shelf')?.querySelectorAll('.card .picture img:first-child') ?? []].filter(img => visible(img) && img.complete && img.naturalWidth > 0).length,
       broken: [...document.images].filter(img => (img.complete || visible(img)) && !img.naturalWidth).map(img => img.src),
       small: undersized.map(node => node.outerHTML.slice(0, 100)),
       colors: ['body', '.hero', '.button', '.sale', '.no-photo'].map(colors).filter(Boolean),
@@ -68,7 +68,7 @@ versions(({ serve, name }) => {
             })))
             assert.doesNotMatch(m.text, /Liquid (?:syntax )?error|translation missing|missing translation|undefined variable/i)
             assert.equal(m.overflow, 0)
-            assert.ok(width === 390 ? m.header === 60 : m.header <= (name === 'market' ? 84 : 82) && m.header >= 44)
+            assert.ok(width === 390 ? m.header === 60 : m.header <= (header.arrangement === 'stacked' ? 84 : 82) && m.header >= 44)
             assert.ok(m.hero <= height / 2, 'Hero height ' + m.hero)
             assert.deepEqual(m.small, [])
             for (const [bg, text] of m.colors) assert.ok(contrast(bg, text) >= 4.5, bg + ' / ' + text)

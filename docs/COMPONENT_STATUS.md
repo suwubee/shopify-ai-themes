@@ -43,14 +43,14 @@ Generated from the registry. Defaults describe core placements. Data requirement
 | E08 | Current viewers | viewers | S6 | No | Fresh deduplicated viewer count and time |
 | E09 | Origin and certification | origin | S6 / S8 | No | Origin, subject, review date and proof link |
 | E10 | Brand comparison | comparison | Late home / S8 | No | Subjects, comparable rows, method, date and source |
-| F01 | Key specification | product, _product-card | S2 / card | Yes | custom.key_spec |
+| F01 | Key specification | product, _product-card | S2 / card | Yes | custom.key_spec as text or an ordered list. Set spec_count for cards. |
 | F02 | Scale reference | gallery | S0 | Yes | Product media showing scale |
 | F03 | Swatches | swatch | S4 / card | Yes | Option value swatches |
 | F05 | Before and after | before-after | S8 | No | Two images, matching conditions and source |
 | F06 | Instructions | steps | S8 | No | Instructions in _step children |
 | F07 | Short demonstration | video | S0 / S8 | No | Video with poster |
 | F08 | In the box | box-contents | S8 / near S1 | No | custom.box_contents |
-| F09 | Specification table | specs | S8 / C09 | No | custom.specifications rows. Market includes this on products |
+| F09 | Specification table | specs | S8 / C09 | No | custom.specifications rows. Market and Trail include the table on products. |
 | F10 | Common questions | faq, _faq | S8 / late home | No | Question and answer pairs |
 | G01 | Add to cart | product-form, quick-action | S5 / H1 | Yes | Sellable product |
 | G02 | Accelerated checkout | product-form | After S5 / bag | Yes | Enable dynamic checkout for eligible product |

@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { build, digest } from '../tools/build.mjs'
 import { checkRepository } from '../tools/check.mjs'
-import { core, files, json, pretty, read, root } from '../tools/lib/files.mjs'
+import { core, files, json, pretty, read, root, themeNames } from '../tools/lib/files.mjs'
 
 function sandbox(t) {
   const path = mkdtempSync(join(tmpdir(), 'theme-build-'))
@@ -64,6 +64,9 @@ test('overlay defaults, locales, compositions, hooks and pinned replacements', t
   assert.equal(json(join(out, 'templates/index.json')).sections.lead.settings.heading, 'Welcome')
   assert.match(read(join(out, 'config/settings_schema.json')), /#124537/)
   assert.throws(() => run({ name: 'z'.repeat(51) }), /Theme name/)
+  for (const spec_count of [0, 1.5, 4]) {
+    assert.throws(() => run({ defaults: { spec_count } }), /spec_count/)
+  }
   assert.throws(() => run({ defaults: { unknown: 1 } }), /Unknown setting/)
   assert.throws(() => run({ locales: { 'en.default': { unknown: 1 } } }), /Unknown target/)
   assert.throws(() => run({ compositions: { 'templates/missing.json': page } }), /Unknown composition/)
@@ -86,13 +89,13 @@ test('overlay defaults, locales, compositions, hooks and pinned replacements', t
 test('distribution filenames and theme metadata agree with the package release', t => {
   const { dist } = sandbox(t)
   const { version, author } = json(join(root, 'package.json'))
-  for (const name of ['core', 'market', 'joy']) {
+  for (const name of themeNames()) {
     const { filename, sha256 } = build(name, { dist })
     assert.equal(filename, name + '-' + version + '.zip')
     assert.equal(digest(readFileSync(join(dist, filename))), sha256)
     const [info] = json(join(dist, name, 'config/settings_schema.json'))
     assert.equal(info.name, 'theme_info')
-    assert.equal(info.theme_name.toLowerCase(), name)
+    assert.equal(info.theme_name.toLowerCase(), name.toLowerCase())
     assert.equal(info.theme_version, version)
     assert.equal(info.theme_author, author)
   }

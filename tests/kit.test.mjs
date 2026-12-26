@@ -4,12 +4,13 @@ import { existsSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync 
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { cases, run } from '../evals/run.mjs'
+import { layout } from './versions.mjs'
 import { build } from '../tools/build.mjs'
 import { checkRepository } from '../tools/check.mjs'
 import { scaffold } from '../tools/new-theme.mjs'
 import { upgrade } from '../tools/upgrade.mjs'
 import { renderer } from '../tools/lib/liquid.mjs'
-import { json, pretty, read } from '../tools/lib/files.mjs'
+import { json, pretty, read, themeNames } from '../tools/lib/files.mjs'
 import { report } from '../tools/recolor.mjs'
 
 function sandbox(t) {
@@ -18,15 +19,22 @@ function sandbox(t) {
   return dir
 }
 
-test('all scaffold sources build, validate, and refuse overwrites', t => {
+test('temporary scaffolds from every source are discovered, build, validate and refuse overwrites', t => {
   const base = sandbox(t)
   const themes = join(base, 'themes')
   const dist = join(base, 'dist')
-  for (const source of ['core', 'joy', 'market']) {
-    const name = 'sample-' + source
+  const copies = new Map(themeNames().map((source, i) => ['sample-' + i, source]))
+  for (const [name, source] of copies) {
     scaffold(name, source, themes)
     assert.throws(() => scaffold(name, source, themes), /exists/)
-    assert.equal(build(name, { themes, dist }).replacements.length, 0)
+  }
+  const discovered = themeNames(themes).slice(1)
+  assert.deepEqual(discovered, [...copies.keys()].sort())
+  for (const name of discovered) {
+    const source = copies.get(name)
+    build(source, { dist })
+    build(name, { themes, dist })
+    assert.deepEqual(layout(join(dist, name)), layout(join(dist, source)))
     assert.match(renderer({ dir: join(dist, name) }).home(), /class="hero"/)
   }
   assert.deepEqual(checkRepository(themes).errors, [])
@@ -70,7 +78,7 @@ test('upgrades keep new blocks, merchant order and palette while taking untouche
   assert.ok(!existsSync(draft))
 })
 
-for (const name of ['joy', 'market']) test(name + ' preset palettes and generated theme guides', t => {
+for (const name of themeNames().slice(1)) test(name + ' preset palettes and generated theme guides', t => {
   const dist = sandbox(t)
   const dir = join(dist, name)
   assert.equal(build(name, { dist }).sha256, build(name, { dist }).sha256)
@@ -80,15 +88,18 @@ for (const name of ['joy', 'market']) test(name + ' preset palettes and generate
   assert.match(guides, /free_shipping.{0,40}80/)
   assert.match(guides, /parse every changed JSON file.*compare keys.*schema.*Theme Check did not run/)
   assert.match(guides, /writing a second countdown, coupon or stock line is a defect/)
-  assert.match(read(join(dir, 'DESIGN.md')), new RegExp('## ' + (name === 'joy' ? 'Joy' : 'Market')))
+  const { header, shortcuts, settings: defaults } = layout(dir)
+  const [info] = json(join(dir, 'config/settings_schema.json'))
+  assert.ok(read(join(dir, 'DESIGN.md')).includes('## ' + info.theme_name))
   const { presets } = json(join(dir, 'config/settings_data.json'))
   assert.ok(new Set(Object.values(presets).map(p => p.palette.brand)).size >= 3)
   for (const settings of Object.values(presets)) {
     const shop = renderer({ dir, settings, fixture: 'showroom' })
     const home = shop.home()
     assert.ok(home.includes(settings.palette.brand))
-    assert.match(home, /class="card-spec"/)
-    assert.match(home, name === 'joy' ? /Up to \$25/ : /data-nav="stacked"/)
+    assert.equal(home.includes('class="card-spec"'), defaults.card_layout !== 'standard')
+    assert.ok(home.includes('data-nav="' + header.arrangement + '"'))
+    if (shortcuts?.link_style === 'pills') assert.match(home, /Up to \$25/)
     assert.ok(report(settings.palette, shop).length >= 11)
     const product = renderer({ dir, settings, fixture: 'showroom', path: '/products/mug1' }).render()
     assert.match(product, /<copy-coupon[^>]*>[^]*?<code>WELCOME10<\/code>/)

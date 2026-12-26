@@ -72,7 +72,7 @@
 | `descriptors.care_guide` | `multi_line_text_field` | 商品或变体 | 服装护理说明。 |
 | `shopify--discovery--product_recommendation.complementary_products` | `list.product_reference` | 商品 | 搭配商品（G07）。 |
 | `shopify--discovery--product_recommendation.related_products` | `list.product_reference` | 商品 | 相关替代款（G08）。 |
-| `custom.key_spec` | `single_line_text_field` | 商品 | 所有款式通用的一项关键规格，带单位。 |
+| `custom.key_spec` | `single_line_text_field` 或 `list.single_line_text_field` | 商品 | 适用于所有款式的简短实测参数，带单位。商品页显示第一项。对比和简洁卡片按顺序显示 `spec_count` 项（1–3，默认 1），过长时截断。 |
 | `custom.specifications` | `list.metaobject_reference` | 商品或变体 | 有序规格行，含名称、值、单位和测量口径。 |
 | `custom.box_contents` | `multi_line_text_field` | 商品或变体 | 实发清单、件数和不包含的物品。 |
 | `custom.gift_scene` | `file_reference` | 商品 | 获准的场景图，限定图片类型。 |
@@ -169,7 +169,7 @@
 | E08 | 实时浏览 | S6 | 数据 | 按商品读取去重活跃数据，过期或为零就收起。 |
 | E09 | 产地与认证 | S6 或 S8 | 数据 | 逐项核对凭证和有效范围，分开写包装与商品本身。 |
 | E10 | 品牌比较 | 首页后段或 S8 | 数据 | 写明比较对象、统一口径、来源和日期，没证据的行删去。 |
-| F01 | 关键规格 | S2 或卡片 | 数据 | 选最能避免误购的一项实测属性。 |
+| F01 | 关键规格 | S2 或卡片 | 数据 | 首项填最关键的实测规格。对比和简洁卡片在一行内最多展示三项带单位的短数值。 |
 | F02 | 实物尺度图 | S0 | 主题 | 用尺寸已知的参照物，另用文字标明尺寸。 |
 | F03 | 色卡与试色 | S4 或卡片 | 主题 | 色样、选中的颜色名称和款式照片同步。 |
 | F04 | 适配检查 | S4 前 | 数据 | 查型号、协议和例外清单，缺资料就写未知。 |

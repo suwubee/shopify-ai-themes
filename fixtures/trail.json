@@ -1,0 +1,255 @@
+{
+  "name": "High Pass",
+  "collections": [
+    "Packs",
+    "Shelter",
+    "Lighting",
+    "Hydration",
+    "Sleep",
+    "Kitchen"
+  ],
+  "hero": {
+    "src": "images/pass.svg",
+    "width": 1000,
+    "height": 500,
+    "alt": "Amber tent above a lake at sunset"
+  },
+  "products": [
+    {
+      "handle": "pack",
+      "title": "Switchback Pack",
+      "category": "Packs",
+      "price": 13900,
+      "featured_image": {
+        "src": "images/pack.svg",
+        "width": 400,
+        "height": 400,
+        "alt": "Switchback Pack"
+      },
+      "available": true,
+      "key_spec": [
+        "32 L",
+        "870 g"
+      ],
+      "description": "<p>Two side pockets keep a water bottle and a map within reach. The top lid lifts off for short trips.</p>",
+      "specifications": [
+        {
+          "label": "Capacity",
+          "value": "32",
+          "unit": "L",
+          "method": "Main compartment with lid"
+        },
+        {
+          "label": "Weight",
+          "value": "870",
+          "unit": "g",
+          "method": "Empty pack, straps and lid included"
+        }
+      ],
+      "colors": [
+        "Ember",
+        "Shale",
+        "Forest"
+      ]
+    },
+    {
+      "handle": "dome",
+      "title": "Ridge Dome Tent",
+      "category": "Shelter",
+      "price": 24800,
+      "featured_image": {
+        "src": "images/dome.svg",
+        "width": 400,
+        "height": 400,
+        "alt": "Ridge Dome Tent"
+      },
+      "available": true,
+      "key_spec": [
+        "2 person",
+        "1.7 kg"
+      ]
+    },
+    {
+      "handle": "light",
+      "title": "Dusk Lantern",
+      "category": "Lighting",
+      "price": 4700,
+      "featured_image": {
+        "src": "images/light.svg",
+        "width": 400,
+        "height": 400,
+        "alt": "Dusk Lantern"
+      },
+      "available": true,
+      "key_spec": [
+        "320 lm",
+        "165 g"
+      ]
+    },
+    {
+      "handle": "flask1",
+      "title": "Summit Flask",
+      "category": "Hydration",
+      "price": 3400,
+      "featured_image": {
+        "src": "images/flask1-cutout.svg",
+        "width": 400,
+        "height": 400,
+        "alt": "Summit Flask"
+      },
+      "available": true,
+      "key_spec": [
+        "750 ml",
+        "302 g"
+      ]
+    },
+    {
+      "handle": "roll",
+      "title": "Alpine Quilt",
+      "category": "Sleep",
+      "price": 17500,
+      "featured_image": {
+        "src": "images/roll.svg",
+        "width": 400,
+        "height": 400,
+        "alt": "Alpine Quilt"
+      },
+      "available": true,
+      "key_spec": [
+        "5 °C",
+        "610 g"
+      ]
+    },
+    {
+      "handle": "mug1",
+      "title": "Enamel Camp Mug",
+      "category": "Kitchen",
+      "price": 1800,
+      "featured_image": {
+        "src": "images/mug1-cutout.svg",
+        "width": 400,
+        "height": 400,
+        "alt": "Enamel Camp Mug"
+      },
+      "available": true,
+      "key_spec": [
+        "320 ml",
+        "115 g"
+      ]
+    },
+    {
+      "handle": "book1",
+      "title": "Pocket Logbook",
+      "category": "Packs",
+      "price": 900,
+      "featured_image": {
+        "src": "images/book1-cutout.svg",
+        "width": 400,
+        "height": 400,
+        "alt": "Pocket Logbook"
+      },
+      "available": true,
+      "key_spec": [
+        "96 pages",
+        "82 g"
+      ]
+    },
+    {
+      "handle": "bottle1",
+      "title": "Creek Bottle",
+      "category": "Hydration",
+      "price": 2400,
+      "featured_image": {
+        "src": "images/bottle1-cutout.svg",
+        "width": 400,
+        "height": 400,
+        "alt": "Creek Bottle"
+      },
+      "available": true,
+      "key_spec": [
+        "500 ml",
+        "120 g"
+      ]
+    },
+    {
+      "handle": "tin1",
+      "title": "Spice Tin",
+      "category": "Kitchen",
+      "price": 1200,
+      "featured_image": {
+        "src": "images/tin1-cutout.svg",
+        "width": 400,
+        "height": 400,
+        "alt": "Spice Tin"
+      },
+      "available": true,
+      "key_spec": [
+        "230 ml",
+        "85 g"
+      ]
+    },
+    {
+      "handle": "stool1",
+      "title": "Camp Stool",
+      "category": "Shelter",
+      "price": 5900,
+      "featured_image": {
+        "src": "images/stool1-cutout.svg",
+        "width": 400,
+        "height": 400,
+        "alt": "Camp Stool"
+      },
+      "available": true,
+      "key_spec": [
+        "44 cm",
+        "870 g"
+      ]
+    },
+    {
+      "handle": "flask2",
+      "title": "Trek Flask",
+      "category": "Hydration",
+      "price": 3200,
+      "featured_image": {
+        "src": "images/flask2-cutout.svg",
+        "width": 400,
+        "height": 400,
+        "alt": "Trek Flask"
+      },
+      "available": true,
+      "key_spec": [
+        "650 ml",
+        "268 g"
+      ]
+    },
+    {
+      "handle": "mug2",
+      "title": "Breakfast Cup",
+      "category": "Kitchen",
+      "price": 2000,
+      "featured_image": {
+        "src": "images/mug2-cutout.svg",
+        "width": 400,
+        "height": 400,
+        "alt": "Breakfast Cup"
+      },
+      "available": true,
+      "key_spec": [
+        "420 ml",
+        "150 g"
+      ]
+    }
+  ],
+  "collection_description": "<p>Gear for days on the ridge and nights under canvas.</p>",
+  "brief": true,
+  "cart": [
+    {
+      "id": 101,
+      "quantity": 1
+    },
+    {
+      "id": 301,
+      "quantity": 2
+    }
+  ]
+}

@@ -1,0 +1,326 @@
+{
+  "version": "0.1.0",
+  "defaults": {
+    "palette": {
+      "surface": "#faf9ef",
+      "surface_2": "#e7eadc",
+      "on_surface": "#14291e",
+      "brand": "#195137",
+      "accent": "#ffac32",
+      "tint_1": "#d5e5c5",
+      "tint_2": "#f6d699",
+      "tint_3": "#d4e1df",
+      "tint_4": "#ead5b9",
+      "tint_5": "#c7dacb",
+      "tint_6": "#e5e6bd"
+    },
+    "heading_font": "inter_n4",
+    "body_font": "inter_n4",
+    "corner_style": "sharp",
+    "density": "compact",
+    "card_layout": "quiet",
+    "picture_fit": "contain",
+    "picture_background": "subtle",
+    "thumbnails": "below",
+    "card_hover": false,
+    "spec_count": 2
+  },
+  "presets": {
+    "Pine": "default",
+    "Canyon": {
+      "surface": "#fff8ed",
+      "surface_2": "#f2e4d5",
+      "on_surface": "#301d18",
+      "brand": "#922f13",
+      "accent": "#e9aa42",
+      "tint_1": "#f6d4ad",
+      "tint_2": "#cddeda",
+      "tint_3": "#e9c1ab",
+      "tint_4": "#e8e1bd",
+      "tint_5": "#ddcfd0",
+      "tint_6": "#dfd7bd"
+    },
+    "Night hike": {
+      "surface": "#10191e",
+      "surface_2": "#1d2b31",
+      "on_surface": "#f4f7ed",
+      "brand": "#b8ef59",
+      "accent": "#ff9852",
+      "tint_1": "#243e39",
+      "tint_2": "#463621",
+      "tint_3": "#233d50",
+      "tint_4": "#3b3231",
+      "tint_5": "#34432c",
+      "tint_6": "#293343"
+    }
+  },
+  "tintUse": "Optional route and category tones, in pairs of terrain, water and shelter colours",
+  "sampleKeys": [
+    "hero.title"
+  ],
+  "compositions": {
+    "sections/header-group.json": {
+      "name": "Header",
+      "type": "header",
+      "sections": {
+        "header": {
+          "type": "header",
+          "settings": {
+            "tone": "ink",
+            "arrangement": "inline",
+            "cart_label": true
+          },
+          "blocks": {
+            "notice": {
+              "type": "_announcement",
+              "static": true,
+              "settings": {}
+            }
+          }
+        }
+      },
+      "order": [
+        "header"
+      ]
+    },
+    "templates/index.json": {
+      "sections": {
+        "lead": {
+          "type": "hero",
+          "settings": {
+            "lead_style": "catalog",
+            "tone": "brand"
+          }
+        },
+        "links": {
+          "type": "shortcuts",
+          "settings": {}
+        },
+        "shelf": {
+          "type": "featured-products",
+          "settings": {
+            "product_limit": 6
+          },
+          "blocks": {
+            "card": {
+              "type": "_product-card",
+              "static": true,
+              "settings": {}
+            }
+          }
+        },
+        "more": {
+          "type": "featured-products",
+          "settings": {
+            "start_after": 6,
+            "rail": true,
+            "tone": "soft",
+            "product_limit": 12
+          },
+          "blocks": {
+            "card": {
+              "type": "_product-card",
+              "static": true,
+              "settings": {}
+            }
+          }
+        },
+        "services": {
+          "type": "services",
+          "settings": {}
+        }
+      },
+      "order": [
+        "lead",
+        "links",
+        "shelf",
+        "services",
+        "more"
+      ]
+    },
+    "templates/product.json": {
+      "sections": {
+        "purchase": {
+          "type": "product",
+          "settings": {
+            "tone": "page"
+          },
+          "blocks": {
+            "offer": {
+              "type": "_offer",
+              "static": true,
+              "settings": {}
+            },
+            "measurements": {
+              "type": "specs",
+              "settings": {
+                "expanded": true
+              }
+            }
+          },
+          "block_order": [
+            "measurements"
+          ]
+        },
+        "details": {
+          "type": "product-details",
+          "settings": {
+            "expanded": true
+          }
+        },
+        "complementary": {
+          "type": "recommendations",
+          "settings": {
+            "intent": "complementary"
+          }
+        },
+        "related": {
+          "type": "recommendations",
+          "settings": {
+            "intent": "related"
+          }
+        }
+      },
+      "order": [
+        "purchase",
+        "details",
+        "complementary",
+        "related"
+      ]
+    },
+    "templates/product.launch.json": {
+      "sections": {
+        "purchase": {
+          "type": "product",
+          "settings": {
+            "tone": "soft"
+          },
+          "blocks": {
+            "offer": {
+              "type": "_offer",
+              "static": true,
+              "settings": {}
+            },
+            "measurements": {
+              "type": "specs",
+              "settings": {
+                "expanded": true
+              }
+            }
+          },
+          "block_order": [
+            "measurements"
+          ]
+        },
+        "details": {
+          "type": "product-details",
+          "settings": {
+            "expanded": true
+          }
+        },
+        "complementary": {
+          "type": "recommendations",
+          "settings": {
+            "intent": "complementary"
+          }
+        },
+        "related": {
+          "type": "recommendations",
+          "settings": {
+            "intent": "related"
+          }
+        }
+      },
+      "order": [
+        "purchase",
+        "details",
+        "complementary",
+        "related"
+      ]
+    },
+    "templates/product.bundle.json": {
+      "sections": {
+        "purchase": {
+          "type": "product",
+          "settings": {
+            "tone": "page"
+          },
+          "blocks": {
+            "offer": {
+              "type": "_offer",
+              "static": true,
+              "settings": {}
+            },
+            "measurements": {
+              "type": "specs",
+              "settings": {
+                "expanded": true
+              }
+            }
+          },
+          "block_order": [
+            "measurements"
+          ]
+        },
+        "details": {
+          "type": "product-details",
+          "settings": {
+            "expanded": false
+          }
+        },
+        "complementary": {
+          "type": "recommendations",
+          "settings": {
+            "intent": "complementary"
+          }
+        },
+        "related": {
+          "type": "recommendations",
+          "settings": {
+            "intent": "related"
+          }
+        }
+      },
+      "order": [
+        "purchase",
+        "details",
+        "complementary",
+        "related"
+      ]
+    }
+  },
+  "replacements": {},
+  "name": "Trail",
+  "locales": {
+    "en.default": {
+      "hero": {
+        "title": "Hike & camp"
+      }
+    },
+    "zh-CN": {
+      "hero": {
+        "title": "徒步与露营"
+      }
+    },
+    "de": {
+      "hero": {
+        "title": "Wandern & Campen"
+      }
+    },
+    "fr": {
+      "hero": {
+        "title": "Rando et camping"
+      }
+    },
+    "es": {
+      "hero": {
+        "title": "Senderismo y camping"
+      }
+    },
+    "ja": {
+      "hero": {
+        "title": "登山とキャンプ"
+      }
+    }
+  }
+}

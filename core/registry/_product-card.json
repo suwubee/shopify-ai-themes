@@ -5,11 +5,13 @@
   "aliases": {
     "en": [
       "Product card",
-      "product tile"
+      "product tile",
+      "Card measurements"
     ],
     "zh": [
       "商品卡片",
-      "商品格"
+      "商品格",
+      "卡片规格"
     ]
   },
   "modules": [
@@ -37,7 +39,8 @@
     "customization": "product.metafields.custom.requires_customization",
     "variant_count": "closest.product.variants_count",
     "layout": "settings.card_layout",
-    "spec": "closest.product.metafields.custom.key_spec"
+    "spec": "closest.product.metafields.custom.key_spec",
+    "spec_count": "settings.spec_count"
   },
   "requires": {
     "all": [

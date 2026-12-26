@@ -2,7 +2,9 @@
 
 ## 0.1.0 (unreleased)
 
-- Initial MIT release candidate with Core, Joy and Market. Each builds a versioned upload archive with theme metadata and editing guides.
+- Initial MIT release candidate with Core, Joy, Market and Trail. Each builds a versioned upload archive with theme metadata and editing guides.
+- Added Trail’s hiking catalogue, three palettes and a fictional outdoor preview. Compare and Summary cards can show up to three measurements from a single value or list.
+- Tests discover themes and read layout settings from each build. New scaffolds include three presets. Scrolling shortcuts have navigation controls and desktop shelf widths account for fractional gaps.
 - Shared browsing, product and cart flows, six storefront languages, campaign blocks and a bilingual component catalogue.
 - Preserved product colours on tinted tiles, aligned campaign and shelf content, localised dates and limited live countdowns to the last 14 days.
 - Unified corner settings across skins, added optional cart app placements and clarified how agents apply stated shop terms.

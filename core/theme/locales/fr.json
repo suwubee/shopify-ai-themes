@@ -28,6 +28,8 @@
     "count": "{{ count }} produits"
   },
   "shelf": {
+    "previous_links": "Liens précédents",
+    "next_links": "Liens suivants",
     "title": "Notre sélection",
     "all": "Tout voir",
     "single": "À découvrir",

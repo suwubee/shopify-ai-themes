@@ -71,3 +71,21 @@ test('preview returns section maps, suggestion formats and keyed cart updates', 
   assert.equal((await (await get('/cart.js')).json()).items[0].quantity, 4)
   assert.equal((await (await post('/cart/clear.js', {})).json()).item_count, 0)
 })
+
+test('card measurements accept plain text and lists, with one product fact', () => {
+  for (const [value, count, expected] of [
+    ['12 W', 3, '12 W'], [[], 3, ''], [['320 ml', '210 g', '8 cm', 'Extra'], 1, '320 ml'],
+    [['320 ml', '210 g', '8 cm', 'Extra'], 2, '320 ml · 210 g'],
+    [['320 ml', '210 g', '<8 cm', 'Extra'], 3, '320 ml · 210 g · &lt;8 cm']
+  ]) {
+    const view = renderer({ path: '/products/mug1', settings: { card_layout: 'quiet', spec_count: count } })
+    const product = view.globals.product
+    product.metafields.custom.key_spec = { value, 'list?': Array.isArray(value) }
+    const card = view.compose({ order: ['grid'], sections: { grid: { type: 'featured-products', settings: { product_limit: 2 } } } })
+    assert.equal(card.match(/class="card-spec">([^<]*)</)?.[1] ?? '', expected)
+    const facts = view.render().match(/class="evidence">([^]*?)<\/div>/)?.[1] ?? ''
+    if (expected) assert.ok(facts.includes(expected.split(' · ')[0]))
+    else assert.equal(facts, '')
+    assert.doesNotMatch(facts, /210 g|Extra/)
+  }
+})

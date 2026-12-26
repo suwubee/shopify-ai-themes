@@ -82,7 +82,7 @@
   "Connect a rating and count for the same product.": "核对同一商品的评分和数量",
   "Submit search terms or open a match": "提交搜索词或打开匹配结果",
   "Present search results with an onward route": "展示搜索结果及后续入口",
-  "Show up to six populated collections": "展示最多六个非空系列",
+  "Show up to six menu links or populated collections with scroll controls on narrow screens": "展示最多六个菜单链接或非空系列，窄屏下提供滚动按钮",
   "Gather explicit email consent": "征得明确邮件订阅许可",
   "Select a size chart page or enter headings and measurements.": "选择尺码页或填写表头和数据",
   "Connect measured specification rows with units and methods.": "展示包含单位和方法的实测规格",

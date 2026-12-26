@@ -1141,8 +1141,8 @@
     "route": "Data",
     "status": "shared",
     "rule": {
-      "en": "Show the one measured attribute most likely to rule out a bad fit.",
-      "zh": "选最能避免误购的一项实测属性。"
+      "en": "Put the decisive measurement first. Compare and Summary cards show up to three short values with units on one line.",
+      "zh": "首项填最关键的实测规格。对比和简洁卡片在一行内最多展示三项带单位的短数值。"
     },
     "components": [
       "product",
@@ -1151,8 +1151,8 @@
     "slotZh": "S2 或卡片",
     "onByDefault": true,
     "fill": {
-      "en": "custom.key_spec",
-      "zh": "custom.key_spec"
+      "en": "custom.key_spec as text or an ordered list. Set spec_count for cards.",
+      "zh": "custom.key_spec 单行文本或有序列表，卡片数量由 spec_count 控制。"
     }
   },
   "F02": {
@@ -1328,8 +1328,8 @@
     "slotZh": "S8 或比较栏",
     "onByDefault": false,
     "fill": {
-      "en": "custom.specifications rows. Market includes this on products",
-      "zh": "custom.specifications 参数行。Market 商品页已放置"
+      "en": "custom.specifications rows. Market and Trail include the table on products.",
+      "zh": "custom.specifications 参数行。Market 和 Trail 商品页已放置。"
     }
   },
   "F10": {

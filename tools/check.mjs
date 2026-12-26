@@ -1,10 +1,10 @@
 import { checkLinks } from './lib/links.mjs'
-import { existsSync, mkdtempSync, readdirSync, rmSync } from 'node:fs'
+import { existsSync, mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { build } from './build.mjs'
 import { artifacts } from './map.mjs'
-import { isMain, read, root } from './lib/files.mjs'
+import { isMain, read, root, themeNames } from './lib/files.mjs'
 import { check } from './lib/validate.mjs'
 
 export { check, packageLimits } from './lib/validate.mjs'
@@ -28,9 +28,7 @@ export function checkRepository(themes = join(root, 'themes')) {
   if (result.errors.length || !existsSync(themes)) return result
   const dist = mkdtempSync(join(tmpdir(), 'theme-validation-'))
   try {
-    for (const entry of readdirSync(themes, { withFileTypes: true })) {
-      if (!entry.isDirectory()) continue
-      const name = entry.name
+    for (const name of themeNames(themes).slice(1)) {
       try {
         if (name === 'core') throw Error('The core name is reserved')
         const theme = build(name, { themes, dist })

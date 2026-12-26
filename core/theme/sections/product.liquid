@@ -2,6 +2,9 @@
   assign chosen = product.selected_or_first_available_variant
   assign form_id = 'Buy-' | append: section.id
   assign spec = product.metafields.custom.key_spec.value
+  if product.metafields.custom.key_spec.list?
+    assign spec = spec | first | default: ''
+  endif
 %}
 <div class="region product-main" data-tone="{{ section.settings.tone }}">
   <product-view class="wrap product" data-section="{{ section.id }}" data-error="{{ 'general.retry' | t }}">

@@ -112,7 +112,7 @@ Use the file kind and ID below. A snippet is rendered by its caller. Check the h
 - `blocks/_footer-text` · Contact information / 联系信息 · footer · A09
 - `blocks/_free-shipping` · Free shipping progress, Free shipping bar / 包邮进度、包邮门槛 · bag · G06
 - `blocks/_offer` · Primary offer / 主要优惠 · S3 · D01 D03 D07
-- `blocks/_product-card` · Product card, product tile / 商品卡片、商品格 · card · C08 F01
+- `blocks/_product-card` · Product card, product tile, Card measurements / 商品卡片、商品格、卡片规格 · card · C08 F01
 - `blocks/_promise` · Promise / 承诺 · H7 S6 · G05
 - `blocks/_question` · Question and answer / 问题与答案 · S8 H7 L7 · F10
 - `blocks/_step` · Instruction step / 操作步骤 · S8 H4 L7 · F06

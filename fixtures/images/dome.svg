@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+  <defs>
+    <linearGradient id="fabric">
+      <stop stop-color="#204743"/><stop offset=".23" stop-color="#87b1a0"/><stop offset=".76" stop-color="#427b6c"/><stop offset="1" stop-color="#204743"/>
+    </linearGradient>
+    <linearGradient id="edge" x2=".2" y2="1">
+      <stop stop-color="#4b5553"/><stop offset=".8" stop-color="#202827"/>
+    </linearGradient>
+    <radialGradient id="shade"><stop stop-opacity=".24"/><stop offset="1" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse cx="200" cy="337" rx="157" ry="20" fill="url(#shade)"/>
+  <path d="M21 286Q103 52 262 111q76 24 121 181l-116 46z" fill="url(#fabric)"/>
+  <path d="M21 286l235 19 11 33z" fill="#222e34"/>
+  <path d="M265 329q12-183-95-217Q275 76 383 292l-116 46z" fill="#204743"/>
+  <path fill="#303b3b" d="M272 310q24-215 96-20z"/>
+  <path fill="#112129" d="M325 191q-24 6-53 119l53-13z"/>
+  <path d="M35 281q89-190 200-174m31 218Q247 97 155 121" fill="none" stroke="#313330" stroke-width="6"/>
+  <path d="M21 286L91 155m174 177-44-169m165 140-51-120" stroke="#f4a02f" stroke-width="2"/>
+  <path fill="#fd6" d="M149 228l21-25 8 10 7-6 13 21h-12l-16-13-11 13z"/>
+</svg>

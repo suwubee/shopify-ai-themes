@@ -1415,8 +1415,8 @@
       "route": "Data",
       "status": "shared",
       "rule": {
-        "en": "Show the one measured attribute most likely to rule out a bad fit.",
-        "zh": "选最能避免误购的一项实测属性。"
+        "en": "Put the decisive measurement first. Compare and Summary cards show up to three short values with units on one line.",
+        "zh": "首项填最关键的实测规格。对比和简洁卡片在一行内最多展示三项带单位的短数值。"
       },
       "components": [
         "product",
@@ -1425,8 +1425,8 @@
       "slotZh": "S2 或卡片",
       "onByDefault": true,
       "fill": {
-        "en": "custom.key_spec",
-        "zh": "custom.key_spec"
+        "en": "custom.key_spec as text or an ordered list. Set spec_count for cards.",
+        "zh": "custom.key_spec 单行文本或有序列表，卡片数量由 spec_count 控制。"
       }
     },
     "F02": {
@@ -1602,8 +1602,8 @@
       "slotZh": "S8 或比较栏",
       "onByDefault": false,
       "fill": {
-        "en": "custom.specifications rows. Market includes this on products",
-        "zh": "custom.specifications 参数行。Market 商品页已放置"
+        "en": "custom.specifications rows. Market and Trail include the table on products.",
+        "zh": "custom.specifications 参数行。Market 和 Trail 商品页已放置。"
       }
     },
     "F10": {
@@ -2905,11 +2905,13 @@
       "aliases": {
         "en": [
           "Product card",
-          "product tile"
+          "product tile",
+          "Card measurements"
         ],
         "zh": [
           "商品卡片",
-          "商品格"
+          "商品格",
+          "卡片规格"
         ]
       },
       "modules": [
@@ -2937,7 +2939,8 @@
         "customization": "product.metafields.custom.requires_customization",
         "variant_count": "closest.product.variants_count",
         "layout": "settings.card_layout",
-        "spec": "closest.product.metafields.custom.key_spec"
+        "spec": "closest.product.metafields.custom.key_spec",
+        "spec_count": "settings.spec_count"
       },
       "requires": {
         "all": [
@@ -11347,7 +11350,7 @@
     {
       "kind": "section",
       "id": "shortcuts",
-      "purpose": "Show up to six populated collections",
+      "purpose": "Show up to six menu links or populated collections with scroll controls on narrow screens",
       "aliases": {
         "en": [
           "Collection links"
@@ -13064,7 +13067,8 @@
         "link_style": "Use pictures from each category or quick links with rotating tints.",
         "destinations": "Link your occasion collections and local price filters. Without a menu we use stocked categories.",
         "shelf_layout": "Choose a grid, a compact list or a pair of large pictures with a closing link. Turn off scrolling for list and pair.",
-        "footer_layout": "Use columns for a larger store or a short sign-off with a signup."
+        "footer_layout": "Use columns for a larger store or a short sign-off with a signup.",
+        "spec_count": "Compare and Summary cards use the first short values in custom.key_spec. Include units. Put the most important measurement first for the product page."
       },
       "groups": {
         "colors": "Colours",
@@ -13235,7 +13239,8 @@
         "link_style": "Category links",
         "destinations": "Occasion or budget menu",
         "shelf_layout": "Shelf arrangement",
-        "footer_layout": "Footer arrangement"
+        "footer_layout": "Footer arrangement",
+        "spec_count": "Measurements per card"
       },
       "components": {
         "404": "Page not found",
@@ -13426,7 +13431,8 @@
         "link_style": "可选分类商品图或轮换浅色的快捷链接。",
         "destinations": "链接场合系列及本地价格筛选。留空显示有货的分类。",
         "shelf_layout": "可选网格、紧凑列表或两张大图加结尾链接。列表和双图请关闭滚动。",
-        "footer_layout": "大店铺使用分栏，简洁页脚可加结束语和订阅入口。"
+        "footer_layout": "大店铺使用分栏，简洁页脚可加结束语和订阅入口。",
+        "spec_count": "对比和简洁模式按顺序读取 custom.key_spec。请填写带单位的简短数值，商品页展示第一项。"
       },
       "groups": {
         "colors": "颜色",
@@ -13597,7 +13603,8 @@
         "link_style": "分类链接",
         "destinations": "场合或预算菜单",
         "shelf_layout": "货架布局",
-        "footer_layout": "页脚布局"
+        "footer_layout": "页脚布局",
+        "spec_count": "每张卡片的规格数"
       },
       "components": {
         "404": "页面未找到",
@@ -13930,6 +13937,16 @@
               "label": "t:choices.card_layout_quiet"
             }
           ]
+        },
+        {
+          "type": "range",
+          "id": "spec_count",
+          "label": "t:fields.spec_count",
+          "info": "t:help.spec_count",
+          "min": 1,
+          "max": 3,
+          "step": 1,
+          "default": 1
         }
       ]
     },

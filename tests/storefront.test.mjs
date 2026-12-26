@@ -4,9 +4,9 @@ import { gzipSync } from 'node:zlib'
 import { join } from 'node:path'
 import { json, read } from '../tools/lib/files.mjs'
 import { chromium } from 'playwright-core'
-import { versions } from './versions.mjs'
+import { shelfSize, versions } from './versions.mjs'
 
-versions(({ name, dir, serve, renderer }) => {
+versions(({ dir, serve, renderer, settings, header, shelves, home, hero: lead }) => {
   const prefix = process.env.PREVIEW_PREFIX ?? ''
   const path = '/products/mug1'
   let browser
@@ -83,6 +83,10 @@ versions(({ name, dir, serve, renderer }) => {
   test('media rail scrolls independently, selects images, zooms and restores keyboard focus', async t => {
     const { page } = await visit(t, 'media', path, { width: 1440 })
     assert.equal(await page.locator('[data-zoom-image]').count(), 12)
+    const track = await page.locator('media-gallery .media-track').boundingBox()
+    const thumbs = await page.locator('.thumbs').boundingBox()
+    if (settings.thumbnails === 'side') assert.ok(thumbs.x + thumbs.width <= track.x)
+    else assert.ok(thumbs.y >= track.y + track.height)
     for (const name of ['video', 'iframe', 'model-viewer']) assert.equal(await page.locator('.slide ' + name).count(), 1)
     assert.ok(await page.locator('.thumbs').evaluate(el => el.scrollHeight > el.clientHeight || el.scrollWidth > el.clientWidth))
     await page.locator('[data-photo]').nth(11).click()
@@ -278,10 +282,11 @@ versions(({ name, dir, serve, renderer }) => {
     assert.equal(await page.locator('.shelf,.shortcuts').count(), 0)
   })
 
-  if (name !== 'core') test('preset first screens, shelf alignment and direct purchase', async t => {
+  test('preset first screens, shelf alignment and direct purchase', async t => {
     const presets = json(join(dir, 'config/settings_data.json')).presets
-    for (const [style, settings] of Object.entries(presets)) {
-      const site = await serve({ fixture: 'showroom', settings })
+    const styles = Object.keys(presets).length ? presets : { Default: {} }
+    for (const [style, preset] of Object.entries(styles)) {
+      const site = await serve({ fixture: 'showroom', settings: preset })
       const page = await browser.newPage({ viewport: { width: 1440, height: 900 } })
       t.after(async () => { await page.close(); await site.close() })
       await page.goto(site.url)
@@ -294,14 +299,26 @@ versions(({ name, dir, serve, renderer }) => {
       assert.equal(row.length, 6)
       assert.ok(row.every(card => card.bottom <= 900 && card.price === row[0].price), style + JSON.stringify(row))
       const hero = page.locator('.hero')
-      if (name === 'market') {
-        assert.ok((await hero.boundingBox()).height <= 320)
+      const wordmark = selector => page.locator(selector).evaluate(el => getComputedStyle(el).textTransform)
+      assert.equal(await wordmark('.signature strong'), await wordmark('.wordmark'))
+      if (header.tone !== 'page') {
+        const mast = await page.locator('header').boundingBox()
+        const banner = await hero.boundingBox()
+        assert.ok(!banner.x || banner.y > mast.y + mast.height)
+      }
+      if (lead.lead_style === 'catalog') assert.ok((await hero.boundingBox()).height <= 320)
+      if (header.arrangement === 'stacked') {
         const box = await page.locator('.header-search').boundingBox()
         assert.ok(Math.abs(box.x + box.width / 2 - 720) < 1)
-      } else {
+      }
+      if (settings.picture_background === 'cycle') {
         const colors = await first.locator('.picture').evaluateAll(items => items.map(item => getComputedStyle(item).backgroundColor))
         assert.equal(new Set(colors).size, 6)
-        await page.setViewportSize({ width: 390, height: 844 })
+      }
+      await page.setViewportSize({ width: 390, height: 844 })
+      const images = await first.locator('.picture').evaluateAll(items => items.filter(el => el.getBoundingClientRect().bottom <= 844).length)
+      assert.ok(images >= 2, style)
+      if (lead.lead_style === 'product') {
         const action = hero.locator('button')
         assert.ok(await action.evaluate(el => getComputedStyle(el).color !== getComputedStyle(el).backgroundColor))
         await action.click()
@@ -313,25 +330,93 @@ versions(({ name, dir, serve, renderer }) => {
 
   test('shelf controls advance the second row, with services and pictures on the same grid', async t => {
     const { page } = await visit(t, 'full', '/', { width: 1440 })
-    if (name !== 'core') {
-      const shelf = page.locator('.shelf').last()
-      assert.equal(await shelf.getAttribute('data-shelf'), name === 'joy' ? 'pair' : 'list')
-      assert.ok(await page.locator('.facts').isVisible())
-      assert.equal(await shelf.locator('.closing').count(), name === 'joy' ? 1 : 0)
-      return
+    const available = renderer({ fixture: 'full' }).globals.collections.all.products_count
+    assert.equal(await page.locator('.shelf').count(), shelves.length)
+    for (const [i, config] of shelves.entries()) {
+      const shelf = page.locator('.shelf').nth(i)
+      assert.equal(await shelf.getAttribute('data-shelf'), config.shelf_layout)
+      assert.equal(await shelf.locator('.card').count(), shelfSize(config, available))
+      assert.equal(await shelf.locator('.closing').count(), config.shelf_layout === 'pair' ? 1 : 0)
     }
+    assert.ok(await page.locator('.facts').isVisible())
+    if (!shelves.some(s => s.rail)) return
     const rail = page.locator('.shelf-rail .grid')
-    const controls = page.locator('shelf-controls button')
+    const controls = page.locator('.shelf-rail shelf-controls button')
     assert.ok(await controls.first().isDisabled())
     assert.ok(await controls.last().isVisible())
     const heading = await page.locator('.shelf-rail h2').boundingBox()
     const card = await rail.locator('.picture').first().boundingBox()
     const services = await page.locator('.facts').boundingBox()
-    assert.ok(services.y < heading.y && Math.abs(heading.x - card.x) < 1)
+    assert.equal(services.y < heading.y, home.findIndex(s => s.type === 'services') < home.findIndex(s => s.rail))
+    assert.ok(Math.abs(heading.x - card.x) < 1)
     await controls.last().click()
     await page.waitForFunction(() => document.querySelector('.shelf-rail .grid').scrollLeft > 1)
     await controls.first().click()
     await page.waitForFunction(() => document.querySelector('.shelf-rail .grid').scrollLeft === 0)
+    const last = await rail.locator('.picture').nth(3).boundingBox()
+    const shelf = await page.locator('.shelf-rail .shelf').boundingBox()
+    assert.ok(Math.abs(last.x + last.width - shelf.x - shelf.width) < 0.5)
+  })
+
+  test('shortcut row signals overflow and reaches the last link', async t => {
+    const { page } = await visit(t, 'showroom', '/')
+    const next = page.locator('.shortcut-row button').last()
+    assert.ok(await next.isVisible())
+    for (let i = 0; i < 5 && await next.isEnabled(); i++) await next.click()
+    const nav = await page.locator('.shortcuts').boundingBox()
+    const last = await page.locator('.shortcuts a').last().boundingBox()
+    assert.ok(last.x >= nav.x && last.x + last.width <= nav.x + nav.width + 1)
+    assert.ok(await next.isDisabled())
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await next.waitFor({ state: 'hidden' })
+  })
+
+  test('outdoor catalogue respects the measurement setting and keeps six phone pictures in view', async t => {
+    const { page } = await visit(t, 'trail', '/collections/all')
+    const cards = page.locator('.grid .card')
+    const first = cards.first().locator('.card-spec')
+    if (settings.card_layout === 'standard') assert.equal(await first.count(), 0)
+    else assert.equal(await first.innerText(), ['32 L', '870 g'].slice(0, settings.spec_count).join(' · '))
+    const sixth = await cards.nth(5).locator('.picture').boundingBox()
+    assert.ok(sixth.y + sixth.height <= 844 && sixth.x + sixth.width <= 390)
+  })
+
+  test('short specifications share a single line even with three long measurements', async t => {
+    const site = await serve({ fixture: 'showroom', settings: { spec_count: 3, card_layout: 'quiet' } })
+    const page = await browser.newPage()
+    t.after(async () => { await page.close(); await site.close() })
+    await page.goto(site.url + '/collections/all')
+    await page.evaluate(() => document.fonts.ready)
+    const spec = page.locator('.card-spec').first()
+    assert.equal(await spec.innerText(), '320 ml · 210 g · 8 cm')
+    for (const width of [320, 390, 1440]) {
+      await page.setViewportSize({ width, height: 844 })
+      const result = await spec.evaluate(el => {
+        const previous = el.textContent
+        const box = () => el.closest('.card').getBoundingClientRect()
+        const height = box().height
+        el.textContent = 'Packed length 42 cm · Total weight 200 g · Width 23 cm'
+        const fits = el.getBoundingClientRect().right <= box().right + 1 && el.scrollWidth > el.clientWidth
+        const change = box().height - height
+        el.textContent = previous
+        return { fits, change }
+      })
+      assert.deepEqual(result, { fits: true, change: 0 })
+    }
+  })
+
+  test('saved specification tables open only with measured rows', () => {
+    for (const view of ['', 'launch', 'bundle']) {
+      const product = json(join(dir, 'templates/product' + (view && '.' + view) + '.json'))
+      const specs = Object.values(product.sections).flatMap(section => Object.values(section.blocks ?? {}))
+        .find(block => block.type === 'specs' && !block.disabled)
+      const route = path + '?view=' + view
+      assert.doesNotMatch(renderer({ fixture: 'normal', path: route }).render(), /class="module m-specs"/)
+      if (!specs) continue
+      const facts = renderer({ fixture: 'marketing', path: route }).render().match(/class="module m-specs"[^]*?<\/details>/)?.[0] ?? ''
+      assert.match(facts, /240 g/)
+      assert.equal(facts.includes(' open>'), !!specs.settings.expanded)
+    }
   })
 
   test('each product layout aligns its decisions and details with the gallery', async t => {

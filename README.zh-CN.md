@@ -2,7 +2,7 @@
 
 [English](README.md) · [发布包](https://github.com/suwubee/shopify-ai-themes/releases) · [组件状态](docs/COMPONENT_STATUS.zh-CN.md) · [AI 编辑指南](docs/AI_EDITING.zh-CN.md)
 
-两款 Shopify Online Store 2.0 主题共用一条购买路径。商家可以用日常语言要求暖一点的配色、增加货架或展示真实优惠。设置、现成组件和缺数据时的显示规则都有明确名称，供编辑器和代码代理查找。
+三款 Shopify Online Store 2.0 主题共用一条购买路径。商家可以用日常语言要求暖一点的配色、增加货架或展示真实优惠。设置、现成组件和缺数据时的显示规则都有明确名称，供编辑器和代码代理查找。
 
 ## 选择店面
 
@@ -14,6 +14,10 @@
 
 ![Market 居中搜索、分类导航、缩略图入口和六列商品对比](docs/images/market.jpg)
 
+**Trail** 适合徒步与露营装备。价格上方列出两项短参数，首组六件商品便于横向比较，第二组用大图滚动浏览。有实测数据时，商品页直接展开规格表。可选 Pine、Canyon 和 Night hike 三套配色。
+
+![Trail 松林配色，日落下的帐篷、分类入口和六张带容量或性能及重量的装备卡片](docs/images/trail.jpg)
+
 **活动专题页** 把优惠券、商品、步骤、对比、顾客证言、常见问题和订阅表单串在一起。[营销组件说明](docs/MARKETING.zh-CN.md)列出每一项所需的信息。
 
 ![Joy 活动页，含优惠券、商品对比、常见问题和订阅表单](docs/images/campaign.jpg)
@@ -22,11 +26,11 @@
 
 ![同一商品页，按钮和链接分别为蓝色、森林绿和莓红](docs/images/brand.jpg)
 
-截图来自虚构的 showroom 和 marketing 店铺。演示库存、评分、插图和菜单只用于预览。两款主题各有三套预设配色。底座 core 也可独立使用。
+截图来自虚构的 showroom、trail 和 marketing 店铺。演示库存、评分、插图和菜单只用于预览。每款主题都有三套预设配色。底座 core 也可独立使用。
 
 ## 商家快速开始
 
-1. 发布后从 [Releases](https://github.com/suwubee/shopify-ai-themes/releases) 下载带版本号的主题压缩包，例如 **joy-0.1.0.zip** 或 **market-0.1.0.zip**。首次发布前可按下方开发者步骤自行构建。选择主题附件，避免误用 GitHub 自动生成的源码包。
+1. 发布后从 [Releases](https://github.com/suwubee/shopify-ai-themes/releases) 下载带版本号的主题压缩包，例如 **joy-0.1.0.zip**、**market-0.1.0.zip** 或 **trail-0.1.0.zip**。首次发布前可按下方开发者步骤自行构建。选择主题附件，避免误用 GitHub 自动生成的源码包。
 2. 在 Shopify 后台进入 **在线商店 → 模板 → 导入模板 → 上传 ZIP 文件**。保留当前主题，在未发布副本中选择菜单、图片和适用的交易信息。
 3. 试着对支持该操作的 Sidekick 说“主按钮改成森林绿，其他颜色保持”。也可以直接调整调色板的品牌色。阅读 [AI 编辑指南](docs/AI_EDITING.zh-CN.md)了解传统编辑器与 Canvas 的区别。发布前核对改动。
 4. 用手机验证真实规格、售罄商品、配送、语言、购物车和结账交接。主题中展示的优惠仍需在 Shopify 配置有效折扣。
@@ -38,7 +42,7 @@
 ```text
 共用 Liquid、设置、原生表单             组件登记表与设置定义
             │                                 │
-    Joy 或 Market 页面布局                 地图和编辑指南
+    Joy、Market 或 Trail 布局              地图和编辑指南
             └───────────── 构建 ──────────────┘
                             │
                      主题目录和上传包
@@ -70,11 +74,23 @@ npm run build -- joy
 npm run preview -- --dir dist/joy --fixture showroom
 ```
 
-打开终端中的本地网址。用 `npm run build -- market` 构建 Market，或用 `npm run build` 构建底座。输出在 dist 下。用 `node tools/new-theme.mjs studio --from joy` 创建同底座主题，再运行 `npm run build -- studio`。参阅[架构](ARCHITECTURE.md)、[方法](docs/METHOD.zh-CN.md)、[经验](docs/LESSONS.md)、[新主题提示词](prompts/new-theme.zh-CN.md)和[发布升级步骤](docs/RELEASE.md)。
+打开终端中的本地网址。用 `npm run build -- market` 构建 Market，或用 `npm run build` 构建底座。要看户外示例，先运行 `npm run build -- trail`，再运行 `npm run preview -- --dir dist/trail --fixture trail`。输出在 dist 下。用 `node tools/new-theme.mjs studio --from joy` 创建同底座主题，再运行 `npm run build -- studio`。参阅[架构](ARCHITECTURE.md)、[方法](docs/METHOD.zh-CN.md)、[经验](docs/LESSONS.md)、[新主题提示词](prompts/new-theme.zh-CN.md)和[发布升级步骤](docs/RELEASE.md)。
+
+**第三款主题由一个代码代理按照本仓库的提示词制作。** 一个此前没接触过该项目的代理从 `818c49f` 出发，只用[新主题提示词](prompts/new-theme.zh-CN.md)和仓库文档，约 25 分钟完成四个主题文件，其中自有 CSS 约 3.4 KB。底座没有改动，但当时需要手动修改测试名单和预期数量。合入时增加了主题自动发现、多项规格展示和户外示例，并调整了布局。
 
 ## 代码代理
 
 开发时读[仓库指引](AGENTS.md)。编辑成品时读主题自己的 AGENTS.md 和 DESIGN.md。先找已有组件，保留商家原文、适用条件、应用区块和原生购买表单。[本地评测](evals/README.md)用中英文请求检验编辑命令。
+
+### 本地编辑试验
+
+每个请求只运行一次，由全新的代理在构建好的主题目录中完成。第一轮覆盖当时全部 14 个请求。后两组只复测选定请求，包括直角、商家声明的包邮条件和退货政策。单次结果不能用来推算普遍通过率，也没有测量 Sidekick 的表现。
+
+| 日期 | 代理 | 提交 | 主题 | 通过数 / 总数 |
+| --- | --- | --- | --- | --- |
+| 2026-12-26 | Codex，中等推理强度 | `67cde22` | Joy | 12 / 14 |
+| 2026-12-26 | Codex，中等推理强度 | `43480fe` | Joy，抽测 | 2 / 2 |
+| 2026-12-26 | Codex，中等推理强度 | `43480fe` | Market，抽测 | 6 / 6 |
 
 ## 验证范围和许可
 

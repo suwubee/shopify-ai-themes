@@ -20,7 +20,13 @@
 {% if section.settings.empty_only and search.performed and search.results_count > 0 %}{% assign visible = false %}{% endif %}
 {% if shown > 0 and visible %}
   <div class="region" data-tone="{{ section.settings.tone }}">
-    <nav class="wrap shortcuts" data-links="{{ section.settings.link_style }}" aria-label="{{ 'browse.collections' | t }}">{{ links }}</nav>
+    <div class="shortcut-row wrap">
+      <nav class="shortcuts" data-links="{{ section.settings.link_style }}" aria-label="{{ 'browse.collections' | t }}">{{ links }}</nav>
+      <shelf-controls hidden>
+        <button type="button" aria-label="{{ 'shelf.previous_links' | t }}">{% render 'icon', name: 'arrow' %}</button>
+        <button type="button" aria-label="{{ 'shelf.next_links' | t }}">{% render 'icon', name: 'arrow' %}</button>
+      </shelf-controls>
+    </div>
   </div>
 {% endif %}
 

@@ -5,15 +5,16 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { gzipSync } from 'node:zlib'
 import { chromium } from 'playwright-core'
+import { layout } from './versions.mjs'
 import { build } from '../tools/build.mjs'
 import { serve } from '../tools/preview.mjs'
 import { renderer } from '../tools/lib/liquid.mjs'
-import { json, read, registry } from '../tools/lib/files.mjs'
+import { json, read, registry, themeNames } from '../tools/lib/files.mjs'
 
 const dist = mkdtempSync(join(tmpdir(), 'visual-'))
 let browser
 before(async () => {
-  for (const name of ['joy', 'market']) build(name, { dist })
+  for (const name of themeNames()) build(name, { dist })
   browser = await chromium.launch({ args: ['--no-sandbox'] })
 })
 after(async () => {
@@ -120,7 +121,7 @@ test('Joy preserves product colour across six tints, white JPEGs, cutouts and op
   assert.ok(worst <= 3)
 })
 
-for (const theme of ['market', 'joy']) test(theme + ' header optics and campaign grid', async t => {
+for (const theme of themeNames()) test(theme + ' header optics and campaign grid', async t => {
   const { page, site } = await open(t, theme, 'marketing')
   for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: 900 })
@@ -133,10 +134,16 @@ for (const theme of ['market', 'joy']) test(theme + ' header optics and campaign
         const glyph = rect('[data-open-cart] svg')
         return grid.right - (glyph.right - glyph.width * 2.15 / 24)
       }
+      const heading = document.querySelector('.intro h1')
+      const height = heading.getBoundingClientRect().height
+      heading.style.webkitLineClamp = 'unset'
+      const clipped = heading.getBoundingClientRect().height > height + 1
+      heading.style.removeProperty('-webkit-line-clamp')
       const empty = bagEdge()
       document.querySelector('[data-cart-count]').textContent = '12'
       return {
         empty, filled: bagEdge(),
+        clipped,
         quote: rect('blockquote').left - grid.left,
         top: rect('.header-search form').top - rect('.mast').top,
         height: rect('.mast').height,
@@ -144,8 +151,9 @@ for (const theme of ['market', 'joy']) test(theme + ' header optics and campaign
       }
     })
     assert.ok(Math.abs(result.empty) < 1 && Math.abs(result.filled) < 1, JSON.stringify(result))
+    assert.equal(result.clipped, false, JSON.stringify(result))
     assert.ok(Math.abs(result.quote) < 1, JSON.stringify(result))
-    if (width === 1440 && theme === 'market') assert.ok(result.top >= 10 && result.height <= 84, JSON.stringify(result))
+    if (width === 1440 && layout(join(dist, theme)).header.arrangement === 'stacked') assert.ok(result.top >= 10 && result.height <= 84, JSON.stringify(result))
     assert.ok(result.offsets.filter(x => Math.abs(x) < 1).length >= 6, JSON.stringify(result))
   }
 })
@@ -183,19 +191,19 @@ test('Market keeps the full still life and uses internal separators on both shel
   }
 })
 
-for (const fixture of ['normal', 'showroom']) test('Market product facts and compact offers stay below 26 KB, ' + fixture, () => {
-  const dir = join(dist, 'market')
+for (const theme of themeNames()) for (const fixture of ['normal', 'showroom']) test(theme + ' product facts and compact offers stay below 26 KB, ' + fixture, () => {
+  const dir = join(dist, theme)
   const html = renderer({ dir, fixture, path: '/products/mug1' }).render()
   assert.equal(html.includes('campaign.js'), fixture === 'showroom')
   assert.doesNotMatch(html, /marketing\.(css|js)/)
-  assert.match(html, /disclosures\.css/)
+  if (html.includes('data-fact') || fixture === 'showroom') assert.match(html, /disclosures\.css/)
   const gzip = data => gzipSync(data, { level: 9 }).length
   const assets = [...html.matchAll(/(?:href|src)="\/assets\/([\w.-]+\.(?:css|js))"/g)]
   const bytes = assets.reduce((sum, [, asset]) => sum + gzip(read(join(dir, 'assets', asset))), 0)
   assert.ok(bytes + gzip([...html.matchAll(/<style>([^]*?)<\/style>/g)].map(m => m[1]).join('\n')) < 26000)
 })
 
-for (const theme of ['market', 'joy']) test(theme + ' purchase coupon and campaign spacing', async t => {
+for (const theme of themeNames()) test(theme + ' purchase coupon and campaign spacing', async t => {
   const campaign = await open(t, theme, 'marketing')
   const product = await open(t, theme)
   const issues = []

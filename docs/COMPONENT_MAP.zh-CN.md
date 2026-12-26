@@ -123,6 +123,7 @@
 - [价格](#snippet-price) · `snippet/price` · Price · sale price
 - [交易信息](#snippet-commerce-facts) · `snippet/commerce-facts` · Store terms · Returns
 - [精选商品](#section-featured-products) · `section/featured-products` · Featured products · product shelf
+- [卡片规格](#block-_product-card) · `block/_product-card` · Product card · product tile · Card measurements
 - [库存提醒](#block-stock) · `block/stock` · Low stock
 - [快捷购买](#snippet-quick-action) · `snippet/quick-action` · Quick purchase
 - [礼品卡收件人](#snippet-recipient) · `snippet/recipient` · Gift recipient
@@ -141,10 +142,10 @@
 - [色样](#snippet-swatch) · `snippet/swatch` · Option sample
 - [筛选](#snippet-filters) · `snippet/filters` · Filters
 - [商品标签](#snippet-badge) · `snippet/badge` · Product label · sale label
-- [商品格](#block-_product-card) · `block/_product-card` · Product card · product tile
+- [商品格](#block-_product-card) · `block/_product-card` · Product card · product tile · Card measurements
 - [商品购买](#section-product) · `section/product` · Product purchase
 - [商品货架](#section-featured-products) · `section/featured-products` · Featured products · product shelf
-- [商品卡片](#block-_product-card) · `block/_product-card` · Product card · product tile
+- [商品卡片](#block-_product-card) · `block/_product-card` · Product card · product tile · Card measurements
 - [商品推荐](#section-recommendations) · `section/recommendations` · Product recommendations
 - [商品系列](#section-collection) · `section/collection` · Collection
 - [商品详情](#section-product-details) · `section/product-details` · Product details
@@ -256,7 +257,7 @@
 | E08 | 实时浏览 | 已实现 | [实时浏览](#block-viewers) | 按商品读取去重活跃数据，过期或为零就收起。 |
 | E09 | 产地与认证 | 已实现 | [产地证明](#block-origin) ·  | 逐项核对凭证和有效范围，分开写包装与商品本身。 |
 | E10 | 品牌比较 | 已实现 | [对比](#block-comparison) | 写明比较对象、统一口径、来源和日期，没证据的行删去。 |
-| F01 | 关键规格 | 复用 | [商品卡片](#block-_product-card) · [商品购买](#section-product) | 选最能避免误购的一项实测属性。 |
+| F01 | 关键规格 | 复用 | [商品卡片](#block-_product-card) · [商品购买](#section-product) | 首项填最关键的实测规格。对比和简洁卡片在一行内最多展示三项带单位的短数值。 |
 | F02 | 实物尺度图 | 复用 | [图库](#snippet-gallery) | 用尺寸已知的参照物，另用文字标明尺寸。 |
 | F03 | 色卡与试色 | 已实现 | [色样](#snippet-swatch) | 色样、选中的颜色名称和款式照片同步。 |
 | F04 | 适配检查 | 待开发 | 型号、协议及例外表 | 查型号、协议和例外清单，缺资料就写未知。 |
@@ -473,7 +474,7 @@
 - **父级** — `featured-products` · `collection` · `search`
 - **子级** — —
 - **设置** — —
-- **数据** — `closest.product` · `settings.show_ratings` · `settings.show_badges` · `settings.card_hover` · `settings.card_swatches` · `product.metafields.custom.requires_customization` · `closest.product.variants_count` · `settings.card_layout` · `closest.product.metafields.custom.key_spec`
+- **数据** — `closest.product` · `settings.show_ratings` · `settings.show_badges` · `settings.card_hover` · `settings.card_swatches` · `product.metafields.custom.requires_customization` · `closest.product.variants_count` · `settings.card_layout` · `closest.product.metafields.custom.key_spec` · `settings.spec_count`
 - **前提** — 商品
 - **紧凑布局参考** — 270 px
 - **空状态** — 隐藏
@@ -1957,7 +1958,7 @@
 
 ### 系列快捷入口
 
-[`sections/shortcuts.liquid`](../core/theme/sections/shortcuts.liquid) · 展示最多六个非空系列
+[`sections/shortcuts.liquid`](../core/theme/sections/shortcuts.liquid) · 展示最多六个菜单链接或非空系列，窄屏下提供滚动按钮
 
 - **页面与位置** — `*` · H2
 - **父级** — `*`

@@ -81,6 +81,7 @@ The slot indicates intent. Check the host and page restrictions before adding an
 - [Button](#block-button) · `block/button` · 按钮 · 行动按钮
 - [call to action](#block-button) · `block/button` · 按钮 · 行动按钮
 - [Campaign window](#snippet-campaign) · `snippet/campaign` · 活动时段
+- [Card measurements](#block-_product-card) · `block/_product-card` · 商品卡片 · 商品格 · 卡片规格
 - [Cart](#section-cart) · `section/cart` · 购物车 · 购物车应用
 - [Cart apps](#section-cart) · `section/cart` · 购物车 · 购物车应用
 - [Cart content](#snippet-cart-body) · `snippet/cart-body` · 购物车内容
@@ -153,13 +154,13 @@ The slot indicates intent. Check the host and page restrictions before adding an
 - [Price](#snippet-price) · `snippet/price` · 价格 · 促销价
 - [primary colour](#snippet-theme-tokens) · `snippet/theme-tokens` · 主题配色和尺寸 · 主色调 · 直角 · 圆角
 - [Primary offer](#block-_offer) · `block/_offer` · 主要优惠
-- [Product card](#block-_product-card) · `block/_product-card` · 商品卡片 · 商品格
+- [Product card](#block-_product-card) · `block/_product-card` · 商品卡片 · 商品格 · 卡片规格
 - [Product details](#section-product-details) · `section/product-details` · 商品详情
 - [Product label](#snippet-badge) · `snippet/badge` · 商品标签 · 促销角标
 - [Product purchase](#section-product) · `section/product` · 商品购买
 - [Product recommendations](#section-recommendations) · `section/recommendations` · 商品推荐
 - [product shelf](#section-featured-products) · `section/featured-products` · 精选商品 · 商品货架
-- [product tile](#block-_product-card) · `block/_product-card` · 商品卡片 · 商品格
+- [product tile](#block-_product-card) · `block/_product-card` · 商品卡片 · 商品格 · 卡片规格
 - [Promise](#block-_promise) · `block/_promise` · 承诺
 - [Purchase form](#snippet-product-form) · `snippet/product-form` · 购买表单
 - [Quantity](#snippet-quantity) · `snippet/quantity` · 数量
@@ -257,7 +258,7 @@ The slot indicates intent. Check the host and page restrictions before adding an
 | E08 | Current viewers | built | [Current viewers](#block-viewers) | Use fresh deduplicated activity for this item. Hide stale or zero counts. |
 | E09 | Origin and certification | built | [Documented origin](#block-origin) · origin proof, separate certification data for certificates | Identify the covered item and valid proof. Separate packaging from contents. |
 | E10 | Brand comparison | built | [Compare](#block-comparison) | Give subjects, common basis, source and date. Remove unverified rows. |
-| F01 | Key specification | shared | [Product card](#block-_product-card) · [Product purchase](#section-product) | Show the one measured attribute most likely to rule out a bad fit. |
+| F01 | Key specification | shared | [Product card](#block-_product-card) · [Product purchase](#section-product) | Put the decisive measurement first. Compare and Summary cards show up to three short values with units on one line. |
 | F02 | Scale reference | shared | [Gallery](#snippet-gallery) | Use a calibrated reference and repeat the dimensions in text. |
 | F03 | Swatches | built | [Option sample](#snippet-swatch) | Pair the selected colour name, swatch and correct variant image. |
 | F04 | Compatibility check | later | Model IDs, protocols and exception matrix | Match model, protocol and exceptions. Return unknown if incomplete. |
@@ -474,7 +475,7 @@ The slot indicates intent. Check the host and page restrictions before adding an
 - **Hosts** — `featured-products` · `collection` · `search`
 - **Children** — —
 - **Settings** — —
-- **Data** — `closest.product` · `settings.show_ratings` · `settings.show_badges` · `settings.card_hover` · `settings.card_swatches` · `product.metafields.custom.requires_customization` · `closest.product.variants_count` · `settings.card_layout` · `closest.product.metafields.custom.key_spec`
+- **Data** — `closest.product` · `settings.show_ratings` · `settings.show_badges` · `settings.card_hover` · `settings.card_swatches` · `product.metafields.custom.requires_customization` · `closest.product.variants_count` · `settings.card_layout` · `closest.product.metafields.custom.key_spec` · `settings.spec_count`
 - **Requires** — product
 - **Compact reference** — 270 px
 - **Empty** — omit
@@ -1958,7 +1959,7 @@ The slot indicates intent. Check the host and page restrictions before adding an
 
 ### Collection links
 
-[`sections/shortcuts.liquid`](../core/theme/sections/shortcuts.liquid) · Show up to six populated collections
+[`sections/shortcuts.liquid`](../core/theme/sections/shortcuts.liquid) · Show up to six menu links or populated collections with scroll controls on narrow screens
 
 - **Pages / slots** — `*` · H2
 - **Hosts** — `*`

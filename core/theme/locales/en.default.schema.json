@@ -112,7 +112,8 @@
     "link_style": "Use pictures from each category or quick links with rotating tints.",
     "destinations": "Link your occasion collections and local price filters. Without a menu we use stocked categories.",
     "shelf_layout": "Choose a grid, a compact list or a pair of large pictures with a closing link. Turn off scrolling for list and pair.",
-    "footer_layout": "Use columns for a larger store or a short sign-off with a signup."
+    "footer_layout": "Use columns for a larger store or a short sign-off with a signup.",
+    "spec_count": "Compare and Summary cards use the first short values in custom.key_spec. Include units. Put the most important measurement first for the product page."
   },
   "groups": {
     "colors": "Colours",
@@ -283,7 +284,8 @@
     "link_style": "Category links",
     "destinations": "Occasion or budget menu",
     "shelf_layout": "Shelf arrangement",
-    "footer_layout": "Footer arrangement"
+    "footer_layout": "Footer arrangement",
+    "spec_count": "Measurements per card"
   },
   "components": {
     "header": "Store header",

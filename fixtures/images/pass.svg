@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 500" width="1000" height="500">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#ed965d"/><stop offset=".65" stop-color="#ffdf91"/>
+    </linearGradient>
+    <path id="fir" d="M0 0l-11 39 5-2-13 27 9-4-17 33 13-4-20 32 31-7v26h7v-26l27 6-18-32 12 4-15-32 9 4-13-28 5 2z"/>
+    <g id="stand">
+      <use xlink:href="#fir" transform="translate(0 15) scale(.82)"/>
+      <use xlink:href="#fir" x="34"/><use xlink:href="#fir" transform="translate(72 45) scale(.65)"/>
+      <use xlink:href="#fir" x="104" y="-26"/><use xlink:href="#fir" x="134" y="4"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1000v500H0z"/>
+  <circle cx="416" cy="154" r="91" fill="#fff5c0"/>
+  <path fill="#ffefba" d="M34 81l245 5-59 7H89zm664-19 206-8 90 8zm-90 34 125-6 114 6z"/>
+  <path fill="#d8794d" d="M0 91l127 77 93-44 168 86 55-20 83 27 207-87 37 8 133-54 97 25v279H0z"/>
+  <path fill="#90594b" d="M0 174l168 45 148-73 70 51 26 2 89 43 124-127 31 14 51-50 108 90 31-4 154 118v134H0z"/>
+  <path fill="#ffe0a5" d="M234 186l82-40 70 51-65-30-17 15-8-12zm267 56 124-127 31 14 51-50-24 48-31 27-29-13-25 42-11-12z"/>
+  <path fill="#47605b" d="M0 119l166 90 54-11 140 60 65-33 87 53 151-79 76 20 162-74 99 15v246H0z"/>
+  <path fill="#284d45" d="M0 187l226 49 209 69 95-14 165-39 165-23 140-42v184H0z"/>
+  <path fill="#f3bc71" d="M0 314h1000v154H0z"/>
+  <path fill="#ffe5a2" d="M385 318h93l-50 5 69 4-137 4h84l-37 5-102-6 108-7z"/>
+  <path fill="#947752" d="M0 317l311 15-95 3 148 5-364 9zm1000-3-287 8 48 4-226 13 465-7z"/>
+  <path fill="#102f2b" d="M0 273l210 80 197 15 593-22v154H0z"/>
+  <g fill="#102f2b">
+    <use xlink:href="#stand" transform="translate(25 119) scale(1.8)"/>
+    <use xlink:href="#stand" transform="translate(188 268) scale(.8)"/>
+    <use xlink:href="#stand" transform="translate(941 53) scale(2.7)"/>
+    <use xlink:href="#stand" transform="translate(736 164) scale(1.6)"/>
+    <use xlink:href="#stand" transform="translate(678 273) scale(.65)"/>
+  </g>
+  <path fill="#ef9030" d="M357 408l127-140 76 11 92 116-186 25z"/>
+  <path fill="#ffce4b" d="M357 408l127-140-18 152z"/>
+  <path fill="#bc4b23" d="M484 268l76 11 92 116-129-43z"/>
+  <path fill="#fff0a3" d="M466 420l18-152 72 140z"/>
+  <path fill="#13332f" d="M477 418l9-100 55 91z"/>
+  <path stroke="#fff1cb" stroke-width="2" fill="none" d="M288 417l196-149 227 136"/>
+  <path fill="#081f20" d="M0 381l232 26 114 27 461-32 193-31v129H0z"/>
+  <use xlink:href="#stand" fill="#081f20" transform="translate(-285 -21) scale(3.6)"/>
+  <use xlink:href="#fir" fill="#081f20" transform="translate(875 -20) scale(4)"/>
+</svg>

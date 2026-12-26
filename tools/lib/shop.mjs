@@ -39,7 +39,7 @@ function productFor(item, index, data, params, items) {
     'viewers_updated_at', 'rating_histogram'].map(key => [key, { value: null }]))
   const options = index === 0 && data.products.length > 1
   const variants = []
-  const colors = options ? [...sample.colors] : ['Default Title']
+  const colors = options ? [...(p.colors ?? sample.colors)] : ['Default Title']
   if (options && data.values) {
     while (colors.length < data.values) colors.push('Finish ' + (colors.length + 1))
   } else if (options && data.swatches) colors.push('Mint', 'Sun', 'Berry')
@@ -70,8 +70,9 @@ function productFor(item, index, data, params, items) {
     const fields = ['code', 'terms', 'benefit', 'market', 'starts_at', 'ends_at', 'time_zone', 'campaign_id']
     custom.campaign.value = Object.fromEntries(fields.map(key => [key, { value: p.campaign[key] ?? null }]))
   }
+  const fields = record => Object.fromEntries(Object.entries(record).map(([key, value]) => [key, { value }]))
+  if (p.specifications) custom.specifications.value = p.specifications.map(fields)
   if (options && data.facts) {
-    const fields = record => Object.fromEntries(Object.entries(record).map(([key, value]) => [key, { value }]))
     const facts = data.facts
     Object.assign(custom, fields({
       ...facts, viewers_updated_at: new Date(Date.now() - 30000).toISOString(),
@@ -88,7 +89,7 @@ function productFor(item, index, data, params, items) {
     media, featured_media: media[0] ?? null, variants_count: variants.length, 'gift_card?': Boolean(data.gift), price_max: variants.at(-1).price,
     images, featured_image: images[0] ?? null, price: p.price, price_varies: options && !p.compare_at_price,
     compare_at_price: p.compare_at_price ?? null, compare_at_price_varies: false,
-    description: data.brief ? '' : options ? sample.details + (data.evidence ? sample.wide : '') : sample.story,
+    description: p.description ?? (data.brief ? '' : options ? sample.details + (data.evidence ? sample.wide : '') : sample.story),
     available: p.available, has_only_default_variant: !options, variants, selected_or_first_available_variant: chosen,
     requires_selling_plan: data.plan === 'required',
     options_with_values: groups.map((group, n) => ({
@@ -104,7 +105,7 @@ function productFor(item, index, data, params, items) {
     })),
     metafields: {
       reviews: { rating: { value: rating ? { rating, scale_max: 5 } : null }, rating_count: { value: p.reviews ?? (rating ? 42 : null) } },
-      custom: { ...custom, requires_customization: { value: Boolean(data.customize) }, key_spec: { value: p.key_spec ?? (data.evidence && options ? '320 ml' : null) } }
+      custom: { ...custom, requires_customization: { value: Boolean(data.customize) }, key_spec: { 'list?': Array.isArray(p.key_spec), value: p.key_spec ?? (data.evidence && options ? '320 ml' : null) } }
     }
   }
 }
@@ -134,7 +135,7 @@ export function loadShop(name = 'normal', params = new URLSearchParams()) {
     const url = '/collections/' + handle
     const list = handle === 'all' ? products : products.filter((_, i) => items[i % items.length].category === title)
     const group = { title, url, handle, products: list, products_count: list.length, image: data.navigation ? list[0]?.featured_image ?? null : null,
-      description: '<p>Useful objects and simple forms for the kitchen, the desk and the spaces in between.</p>' }
+      description: data.collection_description ?? '<p>Useful objects and simple forms for the kitchen, the desk and the spaces in between.</p>' }
     collections[handle] = group
     if (handle !== 'all') {
       collections.push(group)

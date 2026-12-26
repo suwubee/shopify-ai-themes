@@ -253,6 +253,16 @@
             "label": "t:choices.card_layout_quiet"
           }
         ]
+      },
+      {
+        "type": "range",
+        "id": "spec_count",
+        "label": "t:fields.spec_count",
+        "info": "t:help.spec_count",
+        "min": 1,
+        "max": 3,
+        "step": 1,
+        "default": 1
       }
     ]
   },

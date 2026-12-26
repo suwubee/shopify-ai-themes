@@ -112,7 +112,8 @@
     "link_style": "可选分类商品图或轮换浅色的快捷链接。",
     "destinations": "链接场合系列及本地价格筛选。留空显示有货的分类。",
     "shelf_layout": "可选网格、紧凑列表或两张大图加结尾链接。列表和双图请关闭滚动。",
-    "footer_layout": "大店铺使用分栏，简洁页脚可加结束语和订阅入口。"
+    "footer_layout": "大店铺使用分栏，简洁页脚可加结束语和订阅入口。",
+    "spec_count": "对比和简洁模式按顺序读取 custom.key_spec。请填写带单位的简短数值，商品页展示第一项。"
   },
   "groups": {
     "colors": "颜色",
@@ -283,7 +284,8 @@
     "link_style": "分类链接",
     "destinations": "场合或预算菜单",
     "shelf_layout": "货架布局",
-    "footer_layout": "页脚布局"
+    "footer_layout": "页脚布局",
+    "spec_count": "每张卡片的规格数"
   },
   "components": {
     "header": "店铺页头",

@@ -6,7 +6,7 @@ import { join } from 'node:path'
 import { chromium } from 'playwright-core'
 import { build } from '../tools/build.mjs'
 import { check } from '../tools/check.mjs'
-import { json, pretty, read, schema } from '../tools/lib/files.mjs'
+import { json, pretty, read, schema, themeNames } from '../tools/lib/files.mjs'
 import { serve } from '../tools/preview.mjs'
 
 const dist = mkdtempSync(join(tmpdir(), 'editing-'))
@@ -27,7 +27,7 @@ async function preview(t, options) {
   return { site, page }
 }
 
-for (const name of ['core', 'joy', 'market']) test(name + ' sharp is a single saved edit on every shopping surface', async t => {
+for (const name of themeNames()) test(name + ' sharp is a single saved edit on every shopping surface', async t => {
   build(name, { dist })
   const dir = join(dist, name)
   const path = join(dir, 'config/settings_data.json')
