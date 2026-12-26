@@ -33,6 +33,7 @@
   .m-testimonial blockquote { font: var(--heading-weight) clamp(1.125rem, 3cqi, 1.625rem)/1.25 var(--font-heading); }
   .m-testimonial blockquote::before { content: open-quote; color: var(--color-link); }
   .m-testimonial blockquote::after { content: close-quote; color: var(--color-link); }
+  .m-testimonial .attribution { justify-content: start; }
   .attribution strong, .attribution h2 { color: var(--color-text); }
   .module .mini, .film summary { display: flex; align-items: center; gap: 10px; font-weight: 600; }
   .module .mini img, .film summary img { inline-size: 44px; block-size: 44px; aspect-ratio: 1; object-fit: contain; border-radius: var(--radius); }
@@ -227,7 +228,7 @@
     .stage .newsletter > div { gap: 0; min-inline-size: 0; }
     .stage .newsletter input { min-inline-size: 0; border-radius: var(--radius) 0 0 var(--radius); min-block-size: 52px; }
     .stage .newsletter button { border-start-start-radius: 0; border-end-start-radius: 0; min-block-size: 52px; inline-size: 58px; }
-    .stage .newsletter small { max-inline-size: 52ch; margin-block-start: 12px; }
+    .stage .newsletter small { margin-block-start: 12px; }
     .stage .fold summary { padding-block: 16px; font-size: clamp(1rem, 1.8cqi, 1.25rem); }
     .stage .fold .prose { color: var(--color-text-muted); max-inline-size: 62ch; font-size: 1rem; }
     .stage .entries { padding-block: 0; }

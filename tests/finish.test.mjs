@@ -8,7 +8,7 @@ import { chromium } from 'playwright-core'
 import { build } from '../tools/build.mjs'
 import { serve } from '../tools/preview.mjs'
 import { renderer } from '../tools/lib/liquid.mjs'
-import { json, read } from '../tools/lib/files.mjs'
+import { json, read, registry } from '../tools/lib/files.mjs'
 
 const dist = mkdtempSync(join(tmpdir(), 'visual-'))
 let browser
@@ -193,4 +193,106 @@ for (const fixture of ['normal', 'showroom']) test('Market product facts and com
   const assets = [...html.matchAll(/(?:href|src)="\/assets\/([\w.-]+\.(?:css|js))"/g)]
   const bytes = assets.reduce((sum, [, asset]) => sum + gzip(read(join(dir, 'assets', asset))), 0)
   assert.ok(bytes + gzip([...html.matchAll(/<style>([^]*?)<\/style>/g)].map(m => m[1]).join('\n')) < 26000)
+})
+
+for (const theme of ['market', 'joy']) test(theme + ' purchase coupon and campaign spacing', async t => {
+  const campaign = await open(t, theme, 'marketing')
+  const product = await open(t, theme)
+  const issues = []
+  for (const width of [390, 1440]) {
+    for (const [shop, path] of [[campaign, '/pages/campaign'], [product, '/products/mug1']]) {
+      await shop.page.setViewportSize({ width, height: 900 })
+      await shop.page.goto(shop.site.url + path)
+      await shop.page.evaluate(() => document.fonts.ready)
+    }
+    const gaps = await campaign.page.evaluate(() => {
+      const rect = selector => document.querySelector(selector).getBoundingClientRect()
+      return {
+        footer: rect('footer').top - rect('main .region:has(.m-newsletter)').bottom,
+        consent: rect('main .newsletter > div').width - rect('main .newsletter small').width,
+        source: rect('.m-testimonial a').left - rect('.m-testimonial strong').right - 12
+      }
+    })
+    gaps.coupon = await product.page.evaluate(() => {
+      const row = document.querySelector('[data-product-controls] .campaign')
+      const surface = getComputedStyle(row).backgroundColor
+      const plain = surface === 'rgba(0, 0, 0, 0)' || surface === getComputedStyle(row.closest('.region')).backgroundColor
+      const edge = plain ? row.querySelector('strong') : row
+      return edge.getBoundingClientRect().left - document.querySelector('.identity h1').getBoundingClientRect().left
+    })
+    for (const [item, gap] of Object.entries(gaps)) if (Math.abs(gap) > 1) issues.push({ width, item, gap })
+  }
+  assert.deepEqual(issues, [])
+})
+
+test('Joy ticket has a closed outline with matching notches across tones and directions', async t => {
+  const { page, site } = await open(t, 'joy', 'marketing')
+  const tones = Object.keys(json(join(registry, 'tones.json')))
+  const failures = []
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({ width, height: 900 })
+    await page.goto(site.url + '/pages/campaign')
+    const samples = await page.evaluate(async tones => {
+      await document.fonts.ready
+      const source = document.querySelector('.coupon-region .module')
+      document.body.replaceChildren()
+      const samples = []
+      for (const display of ['compact', 'showcase']) {
+        for (const dir of ['ltr', 'rtl']) for (const tone of tones) {
+          const panel = source.cloneNode(true)
+          panel.dataset.display = display
+          panel.dataset.tone = tone
+          panel.dir = dir
+          const wrap = document.createElement('div')
+          wrap.className = 'wrap'
+          wrap.append(panel)
+          document.body.append(wrap)
+          const ticket = panel.querySelector('.campaign')
+          const box = ticket.getBoundingClientRect()
+          samples.push({ display, dir, tone, x: Math.round(box.left), y: Math.round(box.top),
+            w: Math.round(box.right) - Math.round(box.left), h: Math.round(box.bottom) - Math.round(box.top) })
+        }
+      }
+      return samples
+    }, tones)
+    assert.equal(samples.length, 44)
+    const png = await page.screenshot({ fullPage: true })
+    const issues = await page.evaluate(async ({ data, samples }) => {
+      const image = new Image()
+      image.src = 'data:image/png;base64,' + data
+      await image.decode()
+      const canvas = document.createElement('canvas')
+      canvas.width = image.width
+      canvas.height = image.height
+      const ctx = canvas.getContext('2d', { willReadFrequently: true })
+      ctx.drawImage(image, 0, 0)
+      return samples.filter(({ x, y, w, h }) => {
+        // Flood the surrounding surface. A single break lets it reach the inside.
+        const stride = w + 4
+        const pixels = ctx.getImageData(x - 2, y - 2, stride, h + 4).data
+        const origin = Math.floor(stride / 2)
+        const visited = new Uint8Array(pixels.length / 4)
+        const surface = i => [0, 1, 2].every(k => Math.abs(pixels[i * 4 + k] - pixels[origin * 4 + k]) < 16)
+        const queue = [origin]
+        while (queue.length) {
+          const i = queue.pop()
+          if (i < 0 || i >= visited.length || visited[i] || !surface(i)) continue
+          visited[i] = 1
+          queue.push(i + stride, i - stride, i + 1, i - 1)
+        }
+        if (visited[6 * stride + origin]) return true
+        const middle = (Math.floor(h / 2) + 2) * stride
+        const depth = (i, step) => {
+          let d = 0
+          while (d < 12 && surface(i + d * step)) d++
+          return d
+        }
+        const left = depth(middle + 2, 1)
+        const right = depth(middle + w + 1, -1)
+        return left < 6 || left > 8 || Math.abs(left - right) > 1
+      })
+    }, { data: png.toString('base64'), samples })
+    failures.push(...issues.map(({ tone, display, dir }) => [width, tone, display, dir]))
+  }
+  assert.deepEqual(failures, [])
 })

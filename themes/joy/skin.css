@@ -18,15 +18,36 @@
   .card .quick-add button:not(:hover), .choose:not(:hover) { color: var(--color-link); }
   .shelf-head h2 { font-size: clamp(1.4rem, 2.5vw, 2.25rem); }
   .offer, .campaign:not(.timing) {
-    /* The shared sharp setting disables the notches as well as rounding. */
-    mask: var(--corner-mask, var(--ticket));
-    --ticket: radial-gradient(circle at left, transparent 7px, currentColor 8px) left / 51% 100% no-repeat,
-          radial-gradient(circle at right, transparent 7px, currentColor 8px) right / 51% 100% no-repeat;
-    padding-inline: 18px;
+    /* Both masks span the whole box. A matching inner arc continues the border. */
+    --cut: transparent 7px, currentColor 8px;
+    mask-image: var(--corner-mask, radial-gradient(circle at left, var(--cut)), radial-gradient(circle at right, var(--cut)));
+    mask-composite: intersect;
   }
-  .offer { border-radius: calc(.6 * var(--radius)); }
+  .campaign:not(.timing) {
+    --rim: var(--color-control-border) 8px, transparent 9px;
+    background-image: var(--corner-mask, radial-gradient(circle at left, var(--rim)), radial-gradient(circle at right, var(--rim)));
+    background-origin: border-box;
+    border: 1px solid var(--color-control-border);
+    border-radius: var(--radius);
+    padding: 6px 18px;
+  }
+  @container showcase (min-width: 0px) {
+    .campaign:not(.timing) { padding: clamp(18px, 3.6cqi, 50px); }
+  }
+  [data-product-controls] .campaign {
+    background-color: var(--color-raised);
+    color: var(--color-on-raised);
+    --color-text-muted: var(--color-on-raised);
+    --color-link: var(--color-on-raised);
+    --color-focus: var(--color-on-raised);
+  }
+  .offer { padding-inline: 18px; border-radius: calc(.6 * var(--radius)); }
   .thumbs a, .thumbs img { border-radius: var(--radius-round); }
   footer { border-end-start-radius: 0; border-end-end-radius: 0; margin-block-start: var(--space); }
+  main:has(> .shopify-section:last-child > .region[data-tone]:not([data-tone="page"])) + .shopify-section footer {
+    margin-block-start: 0;
+    border-radius: 0;
+  }
   @media (min-width: 900px) {
     .identity:not(.wide) h1 { font-size: clamp(2rem, 3vw, 3.25rem); }
     .hero .intro h1 { font-size: clamp(2.5rem, 4.4vw, 4.35rem); }
