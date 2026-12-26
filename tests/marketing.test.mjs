@@ -51,7 +51,7 @@ test('all public marketing blocks have presets, editable roots and empty visitor
 test('eligibility, evidence, date and owner failures suppress unsupported claims', () => {
   const view = renderer({ path, fixture })
   for (const name of ['coupon', 'deadline']) {
-    for (const patch of [{ market: 'FR' }, { campaign_id: '' }, { terms: '' }, { time_zone: '' },
+    for (const patch of [{ market: 'FR' },
       { ends_at: '2020-03-24T22:00:00Z' }, { starts_at: '2088-05-01T00:00:00Z' },
       { ends_at: '2099-05-01T00:00:00' }, { starts_at: 'yesterday' }, { ends_at: 'not a date' },
       { ends_at: '2099-02-31T12:00:00Z' }, { ends_at: '2099-01-01T00:00:00+17:30' }]) {
@@ -60,7 +60,7 @@ test('eligibility, evidence, date and owner failures suppress unsupported claims
     assert.match(render(view, name, { ends_at: '2099-09-09T19:00:00+08:00' }), /<copy-coupon/)
   }
   for (const [type, fields] of Object.entries({
-    coupon: ['code'], testimonial: ['quote', 'author', 'source'], ranking: ['basis', 'period', 'market', 'ranked'],
+    coupon: ['code', 'terms'], deadline: ['ends_at'], testimonial: ['quote', 'author'], ranking: ['basis', 'period', 'market', 'ranked'],
     'before-after': ['conditions', 'source', 'before', 'after'], comparison: ['subject', 'other', 'basis', 'as_of', 'source', 'rows']
   })) for (const field of fields) absent(render(view, type, { [field]: '' }))
   for (const as_of of ['tomorrow', '2025-02-31', '2099-01-01']) absent(render(view, 'comparison', { as_of }))
@@ -93,6 +93,9 @@ test('eligibility, evidence, date and owner failures suppress unsupported claims
   variant.quantity_price_breaks = [{ minimum_quantity: 4, price: 1900 }]
   assert.doesNotMatch(purchase(), /STUDIO/)
   variant.quantity_price_breaks = []
+  for (const key of ['campaign_id', 'time_zone', 'starts_at', 'ends_at', 'market', 'benefit']) offers[key] = { value: null }
+  assert.match(purchase(), /<code>STUDIO<\/code>/)
+  assert.doesNotMatch(purchase(), /data-end=/)
   offers.market.value = 'FR'
   assert.doesNotMatch(purchase(), /STUDIO/)
 })
@@ -216,4 +219,19 @@ test('empty product facts and an unconfigured history list leave no region heigh
     return main.offsetHeight
   }, empty.join(''))
   assert.equal(height, 0)
+})
+
+test('merchant statements suffice, time and country restrictions still apply', () => {
+  const shop = renderer({ path, fixture })
+  const show = (type, settings) => shop.compose(doc({ trial: { type, settings } }))
+  const coupon = { code: 'WELCOME10', terms: '10% off your first order' }
+  assert.match(show('coupon', coupon), /WELCOME10/)
+  assert.doesNotMatch(show('coupon', coupon), /<time|data-end|output/)
+  assert.match(show('coupon', { ...coupon, market: 'de, US' }), /WELCOME10/)
+  absent(show('coupon', { ...coupon, market: 'AU,DE' }))
+  const end = { ends_at: '2099-04-01T00:00:00+02:00' }
+  assert.match(show('deadline', { ...end, benefit: 'Orders close' }), /<time/)
+  absent(show('deadline', end))
+  assert.match(show('testimonial', { quote: 'A useful size', author: 'Lee' }), /Lee/)
+  assert.doesNotMatch(show('testimonial', { quote: 'A useful size', author: 'Lee' }), /<a /)
 })

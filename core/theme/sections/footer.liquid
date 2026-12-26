@@ -1,14 +1,30 @@
-<footer data-tone="{{ section.settings.tone }}">
+<footer data-footer="{{ section.settings.footer_layout }}" data-tone="{{ section.settings.tone }}">
   {% render 'divider' %}
   <div class="wrap">
     <div class="footer-grid">
       <div class="signature">
-        <strong>{{ shop.name | escape }}</strong>
+        <strong>{% render 'mark' %}{{ shop.name | escape }}</strong>
+        {% if section.settings.footer_layout == 'signoff' %}<p>{{ 'forms.signoff' | t }}</p>{% endif %}
         {% if section.settings.instagram != blank %}<a href="{{ section.settings.instagram | escape }}">{{ 'general.instagram' | t }}</a>{% endif %}
         {% if section.settings.facebook != blank %}<a href="{{ section.settings.facebook | escape }}">{{ 'general.facebook' | t }}</a>{% endif %}
         {% if section.settings.youtube != blank %}<a href="{{ section.settings.youtube | escape }}">{{ 'general.youtube' | t }}</a>{% endif %}
       </div>
-      {% content_for 'block', type: '_footer-menu', id: 'primary' %}
+      {% capture first_menu %}{% content_for 'block', type: '_footer-menu', id: 'primary' %}{% endcapture %}
+      {% assign first_menu = first_menu | strip %}
+      {% if section.settings.footer_layout == 'columns' and first_menu == blank and collections.all.products_count > 0 %}
+        {% if collections.size > 0 %}
+        <nav class="foot-links">
+          <h2>{{ 'browse.collections' | t }}</h2>
+          {% for group in collections limit: 4 %}{% if group.products_count > 0 %}<a href="{{ group.url }}">{{ group.title | escape }}</a>{% endif %}{% endfor %}
+        </nav>
+        {% endif %}
+        <nav class="foot-links">
+          <h2>{{ 'general.menu' | t }}</h2>
+          <a href="{{ routes.all_products_collection_url }}">{{ 'general.catalog' | t }}</a>
+          <a href="{{ routes.search_url }}">{{ 'general.search' | t }}</a>
+          <a href="{{ routes.cart_url }}">{{ 'general.cart' | t }}</a>
+        </nav>
+      {% else %}{{ first_menu }}{% endif %}
       {% content_for 'block', type: '_footer-menu', id: 'secondary' %}
       {% content_for 'block', type: '_footer-menu', id: 'tertiary' %}
       {% content_for 'block', type: '_footer-text', id: 'contact' %}
@@ -118,6 +134,27 @@
       "id": "youtube",
       "label": "t:fields.youtube",
       "info": "t:help.youtube"
+    },
+    {
+      "type": "select",
+      "id": "footer_layout",
+      "label": "t:fields.footer_layout",
+      "info": "t:help.footer_layout",
+      "default": "standard",
+      "options": [
+        {
+          "value": "standard",
+          "label": "t:choices.footer_layout_standard"
+        },
+        {
+          "value": "columns",
+          "label": "t:choices.footer_layout_columns"
+        },
+        {
+          "value": "signoff",
+          "label": "t:choices.footer_layout_signoff"
+        }
+      ]
     }
   ],
   "enabled_on": {

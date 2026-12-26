@@ -33,16 +33,13 @@
     "ends_at": "ends_at",
     "market": "market",
     "time_zone": "time_zone",
-    "terms": "terms"
+    "terms": "terms",
+    "code": "code",
+    "benefit": "benefit"
   },
   "requires": {
     "all": [
-      "campaign_id",
-      "starts_at",
-      "ends_at",
-      "market",
-      "time_zone",
-      "terms"
+      "Code and terms or a label and absolute deadline"
     ]
   },
   "empty": "omit",
@@ -57,7 +54,7 @@
       "adjust layout and labels within the slot"
     ],
     "ask": [
-      "confirm the source, scope and permission to publish"
+      "ask for missing code and terms or deadline and label"
     ],
     "never": [
       "invent claims"

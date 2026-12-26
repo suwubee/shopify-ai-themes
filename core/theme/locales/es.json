@@ -23,7 +23,9 @@
     "title": "Para cada día",
     "welcome": "Te damos la bienvenida",
     "soon": "Próximamente.",
-    "item": "Ver producto"
+    "item": "Ver producto",
+    "line": "Para ti",
+    "count": "{{ count }} productos"
   },
   "shelf": {
     "title": "Destacados",
@@ -109,7 +111,8 @@
     "news": "Mantente al día",
     "subscribe": "Suscribirme",
     "subscribed": "Gracias por suscribirte.",
-    "consent": "Al suscribirte, aceptas recibir correos promocionales. Puedes darte de baja cuando quieras."
+    "consent": "Al suscribirte, aceptas recibir correos promocionales. Puedes darte de baja cuando quieras.",
+    "signoff": "Gracias por tu visita."
   },
   "gift": {
     "title": "Tarjeta regalo",
@@ -156,8 +159,8 @@
     "days": "d"
   },
   "guidance": {
-    "coupon": "Cupón · Añade información verificada.",
-    "deadline": "Plazo · Añade información verificada.",
+    "coupon": "Indica el código y las condiciones.",
+    "deadline": "Indica un título y una fecha futura con desfase horario.",
     "promises": "Compromisos · Añade información verificada.",
     "_promise": "Compromiso · Añade información verificada.",
     "faq": "Preguntas frecuentes · Añade información verificada.",
@@ -167,7 +170,7 @@
     "comparison": "Comparar · Añade información verificada.",
     "before-after": "Antes y después · Añade información verificada.",
     "lookbook": "Comprar el conjunto · Añade información verificada.",
-    "testimonial": "Testimonios · Añade información verificada.",
+    "testimonial": "Añade una cita autorizada y un nombre. Enlace opcional.",
     "newsletter": "Boletín · Añade información verificada.",
     "video": "Vídeo · Añade información verificada.",
     "ranking": "Los cinco primeros · Añade información verificada.",

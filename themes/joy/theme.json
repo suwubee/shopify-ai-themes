@@ -1,0 +1,266 @@
+{
+  "name": "Joy",
+  "version": "1.0.0",
+  "defaults": {
+    "palette": {
+      "surface": "#fff9f1",
+      "surface_2": "#ffe8ee",
+      "on_surface": "#49152b",
+      "brand": "#a51250",
+      "accent": "#ad2149",
+      "tint_1": "#ffcfdc",
+      "tint_2": "#d7efdf",
+      "tint_3": "#e7dafa",
+      "tint_4": "#ffe397",
+      "tint_5": "#e0e4ff",
+      "tint_6": "#ffdac4"
+    },
+    "heading_font": "fraunces_n6",
+    "body_font": "nunito_n5",
+    "corner_style": "round",
+    "page_width": 1360,
+    "density": "comfortable",
+    "card_layout": "quiet",
+    "picture_background": "cycle",
+    "thumbnails": "below"
+  },
+  "presets": {
+    "Berry paper": "default",
+    "Apricot grove": {
+      "surface": "#fffaf0",
+      "surface_2": "#fbe8cc",
+      "on_surface": "#322519",
+      "brand": "#93390f",
+      "accent": "#236346",
+      "tint_1": "#fbd9b0",
+      "tint_2": "#e3f0cf",
+      "tint_3": "#ffe6b1",
+      "tint_4": "#f4ccc0",
+      "tint_5": "#d2e8d5",
+      "tint_6": "#fbe3da"
+    },
+    "Bluebell": {
+      "surface": "#fffaff",
+      "surface_2": "#efeaff",
+      "on_surface": "#2c1b48",
+      "brand": "#5737a3",
+      "accent": "#ac2357",
+      "tint_1": "#e4d9fa",
+      "tint_2": "#ffdce6",
+      "tint_3": "#d5e8ff",
+      "tint_4": "#ffe9ac",
+      "tint_5": "#d2efed",
+      "tint_6": "#f8dfbd"
+    }
+  },
+  "tintUse": "Rotate tint_1 through tint_6 on tiles and links",
+  "sampleKeys": [
+    "hero.title",
+    "hero.line",
+    "shelf.title",
+    "shelf.more"
+  ],
+  "locales": {
+    "en.default": {
+      "hero": {
+        "title": "Little finds,",
+        "line": "big delight."
+      },
+      "shelf": {
+        "title": "Gifts to discover",
+        "more": "One more look"
+      },
+      "general": {
+        "cart": "My bag"
+      }
+    },
+    "zh-CN": {
+      "hero": {
+        "title": "小小心意，",
+        "line": "满满欢喜"
+      },
+      "shelf": {
+        "title": "挑一件好礼",
+        "more": "再逛一逛"
+      },
+      "general": {
+        "cart": "购物袋"
+      }
+    },
+    "de": {
+      "hero": {
+        "title": "Kleine Dinge,",
+        "line": "große Freude"
+      },
+      "shelf": {
+        "title": "Geschenkideen",
+        "more": "Mehr entdecken"
+      },
+      "general": {
+        "cart": "Tasche"
+      }
+    },
+    "fr": {
+      "hero": {
+        "title": "Petit geste,",
+        "line": "grande joie"
+      },
+      "shelf": {
+        "title": "Idées cadeaux",
+        "more": "À découvrir"
+      },
+      "general": {
+        "cart": "Mon panier"
+      }
+    },
+    "es": {
+      "hero": {
+        "title": "Detalles,",
+        "line": "gran ilusión"
+      },
+      "shelf": {
+        "title": "Ideas para regalar",
+        "more": "Más ideas"
+      },
+      "general": {
+        "cart": "Mi bolsa"
+      }
+    },
+    "ja": {
+      "hero": {
+        "title": "小さな贈り物、",
+        "line": "大きな喜び"
+      },
+      "shelf": {
+        "title": "贈り物を探す",
+        "more": "もっと見る"
+      },
+      "general": {
+        "cart": "バッグ"
+      }
+    }
+  },
+  "compositions": {
+    "templates/index.json": {
+      "sections": {
+        "lead": {
+          "type": "hero",
+          "settings": {
+            "lead_style": "product",
+            "tone": "tint_1"
+          }
+        },
+        "links": {
+          "type": "shortcuts",
+          "settings": {
+            "link_style": "pills"
+          }
+        },
+        "shelf": {
+          "type": "featured-products",
+          "settings": {
+            "product_limit": 6
+          },
+          "blocks": {
+            "card": {
+              "type": "_product-card",
+              "static": true,
+              "settings": {}
+            }
+          }
+        },
+        "more": {
+          "type": "featured-products",
+          "settings": {
+            "start_after": 6,
+            "product_limit": 2,
+            "shelf_layout": "pair",
+            "tone": "page"
+          },
+          "blocks": {
+            "card": {
+              "type": "_product-card",
+              "static": true,
+              "settings": {}
+            }
+          }
+        },
+        "services": {
+          "type": "services",
+          "settings": {
+            "tone": "tint_2"
+          }
+        }
+      },
+      "order": [
+        "lead",
+        "links",
+        "shelf",
+        "more",
+        "services"
+      ]
+    },
+    "sections/header-group.json": {
+      "name": "Header",
+      "type": "header",
+      "sections": {
+        "header": {
+          "type": "header",
+          "settings": {
+            "arrangement": "inline",
+            "cart_label": true
+          },
+          "blocks": {
+            "notice": {
+              "type": "_announcement",
+              "static": true,
+              "settings": {}
+            }
+          }
+        }
+      },
+      "order": [
+        "header"
+      ]
+    },
+    "sections/footer-group.json": {
+      "name": "Footer",
+      "type": "footer",
+      "sections": {
+        "footer": {
+          "type": "footer",
+          "settings": {
+            "footer_layout": "signoff",
+            "tone": "soft"
+          },
+          "blocks": {
+            "primary": {
+              "type": "_footer-menu",
+              "static": true,
+              "settings": {}
+            },
+            "secondary": {
+              "type": "_footer-menu",
+              "static": true,
+              "settings": {}
+            },
+            "tertiary": {
+              "type": "_footer-menu",
+              "static": true,
+              "settings": {}
+            },
+            "contact": {
+              "type": "_footer-text",
+              "static": true,
+              "settings": {}
+            }
+          }
+        }
+      },
+      "order": [
+        "footer"
+      ]
+    }
+  },
+  "replacements": {}
+}

@@ -1,0 +1,365 @@
+{
+  "name": "Market",
+  "version": "1.0.0",
+  "defaults": {
+    "palette": {
+      "surface": "#ffffff",
+      "surface_2": "#f2f5f8",
+      "on_surface": "#162335",
+      "brand": "#004ec9",
+      "accent": "#b63021",
+      "tint_1": "#d9e8ff",
+      "tint_2": "#d6efec",
+      "tint_3": "#e6e7fa",
+      "tint_4": "#f4e6d0",
+      "tint_5": "#f0e7f7",
+      "tint_6": "#f8ded7"
+    },
+    "heading_font": "instrument_sans_n4",
+    "body_font": "instrument_sans_n4",
+    "corner_style": "soft",
+    "page_width": 1360,
+    "density": "compact",
+    "card_layout": "compare",
+    "picture_background": "subtle",
+    "thumbnails": "side"
+  },
+  "presets": {
+    "Cobalt": "default",
+    "Evergreen": {
+      "surface": "#ffffff",
+      "surface_2": "#f1f6f3",
+      "on_surface": "#0e2928",
+      "brand": "#006653",
+      "accent": "#a93226",
+      "tint_1": "#d7ebe6",
+      "tint_2": "#e9f2cd",
+      "tint_3": "#d7e6ef",
+      "tint_4": "#efe8ca",
+      "tint_5": "#e7e1f0",
+      "tint_6": "#f9eadf"
+    },
+    "Graphite": {
+      "surface": "#fafafa",
+      "surface_2": "#eeeff1",
+      "on_surface": "#181a20",
+      "brand": "#333942",
+      "accent": "#a62424",
+      "tint_1": "#e3e8ed",
+      "tint_2": "#dcebe7",
+      "tint_3": "#ece8f2",
+      "tint_4": "#f2e7d8",
+      "tint_5": "#eddce3",
+      "tint_6": "#e0e4f2"
+    }
+  },
+  "tintUse": "Reserve tints for selected promotions",
+  "sampleKeys": [
+    "hero.title"
+  ],
+  "locales": {
+    "en.default": {
+      "hero": {
+        "title": "Essentials for every day"
+      }
+    },
+    "zh-CN": {
+      "hero": {
+        "title": "日常好物"
+      }
+    },
+    "de": {
+      "hero": {
+        "title": "Für jeden Tag"
+      }
+    },
+    "fr": {
+      "hero": {
+        "title": "Les essentiels du quotidien"
+      }
+    },
+    "es": {
+      "hero": {
+        "title": "Básicos de cada día"
+      }
+    },
+    "ja": {
+      "hero": {
+        "title": "暮らしの定番"
+      }
+    }
+  },
+  "compositions": {
+    "templates/index.json": {
+      "sections": {
+        "lead": {
+          "type": "hero",
+          "settings": {
+            "lead_style": "catalog",
+            "tone": "soft"
+          }
+        },
+        "links": {
+          "type": "shortcuts",
+          "settings": {
+            "link_style": "pictures"
+          }
+        },
+        "shelf": {
+          "type": "featured-products",
+          "settings": {
+            "product_limit": 12
+          },
+          "blocks": {
+            "card": {
+              "type": "_product-card",
+              "static": true,
+              "settings": {}
+            }
+          }
+        },
+        "more": {
+          "type": "featured-products",
+          "settings": {
+            "start_after": 12,
+            "product_limit": 6,
+            "shelf_layout": "list",
+            "tone": "soft"
+          },
+          "blocks": {
+            "card": {
+              "type": "_product-card",
+              "static": true,
+              "settings": {}
+            }
+          }
+        },
+        "services": {
+          "type": "services",
+          "settings": {
+            "tone": "page"
+          }
+        }
+      },
+      "order": [
+        "lead",
+        "links",
+        "shelf",
+        "services",
+        "more"
+      ]
+    },
+    "sections/header-group.json": {
+      "name": "Header",
+      "type": "header",
+      "sections": {
+        "header": {
+          "type": "header",
+          "settings": {
+            "arrangement": "stacked",
+            "cart_label": true
+          },
+          "blocks": {
+            "notice": {
+              "type": "_announcement",
+              "static": true,
+              "settings": {}
+            }
+          }
+        }
+      },
+      "order": [
+        "header"
+      ]
+    },
+    "sections/footer-group.json": {
+      "name": "Footer",
+      "type": "footer",
+      "sections": {
+        "footer": {
+          "type": "footer",
+          "settings": {
+            "footer_layout": "columns",
+            "tone": "soft"
+          },
+          "blocks": {
+            "primary": {
+              "type": "_footer-menu",
+              "static": true,
+              "settings": {}
+            },
+            "secondary": {
+              "type": "_footer-menu",
+              "static": true,
+              "settings": {}
+            },
+            "tertiary": {
+              "type": "_footer-menu",
+              "static": true,
+              "settings": {}
+            },
+            "contact": {
+              "type": "_footer-text",
+              "static": true,
+              "settings": {}
+            }
+          }
+        }
+      },
+      "order": [
+        "footer"
+      ]
+    },
+    "templates/product.json": {
+      "sections": {
+        "purchase": {
+          "type": "product",
+          "settings": {
+            "tone": "page"
+          },
+          "blocks": {
+            "offer": {
+              "type": "_offer",
+              "static": true,
+              "settings": {}
+            },
+            "measurements": {
+              "type": "specs",
+              "settings": {
+                "expanded": true
+              }
+            }
+          },
+          "block_order": [
+            "measurements"
+          ]
+        },
+        "details": {
+          "type": "product-details",
+          "settings": {
+            "expanded": true
+          }
+        },
+        "complementary": {
+          "type": "recommendations",
+          "settings": {
+            "intent": "complementary"
+          }
+        },
+        "related": {
+          "type": "recommendations",
+          "settings": {
+            "intent": "related"
+          }
+        }
+      },
+      "order": [
+        "purchase",
+        "details",
+        "complementary",
+        "related"
+      ]
+    },
+    "templates/product.launch.json": {
+      "sections": {
+        "purchase": {
+          "type": "product",
+          "settings": {
+            "tone": "soft"
+          },
+          "blocks": {
+            "offer": {
+              "type": "_offer",
+              "static": true,
+              "settings": {}
+            },
+            "measurements": {
+              "type": "specs",
+              "settings": {
+                "expanded": true
+              }
+            }
+          },
+          "block_order": [
+            "measurements"
+          ]
+        },
+        "details": {
+          "type": "product-details",
+          "settings": {
+            "expanded": true
+          }
+        },
+        "complementary": {
+          "type": "recommendations",
+          "settings": {
+            "intent": "complementary"
+          }
+        },
+        "related": {
+          "type": "recommendations",
+          "settings": {
+            "intent": "related"
+          }
+        }
+      },
+      "order": [
+        "purchase",
+        "details",
+        "complementary",
+        "related"
+      ]
+    },
+    "templates/product.bundle.json": {
+      "sections": {
+        "purchase": {
+          "type": "product",
+          "settings": {
+            "tone": "page"
+          },
+          "blocks": {
+            "offer": {
+              "type": "_offer",
+              "static": true,
+              "settings": {}
+            },
+            "measurements": {
+              "type": "specs",
+              "settings": {
+                "expanded": true
+              }
+            }
+          },
+          "block_order": [
+            "measurements"
+          ]
+        },
+        "details": {
+          "type": "product-details",
+          "settings": {
+            "expanded": false
+          }
+        },
+        "complementary": {
+          "type": "recommendations",
+          "settings": {
+            "intent": "complementary"
+          }
+        },
+        "related": {
+          "type": "recommendations",
+          "settings": {
+            "intent": "related"
+          }
+        }
+      },
+      "order": [
+        "purchase",
+        "details",
+        "complementary",
+        "related"
+      ]
+    }
+  },
+  "replacements": {}
+}

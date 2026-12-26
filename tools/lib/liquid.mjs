@@ -179,6 +179,7 @@ export function renderer({ dir = core, fixture = 'normal', locale = 'en', settin
     if (entry.disabled) return ''
     const { template, fields } = source(kind + 's/' + safeName(entry.type))
     const values = defaults(fields)
+    if (entry.type === 'shortcuts') values.destinations = { links: entry.settings?.link_style === 'pills' ? store.data.occasions ?? [] : [] }
     if (entry.type === '_announcement') values.message = store.data.announcement ?? null
     if (entry.type === 'hero') values.image = store.image
     if (entry.type === 'header') values.menu = store.menu

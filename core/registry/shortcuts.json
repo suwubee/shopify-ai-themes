@@ -12,7 +12,8 @@
   },
   "modules": [
     "A04",
-    "B03"
+    "B03",
+    "B05"
   ],
   "slots": [
     "H2"
@@ -27,7 +28,9 @@
   "sources": {
     "tone": "section.settings.tone",
     "collections": "collections",
-    "empty_only": "section.settings.empty_only"
+    "empty_only": "section.settings.empty_only",
+    "link_style": "section.settings.link_style",
+    "destinations": "section.settings.destinations"
   },
   "requires": {
     "all": []

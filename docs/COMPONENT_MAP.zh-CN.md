@@ -1,6 +1,6 @@
 # 组件地图
 
-由 `npm run map` 生成。请修改组件登记表和 Liquid 架构。[English](COMPONENT_MAP.md) · [JSON](component-map.json) · [80](#modules)
+由 `npm run map` 生成。请修改组件登记表和 Liquid 架构。[English](COMPONENT_MAP.md) · [状态](COMPONENT_STATUS.zh-CN.md) · [JSON](component-map.json) · [80](#modules)
 
 ## 按页面和位置查找
 
@@ -16,7 +16,7 @@
 
 ### 首页
 
-- **H1 · 首页主视觉** — [主横幅](#section-hero) · [店铺插画](#snippet-storefront)
+- **H1 · 首页主视觉** — [主横幅](#section-hero) · [快捷购买](#snippet-quick-action) · [店铺插画](#snippet-storefront)
 - **H2 · 系列快捷入口** — [系列快捷入口](#section-shortcuts)
 - **H3 · 首组商品** — [精选商品](#section-featured-products)
 - **H4 · 首组商品之后** — [选礼选项](#block-_answer) · [操作步骤](#block-_step) · [优惠码](#block-coupon) · [活动时段](#snippet-campaign) · [优惠码](#section-coupon) · [真实活动倒计时](#block-deadline) · [选礼助手](#section-gift-finder) · [使用步骤](#block-steps)
@@ -26,7 +26,7 @@
 
 ### 列表页
 
-- **card · 商品卡片** — [商品卡片](#block-_product-card) · [商品标签](#snippet-badge) · [图标](#snippet-icon) · [价格](#snippet-price) · [评分](#snippet-rating) · [色样](#snippet-swatch) · [单位价格](#snippet-unit-price)
+- **card · 商品卡片** — [商品卡片](#block-_product-card) · [商品标签](#snippet-badge) · [图标](#snippet-icon) · [价格](#snippet-price) · [快捷购买](#snippet-quick-action) · [评分](#snippet-rating) · [色样](#snippet-swatch) · [单位价格](#snippet-unit-price)
 - **L3 · 筛选** — [商品系列](#section-collection) · [筛选](#snippet-filters) · [搜索结果](#section-search)
 - **L4 · 商品列表** — [商品系列](#section-collection) · [搜索结果](#section-search)
 - **L5 · 分页** — [商品系列](#section-collection) · [分页](#snippet-pagination) · [搜索结果](#section-search)
@@ -54,7 +54,7 @@
 
 ### 模板限制
 
-- `*` — [公告](#block-_announcement) · [选礼选项](#block-_answer) · [主题区块](#section-_blocks) · [页脚菜单](#block-_footer-menu) · [联系信息](#block-_footer-text) · [包邮进度](#block-_free-shipping) · [商品卡片](#block-_product-card) · [承诺](#block-_promise) · [问题与答案](#block-_question) · [操作步骤](#block-_step) · [关联商品](#snippet-add-ons) · [商品标签](#snippet-badge) · [前后对照](#block-before-after) · [优惠码](#block-coupon) · [按钮](#block-button) · [加入购物车](#snippet-buy-button) · [活动时段](#snippet-campaign) · [购物车内容](#snippet-cart-body) · [购物车抽屉](#section-cart-drawer) · [购物车商品](#snippet-cart-lines) · [订单合计](#snippet-cart-summary) · [默认货架](#snippet-catalog) · [规格选项](#snippet-choices) · [系列预览](#snippet-collection-tile) · [交易信息](#snippet-commerce-facts) · [对比](#block-comparison) · [联系表单](#section-contact) · [自定义内容](#section-content) · [优惠码](#section-coupon) · [真实活动倒计时](#block-deadline) · [分隔线](#snippet-divider) · [常见问题](#block-faq) · [精选商品](#section-featured-products) · [筛选](#snippet-filters) · [店铺页脚](#section-footer) · [图库](#snippet-gallery) · [选礼助手](#section-gift-finder) · [组合](#block-group) · [搜索与分享](#snippet-head) · [店铺页头](#section-header) · [标题](#block-heading) · [图标](#snippet-icon) · [图片](#block-image) · [国家与语言](#snippet-localization) · [选购场景商品](#block-lookbook) · [品牌标记](#snippet-mark) · [测量数据行](#snippet-measurements) · [主菜单](#snippet-navigation) · [邮件订阅](#block-newsletter) · [无结果](#snippet-no-results) · [分页](#snippet-pagination) · [到店自提](#snippet-pickup) · [编辑器示意图](#snippet-placeholders) · [价格](#snippet-price) · [购买表单](#snippet-product-form) · [带序号商品](#snippet-product-row) · [服务承诺](#block-promises) · [富文本](#snippet-prose) · [数量折扣](#snippet-quantity-breaks) · [数量](#snippet-quantity) · [销量前五](#block-ranking) · [评分](#snippet-rating) · [最近浏览](#block-recently-viewed) · [礼品卡收件人](#snippet-recipient) · [搜索商品](#snippet-search-field) · [配送与退货](#section-services) · [系列快捷入口](#section-shortcuts) · [邮件注册](#snippet-signup) · [尺码指南](#block-size-guide) · [使用步骤](#block-steps) · [手机购买栏](#snippet-sticky-buy) · [店铺插画](#snippet-storefront) · [色样](#snippet-swatch) · [顾客心声](#block-testimonial) · [文字](#block-text) · [主题配色和尺寸](#snippet-theme-tokens) · [单位价格](#snippet-unit-price) · [视频演示](#block-video)
+- `*` — [公告](#block-_announcement) · [选礼选项](#block-_answer) · [主题区块](#section-_blocks) · [页脚菜单](#block-_footer-menu) · [联系信息](#block-_footer-text) · [包邮进度](#block-_free-shipping) · [商品卡片](#block-_product-card) · [承诺](#block-_promise) · [问题与答案](#block-_question) · [操作步骤](#block-_step) · [关联商品](#snippet-add-ons) · [商品标签](#snippet-badge) · [前后对照](#block-before-after) · [优惠码](#block-coupon) · [按钮](#block-button) · [加入购物车](#snippet-buy-button) · [活动时段](#snippet-campaign) · [购物车内容](#snippet-cart-body) · [购物车抽屉](#section-cart-drawer) · [购物车商品](#snippet-cart-lines) · [订单合计](#snippet-cart-summary) · [默认货架](#snippet-catalog) · [规格选项](#snippet-choices) · [系列预览](#snippet-collection-tile) · [交易信息](#snippet-commerce-facts) · [对比](#block-comparison) · [联系表单](#section-contact) · [自定义内容](#section-content) · [优惠码](#section-coupon) · [真实活动倒计时](#block-deadline) · [分隔线](#snippet-divider) · [常见问题](#block-faq) · [精选商品](#section-featured-products) · [筛选](#snippet-filters) · [店铺页脚](#section-footer) · [图库](#snippet-gallery) · [选礼助手](#section-gift-finder) · [组合](#block-group) · [搜索与分享](#snippet-head) · [店铺页头](#section-header) · [标题](#block-heading) · [图标](#snippet-icon) · [图片](#block-image) · [国家与语言](#snippet-localization) · [选购场景商品](#block-lookbook) · [品牌标记](#snippet-mark) · [测量数据行](#snippet-measurements) · [主菜单](#snippet-navigation) · [邮件订阅](#block-newsletter) · [无结果](#snippet-no-results) · [分页](#snippet-pagination) · [到店自提](#snippet-pickup) · [编辑器示意图](#snippet-placeholders) · [价格](#snippet-price) · [购买表单](#snippet-product-form) · [带序号商品](#snippet-product-row) · [服务承诺](#block-promises) · [富文本](#snippet-prose) · [数量折扣](#snippet-quantity-breaks) · [数量](#snippet-quantity) · [快捷购买](#snippet-quick-action) · [销量前五](#block-ranking) · [评分](#snippet-rating) · [最近浏览](#block-recently-viewed) · [礼品卡收件人](#snippet-recipient) · [搜索商品](#snippet-search-field) · [配送与退货](#section-services) · [系列快捷入口](#section-shortcuts) · [邮件注册](#snippet-signup) · [尺码指南](#block-size-guide) · [使用步骤](#block-steps) · [手机购买栏](#snippet-sticky-buy) · [店铺插画](#snippet-storefront) · [色样](#snippet-swatch) · [顾客心声](#block-testimonial) · [文字](#block-text) · [主题配色和尺寸](#snippet-theme-tokens) · [单位价格](#snippet-unit-price) · [视频演示](#block-video)
 - `404` — [页面未找到](#section-404)
 - `article` — [文章](#section-article)
 - `blog` — [博客](#section-blog)
@@ -119,6 +119,7 @@
 - [交易信息](#snippet-commerce-facts) · `snippet/commerce-facts` · Store terms
 - [精选商品](#section-featured-products) · `section/featured-products` · Featured products · product shelf
 - [库存提醒](#block-stock) · `block/stock` · Low stock
+- [快捷购买](#snippet-quick-action) · `snippet/quick-action` · Quick purchase
 - [礼品卡收件人](#snippet-recipient) · `snippet/recipient` · Gift recipient
 - [联系表单](#section-contact) · `section/contact` · Contact form
 - [联系信息](#block-_footer-text) · `block/_footer-text` · Contact information
@@ -198,85 +199,85 @@
 | 编号 | 需求 | 状态 | 组件或依赖 | 依据 |
 | --- | --- | --- | --- | --- |
 | A01 | 单条公告 | 已实现 | [公告](#block-_announcement) | 当前市场只说一件事，没内容就收起。 |
-| A02 | 包邮条件 | 复用 | [交易信息](#snippet-commerce-facts) · 全店适用的购物车总额、相符的币种和政策 | 写明地区、配送方式、币种和门槛，链接政策。 |
-| A03 | 限期活动入口 | 待开发 | 限时菜单目标 | 指向有效系列，设定截止时间，到期恢复原菜单。 |
+| A02 | 包邮条件 | 复用 | [交易信息](#snippet-commerce-facts) ·  | 写明地区、配送方式、币种和门槛，链接政策。 |
+| A03 | 限期活动入口 | 待开发 | 菜单项、系列、截止时刻与备用链接 | 指向有效系列，设定截止时间，到期恢复原菜单。 |
 | A04 | 节日礼物导航 | 复用 | [主菜单](#snippet-navigation) · [系列快捷入口](#section-shortcuts) | 按场合选有货系列，节后换回常规分类。 |
 | A05 | 首单优惠 | 复用 | [优惠码](#block-coupon) · [优惠码](#section-coupon) | 讲清资格和优惠码，确认新客身份后才能写“你可用”。 |
 | A06 | 地区服务 | 已实现 | [国家与语言](#snippet-localization) | 提供可选地区和语言，另查实际配送范围。 |
-| A07 | 渠道欢迎语 | 应用 | 活动归因服务 | 核对活动来源与落地商品，保留原品名和价格。 |
-| A08 | 会员权益入口 | 应用 | 会员服务 | 用有效权益条款，个人待遇由会员系统确认。 |
+| A07 | 渠道欢迎语 | 应用 | 验证过的活动归因和落地页文案 | 核对活动来源与落地商品，保留原品名和价格。 |
+| A08 | 会员权益入口 | 应用 | 登录会员等级和有效权益 | 用有效权益条款，个人待遇由会员系统确认。 |
 | A09 | 帮助与客服 | 复用 | [联系信息](#block-_footer-text) · [联系表单](#section-contact) | 列真实渠道和服务时间，离线时可留言。 |
 | A10 | 邮件订阅 | 已实现 | [邮件订阅](#block-newsletter) · [邮件注册](#snippet-signup) | 写清内容和退订方式，主动订阅，另由邮件服务发送。 |
-| B01 | 可购主推 | 已实现 | [主横幅](#section-hero) | 主推一件有货商品或一个系列，规格明确才可直接加购。 |
+| B01 | 可购主推 | 已实现 | [主横幅](#section-hero) · [快捷购买](#snippet-quick-action) | 主推一件有货商品或一个系列，规格明确才可直接加购。 |
 | B02 | 场景图文 | 复用 | [主横幅](#section-hero) | 用获准的实景图对应实际商品，与主推共用按钮。 |
 | B03 | 分类捷径 | 已实现 | [系列快捷入口](#section-shortcuts) | 只列有商品的系列，留一个浏览其余分类的入口。 |
 | B04 | 按用途选购 | 复用 | [选礼助手](#section-gift-finder) | 每种用途对应一个系列或筛选条件，先放三个常用项。 |
-| B05 | 按预算选购 | 复用 | [主菜单](#snippet-navigation) · 已验证价格边界的商家筛选链接 | 按当地可售价格筛选，实测边界，分清“低于”和“不超过”。 |
+| B05 | 按预算选购 | 复用 | [主菜单](#snippet-navigation) · [系列快捷入口](#section-shortcuts) ·  | 按当地可售价格筛选，实测边界，分清“低于”和“不超过”。 |
 | B06 | 热卖前五 | 已实现 | [销量前五](#block-ranking) | 按同一市场、同一时段的净销量排序，不足五件就少列。 |
 | B07 | 选购问答 | 已实现 | [选礼助手](#section-gift-finder) | 最多给三个有去处的答案，可以跳过和返回。 |
 | B08 | 选购指南 | 复用 | [自定义内容](#section-content) | 用审核过的选购建议，保留商品直达链接。 |
 | B09 | 按场景搭配购 | 已实现 | [选购场景商品](#block-lookbook) | 热点对应商品和各自售价，只加顾客勾选的项目。 |
-| B10 | 新到货架 | 待开发 | 首次可售记录 | 按首次上架时间、上新期限和库存展示，过期撤标。 |
+| B10 | 新到货架 | 待开发 | 首次可售日期及展示周期 | 按首次上架时间、上新期限和库存展示，过期撤标。 |
 | C01 | 搜索建议 | 已实现 | [搜索建议](#section-predictive-search) | 显示匹配商品和类别，建议失败仍能提交原词。 |
-| C02 | 热门搜索词 | 应用 | 匿名搜索汇总 | 只用经审核的匿名汇总，回退到分类时改用分类标题。 |
+| C02 | 热门搜索词 | 应用 | 已审核的匿名词频和统计周期 | 只用经审核的匿名汇总，回退到分类时改用分类标题。 |
 | C03 | 分类筛选 | 已实现 | [筛选](#snippet-filters) | 按实际返回的属性和数量显示，没条件就收起入口。 |
 | C04 | 一键筛选 | 复用 | [筛选](#snippet-filters) | 每次加一个可撤销条件，清除时保留搜索词。 |
 | C05 | 状态角标 | 已实现 | [商品标签](#snippet-badge) · [库存提醒](#block-stock) | 看当前商品的真实状态，只放一个角标，避开主体。 |
 | C06 | 单位价与件数 | 已实现 | [单位价格](#snippet-unit-price) | 核实件数和计量单位，无法比较就不列单位价。 |
 | C07 | 卡片评分 | 复用 | [评分](#snippet-rating) | 同一商品的评分、量表和条数齐全才显示。 |
-| C08 | 快速加购 | 已实现 | [商品卡片](#block-_product-card) | 仅有一个规格且无需其他输入才直接加购，其他情况先选款。 |
-| C09 | 比较栏 | 待开发 | 统一规格的对比栏 | 手机先比两款，同类同单位，可移除。 |
+| C08 | 快速加购 | 已实现 | [商品卡片](#block-_product-card) · [快捷购买](#snippet-quick-action) | 仅有一个规格且无需其他输入才直接加购，其他情况先选款。 |
+| C09 | 比较栏 | 待开发 | 相同分类、规格数据与单位换算 | 手机先比两款，同类同单位，可移除。 |
 | C10 | 无结果引导 | 已实现 | [无结果](#snippet-no-results) | 保留原词，提供重置入口，备选商品单列。 |
 | D01 | 优惠摘要 | 已实现 | [主要优惠](#block-_offer) | 说清适用款、条件和在哪一步结算。 |
 | D02 | 比较价和节省额 | 已实现 | [价格](#snippet-price) | 用同款、同币种且确有依据的较高比较价。 |
 | D03 | 数量阶梯 | 已实现 | [主要优惠](#block-_offer) · [数量折扣](#snippet-quantity-breaks) | 按已有档位列件数、单价和总价，核对购买计划与累计口径。 |
-| D04 | 买赠 | 应用 | 赠品资格及库存 | 核对赠品款式、库存、资格、领取步骤和退货条件。 |
-| D05 | 最低价商品优惠 | 应用 | 折扣分摊服务 | 列清范围，只有最低价一件享受优惠，减免看实际分摊。 |
-| D06 | 活动截止 | 已实现 | [活动时段](#snippet-campaign) · [真实活动倒计时](#block-deadline) | 截止时刻和时区跟着优惠走，到点整块收起。 |
+| D04 | 买赠 | 应用 | 赠品规格库存和已验证折扣规则 | 核对赠品款式、库存、资格、领取步骤和退货条件。 |
+| D05 | 最低价商品优惠 | 应用 | 合格商品行和 Shopify 折扣分摊 | 列清范围，只有最低价一件享受优惠，减免看实际分摊。 |
+| D06 | 活动截止 | 已实现 | [活动时段](#snippet-campaign) · [真实活动倒计时](#block-deadline) | 填写标题及带时区偏移的真实截止时刻，到期收起。 |
 | D07 | 复制优惠码 | 已实现 | [主要优惠](#block-_offer) · [优惠码](#block-coupon) · [活动时段](#snippet-campaign) · [优惠码](#section-coupon) | 显示码和条件，只反馈是否复制成功。 |
-| D08 | 固定套装 | 应用 | 套装库存和组成 | 读取可售套装，逐项核对组成、数量、售价和库存。 |
-| D09 | 自选套装 | 应用 | 套装配置器 | 套装服务提供可选规格和数量，选齐并校验后再提交。 |
-| D10 | 定期配送 | 复用 | [购买表单](#snippet-product-form) · 订阅应用及已公布的续订条件 | 列计划、周期、续费价和取消方式，支持单买就保留单买。 |
+| D08 | 固定套装 | 应用 | 组合规格、组件比例及库存同步 | 读取可售套装，逐项核对组成、数量、售价和库存。 |
+| D09 | 自选套装 | 应用 | 可选规格、数量、校验与定价服务 | 套装服务提供可选规格和数量，选齐并校验后再提交。 |
+| D10 | 定期配送 | 复用 | [购买表单](#snippet-product-form) ·  | 列计划、周期、续费价和取消方式，支持单买就保留单买。 |
 | E01 | 评分摘要 | 已实现 | [评分](#snippet-rating) · [评价概览](#block-review-summary) | 只用本商品评分和条数，有评价正文才加链接。 |
 | E02 | 星级分布 | 已实现 | [评价概览](#block-review-summary) | 五档与总数、均分对得上才画图，冲突时只留可信摘要。 |
-| E03 | 图文评价 | 应用 | [顾客心声](#block-testimonial) · 完整列表需评价应用，顾客心声仅引用有来源的评价 | 评价要有使用许可、规格和日期，保留负面意见。 |
-| E04 | 买家图墙 | 应用 | 已授权的顾客媒体 | 授权照片对应到商品，撤回授权就下架。 |
-| E05 | 评价要点 | 应用 | 均衡的评价汇总 | 能追到原评论、时段和样本，优缺点一起说。 |
-| E06 | 商家回复 | 应用 | 评价回复服务 | 公开回复跟原评价对应，去掉私人信息。 |
-| E07 | 实际销量 | 应用 | 净销售数据 | 交代商品范围、市场、净销量单位和统计时段。 |
+| E03 | 图文评价 | 应用 | [顾客心声](#block-testimonial) · 含商品、日期及图片授权的已审核评价 | 评价要有使用许可、规格和日期，保留负面意见。 |
+| E04 | 买家图墙 | 应用 | 可撤销授权及关联商品的图片 | 授权照片对应到商品，撤回授权就下架。 |
+| E05 | 评价要点 | 应用 | 评价样本、平衡摘要及原文链接 | 能追到原评论、时段和样本，优缺点一起说。 |
+| E06 | 商家回复 | 应用 | 按已审核评价 ID 关联公开回复 | 公开回复跟原评价对应，去掉私人信息。 |
+| E07 | 实际销量 | 应用 | 按商品、时段、国家扣除退货后的净件数 | 交代商品范围、市场、净销量单位和统计时段。 |
 | E08 | 实时浏览 | 已实现 | [实时浏览](#block-viewers) | 按商品读取去重活跃数据，过期或为零就收起。 |
-| E09 | 产地与认证 | 已实现 | [产地证明](#block-origin) · 产地证明，认证另需证书数据 | 逐项核对凭证和有效范围，分开写包装与商品本身。 |
+| E09 | 产地与认证 | 已实现 | [产地证明](#block-origin) ·  | 逐项核对凭证和有效范围，分开写包装与商品本身。 |
 | E10 | 品牌比较 | 已实现 | [对比](#block-comparison) | 写明比较对象、统一口径、来源和日期，没证据的行删去。 |
-| F01 | 关键规格 | 复用 | [商品购买](#section-product) | 选最能避免误购的一项实测属性。 |
+| F01 | 关键规格 | 复用 | [商品卡片](#block-_product-card) · [商品购买](#section-product) | 选最能避免误购的一项实测属性。 |
 | F02 | 实物尺度图 | 复用 | [图库](#snippet-gallery) | 用尺寸已知的参照物，另用文字标明尺寸。 |
 | F03 | 色卡与试色 | 已实现 | [色样](#snippet-swatch) | 色样、选中的颜色名称和款式照片同步。 |
-| F04 | 适配检查 | 待开发 | 兼容性记录和查询 | 查型号、协议和例外清单，缺资料就写未知。 |
+| F04 | 适配检查 | 待开发 | 型号、协议及例外表 | 查型号、协议和例外清单，缺资料就写未知。 |
 | F05 | 前后效果对照 | 已实现 | [前后对照](#block-before-after) | 核对拍摄条件、来源、日期及使用时长。 |
 | F06 | 使用步骤 | 已实现 | [使用步骤](#block-steps) | 步骤和注意事项须经审核，静音也能看懂。 |
 | F07 | 短视频演示 | 已实现 | [视频演示](#block-video) | 用获准的视频、封面和字幕，点击才播放。 |
 | F08 | 包装清单 | 已实现 | [包装清单](#block-box-contents) | 逐项列发货内容和件数，标明另售道具。 |
 | F09 | 规格对照表 | 已实现 | [规格参数](#block-specs) | 同一属性用同一单位，缺项写未提供。 |
 | F10 | 常见问题 | 已实现 | [常见问题](#block-_faq) · [常见问题](#block-faq) | 据有效政策回答，影响购买的限制提前说明。 |
-| G01 | 主加购按钮 | 已实现 | [购买表单](#snippet-product-form) | 按所选款式和数量提交一次，收到确认才报成功。 |
+| G01 | 主加购按钮 | 已实现 | [购买表单](#snippet-product-form) · [快捷购买](#snippet-quick-action) | 按所选款式和数量提交一次，收到确认才报成功。 |
 | G02 | 快捷结账 | 复用 | [购买表单](#snippet-product-form) | 选择完整才展示可用支付入口，主次分明。 |
 | G03 | 吸底购买栏 | 已实现 | [手机购买栏](#snippet-sticky-buy) | 与原按钮共用表单，避开原按钮、键盘和页脚。 |
-| G04 | 预计送达 | 复用 | [交易信息](#snippet-commerce-facts) · [配送](#block-delivery) · 公布的配送承诺或政策，预计时间需承运商报价 | 按目的地、处理期和物流日历估算，缺资料就给配送政策链接。 |
+| G04 | 预计送达 | 复用 | [交易信息](#snippet-commerce-facts) · [配送](#block-delivery) ·  | 按目的地、处理期和物流日历估算，缺资料就给配送政策链接。 |
 | G05 | 服务与退换 | 已实现 | [服务承诺](#block-promises) · [配送与退货](#section-services) | 当前市场最多列四条已核实的信息，可含客服时间与保修范围，链接适用条款。 |
 | G06 | 包邮进度 | 已实现 | [包邮进度](#block-_free-shipping) | 只比较同口径的合格金额和门槛，减免后重查。 |
 | G07 | 搭配加购 | 已实现 | [关联商品](#snippet-add-ons) · [商品推荐](#section-recommendations) | 只推车内没有、适配且有货的一两件，顾客主动加购。 |
 | G08 | 同类替代 | 已实现 | [关联商品](#snippet-add-ons) · [商品推荐](#section-recommendations) | 说明有货替代款的差异，购物车里不推替代。 |
-| G09 | 附加服务 | 应用 | 关联的付费服务 | 写清价格和条件，服务关联到商品行，可单独移除。 |
+| G09 | 附加服务 | 应用 | 服务规格、商品行关联及移除规则 | 写清价格和条件，服务关联到商品行，可单独移除。 |
 | G10 | 减免明细 | 已实现 | [购物车商品](#snippet-cart-lines) · [订单合计](#snippet-cart-summary) | 按确认结果列行级和整车减免、币种和合计，避免重复扣减。 |
-| H01 | 最近浏览 | 已实现 | [最近浏览](#block-recently-viewed) · Shopify 偏好许可与本地存储 | 只用获准保留的记录，提供清空入口。 |
-| H02 | 收藏清单 | 待开发 | 经同意保存的商品 | 经允许保存商品标识，缺货时保留原选择。 |
-| H03 | 到货通知 | 应用 | 库存通知 | 针对指定款式和渠道单独征得通知许可。 |
-| H04 | 降价提醒 | 应用 | 价格跟踪及许可 | 按真实价格变化通知，先授权，可取消，限频次。 |
-| H05 | 补货提醒 | 结账后 | 补货自动化 | 提醒服务依购买日期、消耗周期和授权发送，不扣款。 |
-| H06 | 积分预估 | 应用 | 积分账本 | 会员服务提供规则和合格金额，注明预估。 |
-| H07 | 购后搭配 | 结账后 | 感谢页扩展 | 通过扩展提供单独确认的选择，不能悄悄改原订单。 |
-| H08 | 再次购买 | 结账后 | 账户订单 | 核对历史规格和当前价格、库存，变价或缺货先说明。 |
-| H09 | 推荐奖励 | 结账后 | 推荐奖励服务 | 由推荐服务核对奖励条款与资格，顾客主动分享。 |
-| H10 | 评价邀请 | 结账后 | 邀评服务 | 评价或邮件服务按送达事件和许可邀请，任何评分都接受。 |
+| H01 | 最近浏览 | 已实现 | [最近浏览](#block-recently-viewed) ·  | 只用获准保留的记录，提供清空入口。 |
+| H02 | 收藏清单 | 待开发 | 商品 ID、本地许可、清除与恢复控件 | 经允许保存商品标识，缺货时保留原选择。 |
+| H03 | 到货通知 | 应用 | 规格补货事件、订阅与退订服务 | 针对指定款式和渠道单独征得通知许可。 |
+| H04 | 降价提醒 | 应用 | 规格价格历史、授权与发送频率 | 按真实价格变化通知，先授权，可取消，限频次。 |
+| H05 | 补货提醒 | 结账后 | 订单日期、使用周期与可取消定时服务 | 提醒服务依购买日期、消耗周期和授权发送，不扣款。 |
+| H06 | 积分预估 | 应用 | 会员账本及合格小计接口 | 会员服务提供规则和合格金额，注明预估。 |
+| H07 | 购后搭配 | 结账后 | 感谢页扩展位置和独立可购链接 | 通过扩展提供单独确认的选择，不能悄悄改原订单。 |
+| H08 | 再次购买 | 结账后 | 已登录订单与当前规格 | 核对历史规格和当前价格、库存，变价或缺货先说明。 |
+| H09 | 推荐奖励 | 结账后 | 推荐 ID、核实转化和奖励账本 | 由推荐服务核对奖励条款与资格，顾客主动分享。 |
+| H10 | 评价邀请 | 结账后 | 送达事件、许可及中立邀请 | 评价或邮件服务按送达事件和许可邀请，任何评分都接受。 |
 
 ## 组件约定
 
@@ -464,12 +465,12 @@
 - **父级** — `featured-products` · `collection` · `search`
 - **子级** — —
 - **设置** — —
-- **数据** — `closest.product` · `settings.show_ratings` · `settings.show_badges` · `settings.card_hover` · `settings.card_swatches` · `product.metafields.custom.requires_customization` · `closest.product.variants_count`
+- **数据** — `closest.product` · `settings.show_ratings` · `settings.show_badges` · `settings.card_hover` · `settings.card_swatches` · `product.metafields.custom.requires_customization` · `closest.product.variants_count` · `settings.card_layout` · `closest.product.metafields.custom.key_spec`
 - **前提** — 商品
 - **紧凑布局参考** — 270 px
 - **空状态** — 隐藏
 - **冲突** — —
-- **模块与优先级** — C08
+- **模块与优先级** — C08 · F01
 - **AI 可做** — 调整间距或标签可见性
 - **先询问** — 更换商品链接
 - **禁止** — 重复促销标签
@@ -622,13 +623,13 @@
 - **设置** — 背景 `tone` (select) · 优惠或标题 `benefit` (text) · 活动编号 `campaign_id` (text) · 国家代码 `market` (text) · 开始时间 `starts_at` (text) · 结束时间 `ends_at` (text) · 活动时区 `time_zone` (text) · 适用条件 `terms` (text) · 折扣码 `code` (text) · 展示方式 `display` (select)
 - **预设** — 优惠码
 - **数据** — `block.settings.campaign_id` · `block.settings.market` · `block.settings.starts_at` · `block.settings.ends_at` · `block.settings.time_zone` · `block.settings.terms` · `block.settings.code` · `block.settings.tone` · `block.settings.display` · `block.settings.benefit`
-- **前提** — 当前市场已核实的活动、优惠码和条款
+- **前提** — 优惠码和条款
 - **紧凑布局参考** — 44 px
 - **空状态** — 隐藏，仅在编辑器提示
 - **冲突** — 其他主优惠
 - **模块与优先级** — A05 · D07
 - **AI 可做** — 在本位置调整布局和标签
-- **先询问** — 核实来源、范围和发布许可
+- **先询问** — 只询问缺少的优惠码或条款
 - **禁止** — 把复制说成已使用
 
 <a id="section-blog"></a>
@@ -718,13 +719,13 @@
 - **父级** — `coupon` · `deadline` · `_offer`
 - **子级** — —
 - **设置** — —
-- **数据** — `campaign_id` · `starts_at` · `ends_at` · `market` · `time_zone` · `terms`
-- **前提** — 活动编号 · 开始时间 · 截止时间 · 市场 · 时区 · 条款
+- **数据** — `campaign_id` · `starts_at` · `ends_at` · `market` · `time_zone` · `terms` · `code` · `benefit`
+- **前提** — 优惠码和条款，或标题及明确截止时刻
 - **空状态** — 隐藏
 - **冲突** — —
 - **模块与优先级** — D06 · D07
 - **AI 可做** — 在本位置调整布局和标签
-- **先询问** — 核实来源、范围和发布许可
+- **先询问** — 询问缺少的优惠码与条款，或截止时间与标题
 - **禁止** — 捏造宣传内容
 
 <a id="snippet-cart-body"></a>
@@ -980,7 +981,7 @@
 - **设置** — 背景 `tone` (select) · 优惠或标题 `benefit` (text) · 活动编号 `campaign_id` (text) · 国家代码 `market` (text) · 开始时间 `starts_at` (text) · 结束时间 `ends_at` (text) · 活动时区 `time_zone` (text) · 适用条件 `terms` (text) · 折扣码 `code` (text) · 展示方式 `display` (select)
 - **预设** — 优惠码
 - **数据** — `section.settings.tone` · `section.settings.campaign_id` · `section.settings.market` · `section.settings.starts_at` · `section.settings.ends_at` · `section.settings.time_zone` · `section.settings.terms` · `section.settings.code` · `section.settings.display` · `section.settings.benefit`
-- **前提** — 核实活动、适用国家、优惠码及有效时段
+- **前提** — 优惠码和条款
 - **紧凑布局参考** — 46 px
 - **空状态** — 隐藏
 - **冲突** — 其他主优惠
@@ -993,7 +994,7 @@
 
 ### 真实活动倒计时
 
-[`blocks/deadline.liquid`](../core/theme/blocks/deadline.liquid) · 说明活动时段、时区和条件
+[`blocks/deadline.liquid`](../core/theme/blocks/deadline.liquid) · 标题和带时区偏移量的未来截止时刻
 
 - **页面与位置** — `*` · H4 · S3
 - **父级** — `content` · `_blocks` · `group` · `product-details` · `product`
@@ -1001,13 +1002,12 @@
 - **设置** — 背景 `tone` (select) · 优惠或标题 `benefit` (text) · 活动编号 `campaign_id` (text) · 国家代码 `market` (text) · 开始时间 `starts_at` (text) · 结束时间 `ends_at` (text) · 活动时区 `time_zone` (text) · 适用条件 `terms` (text) · 显示倒计时 `clock` (checkbox) · 展示方式 `display` (select) · 活动链接 `destination` (url) · 链接文字 `action_text` (text)
 - **预设** — 真实活动倒计时
 - **数据** — `block.settings.campaign_id` · `block.settings.market` · `block.settings.starts_at` · `block.settings.ends_at` · `block.settings.time_zone` · `block.settings.terms` · `block.settings.clock` · `block.settings.tone` · `block.settings.display` · `block.settings.benefit` · `block.settings.destination` · `block.settings.action_text`
-- **前提** — 当前市场的有效活动
 - **紧凑布局参考** — 32 px
 - **空状态** — 隐藏，仅在编辑器提示
 - **冲突** — 其他主优惠
 - **模块与优先级** — D06
 - **AI 可做** — 在本位置调整布局和标签
-- **先询问** — 核实来源、范围和发布许可
+- **先询问** — 询问缺少的标题或含时区偏移的真实截止时间
 - **禁止** — 为每位访客重置期限
 
 <a id="block-delivery"></a>
@@ -1077,9 +1077,9 @@
 - **页面与位置** — `*` · H3 · H6 · L6 · bag
 - **父级** — `*`
 - **子级** — `_product-card`
-- **设置** — 背景 `tone` (select) · 标题 `heading` (text) · 主推系列 `collection` (collection) · 商品数量 `product_limit` (range) · 跳过商品 `start_after` (range) · 仅在空白状态显示 `empty_only` (checkbox) · 横向滑动货架 `rail` (checkbox)
+- **设置** — 背景 `tone` (select) · 标题 `heading` (text) · 主推系列 `collection` (collection) · 商品数量 `product_limit` (range) · 跳过商品 `start_after` (range) · 仅在空白状态显示 `empty_only` (checkbox) · 横向滑动货架 `rail` (checkbox) · 货架布局 `shelf_layout` (select)
 - **预设** — 精选商品
-- **数据** — `section.settings.tone` · `section.settings.heading` · `section.settings.collection` · `section.settings.product_limit` · `collections.all` · `section.settings.start_after` · `section.settings.rail` · `section.settings.empty_only`
+- **数据** — `section.settings.tone` · `section.settings.heading` · `section.settings.collection` · `section.settings.product_limit` · `collections.all` · `section.settings.start_after` · `section.settings.rail` · `section.settings.empty_only` · `section.settings.shelf_layout`
 - **前提** — 非空系列
 - **紧凑布局参考** — 325 px
 - **空状态** — 隐藏
@@ -1116,8 +1116,8 @@
 - **页面与位置** — `*` · footer
 - **父级** — `footer-group`
 - **子级** — `_footer-menu` · `_footer-text` · `@app`
-- **设置** — 背景 `tone` (select) · 邮件订阅 `newsletter` (checkbox) · Instagram `instagram` (url) · Facebook `facebook` (url) · YouTube `youtube` (url)
-- **数据** — `section.settings.tone` · `section.settings.newsletter` · `section.settings.instagram` · `section.settings.facebook` · `section.settings.youtube` · `shop.name` · `shop.enabled_payment_types` · `shop.policies`
+- **设置** — 背景 `tone` (select) · 邮件订阅 `newsletter` (checkbox) · Instagram `instagram` (url) · Facebook `facebook` (url) · YouTube `youtube` (url) · 页脚布局 `footer_layout` (select)
+- **数据** — `section.settings.tone` · `section.settings.newsletter` · `section.settings.instagram` · `section.settings.facebook` · `section.settings.youtube` · `shop.name` · `shop.enabled_payment_types` · `shop.policies` · `section.settings.footer_layout`
 - **紧凑布局参考** — 260 px
 - **空状态** — 版权信息
 - **冲突** — —
@@ -1212,8 +1212,8 @@
 - **页面与位置** — `*` · header
 - **父级** — `header-group`
 - **子级** — `_announcement`
-- **设置** — 背景 `tone` (select) · 菜单 `menu` (link_list) · 店铺标志 `logo` (image_picker) · 桌面搜索 `search_style` (select)
-- **数据** — `section.settings.tone` · `section.settings.menu` · `section.settings.logo` · `collections.all` · `shop.name` · `cart.item_count` · `section.settings.search_style` · `shop.customer_accounts_enabled` · `localization.available_languages` · `localization.available_countries` · `shop.brand.logo`
+- **设置** — 背景 `tone` (select) · 菜单 `menu` (link_list) · 店铺标志 `logo` (image_picker) · 桌面搜索 `search_style` (select) · 导航位置 `arrangement` (select) · 显示购物车文字 `cart_label` (checkbox)
+- **数据** — `section.settings.tone` · `section.settings.menu` · `section.settings.logo` · `collections.all` · `shop.name` · `cart.item_count` · `section.settings.search_style` · `shop.customer_accounts_enabled` · `localization.available_languages` · `localization.available_countries` · `shop.brand.logo` · `section.settings.arrangement` · `section.settings.cart_label`
 - **紧凑布局参考** — 60 px
 - **空状态** — 店名与导航
 - **冲突** — —
@@ -1252,9 +1252,9 @@
 - **页面与位置** — `index` · `page` · H1
 - **父级** — `index` · `page`
 - **子级** — —
-- **设置** — 背景 `tone` (select) · 标题 `heading` (text) · 图片 `image` (image_picker) · 主推系列 `collection` (collection)
+- **设置** — 背景 `tone` (select) · 标题 `heading` (text) · 图片 `image` (image_picker) · 主推系列 `collection` (collection) · 横幅重点 `lead_style` (select) · 主推商品 `lead_product` (product) · 第二行 `second_line` (text)
 - **预设** — 主横幅
-- **数据** — `collections.all` · `section.settings.tone` · `section.settings.heading` · `section.settings.image` · `section.settings.collection` · `page.title`
+- **数据** — `collections.all` · `section.settings.tone` · `section.settings.heading` · `section.settings.image` · `section.settings.collection` · `page.title` · `section.settings.lead_style` · `section.settings.lead_product` · `section.settings.second_line`
 - **紧凑布局参考** — 311 px
 - **空状态** — 欢迎信息
 - **冲突** — —
@@ -1366,7 +1366,7 @@
 [`snippets/mark.liquid`](../core/theme/snippets/mark.liquid) · 添加店铺装饰标记
 
 - **页面与位置** — `*` · header
-- **父级** — `header`
+- **父级** — `header` · `footer` · `featured-products`
 - **子级** — —
 - **设置** — —
 - **数据** — —
@@ -1609,7 +1609,7 @@
 - **页面与位置** — `product` · S8
 - **父级** — `product`
 - **子级** — `_faq` · `@theme` · `@app`
-- **设置** — 背景 `tone` (select) · 默认展开详情 `expanded` (checkbox)
+- **设置** — 背景 `tone` (select) · 默认展开 `expanded` (checkbox)
 - **预设** — 商品详情
 - **数据** — `section.settings.tone` · `section.settings.expanded` · `product.description`
 - **空状态** — 隐藏
@@ -1749,6 +1749,26 @@
 - **AI 可做** — 调整布局
 - **先询问** — 更改商家数据
 - **禁止** — 捏造宣传内容
+
+<a id="snippet-quick-action"></a>
+
+### 快捷购买
+
+[`snippets/quick-action.liquid`](../core/theme/snippets/quick-action.liquid) · 打开商品或加购单规格商品
+
+- **页面与位置** — `*` · H1 · card
+- **父级** — `hero` · `_product-card`
+- **子级** — —
+- **设置** — —
+- **数据** — `item` · `item.variants.first`
+- **前提** — 商品
+- **紧凑布局参考** — 270 px
+- **空状态** — 隐藏
+- **冲突** — —
+- **模块与优先级** — C08 · G01 · B01
+- **AI 可做** — 调整间距或标签可见性
+- **先询问** — 更换商品链接
+- **禁止** — 重复促销标签
 
 <a id="block-ranking"></a>
 
@@ -1934,13 +1954,13 @@
 - **页面与位置** — `*` · H2
 - **父级** — `*`
 - **子级** — —
-- **设置** — 背景 `tone` (select) · 仅在空白状态显示 `empty_only` (checkbox)
+- **设置** — 背景 `tone` (select) · 仅在空白状态显示 `empty_only` (checkbox) · 分类链接 `link_style` (select) · 场合或预算菜单 `destinations` (link_list)
 - **预设** — 系列快捷入口
-- **数据** — `section.settings.tone` · `collections` · `section.settings.empty_only`
+- **数据** — `section.settings.tone` · `collections` · `section.settings.empty_only` · `section.settings.link_style` · `section.settings.destinations`
 - **紧凑布局参考** — 44 px
 - **空状态** — 隐藏
 - **冲突** — —
-- **模块与优先级** — A04 · B03
+- **模块与优先级** — A04 · B03 · B05
 - **AI 可做** — 调整布局
 - **先询问** — 更改商家数据
 - **禁止** — 捏造宣传内容
@@ -1994,9 +2014,9 @@
 - **页面与位置** — `product` · S8
 - **父级** — `content` · `_blocks` · `group` · `product-details` · `product`
 - **子级** — —
-- **设置** — 背景 `tone` (select)
+- **设置** — 背景 `tone` (select) · 默认展开 `expanded` (checkbox)
 - **预设** — 规格参数
-- **数据** — `block.settings.tone` · `closest.product` · `custom.specifications`
+- **数据** — `block.settings.tone` · `closest.product` · `custom.specifications` · `block.settings.expanded`
 - **紧凑布局参考** — 44 px
 - **空状态** — 隐藏，仅在编辑器提示
 - **冲突** — 同一位置重复信息
@@ -2104,7 +2124,7 @@
 
 ### 顾客心声
 
-[`blocks/testimonial.liquid`](../core/theme/blocks/testimonial.liquid) · 展示获准引用的评价、署名和来源
+[`blocks/testimonial.liquid`](../core/theme/blocks/testimonial.liquid) · 获授权的引语与公开署名，来源可选
 
 - **页面与位置** — `*` · S7 · H7
 - **父级** — `content` · `_blocks` · `group` · `product-details` · `product`
@@ -2117,7 +2137,7 @@
 - **冲突** — 同一位置重复信息
 - **模块与优先级** — E03
 - **AI 可做** — 在本位置调整布局和标签
-- **先询问** — 核实来源、范围和发布许可
+- **先询问** — 核实引语和姓名的使用许可
 - **禁止** — 虚构顾客或删去批评
 
 <a id="block-text"></a>

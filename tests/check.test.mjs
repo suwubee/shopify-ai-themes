@@ -19,6 +19,9 @@ const blocks = n => instances(n, () => ({ type: 'heading' }))
 const parent = (children, type = 'content') => ({ type, blocks: children, block_order: Object.keys(children) })
 const page = sections => ({ sections, order: Object.keys(sections) })
 const cases = [
+  ['declined', f => f.record('declined', doc => { delete doc[0].alternative })],
+  ['module-shape', f => f.record('modules', doc => { delete doc.H02.hook })],
+  ['module-shape', f => f.record('modules', doc => { delete doc.D07.fill })],
   ['script-url', f => f.append('assets/theme.js', "\nform.set('sections_url', root + '/cart')")],
   ['script-url', f => f.append('assets/theme.js', "\nconst input = {sections_url: root + 'cart'}")],
   ['script-html', f => f.append('assets/theme.js', "\nObject.assign(el, { innerHTML: cached })")],

@@ -325,5 +325,13 @@
   "tracked positive stock within the approved threshold, no oversell": "跟踪库存、数量大于零且不超过核准门槛、不超卖",
   "two subjects, common basis, date, source and complete rows": "两个对象、同一口径、日期、来源及完整数据行",
   "verified campaign, code and terms in the current market": "当前市场已核实的活动、优惠码和条款",
-  "verified campaign, eligible country, code and absolute window": "核实活动、适用国家、优惠码及有效时段"
+  "verified campaign, eligible country, code and absolute window": "核实活动、适用国家、优惠码及有效时段",
+  "Code and terms": "优惠码和条款",
+  "Label and future end with UTC offset": "标题和带时区偏移量的未来截止时刻",
+  "Code and terms or a label and absolute deadline": "优惠码和条款，或标题及明确截止时刻",
+  "Permitted quote and public name, optional source": "获授权的引语与公开署名，来源可选",
+  "ask for missing code or terms only": "只询问缺少的优惠码或条款",
+  "ask for a missing label or real end with offset": "询问缺少的标题或含时区偏移的真实截止时间",
+  "confirm permission to use the quote and name": "核实引语和姓名的使用许可",
+  "ask for missing code and terms or deadline and label": "询问缺少的优惠码与条款，或截止时间与标题"
 }

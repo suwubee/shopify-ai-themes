@@ -23,7 +23,9 @@
     "title": "Everyday by design",
     "welcome": "Welcome to our store",
     "soon": "Our collection is coming soon.",
-    "item": "View product"
+    "item": "View product",
+    "line": "Made for you",
+    "count": "{{ count }} products"
   },
   "shelf": {
     "title": "Featured products",
@@ -109,7 +111,8 @@
     "news": "Stay in touch",
     "subscribe": "Subscribe",
     "subscribed": "Thanks for signing up.",
-    "consent": "By subscribing, you agree to receive marketing emails. Unsubscribe at any time."
+    "consent": "By subscribing, you agree to receive marketing emails. Unsubscribe at any time.",
+    "signoff": "Thanks for stopping by."
   },
   "gift": {
     "title": "Gift card",
@@ -156,8 +159,8 @@
     "days": "d"
   },
   "guidance": {
-    "coupon": "Connect an active code and its eligibility terms.",
-    "deadline": "Add the campaign window, time zone and terms.",
+    "coupon": "Enter the discount code and its terms.",
+    "deadline": "Enter a headline and a future end time with an offset.",
     "promises": "Add verified service commitments for this market.",
     "_promise": "Write one commitment and its limits.",
     "faq": "Add questions and complete answers.",
@@ -167,7 +170,7 @@
     "comparison": "Name both items, the basis, date and source. Add comparable rows.",
     "before-after": "Choose two pictures taken under matching conditions. Give dates and a source.",
     "lookbook": "Choose a scene, then place up to five products.",
-    "testimonial": "Add a permitted quotation, public name and source.",
+    "testimonial": "Add a permitted quote and public name. A source link is optional.",
     "newsletter": "Describe what subscribers will receive.",
     "video": "Choose a captioned demonstration video.",
     "ranking": "Select a collection ordered by verified net sales. Give country, basis and period.",

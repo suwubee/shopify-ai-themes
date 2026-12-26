@@ -1,0 +1,27 @@
+# Editing with AI
+
+[简体中文](AI_EDITING.zh-CN.md) · [Merchant phrases](../prompts/sidekick-phrases.md)
+
+## Choose the editing surface
+
+**Theme editor.** Shopify describes [Sidekick in the editor](https://help.shopify.com/en/manual/online-store/themes/customizing-themes/theme-editor/sidekick) for generating text and [custom blocks](https://help.shopify.com/en/manual/online-store/themes/customizing-themes/theme-editor/sidekick/generate-blocks). Generation creates a Liquid file. Check eligibility and staff permissions first. For a coupon, use **Add section → Coupon**, enter the code and terms, and drag it below the first shelf. Asking to generate a block here can duplicate a capability. If the assistant only offers generation, change the existing setting or section manually. Do not assume this surface reads either guide or can perform an arbitrary file edit.
+
+**Canvas.** Use [Canvas](https://help.shopify.com/en/manual/online-store/themes/canvas) on desktop when the theme shows the Canvas badge or **Duplicate in Canvas**. Check [eligibility and limits](https://help.shopify.com/en/manual/online-store/themes/canvas/requirements), including plan, Edit code permission and a spare theme slot. Keep the original. [Customizing in Canvas](https://help.shopify.com/en/manual/online-store/themes/canvas/customizing) describes automatic saves and separate publication. Ask Sidekick to add a block. Existing text and settings can also be edited directly where available.
+
+- The copy and original evolve independently. A Canvas-edited theme opens only in Canvas, receives no theme updates and has no theme-file download in the admin. Keep an independent source archive before starting. Do not plan an export-based upgrade around that copy.
+- App blocks and embeds carry over. You cannot add, remove or configure them in Canvas. Prepare those choices on a separate editor copy first.
+- Canvas does not support per-market customization or direct translation of theme content. Use Translate & Adapt for translations. Test languages, currency and market eligibility separately.
+
+**Local agent.** Give the agent an isolated built folder or a current backup, the exact instance and a narrow request. Keep a baseline. Review the diff and run `node tools/check.mjs FOLDER` and `npm run preview -- --dir FOLDER` from a checkout. The repository checker expects this project's registry and can flag third-party code. Keep shop exports and logs private.
+
+## What the files mean
+
+Shopify documents [AGENTS.md](https://shopify.dev/docs/storefronts/themes/agentic-workflows/agents-md) as theme-root instructions read by Sidekick in Canvas. This is a source file, separate from the public shopping-agent route. [DESIGN.md](https://shopify.dev/docs/storefronts/themes/agentic-workflows/design-md) records design intent. Canvas Sidekick reads it before styling and can update it. Both guides can travel via Shopify CLI 4.8.4+ and the Shopify GitHub integration. An agent can still miss a rule.
+
+Shopify's [colour palette setting](https://shopify.dev/docs/storefronts/themes/architecture/settings/input-settings#color_palette) lives in the global schema. Saved changes in settings_data.json take precedence. **Our conventions** are the eleven names, semantic tones, component slots, evidence rules, one-offer order and one-line log. A guide alone does not change the storefront.
+
+## Example review
+
+Ask “Use forest green #21553b for our primary actions and keep the rest.” Expect an edit to the active palette's brand key. Check the action, focus, text and hover on light and dark regions. Ask what changed and record `date | request | files and keys | previous value | check`. For author-supplied promotions, show the real terms. An expiry needs an absolute time. A theme cannot create a discount. Write new shared copy in the primary shop language, preserving supplied wording.
+
+Preview phone and desktop, select another variant, add once and inspect cart totals. Verify real policies, discounts and app behaviour in an unpublished shop. The [evaluation runner](../evals/README.md) checks a local command with fixtures. It cannot certify Sidekick, Canvas or a live checkout.

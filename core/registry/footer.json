@@ -35,7 +35,8 @@
     "youtube": "section.settings.youtube",
     "name": "shop.name",
     "payments": "shop.enabled_payment_types",
-    "policies": "shop.policies"
+    "policies": "shop.policies",
+    "footer_layout": "section.settings.footer_layout"
   },
   "requires": {
     "all": []

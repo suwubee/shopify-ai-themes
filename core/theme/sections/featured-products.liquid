@@ -6,7 +6,7 @@
 {% endif %}
 {% if visible and shelf.products_count > section.settings.start_after %}
   <section class="region{% if section.settings.empty_only and request.page_type == 'cart' %} empty-shelf{% endif %}{% if section.settings.rail %} shelf-rail{% endif %}" data-tone="{{ section.settings.tone }}">
-    <div class="wrap shelf">
+    <div class="wrap shelf" data-shelf="{{ section.settings.shelf_layout }}">
       <div class="shelf-head">
         {% if shelf.products_count == 1 %}
           {% assign title = 'shelf.single' | t %}
@@ -23,16 +23,23 @@
           </shelf-controls>
         {% endif %}
         {% assign last_shown = section.settings.start_after | plus: section.settings.product_limit %}
-        {% if shelf.products_count > last_shown %}
+        {% if shelf.products_count > last_shown and section.settings.shelf_layout != 'pair' %}
           <a href="{{ shelf.url }}">{{ 'shelf.all' | t }} {% render 'icon', name: 'arrow' %}</a>
         {% endif %}
       </div>
       <div class="grid">
-        {% for item in shelf.products offset: section.settings.start_after limit: section.settings.product_limit %}
+        {% assign limit = section.settings.product_limit %}
+        {% if section.settings.shelf_layout == 'pair' %}{% assign limit = 2 %}{% endif %}
+        {% for item in shelf.products offset: section.settings.start_after limit: limit %}
           {% assign loading = 'lazy' %}
           {% if section.settings.start_after == 0 and forloop.index <= 8 %}{% assign loading = 'eager' %}{% endif %}
           {% content_for 'block', type: '_product-card', id: 'card', closest.product: item, loading: loading %}
         {% endfor %}
+        {% if section.settings.shelf_layout == 'pair' and shelf.products_count > 2 %}
+          <a class="closing" data-tone="tint_5" href="{{ shelf.url }}">
+            {% render 'mark' %}<span>{{ 'shelf.all' | t }} {% render 'icon', name: 'arrow' %}</span>
+          </a>
+        {% endif %}
       </div>
     </div>
   </section>
@@ -142,6 +149,27 @@
       "label": "t:fields.rail",
       "info": "t:help.rail",
       "default": false
+    },
+    {
+      "type": "select",
+      "id": "shelf_layout",
+      "label": "t:fields.shelf_layout",
+      "info": "t:help.shelf_layout",
+      "default": "grid",
+      "options": [
+        {
+          "value": "grid",
+          "label": "t:choices.shelf_layout_grid"
+        },
+        {
+          "value": "list",
+          "label": "t:choices.shelf_layout_list"
+        },
+        {
+          "value": "pair",
+          "label": "t:choices.shelf_layout_pair"
+        }
+      ]
     }
   ],
   "blocks": [

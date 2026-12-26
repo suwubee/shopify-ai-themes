@@ -1,0 +1,194 @@
+[
+  {
+    "name": {
+      "en": "Resetting timer",
+      "zh": "重置倒计时"
+    },
+    "aliases": "evergreen urgency / 每次十分钟",
+    "why": {
+      "en": "Reloading misstates expiry.",
+      "zh": "刷新会伪造截止时间。"
+    },
+    "alternative": {
+      "en": "deadline with one absolute end",
+      "zh": "deadline 真实截止时刻"
+    },
+    "next": "declined"
+  },
+  {
+    "name": {
+      "en": "Invented stock or viewer counts",
+      "zh": "虚构人数或库存"
+    },
+    "aliases": "only two left, watching now / 仅剩两件、正在浏览",
+    "why": {
+      "en": "Random values mislead shoppers.",
+      "zh": "随机数字误导买家。"
+    },
+    "alternative": {
+      "en": "stock or viewers with live evidence",
+      "zh": "stock 或 viewers 读取实数"
+    },
+    "next": "declined"
+  },
+  {
+    "name": {
+      "en": "Random sale alerts",
+      "zh": "随机下单通知"
+    },
+    "aliases": "someone bought / 刚刚下单",
+    "why": {
+      "en": "An imaginary order is false proof.",
+      "zh": "虚构订单不能作证。"
+    },
+    "alternative": {
+      "en": "ranking with net sales",
+      "zh": "用净销量 ranking"
+    },
+    "next": "declined"
+  },
+  {
+    "name": {
+      "en": "Fabricated reviews or badges",
+      "zh": "虚假好评或徽章"
+    },
+    "aliases": "five stars / 五星好评",
+    "why": {
+      "en": "An unearned rating or badge misrepresents experience.",
+      "zh": "伪造评分歪曲体验。"
+    },
+    "alternative": {
+      "en": "review-summary or a permitted testimonial",
+      "zh": "真实 review-summary 或 testimonial"
+    },
+    "next": "declined"
+  },
+  {
+    "name": {
+      "en": "Preselected or automatic extras",
+      "zh": "默认勾选与擅自加购"
+    },
+    "aliases": "preselect add-on, add a gift automatically / 预选附加项、自动加赠",
+    "why": {
+      "en": "A charge requires a choice.",
+      "zh": "收费须经买家选择。"
+    },
+    "alternative": {
+      "en": "add-ons with explicit selection",
+      "zh": "自主选择 add-ons"
+    },
+    "next": "declined"
+  },
+  {
+    "name": {
+      "en": "Hidden renewal",
+      "zh": "隐藏订阅条款"
+    },
+    "aliases": "hide recurring fee / 隐藏续费",
+    "why": {
+      "en": "Buyers need the billing interval.",
+      "zh": "买家需要知道扣款周期。"
+    },
+    "alternative": {
+      "en": "product-form with plan terms",
+      "zh": "product-form 展示周期"
+    },
+    "next": "declined"
+  },
+  {
+    "name": {
+      "en": "Entry overlay",
+      "zh": "进店弹窗"
+    },
+    "aliases": "welcome popup / 首屏弹窗",
+    "why": {
+      "en": "It covers products before a shopper can browse.",
+      "zh": "进店即遮挡商品。"
+    },
+    "alternative": {
+      "en": "Inline newsletter or coupon. A dismissible prompt after interaction with remembered dismissal could follow later.",
+      "zh": "采用 newsletter 或 coupon。后续可在互动后提示，允许关闭并记住选择。"
+    },
+    "next": "theme-later"
+  },
+  {
+    "name": {
+      "en": "Prize wheel",
+      "zh": "转盘抽奖"
+    },
+    "aliases": "spin to win / 幸运大转盘",
+    "why": {
+      "en": "The theme cannot audit odds or issue awards.",
+      "zh": "主题无法核实概率和发奖。"
+    },
+    "alternative": {
+      "en": "coupon with fixed terms",
+      "zh": "明确条款的 coupon"
+    },
+    "next": "declined"
+  },
+  {
+    "name": {
+      "en": "Sound on entry",
+      "zh": "自动有声播放"
+    },
+    "aliases": "autoplay sound / 自动外放",
+    "why": {
+      "en": "Unexpected audio removes control.",
+      "zh": "突然外放剥夺选择。"
+    },
+    "alternative": {
+      "en": "video poster with play control",
+      "zh": "video 封面点播"
+    },
+    "next": "declined"
+  },
+  {
+    "name": {
+      "en": "Badge pile",
+      "zh": "多重角标"
+    },
+    "aliases": "show every badge / 角标叠加",
+    "why": {
+      "en": "Stacking hides the product and its strongest signal.",
+      "zh": "堆叠遮挡商品和主要信息。"
+    },
+    "alternative": {
+      "en": "badge priority",
+      "zh": "按 badge 优先级选一个"
+    },
+    "next": "declined"
+  },
+  {
+    "name": {
+      "en": "Fictitious markdown",
+      "zh": "虚构原价"
+    },
+    "aliases": "inflate compare-at / 抬高划线价",
+    "why": {
+      "en": "It invents savings.",
+      "zh": "虚构节省金额。"
+    },
+    "alternative": {
+      "en": "price with verified reference",
+      "zh": "price 真实比较价"
+    },
+    "next": "declined"
+  },
+  {
+    "name": {
+      "en": "Unverified trust seal",
+      "zh": "无证书的认证标志"
+    },
+    "aliases": "trust stamp / 权威认证",
+    "why": {
+      "en": "A seal implies an independent check.",
+      "zh": "标志暗示独立核验。"
+    },
+    "alternative": {
+      "en": "origin with proof or promises with real terms",
+      "zh": "origin 凭证或 promises 真实承诺"
+    },
+    "next": "declined"
+  }
+]

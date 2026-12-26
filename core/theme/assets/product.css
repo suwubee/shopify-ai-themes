@@ -138,3 +138,10 @@ main .product-details .prose > :first-child > :first-child { margin-block-start:
 @layer components {
   [data-product-facts]:not(:has(.facts)) { display: none; }
 }
+
+@layer components {
+  @media (min-width: 900px) {
+    media-gallery[data-thumbnails="below"] { display: block; }
+    [data-thumbnails="below"] .thumbs { flex-direction: row; padding-block: 10px; }
+  }
+}

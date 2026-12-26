@@ -1,18 +1,26 @@
 {% capture links %}
   {% assign shown = 0 %}
-  {% for group in collections %}
-    {% if group.products_count > 0 %}
-      <a href="{{ group.url }}">{{ group.title | escape }}</a>
-      {% assign shown = shown | plus: 1 %}
-      {% if shown == 6 %}{% break %}{% endif %}
+  {% assign destinations = section.settings.destinations.links | default: collections %}
+  {% for group in destinations limit: 50 %}
+    {% if section.settings.destinations.links == blank %}
+      {% if group.products_count == 0 %}{% continue %}{% endif %}
     {% endif %}
+    {% assign shown = shown | plus: 1 %}
+    <a href="{{ group.url | escape }}"{% if section.settings.link_style == 'pills' %} data-tone="tint_{{ shown }}"{% endif %}>
+      {% if section.settings.link_style == 'pictures' and section.settings.destinations.links == blank %}
+        {% assign thumb = group.products.first.featured_image %}
+        {% if thumb %}{{ thumb | image_url: width: 108 | image_tag: loading: 'eager', alt: '' }}{% endif %}
+      {% endif %}
+      {{ group.title | escape }}
+    </a>
+    {% if shown == 6 %}{% break %}{% endif %}
   {% endfor %}
 {% endcapture %}
 {% assign visible = true %}
 {% if section.settings.empty_only and search.performed and search.results_count > 0 %}{% assign visible = false %}{% endif %}
 {% if shown > 0 and visible %}
   <div class="region" data-tone="{{ section.settings.tone }}">
-    <nav class="wrap shortcuts" aria-label="{{ 'browse.collections' | t }}">{{ links }}</nav>
+    <nav class="wrap shortcuts" data-links="{{ section.settings.link_style }}" aria-label="{{ 'browse.collections' | t }}">{{ links }}</nav>
   </div>
 {% endif %}
 
@@ -79,6 +87,33 @@
       "label": "t:fields.empty_only",
       "info": "t:help.empty_only",
       "default": false
+    },
+    {
+      "type": "select",
+      "id": "link_style",
+      "label": "t:fields.link_style",
+      "info": "t:help.link_style",
+      "default": "plain",
+      "options": [
+        {
+          "value": "plain",
+          "label": "t:choices.link_style_plain"
+        },
+        {
+          "value": "pictures",
+          "label": "t:choices.link_style_pictures"
+        },
+        {
+          "value": "pills",
+          "label": "t:choices.link_style_pills"
+        }
+      ]
+    },
+    {
+      "type": "link_list",
+      "id": "destinations",
+      "label": "t:fields.destinations",
+      "info": "t:help.destinations"
     }
   ],
   "enabled_on": {

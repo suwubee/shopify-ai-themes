@@ -1,0 +1,57 @@
+{
+  "kind": "snippet",
+  "id": "quick-action",
+  "purpose": "Open a product or add a single-variant item",
+  "aliases": {
+    "en": [
+      "Quick purchase"
+    ],
+    "zh": [
+      "快捷购买"
+    ]
+  },
+  "modules": [
+    "C08",
+    "G01",
+    "B01"
+  ],
+  "slots": [
+    "H1",
+    "card"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "hero",
+    "_product-card"
+  ],
+  "children": [],
+  "sources": {
+    "item": "item",
+    "variant": "item.variants.first"
+  },
+  "requires": {
+    "all": [
+      "product"
+    ]
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 270,
+    "joy": 270
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "change spacing or badge visibility"
+    ],
+    "ask": [
+      "changing product links"
+    ],
+    "never": [
+      "duplicate promotional labels"
+    ]
+  }
+}

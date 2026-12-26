@@ -1,0 +1,17 @@
+Shopify AI Themes
+Copyright (c) 2026 suwubee
+Source, icons and fixture illustrations are licensed under MIT. See LICENSE.
+Shopify is a trademark of its owner. This project is independent.
+
+Development tools installed from the lockfile
+  LiquidJS 10.31.1, Commander 10.0.1, Acorn 8.19.2 — MIT
+  Playwright Core 1.63.0 — Apache License 2.0
+
+Local font previews use Fontsource 6.0.0 packages for DM Sans, Figtree,
+Fraunces, Instrument Sans, Inter, Newsreader, Nunito and Young Serif.
+Each typeface is available under the SIL Open Font License 1.1.
+See each installed package's license and copyright notices for details.
+
+Theme archives contain none of these dependencies or font files.
+The storefront requests fonts selected from Shopify's font library.
+The browser used for local tests is a separate installation.

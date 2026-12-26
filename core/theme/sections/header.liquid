@@ -7,7 +7,7 @@
   </script>
 {% endif %}
 <header data-tone="{{ section.settings.tone }}">
-  <div class="wrap mast">
+  <div class="wrap mast" data-nav="{{ section.settings.arrangement }}">
     {% liquid
       assign menu = section.settings.menu
       assign count = collections.all.products_count | default: 0
@@ -60,6 +60,7 @@
       <a class="utility account" href="{{ routes.account_url }}" aria-label="{{ 'general.account' | t }}">{% render 'icon', name: 'account' %}</a>
     {% endif %}
     <a class="utility" data-open-cart href="{{ routes.cart_url }}" aria-label="{{ 'general.cart' | t }} ({{ cart.item_count }})">
+      {% if section.settings.cart_label %}<b class="cart-label">{{ 'general.cart' | t }}</b>{% endif %}
       {% render 'icon', name: 'bag' %}
       <span data-cart-count data-label="{{ 'general.cart' | t }}">{% if cart.item_count > 0 %}{{ cart.item_count }}{% endif %}</span>
     </a>
@@ -152,6 +153,30 @@
           "label": "t:choices.icon"
         }
       ]
+    },
+    {
+      "type": "select",
+      "id": "arrangement",
+      "label": "t:fields.arrangement",
+      "info": "t:help.arrangement",
+      "default": "inline",
+      "options": [
+        {
+          "value": "inline",
+          "label": "t:choices.arrangement_inline"
+        },
+        {
+          "value": "stacked",
+          "label": "t:choices.arrangement_stacked"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "cart_label",
+      "label": "t:fields.cart_label",
+      "info": "t:help.cart_label",
+      "default": false
     }
   ],
   "blocks": [

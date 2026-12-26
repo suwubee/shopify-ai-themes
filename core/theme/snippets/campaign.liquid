@@ -1,10 +1,10 @@
 {% doc %}
-  Publish a market-specific campaign during its absolute validity window.
+  Publish a merchant offer, honoring any supplied market and time limits.
   @param {string} benefit - Approved headline.
   @param {string} destination - Optional campaign URL.
   @param {string} action_text - Label for the campaign URL.
-  @param {string} campaign_id - Verified campaign reference.
-  @param {string} market - Eligible country.
+  @param {string} campaign_id - Optional campaign reference.
+  @param {string} market - Optional comma-separated eligible countries.
   @param {string} starts_at - ISO start with offset.
   @param {string} ends_at - ISO end with offset.
   @param {string} time_zone - Merchant's time zone.
@@ -14,20 +14,45 @@
   @param {boolean} [clock] - Include a live count.
 {% enddoc %}
 {% liquid
-  assign country = market | strip | upcase
+  assign countries = market | upcase | replace: ' ', '' | split: ','
   assign now = 'now' | date: '%s' | plus: 0
   assign start = starts_at | date: '%s' | plus: 0
   assign finish = ends_at | date: '%s' | plus: 0
   assign instants = starts_at | append: '|' | append: ends_at | split: '|'
   assign valid = true
+  unless market == blank or countries contains localization.country.iso_code
+    assign valid = false
+  endunless
+  if starts_at != blank
+    if start <= 0 or start > now
+      assign valid = false
+    endif
+  else
+    assign start = 0
+  endif
+  if ends_at != blank and finish <= now
+    assign valid = false
+  endif
+  if deadline
+    if ends_at == blank or benefit == blank and terms == blank
+      assign valid = false
+    endif
+  elsif code == blank or terms == blank
+    assign valid = false
+  endif
   for instant in instants
+    if instant == blank
+      continue
+    endif
     assign separator = instant | slice: 10, 1
     assign zone = instant | slice: 19, 1
     assign epoch = instant | date: '%s'
     assign day = instant | slice: 0, 10
     assign local_day = day | append: ' 12:00:00' | date: '%Y-%m-%d'
     assign hour = instant | slice: 11, 2 | plus: 0
-    if separator != 'T' or epoch == instant or epoch == blank or local_day != day or hour > 23
+    assign minute = instant | slice: 14, 2 | plus: 0
+    assign second = instant | slice: 17, 2 | plus: 0
+    if minute > 59 or second > 59 or separator != 'T' or epoch == instant or epoch == blank or local_day != day or hour > 23
       assign valid = false
     elsif zone == 'Z'
       unless instant.size == 20
@@ -48,24 +73,24 @@
     endif
   endfor
 %}
-{% if valid and campaign_id != blank and country == localization.country.iso_code and terms != blank and time_zone != blank and start > 0 and start <= now and finish > now %}
-  {% if deadline or code != blank %}
-    <copy-coupon class="campaign{% if deadline %} timing{% endif %}" data-end="{{ finish }}" data-start="{{ start }}">
-      <div>
-        <strong>{{ benefit | default: terms | escape }}</strong>
-        {% if benefit != blank %}<span>{{ terms | escape }}</span>{% endif %}
-        {% if deadline and destination != blank and action_text != blank %}<a class="button" href="{{ destination | escape }}">{{ action_text | escape }}</a>{% endif %}
-      </div>
+{% if valid %}
+  <copy-coupon class="campaign{% if deadline %} timing{% endif %}"{% if ends_at != blank %} data-end="{{ finish }}"{% endif %} data-start="{{ start }}"{% if campaign_id != blank %} data-campaign="{{ campaign_id | escape }}"{% endif %}>
+    <div>
+      <strong>{{ benefit | default: terms | escape }}</strong>
+      {% if benefit != blank and terms != blank %}<span>{{ terms | escape }}</span>{% endif %}
+      {% if deadline and destination != blank and action_text != blank %}<a class="button" href="{{ destination | escape }}">{{ action_text | escape }}</a>{% endif %}
+    </div>
+    {% if ends_at != blank %}
       <div class="expiry">
-        <small>{{ 'marketing.until' | t }} <time datetime="{{ ends_at | escape }}">{{ ends_at | slice: 0, 16 | replace: 'T', ' ' | escape }}{{ ends_at | slice: 19, 6 | replace: 'Z', '' | escape }}</time> · {{ time_zone | escape }}</small>
+        <small>{{ 'marketing.until' | t }} <time datetime="{{ ends_at | escape }}">{{ ends_at | slice: 0, 16 | replace: 'T', ' ' | escape }}{{ ends_at | slice: 19, 6 | replace: 'Z', ' UTC' | escape }}</time>{% if time_zone != blank %} · {{ time_zone | escape }}{% endif %}</small>
         {% if deadline and clock %}<output data-days="{{ 'marketing.days' | t }}" role="timer" aria-live="off"></output>{% endif %}
       </div>
-      {% unless deadline %}
-        <div class="copy">
-          <code>{{ code | escape }}</code>
-          <button type="button" aria-live="polite" data-copied="{{ 'general.copied' | t }}" disabled>{{ 'general.copy' | t }}</button>
-        </div>
-      {% endunless %}
-    </copy-coupon>
-  {% endif %}
+    {% endif %}
+    {% unless deadline %}
+      <div class="copy">
+        <code>{{ code | escape }}</code>
+        <button type="button" aria-live="polite" data-copied="{{ 'general.copied' | t }}" disabled>{{ 'general.copy' | t }}</button>
+      </div>
+    {% endunless %}
+  </copy-coupon>
 {% endif %}

@@ -6,7 +6,7 @@
 {% assign current = variant.featured_media | default: product.featured_media %}
 {% if current %}
   {% assign last_batch = product.media.size | minus: 1 | divided_by: 50 %}
-  <media-gallery data-close="{{ 'general.close' | t }}" data-zoom="{{ 'product.zoom' | t }}">
+  <media-gallery data-thumbnails="{{ settings.thumbnails }}" data-close="{{ 'general.close' | t }}" data-zoom="{{ 'product.zoom' | t }}">
     <div class="media-track" tabindex="0" aria-label="{{ product.title | escape }}">
       {% for batch in (0..last_batch) %}
         {% assign start = batch | times: 50 %}

@@ -1,0 +1,35 @@
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npx --no-install playwright-core install --with-deps chromium
+      - run: npm test
+      - name: Build and checksum all themes
+        run: |
+          npm run build
+          for theme in themes/*/; do
+            node tools/build.mjs "$(basename "$theme")"
+          done
+          cd dist
+          sha256sum *.zip > SHA256SUMS
+      - name: Publish tag assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/*.zip dist/SHA256SUMS --verify-tag --generate-notes

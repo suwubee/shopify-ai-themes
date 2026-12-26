@@ -1,0 +1,65 @@
+{
+  "extends": "normal",
+  "occasions": [
+    {
+      "title": "Up to $25",
+      "url": "/collections/all?filter.v.price.lte=25"
+    },
+    {
+      "title": "Up to $50",
+      "url": "/collections/all?filter.v.price.lte=50"
+    },
+    {
+      "title": "New home",
+      "url": "/collections/living"
+    },
+    {
+      "title": "For a cook",
+      "url": "/collections/kitchen"
+    },
+    {
+      "title": "For travellers",
+      "url": "/collections/travel"
+    },
+    {
+      "title": "Study break",
+      "url": "/collections/stationery"
+    }
+  ],
+  "updates": {
+    "mug1": {
+      "key_spec": "320 ml",
+      "rating": 4.8,
+      "reviews": 27,
+      "campaign": {
+        "code": "WELCOME10",
+        "terms": "10% off your first order"
+      }
+    },
+    "lamp1": {
+      "key_spec": "12 W",
+      "rating": 4.7,
+      "reviews": 18
+    },
+    "speaker1": {
+      "key_spec": "10 h",
+      "rating": 4.5,
+      "reviews": 32
+    },
+    "jug1": {
+      "key_spec": "1.2 L",
+      "rating": 4.9,
+      "reviews": 61
+    },
+    "clock1": {
+      "key_spec": "12 cm",
+      "rating": 4.6,
+      "reviews": 16
+    },
+    "tote1": {
+      "key_spec": "18 L",
+      "rating": 4.8,
+      "reviews": 24
+    }
+  }
+}

@@ -23,7 +23,9 @@
     "title": "Au quotidien",
     "welcome": "Bienvenue en boutique",
     "soon": "Ouverture prochaine.",
-    "item": "Voir le produit"
+    "item": "Voir le produit",
+    "line": "Pour vous",
+    "count": "{{ count }} produits"
   },
   "shelf": {
     "title": "Notre sélection",
@@ -109,7 +111,8 @@
     "news": "Gardons le contact",
     "subscribe": "S’inscrire",
     "subscribed": "Merci pour votre inscription.",
-    "consent": "En vous inscrivant, vous acceptez de recevoir nos e-mails marketing. Désinscription à tout moment."
+    "consent": "En vous inscrivant, vous acceptez de recevoir nos e-mails marketing. Désinscription à tout moment.",
+    "signoff": "Merci de votre visite."
   },
   "gift": {
     "title": "Carte-cadeau",
@@ -156,8 +159,8 @@
     "days": "j"
   },
   "guidance": {
-    "coupon": "Code promo · Ajoutez des informations vérifiées.",
-    "deadline": "Date limite · Ajoutez des informations vérifiées.",
+    "coupon": "Indiquez le code et ses conditions.",
+    "deadline": "Ajoutez un titre et une échéance future avec décalage horaire.",
     "promises": "Nos engagements · Ajoutez des informations vérifiées.",
     "_promise": "Engagement · Ajoutez des informations vérifiées.",
     "faq": "Questions fréquentes · Ajoutez des informations vérifiées.",
@@ -167,7 +170,7 @@
     "comparison": "Comparer · Ajoutez des informations vérifiées.",
     "before-after": "Avant et après · Ajoutez des informations vérifiées.",
     "lookbook": "Acheter la sélection · Ajoutez des informations vérifiées.",
-    "testimonial": "Témoignages · Ajoutez des informations vérifiées.",
+    "testimonial": "Ajoutez une citation autorisée et un nom. Lien facultatif.",
     "newsletter": "Infolettre · Ajoutez des informations vérifiées.",
     "video": "Vidéo · Ajoutez des informations vérifiées.",
     "ranking": "Top cinq · Ajoutez des informations vérifiées.",

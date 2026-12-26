@@ -116,3 +116,10 @@ test('repository theme recolor, inherited defaults, all themes and built guide l
   assert.match(read(join(dist, 'studio/DESIGN.md')), /brand #164ad5 → #101010/)
   assert.equal(read(join(dist, 'studio/AGENTS.md')), guides()['AGENTS.md'])
 })
+
+test('a recoloured overlay retains one decision log after rebuilding', () => {
+  const theme = '## Example\nKeep the catalogue legible.\n## Decision log\n- 2026-01-01 | Request | brand | previous | checked\n'
+  const text = guides(catalog(), theme)['DESIGN.md']
+  assert.equal(text.match(/^## Decision log$/gm).length, 1)
+  assert.ok(text.trim().endsWith('previous | checked'))
+})

@@ -16,7 +16,12 @@
   assign emphasis = heading | font_modify: 'style', 'italic'
   assign bold = body | font_modify: 'weight', 'bold'
   assign display = heading | font_modify: 'weight', 'bold'
-  assign first = display | default: heading
+  assign first = heading
+  if heading.family == body.family
+    assign first = display | default: heading
+  else
+    assign display = nil
+  endif
   assign tile = palette.surface_2
   if settings.picture_background == 'tint'
     assign tile = palette.tint_1
@@ -164,6 +169,13 @@
   {{ tones | strip_newlines | replace: '  ', '' | replace: ': ', ':' }}
 }
 @layer components {
+  {% if settings.picture_background == 'cycle' %}
+    {% for i in (1..6) %}
+      {% assign key = 'tint_' | append: i %}
+      {% assign light = palette[key] | color_contrast: '#000000' %}
+      .card:nth-child(6n+{{ i }}) .picture { --tile: {{ palette[key] | color_to_hex }}; --blend: {% if light > 13 %}multiply{% else %}normal{% endif %}; }
+    {% endfor %}
+  {% endif %}
   {%- for tone in roles %}
     {%- unless tone == 'page' %}
       .shopify-section:has(>.region[data-tone="{{ tone }}"])+.shopify-section>[data-tone="{{ tone }}"].region{padding-block-start:0}

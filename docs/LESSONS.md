@@ -189,3 +189,13 @@ The linked limits apply to the specific Shopify feature or check named. [Our pac
 | A release has no reliable comparison or rollback. | Drafts and test outcomes were confused. | Identify the candidate, live version and recovery copy. Keep originals. After an authorised release repeat the journey on the confirmed live version. | Record configuration, scope, screenshots or sanitised responses and outstanding checks. Never infer a completed order from a checkout click. |
 
 When adding a lesson, state the smallest failing example and what the old check missed. Put style-specific dimensions in the style brief. Keep the rule reusable and the check concrete enough for another contributor to run.
+
+## Editing trials and theme variants
+
+| Symptom | Cause | Rule | Regression check |
+| --- | --- | --- | --- |
+| A valid first-order code stays invisible. | Audit metadata became a publishing requirement. | Merchant code and terms suffice. Validate every supplied time and omit urgency without an end. | Test code and terms alone, invalid dates, expired dates and an excluded country. |
+| An assistant refuses fake urgency but adds another timer. | It looked for a file to write before finding the existing capability. | Route to deadline or stock and ask for missing evidence. | Inspect both the reply and file diff on a fabricated deadline. |
+| A translated request changes the language of every shop. | The agent inferred shop language from the request. | Read the primary copy or ask. Preserve exact merchant words and translate through the shop's translation workflow. | Use a Chinese instruction for a multilingual shop and inspect the shared template. |
+| The last mobile picture slips below the fold. | The skin changed grid gaps, font metrics or evidence wrapping. | Test the built themes with long titles and real evidence. | Count loaded pictures after fonts settle at 390 × 844. |
+| A banner action has no visible label. | An icon-button rule leaked from the card to a shared form. | Scope decorations to their host. | Check foreground, background, focus and drawer behaviour in each preset. |

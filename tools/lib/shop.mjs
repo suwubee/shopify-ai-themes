@@ -66,6 +66,10 @@ function productFor(item, index, data, params, items) {
       })
     }
   }
+  if (p.campaign) {
+    const fields = ['code', 'terms', 'benefit', 'market', 'starts_at', 'ends_at', 'time_zone', 'campaign_id']
+    custom.campaign.value = Object.fromEntries(fields.map(key => [key, { value: p.campaign[key] ?? null }]))
+  }
   if (options && data.facts) {
     const fields = record => Object.fromEntries(Object.entries(record).map(([key, value]) => [key, { value }]))
     const facts = data.facts
@@ -100,7 +104,7 @@ function productFor(item, index, data, params, items) {
     })),
     metafields: {
       reviews: { rating: { value: rating ? { rating, scale_max: 5 } : null }, rating_count: { value: p.reviews ?? (rating ? 42 : null) } },
-      custom: { ...custom, requires_customization: { value: Boolean(data.customize) }, key_spec: { value: data.evidence && options ? '320 ml' : null } }
+      custom: { ...custom, requires_customization: { value: Boolean(data.customize) }, key_spec: { value: p.key_spec ?? (data.evidence && options ? '320 ml' : null) } }
     }
   }
 }

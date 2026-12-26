@@ -43,7 +43,7 @@
   },
   "requires": {
     "all": [
-      "verified campaign, code and terms in the current market"
+      "Code and terms"
     ]
   },
   "empty": "omit, editor guidance only",
@@ -60,7 +60,7 @@
       "adjust layout and labels within the slot"
     ],
     "ask": [
-      "confirm the source, scope and permission to publish"
+      "ask for missing code or terms only"
     ],
     "never": [
       "claim that copying applies a discount"

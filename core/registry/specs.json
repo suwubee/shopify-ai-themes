@@ -30,7 +30,8 @@
   "sources": {
     "tone": "block.settings.tone",
     "item": "closest.product",
-    "specifications": "custom.specifications"
+    "specifications": "custom.specifications",
+    "expanded": "block.settings.expanded"
   },
   "requires": {
     "all": [

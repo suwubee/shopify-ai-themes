@@ -36,7 +36,9 @@
     "account": "shop.customer_accounts_enabled",
     "languages": "localization.available_languages",
     "countries": "localization.available_countries",
-    "brand_logo": "shop.brand.logo"
+    "brand_logo": "shop.brand.logo",
+    "arrangement": "section.settings.arrangement",
+    "cart_label": "section.settings.cart_label"
   },
   "requires": {
     "all": []

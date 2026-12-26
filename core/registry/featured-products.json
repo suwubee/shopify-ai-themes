@@ -36,7 +36,8 @@
     "catalog": "collections.all",
     "start_after": "section.settings.start_after",
     "rail": "section.settings.rail",
-    "empty_only": "section.settings.empty_only"
+    "empty_only": "section.settings.empty_only",
+    "shelf_layout": "section.settings.shelf_layout"
   },
   "requires": {
     "all": [

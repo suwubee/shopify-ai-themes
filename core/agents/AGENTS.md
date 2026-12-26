@@ -8,6 +8,38 @@
 4. Render nothing when evidence is absent, incomplete, stale or inapplicable. Empty wrappers consume scarce space. Use setup guidance only in request.design_mode. Never seed totals, scarcity, savings, reviews, people or countdowns.
 5. Preserve the purchase sequence and native actions. Removing a form, its fields or the only link can strand a shopper when enhancement fails. Never intercept checkout to add an offer.
 
+Before writing code, look for a block; writing a second countdown, coupon or stock line is a defect.
+
+Write new copy in the shop’s primary language. Read existing merchant copy or ask. Preserve the merchant’s own supplied words. A Chinese request alone does not set the language for a shared template. Leave merchant translations to the translation app.
+
+## What merchants ask
+
+| Request | Reuse | What must be true |
+| --- | --- | --- |
+| Urgency, countdown, 倒计时 | deadline | Label in benefit or terms and a genuine ends_at with offset. Ask for missing facts and stop. |
+| Only X left, 仅剩 | stock | Use tracked variant inventory under low_stock_threshold, no overselling. Never hardcode X. |
+| Coupon, 优惠码 | coupon section after first shelf or coupon block | code + terms suffice. An undated offer has no timer. |
+| Free shipping bar, 包邮 | _free-shipping in both carts | Set free_shipping in shop units. Check eligibility and currency. |
+| Trust badges, 保障 | promises + _promise or services | Document the commitments. No invented seals. |
+| Reviews, 评价 | review-summary or testimonial | Valid count and score or permitted quote and name. Include source if given. |
+| Bundle, buy more save more, 满件折扣 | _offer → quantity-breaks | Shopify tiers. A real bundle needs inventory integration. |
+| Popup, 弹窗 | Inline newsletter or coupon | Entry overlays block browsing. No popup today. Later prompts must follow interaction and remember dismissal. |
+| Sticky add to cart, 悬浮加购 | sticky-buy | Already follows product-form when the primary action leaves view. |
+| Upsell, 加购推荐 | recommendations, add-ons | Available complementary items only, deliberate opt-in. |
+| FAQ, 常见问题 | faq + _question under product-details | Complete question and answer pairs. Ask for missing policy text. |
+| Size chart, 尺码 | size-guide | Page or measured table and exact option name. |
+| Before-after, 前后对比 | before-after | Two images, matching conditions and source. |
+| Video, 视频 | video | Permitted clip with poster. Play on request. |
+| Best sellers, 热卖榜 | ranking | Net sales order, market, period and basis. |
+| Newsletter, 订阅 | newsletter | Signup title, consent and unsubscribe route. |
+| Recently viewed, 最近浏览 | recently-viewed | remember_products and preference consent. |
+| Wishlist, 收藏 | No saved list yet | Requires explicit storage permission. Offer recently-viewed for history only. |
+| Points, 积分 | Loyalty app | Requires a member ledger. Link real program terms instead. |
+| Spin-the-wheel, 转盘 | coupon | No auditable prize service. Give fixed terms. |
+| Seasonal look, 节日换肤 | tone, palette and hero | Confirm approved assets and rollback date. |
+
+For example, when asked to add WELCOME10 after the first home shelf, insert one section with a new stable ID in templates/index.json, with type `coupon` and settings `code` and `terms` from the request. Put the ID immediately after the first featured-products ID in order. Omit unspecified campaign fields. Check the visible code in the storefront. A request for fake urgency ends with a refusal or a question, with no speculative edits.
+
 ## Ten common requests
 
 | Merchant words | Edit | Why |
@@ -22,6 +54,8 @@
 | Free shipping, 包邮门槛 | free_shipping in whole shop currency units, zero disables | commerce-facts compares the confirmed total only in matching currency. Confirm method, region and subtotal rules first. |
 | Reorder home, 调整首页顺序 | templates/index.json order, preserving section IDs | A section has saved blocks and settings attached to its ID. |
 | Seasonal look, 节日换肤 | Confirm dates, audience and asset rights, then change tones, palette tints, hero image and copy. Use assets/skin.css in layer skin and snippets/mark or divider only for custom decoration | A reversible edit leaves buying behaviour intact. Record rollback values in DESIGN.md. |
+
+Log each decision in DESIGN.md on one line only, using `date | request | files and keys | previous value | check`.
 
 ## Which file wins
 
@@ -46,7 +80,7 @@ Use display auto (自动) for a marketing block inside an existing section. It s
 
 Filter before ranking. Choose D03 real quantity tiers, then D07 verified coupon, then D04 only with a gift integration, then D01 approved note. Stop at one. D06 can describe that same campaign. Keep D02 by the price. Never stack an independent coupon on the product offer. A copy action reports Copied only after clipboard success. Shopify confirms discounts. Keep quantity added, amount added and final total distinct.
 
-For coupons and deadlines require campaign_id, market as a two-letter country, starts_at and ends_at with seconds and Z or numeric offset, time_zone and terms. Confirm the code, expiry, combination rules, variant and plan eligibility. Use the actual offset on that date. Never reset timers on reload.
+Merchant-supplied code and terms authorize display, including custom.campaign. Optional market accepts comma-separated country codes or blank for all. Optional campaign_id and time_zone are labels. Supply only real dates with seconds and Z or offset. starts_at is optional. Only a deadline needs ends_at. Creating a Shopify discount is separate. Use the actual offset on that date. Never reset timers on reload.
 
 Read closest.product and its selected variant. Use variant facts before shared product facts. Check stock tracking, denial of overselling and the approved threshold. Show only deduplicated sessions observed under five minutes ago. Check the rating count, scale and distribution. A bad distribution cannot support a histogram. Ask for comparison subjects, matching units, method, date and source. Verify permission for quotes and media. Require net sales, market, period and verified order for ranking. Keep recent history local, optional, erasable and consented.
 
@@ -74,7 +108,7 @@ Use the file kind and ID below. A snippet is rendered by its caller. Check the h
 - `blocks/_footer-text` · Contact information / 联系信息 · footer · A09
 - `blocks/_free-shipping` · Free shipping progress / 包邮进度 · bag · G06
 - `blocks/_offer` · Primary offer / 主要优惠 · S3 · D01 D03 D07
-- `blocks/_product-card` · Product card, product tile / 商品卡片、商品格 · card · C08
+- `blocks/_product-card` · Product card, product tile / 商品卡片、商品格 · card · C08 F01
 - `blocks/_promise` · Promise / 承诺 · H7 S6 · G05
 - `blocks/_question` · Question and answer / 问题与答案 · S8 H7 L7 · F10
 - `blocks/_step` · Instruction step / 操作步骤 · S8 H4 L7 · F06
@@ -142,6 +176,7 @@ Use the file kind and ID below. A snippet is rendered by its caller. Check the h
 - `snippets/prose` · Rich text / 富文本 · body
 - `snippets/quantity-breaks` · Volume pricing / 数量折扣 · S3 · D03
 - `snippets/quantity` · Quantity / 数量 · S1
+- `snippets/quick-action` · Quick purchase / 快捷购买 · H1 card · C08 G01 B01
 - `blocks/ranking` · Top five / 销量前五 · H5 · B06
 - `snippets/rating` · Review score, review stars / 评分、评价星级 · S2 card · C07 E01
 - `blocks/recently-viewed` · Recently viewed / 最近浏览 · L7 H7 · H01
@@ -151,7 +186,7 @@ Use the file kind and ID below. A snippet is rendered by its caller. Check the h
 - `snippets/search-field` · Find products / 搜索商品 · header
 - `sections/search` · Search results / 搜索结果 · L3 L4 L5 L6
 - `sections/services` · Delivery and returns / 配送与退货 · H7 · G05
-- `sections/shortcuts` · Collection links / 系列快捷入口 · H2 · A04 B03
+- `sections/shortcuts` · Collection links / 系列快捷入口 · H2 · A04 B03 B05
 - `snippets/signup` · Email signup / 邮件注册 · footer H7 · A10
 - `blocks/size-guide` · Size guide / 尺码指南 · S4 S8
 - `blocks/specs` · Specifications / 规格参数 · S8 · F09

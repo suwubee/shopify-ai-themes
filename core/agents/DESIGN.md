@@ -32,6 +32,8 @@ Do show useful facts beside the choice they affect. Do leave source and scope wi
 
 ## After a redesign
 
-Update the position, type and component examples above. Regenerate the token index from the live token snippet in the source repository. Record the date, scope, reason, previous choices, replacement choices and rollback path below. Verify all tones, phone and desktop geometry, product and cart with real content. Preserve earlier decisions.
+Update the position, type and component examples above. Regenerate the token index from the live token snippet in the source repository. Record one line below using the log format. Verify all tones, phone and desktop geometry, product and cart with real content. Preserve earlier decisions.
 
 ## Decision log
+
+One line per edit, using `date | request | files and keys | previous value | check`.

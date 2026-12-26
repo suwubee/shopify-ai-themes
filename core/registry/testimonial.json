@@ -1,7 +1,7 @@
 {
   "kind": "block",
   "id": "testimonial",
-  "purpose": "Add a permitted quotation, public name and source.",
+  "purpose": "Permitted quote and public name, optional source",
   "aliases": {
     "en": [
       "Customer voices"
@@ -37,7 +37,7 @@
   },
   "requires": {
     "all": [
-      "Add a permitted quotation, public name and source."
+      "Permitted quote and public name, optional source"
     ]
   },
   "empty": "omit, editor guidance only",
@@ -54,7 +54,7 @@
       "adjust layout and labels within the slot"
     ],
     "ask": [
-      "confirm the source, scope and permission to publish"
+      "confirm permission to use the quote and name"
     ],
     "never": [
       "invent a customer or edit out criticism"

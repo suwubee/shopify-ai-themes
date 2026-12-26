@@ -1,0 +1,75 @@
+# Shopify AI Themes
+
+[简体中文](README.zh-CN.md) · [Releases](https://github.com/suwubee/shopify-ai-themes/releases) · [Component status](docs/COMPONENT_STATUS.md) · [Editing with AI](docs/AI_EDITING.md)
+
+Two Shopify Online Store 2.0 themes share one buying path and a vocabulary for changing it. A merchant can ask for a warmer shop, a new shelf or a real offer. The theme gives an editor or coding agent named settings, existing blocks and rules for what to show when evidence is missing.
+
+## Choose a storefront
+
+**Joy** is for gift discovery. A buyable lead, occasion shortcuts, soft picture tiles and a second shelf of two large items give the page its rhythm. Choose a shortcuts menu to offer real budgets and occasions. Otherwise the pills link to available collections.
+
+![Joy on a warm paper background with a pink lead, a lamp purchase action and six pastel product tiles](docs/images/joy.jpg)
+
+**Market** is for comparing a large catalogue. Search sits above categories. Product pictures, prices and key specifications align across the row. The second shelf uses a small-picture list.
+
+![Market with centred search, a category row, thumbnail shortcuts and a six-column comparison grid](docs/images/market.jpg)
+
+Screenshots use the fictional showroom fixture. Demo inventory, ratings, illustrations and menus stay in the preview. Each theme includes three palette presets. Core is also available as a neutral starting point.
+
+## For merchants
+
+1. Download **joy.zip** or **market.zip** from [Releases](https://github.com/suwubee/shopify-ai-themes/releases) when available. Choose the theme archive, not GitHub’s source archive.
+2. In Shopify admin open **Online Store → Themes → Import theme → Upload zip file**. Keep your current theme. Preview the uploaded draft, choose menus and images and enter only applicable commerce facts.
+3. Try “Use forest green for primary actions and keep the rest of my colours.” Ask Sidekick in a supported editing surface or change the Brand setting in the palette. The [editing guide](docs/AI_EDITING.md) explains classic editor and Canvas differences. Review changes before publishing.
+4. Test a real variant, a sold-out item, shipping, language, cart and checkout handoff on a phone. An offer shown in the theme still needs an active discount in Shopify.
+
+[38 phrases](prompts/sidekick-phrases.md) · [Recolour](prompts/recolor.md) · [Seasonal changes](prompts/season.md) · [Add a component](prompts/add-component.md)
+
+## How it fits together
+
+```text
+Shared Liquid, settings and native forms     Component registry + schemas
+                 │                                      │
+      Joy or Market composition              Maps + editing instructions
+                 └─────────────── build ────────────────┘
+                                   │
+                     Theme folder + upload ZIP
+                                   │
+                   Merchant settings and page order
+```
+
+| Merchant request | What to locate in a typical theme | Here |
+| --- | --- | --- |
+| Change the primary colour | The relevant schemes, overrides and button styles | One active palette brand key, with contrast derived for eleven tones |
+| Add an offer | Eligible sections, app or custom code | Coupon with code and terms. A real deadline is optional |
+| Change the first screen | Theme-specific templates and assets | Hero, shortcuts, shelf composition and their instance order |
+| Preserve edits on upgrade | Differences from the installed version | Three-way merge into a fresh draft, with a conflict report |
+
+Themes vary. Many already provide schemes and blocks. The difference here is the published [map by slot](docs/COMPONENT_MAP.md), [machine-readable catalogue](docs/component-map.json) and repeatable checks.
+
+**Marketing** includes coupons, real deadlines, promises, FAQs, step cards, comparisons, before-and-after sliders, shoppable scenes, testimonials, signup, video, rankings, measurements, review summaries and optional browsing history. The [status ledger](docs/COMPONENT_STATUS.md) covers 80 needs, including 39 built, 15 shared and 26 requiring future work, apps or other surfaces. It also records 12 declined designs and alternatives. See [marketing data](docs/MARKETING.md) before connecting claims.
+
+## For theme makers
+
+Use Node 22 or later and Git.
+
+```sh
+npm ci
+npx --no-install playwright-core install chromium
+npm run check
+npm test
+npm run build -- joy
+npm run preview -- --dir dist/joy --fixture showroom
+```
+
+Open the printed local URL. Run `npm run build -- market` for Market or `npm run build` for core. Output lives under dist. Start a sibling with `node tools/new-theme.mjs studio --from joy` and `npm run build -- studio`. See [architecture](ARCHITECTURE.md), [method](docs/METHOD.md), [lessons](docs/LESSONS.md), [theme recipe](prompts/new-theme.md) and [release and upgrade steps](docs/RELEASE.md).
+
+## For agents
+
+Read [repository instructions](AGENTS.md) when developing. In a built theme read its own AGENTS.md and DESIGN.md. Find an existing block first. Preserve merchant copy, eligibility, app blocks and native purchase forms. [Run local evaluations](evals/README.md) to test an editing command against English and Chinese requests.
+
+## Verification and licence
+
+Automated tests use a LiquidJS simulation and Chromium. Actual Shopify uploads, Sidekick, Canvas, editor preset switching, third-party apps, international pricing, payment providers and checkout still require store testing. Other browsers need manual review. This independent project makes no Theme Store certification claim.
+
+[MIT](LICENSE) · [Third-party notices](NOTICE) · [Contributing](CONTRIBUTING.md)

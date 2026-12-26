@@ -30,7 +30,7 @@ The base [offer block](../core/theme/blocks/_offer.liquid) checks D03, then D07 
 
 | Claim | Minimum evidence and failure behaviour |
 | --- | --- |
-| Urgency | Use a real campaign ID, start and end instants, and the merchant's time zone. Convert with the offset in force on that date. Display the date, time and zone. Use start inclusive and end exclusive. Hide on expiry, including in an open tab. Reloading must never reset a timer. |
+| Urgency | Require a label and a real future end with seconds and UTC offset. Start is optional and inclusive. Hide at expiry, including in an open tab. Never restart on reload. |
 | Stock | Check [variant availability, tracking and inventory policy](https://shopify.dev/docs/api/liquid/objects/variant). For low stock require a positive tracked count at or below an approved threshold and no continued selling after depletion. Never invent scarcity or imply a cart hold. |
 | Viewers | Require deduplicated active sessions for this product, an observation time and a defined freshness interval. Label the measured unit. Hide zero, stale, future or missing readings. Never seed or randomise them. |
 | Sales and rankings | Record product scope, market, window, unit, cancellations and returns. Rank by the same net measure throughout. A curated list can be called “Selected products”. Never relabel it as sales. |
@@ -85,7 +85,7 @@ The first six rows are Shopify standard definitions. The remaining `custom` keys
 | `custom.origin_proof` | `metaobject_reference` | Product or variant | Documented origin, covered item, reference and review date. |
 | `custom.certifications` | `list.metaobject_reference` | Product or variant | Subject, issuer, scope, evidence and validity. |
 | `custom.comparisons` | `list.metaobject_reference` | Product | Subjects, method, units, source and date for each row. |
-| `custom.campaign` | `metaobject_reference` | Product or collection | Campaign ID, market, terms, code or gift, start, end and time zone. |
+| `custom.campaign` | `metaobject_reference` | Product or collection | Code and terms, with optional scope and dates. |
 | `custom.quantity_offers` | `json` | Variant | Optional display mirror with rule ID, scope, tiers, currency and expiry. Empty list opts out. |
 | `custom.shipping_terms` | `list.metaobject_reference` | Shop | Per market and method, include currency, eligible subtotal basis, threshold and policy link. |
 
@@ -95,11 +95,11 @@ For specifications, box contents and origin, the selected variant takes preceden
 
 - Each `custom.specifications` row needs `label`, `value`, `unit` and `method`, each a `single_line_text_field`.
 - `custom.origin_proof` needs `origin` and `subject` (single-line text), `reference` (`url`) and `reviewed_at` (`date`). Name the covered item.
-- Product `custom.campaign` needs `campaign_id`, `market` (two-letter country), `time_zone`, `terms`, `code` (single-line text) and `starts_at` and `ends_at` (`date_time`). Attach only campaigns that cover all buyable variants in that market. Standalone blocks use the same fields. Enter manual dates with seconds and Z or an explicit offset, such as `2028-06-01T09:00:00+08:00`. Match the zone to the offset on that date. A deadline alone needs no code.
+- For a coupon, including product `custom.campaign`, the merchant supplies `code` and `terms` (single-line text). Optional single-line fields are `benefit`, `campaign_id`, `time_zone` and `market` (comma-separated country codes, blank for all). Optional `starts_at` and `ends_at` use `date_time`. Apply only to eligible variants. A deadline uses `benefit` or `terms` as its label and requires `ends_at`. Manual dates include an offset, for example `2028-06-01T09:00:00+08:00`.
 - Pair `custom.live_viewers` with `custom.viewers_updated_at` on the product. Only positive observations less than 300 seconds old qualify. Read rating, count and distribution from the same product.
 - Viewing history defaults off and also requires Shopify preference consent. Store titles, paths and thumbnail URLs in the browser for this language and country, with a clear action. Keep prices and stock out of this history. Services can include verified support hours and warranty coverage. Delivery, returns and the shipping threshold remain global commerce facts.
 
-For a campaign record, pair each `date_time` with an explicit business time zone. Store a resolved instant consistently and verify it across daylight saving changes. Check expiry when rendering and again in the browser. Without scripts an open page cannot update itself, so print the absolute deadline and enforce it on the server.
+A coupon without an end has no urgency. Show any supplied absolute end, check the offset across daylight saving and enforce eligibility in Shopify. Without scripts the date stays visible until the next request. For a testimonial use a permitted quote and public name. Include the original link if provided.
 
 Update related readings together. If the source cannot guarantee a coherent snapshot, use one structured record. For an AI edit, ask the merchant for missing terms or proof. Leave the feature off until verified.
 
@@ -152,7 +152,7 @@ Update related readings together. If the source cannot guarantee a coherent snap
 | D03 | Quantity tiers | S3 | Theme | Show supplied break quantities, unit prices and totals. Check the plan and cart basis. |
 | D04 | Gift with purchase | S3 | Data | Verify gift variant, stock, qualifying rule, selection steps and return terms. |
 | D05 | Cheapest item deal | S3 | Data | Identify the eligible set and affected unit. Use actual allocations for savings. |
-| D06 | Deadline | Inside S3 / H4 | Theme | Attach the campaign end and zone to the offer. Hide at expiry. |
+| D06 | Deadline | Inside S3 / H4 | Theme | Give a label and real end with offset. Hide at expiry. |
 | D07 | Copy coupon | H4 / S3 | Theme | Show code and terms. Report clipboard success only. |
 | D08 | Fixed bundle | Purchase area / S8 | Data | Read a sellable bundle with component quantities, price and availability. |
 | D09 | Mix and match | Configurator before S5 | Data | Use a bundle service for allowed variants, counts and validation. |

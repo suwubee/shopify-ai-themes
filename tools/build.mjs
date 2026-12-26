@@ -24,7 +24,7 @@ function overlay(out, dir) {
   const manifest = json(join(dir, 'theme.json'))
   const { defaults = {}, locales = {}, compositions = {}, replacements = {} } = manifest
   for (const key of Object.keys(manifest)) {
-    if (!['name', 'defaults', 'locales', 'compositions', 'replacements'].includes(key)) {
+    if (!['name', 'version', 'tintUse', 'sampleKeys', 'presets', 'defaults', 'locales', 'compositions', 'replacements'].includes(key)) {
       throw Error('Unknown manifest key ' + key)
     }
   }
@@ -60,6 +60,13 @@ function overlay(out, dir) {
       else field.default = value
     }
     write(path, groups)
+  }
+  if (manifest.presets) {
+    const data = 'config/settings_data.json'
+    const { palette } = defaults
+    const presets = Object.fromEntries(Object.entries(manifest.presets).map(([name, colors]) =>
+      [name, { palette: colors === 'default' ? palette : colors }]))
+    write(data, { ...JSON.parse(out.get(data)), current: { ...JSON.parse(out.get(data)).current, ...defaults }, presets })
   }
   for (const [key, changes] of Object.entries(locales)) {
     const file = 'locales/' + key + '.json'

@@ -1,0 +1,40 @@
+@layer skin {
+  .rosette { color: var(--color-link); }
+  .wordmark, .signature strong, .identity:not(.wide) h1, .closing, .intro em { font: italic var(--heading-weight) 1.7rem/1.1 var(--font-heading); }
+  .intro em { font-size: 1em; line-height: inherit; }
+  :is(.wordmark, .identity h1, .intro em):is(:lang(ja),:lang(zh)) { font-style: normal; }
+  .wordmark { font-size: clamp(1.25rem, 2.4vw, 2.2rem); }
+  .wordmark .long { font-size: .82rem; }
+  .wordmark svg { inline-size: 1.05em; }
+  .mast { border-block-end: 1px solid var(--color-border); }
+  .header-search form { border: none; background: var(--color-raised); color: var(--color-on-raised); }
+  .hero, footer { border-radius: calc(var(--radius) * 1.4); }
+  .lead { margin-block-start: 12px; }
+  .intro h1 { line-height: 1.07; padding-block-end: .15em; }
+  .intro .button { padding-inline: 2em; }
+  .button, .pill, .choices select, .badge, .newsletter input, .newsletter button { border-radius: 100px; }
+  .badge { font-weight: 700; }
+  .card h3 { font-weight: 700; }
+  .card .quick-add button:not(:hover), .choose:not(:hover) { color: var(--color-link); }
+  .shelf-head h2 { font-size: clamp(1.4rem, 2.5vw, 2.25rem); }
+  .offer, .campaign:not(.timing) {
+    mask: radial-gradient(circle at left, transparent 7px, currentColor 8px) left / 51% 100% no-repeat,
+          radial-gradient(circle at right, transparent 7px, currentColor 8px) right / 51% 100% no-repeat;
+    padding-inline: 18px;
+  }
+  .offer { border-radius: calc(.6 * var(--radius)); }
+  .thumbs a, .thumbs img { border-radius: 50%; }
+  footer { border-end-start-radius: 0; border-end-end-radius: 0; margin-block-start: var(--space); }
+  @media (min-width: 900px) {
+    .identity:not(.wide) h1 { font-size: clamp(2rem, 3vw, 3.25rem); }
+    .hero .intro h1 { font-size: clamp(2.5rem, 4.4vw, 4.35rem); }
+    .intro .button { min-block-size: 56px; }
+  }
+  @media (max-width: 679px) {
+    .wordmark { margin-inline: auto; }
+    .product-main .slide { --photo-size: min(37svh, 360px); }
+    .intro h1 { font-size: 1.85rem; }
+    .shortcuts a { min-inline-size: 106px; }
+    .mast { font-size: .875rem; }
+  }
+}

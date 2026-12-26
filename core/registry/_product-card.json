@@ -13,7 +13,8 @@
     ]
   },
   "modules": [
-    "C08"
+    "C08",
+    "F01"
   ],
   "slots": [
     "card"
@@ -34,7 +35,9 @@
     "hover": "settings.card_hover",
     "swatches": "settings.card_swatches",
     "customization": "product.metafields.custom.requires_customization",
-    "variant_count": "closest.product.variants_count"
+    "variant_count": "closest.product.variants_count",
+    "layout": "settings.card_layout",
+    "spec": "closest.product.metafields.custom.key_spec"
   },
   "requires": {
     "all": [

@@ -137,3 +137,9 @@ For an agent, read the schema for settings and the registry for intent. Prefer s
 4. **What did we actually verify?** Separate fixtures, an authorised unpublished preview with real catalogue content, real devices and any authorised live checks. Record viewport, language, currency, configuration, picture count, button edge and usable edge. Mark each result passed, failed, untested or awaiting merchant data.
 
 Turn a defect into a [lesson](LESSONS.md). For example, a collection introduction moves below the grid visually but stays above it in reading order. Appending products now jumps past them. Reproduce with a short introduction. Align reading and visual order, then check the first new card's position and focus. Test with and without the introduction. Run the check against the broken and fixed versions. Look for other pages using the same pattern. Keep the general rule here and the exact dimensions with the style.
+
+## Two ways to apply the method
+
+Joy leads with a single purchasable object, a price and a gift menu. Its first shelf ends after six products. A second pair ends with a browse link when there is more to see. Market gives desktop search a row above the categories and keeps the catalogue lead within 320 px for ordinary content. A comparison grid gives way to a small-picture list. Both reuse the same card, product form and cart behaviour.
+
+Measure the built themes after the selected fonts settle. Include saved palettes, long names, real evidence and missing photos. Budget and occasion shortcuts require a menu with working destinations. Without it, show populated collections. A discount code and merchant terms can stand alone. Use an absolute end only for a real deadline.

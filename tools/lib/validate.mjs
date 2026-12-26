@@ -1,3 +1,4 @@
+import { validDeclined, validEntry } from './status.mjs'
 import { checkScript } from './scripts.mjs'
 import { join } from 'node:path'
 import { readFileSync } from 'node:fs'
@@ -145,6 +146,10 @@ function inspect(dir, records, fail, warn, archiveSize) {
   }
   palette(settingsPath, grids[0]?.default)
   const current = docs.get('config/settings_data.json')?.current
+  for (const [name, preset] of Object.entries(docs.get('config/settings_data.json')?.presets ?? {})) {
+    if (preset.palette) palette('preset ' + name, preset.palette)
+    checkValues('config/settings_data.json', preset, globalFields, fail)
+  }
   if (current?.palette) palette('config/settings_data.json', current.palette)
   if (current && typeof current === 'object') {
     const { sections, blocks, content_for_index, ...values } = current
@@ -246,7 +251,7 @@ function inspect(dir, records, fail, warn, archiveSize) {
   const components = []
   const covered = new Set()
   for (const file of files(records)) {
-    if (['slots.json', 'tones.json', 'palettes.json', 'modules.json'].includes(file)) continue
+    if (['slots.json', 'tones.json', 'palettes.json', 'modules.json', 'declined.json'].includes(file)) continue
     const entry = json(join(records, file))
     const path = entry.kind + 's/' + entry.id + '.liquid'
     components.push(entry)
@@ -286,11 +291,12 @@ function inspect(dir, records, fail, warn, archiveSize) {
       if ((owner && owner !== entry.kind) || !fields?.some(f => f.id === key)) fail('registry-source', file, source)
     }
   }
+  if (!validDeclined(json(join(records, 'declined.json')))) fail('declined', 'declined.json', 'Incomplete design decision')
   if (Object.keys(modules).length !== 80) fail('module-count', 'modules.json', 'Expected all 80 IDs')
   for (const [id, item] of Object.entries(modules)) {
     if (!/^[A-H](0[1-9]|10)$/.test(id) || !item.name?.en || !item.name.zh || !item.slot ||
       !item.rule?.en || !item.rule.zh || !['built', 'shared', 'app', 'outside', 'later'].includes(item.status) ||
-      (['built', 'shared'].includes(item.status) ? !item.components?.length : !item.needs)) {
+      !validEntry(item)) {
       fail('module-shape', 'modules.json', id)
     }
     for (const name of item.components ?? []) {

@@ -15,25 +15,16 @@
     {% else %}
       <div class="no-photo">{% render 'icon', name: 'box' %} {{ 'product.photo' | t }}</div>
     {% endif %}
-    {% if item.available %}
-      {% assign variant = item.variants.first %}
-      {% if item.metafields.custom.requires_customization.value != true and item.variants_count == 1 and variant.available and variant.selling_plan_allocations.size == 0 and variant.requires_selling_plan == false and item.gift_card? == false %}
-        {% assign quick_id = 'Quick-' | append: section.id | append: '-' | append: item.id %}
-        {% form 'product', item, id: quick_id, class: 'quick-add' %}
-          <input type="hidden" name="id" value="{{ variant.id }}">
-          <input type="hidden" name="quantity" value="{{ variant.quantity_rule.min }}">
-          <button type="submit" aria-label="{{ 'product.add' | t }} {{ item.title | escape }}">+</button>
-        {% endform %}
-      {% else %}
-        <a class="choose" href="{{ item.url }}" aria-label="{{ 'product.choose' | t }} {{ item.title | escape }}" title="{{ 'product.choose' | t }}">{% render 'icon', name: 'options' %}</a>
-      {% endif %}
-    {% endif %}
-    <div class="card-copy">
+    {% render 'quick-action', item: item, host: section.id, banner: false %}
+    <div class="card-copy" data-card="{{ settings.card_layout }}">
       {% if settings.show_badges %}{% render 'badge', product: item %}{% endif %}
       <h3><a class="card-link" href="{{ item.url }}">{{ item.title | escape }}</a></h3>
       <div class="card-meta">
         {% render 'price', purchase: false, product: item, variant: nil %}
         {% if settings.show_ratings %}{% render 'rating', product: item %}{% endif %}
+        {% if settings.card_layout != 'standard' and item.metafields.custom.key_spec.value != blank %}
+          <small class="card-spec">{{ item.metafields.custom.key_spec.value | escape }}</small>
+        {% endif %}
         {% if settings.card_swatches %}
           {% for option in item.options_with_values %}
             {% assign samples = option.values | where: 'swatch' %}

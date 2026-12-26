@@ -1,5 +1,5 @@
 {% doc %}
-  Add the campaign window, time zone and terms. No parameters.
+  Give a label and an absolute end time. No parameters.
 {% enddoc %}
 {% capture panel %}
   {% render 'campaign', benefit: block.settings.benefit, destination: block.settings.destination, action_text: block.settings.action_text, code: '', campaign_id: block.settings.campaign_id, market: block.settings.market, starts_at: block.settings.starts_at, ends_at: block.settings.ends_at, time_zone: block.settings.time_zone, terms: block.settings.terms, deadline: true, clock: block.settings.clock %}
@@ -78,7 +78,7 @@
       "type": "text",
       "id": "benefit",
       "label": "t:fields.benefit",
-      "info": "t:help.benefit"
+      "info": "t:help.deadline_label"
     },
     {
       "type": "text",
@@ -102,7 +102,7 @@
       "type": "text",
       "id": "ends_at",
       "label": "t:fields.ends_at",
-      "info": "t:help.ends_at"
+      "info": "t:help.deadline_end"
     },
     {
       "type": "text",

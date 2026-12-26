@@ -1,7 +1,7 @@
 {
   "kind": "block",
   "id": "deadline",
-  "purpose": "Add the campaign window, time zone and terms.",
+  "purpose": "Label and future end with UTC offset",
   "aliases": {
     "en": [
       "Countdown to a real date"
@@ -44,7 +44,7 @@
   },
   "requires": {
     "all": [
-      "active campaign in the current market"
+      "Label and future end with UTC offset"
     ]
   },
   "empty": "omit, editor guidance only",
@@ -61,7 +61,7 @@
       "adjust layout and labels within the slot"
     ],
     "ask": [
-      "confirm the source, scope and permission to publish"
+      "ask for a missing label or real end with offset"
     ],
     "never": [
       "reset a deadline for each visitor"

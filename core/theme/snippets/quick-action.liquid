@@ -1,0 +1,23 @@
+{% doc %}
+  Share quick purchase eligibility between the banner and product cards.
+  @param {product} item - Featured item.
+  @param {string} host - Unique section ID.
+  @param {boolean} banner - Use a labelled action in a banner.
+{% enddoc %}
+{% if item.available %}
+  {% assign variant = item.variants.first %}
+  {% if item.metafields.custom.requires_customization.value != true and item.variants_count == 1 and variant.available and variant.selling_plan_allocations.size == 0 and variant.requires_selling_plan == false and item.gift_card? == false %}
+    {% assign quick_id = 'Quick-' | append: host | append: '-' | append: item.id %}
+    {% form 'product', item, id: quick_id, class: 'quick-add' %}
+      <input type="hidden" name="id" value="{{ variant.id }}">
+      <input type="hidden" name="quantity" value="{{ variant.quantity_rule.min }}">
+      <button type="submit" aria-label="{{ 'product.add' | t }} {{ item.title | escape }}"{% if banner %} class="button"{% endif %}>{% if banner %}{% render 'icon', name: 'bag' %} {{ 'product.add' | t }}{% else %}+{% endif %}</button>
+    {% endform %}
+  {% elsif banner %}
+    <a class="button" href="{{ item.url }}">{{ 'product.choose' | t }}</a>
+  {% else %}
+    <a class="choose" href="{{ item.url }}" aria-label="{{ 'product.choose' | t }} {{ item.title | escape }}" title="{{ 'product.choose' | t }}">{% render 'icon', name: 'options' %}</a>
+  {% endif %}
+{% elsif banner %}
+  <a class="button" href="{{ item.url }}">{{ 'hero.item' | t }}</a>
+{% endif %}

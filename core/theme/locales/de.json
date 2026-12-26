@@ -23,7 +23,9 @@
     "title": "Für jeden Tag",
     "welcome": "Willkommen im Shop",
     "soon": "Bald erhältlich.",
-    "item": "Zum Produkt"
+    "item": "Zum Produkt",
+    "line": "Für dich",
+    "count": "{{ count }} Produkte"
   },
   "shelf": {
     "title": "Unsere Auswahl",
@@ -109,7 +111,8 @@
     "news": "Auf dem Laufenden bleiben",
     "subscribe": "Abonnieren",
     "subscribed": "Danke für die Anmeldung.",
-    "consent": "Mit der Anmeldung stimmen Sie dem Erhalt von Werbe-E-Mails zu. Sie können sich jederzeit abmelden."
+    "consent": "Mit der Anmeldung stimmen Sie dem Erhalt von Werbe-E-Mails zu. Sie können sich jederzeit abmelden.",
+    "signoff": "Danke für deinen Besuch."
   },
   "gift": {
     "title": "Geschenkgutschein",
@@ -156,8 +159,8 @@
     "days": "T"
   },
   "guidance": {
-    "coupon": "Gutschein · Bitte geprüfte Angaben ergänzen.",
-    "deadline": "Frist · Bitte geprüfte Angaben ergänzen.",
+    "coupon": "Code und Bedingungen eingeben.",
+    "deadline": "Titel und künftiges Ende mit Zeitzonenversatz eingeben.",
     "promises": "Serviceversprechen · Bitte geprüfte Angaben ergänzen.",
     "_promise": "Versprechen · Bitte geprüfte Angaben ergänzen.",
     "faq": "Häufige Fragen · Bitte geprüfte Angaben ergänzen.",
@@ -167,7 +170,7 @@
     "comparison": "Vergleich · Bitte geprüfte Angaben ergänzen.",
     "before-after": "Vorher und nachher · Bitte geprüfte Angaben ergänzen.",
     "lookbook": "Den Look kaufen · Bitte geprüfte Angaben ergänzen.",
-    "testimonial": "Kundenstimmen · Bitte geprüfte Angaben ergänzen.",
+    "testimonial": "Freigegebenes Zitat und Namen eingeben. Link optional.",
     "newsletter": "Newsletter · Bitte geprüfte Angaben ergänzen.",
     "video": "Video · Bitte geprüfte Angaben ergänzen.",
     "ranking": "Top fünf · Bitte geprüfte Angaben ergänzen.",

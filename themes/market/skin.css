@@ -1,0 +1,22 @@
+@layer skin {
+  .cartons { color: var(--color-link); inline-size: 1em; }
+  .mast { font-variant-numeric: tabular-nums; }
+  header { box-shadow: inset 0 -1px var(--color-border); }
+  .header-search form { border-color: var(--color-link); }
+  .mast[data-nav="stacked"] .header-search { margin-block-start: 8px; }
+  .lead { margin-block-start: 14px; }
+  .intro h1 { font-size: clamp(1.8rem, 3.2vw, 3rem); letter-spacing: -.02em; }
+  .intro small { font-weight: 600; color: var(--color-text-muted); }
+  .card { border-inline-end: 1px solid var(--color-border); padding-inline-end: 10px; }
+  .card h3 { line-height: 1.22; font-weight: 600; }
+  .shelf .grid { column-gap: 10px; }
+  .quick-add button, .choose { border: 1px solid var(--color-border); border-radius: var(--radius); box-shadow: none; }
+  .price { font-variant-numeric: tabular-nums; }
+  .identity h1 { letter-spacing: -.018em; }
+  .shelf-head h2 { font-size: clamp(1.25rem, 2vw, 1.6rem); }
+  footer h2 { font-size: 1rem; }
+  @media (max-width: 679px) {
+    .card { border: 0; padding: 0; }
+    .intro { padding: 14px; }
+  }
+}

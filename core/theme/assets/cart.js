@@ -73,7 +73,7 @@ async function mutate(action, data, origin) {
   if (writing || !views().length) return
   writing = true
   const product = origin.closest('product-view')
-  const card = origin.closest('.card')
+  const card = origin.closest('.card, .hero')
   const view = origin.closest('cart-view')
   const line = origin.closest('[data-line]')
   const key = line?.dataset.line

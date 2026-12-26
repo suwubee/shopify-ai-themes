@@ -15,7 +15,7 @@
     {% endcapture %}
     {% assign facts = facts | strip %}
     {% if facts != blank %}
-      <details class="fold"><summary>{{ 'marketing.specs' | t }}</summary><dl>{{ facts }}</dl></details>
+      <details class="fold"{% if block.settings.expanded %} open{% endif %}><summary>{{ 'marketing.specs' | t }}</summary><dl>{{ facts }}</dl></details>
     {% endif %}
   {% endif %}
 {% endcapture %}
@@ -92,6 +92,13 @@
       ],
       "info": "t:help.tone",
       "default": "page"
+    },
+    {
+      "type": "checkbox",
+      "id": "expanded",
+      "label": "t:fields.expanded",
+      "info": "t:help.expanded",
+      "default": false
     }
   ],
   "presets": [

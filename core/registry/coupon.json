@@ -38,7 +38,7 @@
   },
   "requires": {
     "all": [
-      "verified campaign, eligible country, code and absolute window"
+      "Code and terms"
     ]
   },
   "empty": "omit",

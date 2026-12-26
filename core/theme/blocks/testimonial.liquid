@@ -1,11 +1,11 @@
 {% doc %}
-  Add a permitted quotation, public name and source. No parameters.
+  Add a permitted quotation, public name and optional source. No parameters.
 {% enddoc %}
 {% capture panel %}
-  {% if block.settings.quote != blank and block.settings.author != blank and block.settings.source != blank %}
+  {% if block.settings.quote != blank and block.settings.author != blank %}
     <figure>
       <blockquote>{{ block.settings.quote | escape }}</blockquote>
-      <figcaption class="attribution"><strong>{{ block.settings.author | escape }}</strong><a href="{{ block.settings.source | escape }}">{{ 'marketing.source' | t }}</a></figcaption>
+      <figcaption class="attribution"><strong>{{ block.settings.author | escape }}</strong>{% if block.settings.source != blank %}<a href="{{ block.settings.source | escape }}">{{ 'marketing.source' | t }}</a>{% endif %}</figcaption>
     </figure>
   {% endif %}
 {% endcapture %}
@@ -95,7 +95,7 @@
       "type": "url",
       "id": "source",
       "label": "t:fields.source",
-      "info": "t:help.source"
+      "info": "t:help.quote_source"
     },
     {
       "type": "select",

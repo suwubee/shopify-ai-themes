@@ -34,7 +34,10 @@
     "heading": "section.settings.heading",
     "image": "section.settings.image",
     "collection": "section.settings.collection",
-    "page_title": "page.title"
+    "page_title": "page.title",
+    "lead_style": "section.settings.lead_style",
+    "lead_product": "section.settings.lead_product",
+    "second_line": "section.settings.second_line"
   },
   "requires": {
     "all": []

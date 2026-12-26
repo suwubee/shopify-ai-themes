@@ -13,6 +13,7 @@ class Reading extends HTMLElement {
         }
       }
     }
+    if (!this.hasAttribute('data-end')) return
     this.tick()
     window.addEventListener('pageshow', this.tick)
     document.addEventListener('visibilitychange', this.tick)

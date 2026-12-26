@@ -125,6 +125,23 @@
         "label": "t:fields.motion",
         "info": "t:help.motion",
         "default": true
+      },
+      {
+        "type": "select",
+        "id": "thumbnails",
+        "label": "t:fields.thumbnails",
+        "info": "t:help.thumbnails",
+        "default": "side",
+        "options": [
+          {
+            "value": "side",
+            "label": "t:choices.thumbnails_side"
+          },
+          {
+            "value": "below",
+            "label": "t:choices.thumbnails_below"
+          }
+        ]
       }
     ]
   },
@@ -163,6 +180,10 @@
           {
             "value": "tint",
             "label": "t:choices.tint"
+          },
+          {
+            "value": "cycle",
+            "label": "t:choices.tile_cycle"
           }
         ]
       },
@@ -203,6 +224,27 @@
         "label": "t:fields.remember_products",
         "info": "t:help.remember_products",
         "default": false
+      },
+      {
+        "type": "select",
+        "id": "card_layout",
+        "label": "t:fields.card_layout",
+        "info": "t:help.card_layout",
+        "default": "standard",
+        "options": [
+          {
+            "value": "standard",
+            "label": "t:choices.card_layout_standard"
+          },
+          {
+            "value": "compare",
+            "label": "t:choices.card_layout_compare"
+          },
+          {
+            "value": "quiet",
+            "label": "t:choices.card_layout_quiet"
+          }
+        ]
       }
     ]
   },

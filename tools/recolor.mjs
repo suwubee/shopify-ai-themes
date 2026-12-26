@@ -229,7 +229,7 @@ export function recolor(args, log = console.log, base = root) {
     const newline = previous.includes('\r\n') ? '\r\n' : '\n'
     const heading = /^## Decision log\s*$/m.test(previous) ? '' : newline + '## Decision log' + newline
     const notes = previous + heading + newline + '- ' + new Date().toISOString().slice(0, 10) +
-      ' · Palette change · ' + diff.join(' · ') + newline
+      ' | Palette change | ' + entry.file.split(/[\\/]/).at(-1) + ' palette | ' + diff.join(', ') + ' | Contrast report generated' + newline
     if (Buffer.byteLength(notes) >= 50000) throw Error('Decision log would exceed the DESIGN.md limit')
     operations.push([entry.file, entry.replace(edits)], [design, notes])
   }
