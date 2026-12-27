@@ -35,7 +35,7 @@
 3. 试着对支持该操作的 Sidekick 说“主按钮改成森林绿，其他颜色保持”。也可以直接调整调色板的品牌色。阅读 [AI 编辑指南](docs/AI_EDITING.zh-CN.md)了解传统编辑器与 Canvas 的区别。发布前核对改动。
 4. 用手机验证真实规格、售罄商品、配送、语言、购物车和结账交接。主题中展示的优惠仍需在 Shopify 配置有效折扣。
 
-[47 句常用说法](prompts/sidekick-phrases.zh-CN.md) · [换色](prompts/recolor.zh-CN.md) · [节日活动](prompts/season.zh-CN.md) · [添加组件](prompts/add-component.zh-CN.md)
+[54 句常用说法](prompts/sidekick-phrases.zh-CN.md) · [换色](prompts/recolor.zh-CN.md) · [节日活动](prompts/season.zh-CN.md) · [添加组件](prompts/add-component.zh-CN.md)
 
 ## 工作原理
 
@@ -58,6 +58,8 @@
 | 升级保留改动 | 与原安装版本的差异 | 三方合并到新草稿，冲突列出后停止 |
 
 不同主题各有能力，许多已提供颜色方案和区块。这里同时公开[按位置查找的地图](docs/COMPONENT_MAP.zh-CN.md)、[机器可读目录](docs/component-map.json)和可重复运行的检查。
+
+**查找商品**。页头支持三档标志大小、带可选系列图片的桌面分组菜单、手机抽屉、上滑显示导航和 Shopify 账户入口。搜索建议可包含文章和页面。列表显示结果数量、带名称的筛选条件、样本和完整品名。页脚优先使用店铺页脚菜单，支持八种社交主页和在 Shop 上关注。密码页订阅、放大文字、分享商品和兼容设备的三维查看由底座统一提供。
 
 **页面排版**可按需添加图文并排、等宽分栏、富文本、系列图块、最新文章、手动轮播、视频演示、推荐单品和自定义 Liquid。区段共用间距、宽度与对齐设置，修改只作用于当前区段。
 

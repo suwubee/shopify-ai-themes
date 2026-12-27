@@ -17,6 +17,14 @@
     .slide { --photo-size: 40svh; }
   }
   .slide :is(.picture, img, video, iframe, model-viewer) { display: block; inline-size: 100%; block-size: 100%; object-fit: contain; border: none; border-radius: var(--radius); }
+  product-model { display: block; position: relative; block-size: 100%; }
+  .slide product-model:has(model-viewer:defined) > img, .slide product-model > model-viewer:not(:defined) { display: none; }
+  .slide .shopify-model-viewer-ui { block-size: 100%; }
+  .slide [data-shopify-xr] { position: absolute; inset-block-start: 10px; inset-inline-start: 10px; }
+  [data-shopify-xr-hidden] { display: none; }
+  product-share { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  product-share button { text-decoration: underline; text-underline-offset: .2em; }
+  product-share label { display: grid; inline-size: 100%; gap: 4px; }
   .slide .picture { cursor: zoom-in; }
   .slide .picture:focus-visible, .thumbs a:focus-visible { outline-offset: -4px; }
   media-gallery:not(:defined) .media-index { display: none; }

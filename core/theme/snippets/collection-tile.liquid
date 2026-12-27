@@ -4,7 +4,7 @@
 {% enddoc %}
 {% assign count = group.products_count | default: 0 %}
 {% if count > 0 %}
-  {% assign photo = group.image | default: group.products.first.featured_image %}
+  {% assign photo = group.featured_image | default: group.image | default: group.products.first.featured_image %}
   <a class="tile" href="{{ group.url }}">
     {% if photo %}
       <div class="picture">{{ photo | image_url: width: 920 | image_tag: widths: '320, 640, 920', sizes: '(min-width: 680px) 33vw, 50vw', alt: '' }}</div>

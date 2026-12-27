@@ -77,6 +77,22 @@ function verify(id, dir, reply, changed, original) {
       return assert.match(full, /class="hero"[^]*class="wrap services"[^]*class="[^"]*shelf/)
     }
     case 'valentine': brand('#9b1746'); return hero('tint_1')
+    case 'find-menu': {
+      const menu = renderer({ dir, fixture: 'navigation' }).render()
+      assert.match(menu, /<header data-return/)
+      assert.match(menu, /data-menu="grouped"[^]*class="submenu">[^]*<img/)
+      return assert.match(menu, /class="mobile-menu/)
+    }
+    case 'find-search':
+      assert.match(html, /data-scope="products"/)
+      return assert.match(renderer({ dir, path: '/search' }).render(), /<form action="\/search" role="search"/)
+    case 'find-share':
+      return assert.match(product().render(), /<product-share data-url="\/products\/mug1"/)
+    case 'find-launch': {
+      const launch = renderer({ dir, path: '/password' }).render()
+      assert.doesNotMatch(launch, /class="newsletter"/)
+      return assert.match(launch, /type="password"/)
+    }
     case 'arrange-tiles':
     case 'arrange-posts':
     case 'arrange-buy':

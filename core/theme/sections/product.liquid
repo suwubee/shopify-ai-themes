@@ -1,5 +1,16 @@
 {% capture offer %}{% content_for 'block', type: '_offer', id: 'offer', closest.product: product %}{% endcapture %}
-{% capture extensions %}{% content_for 'blocks' %}{% endcapture %}
+{% capture extensions %}
+  {% if section.settings.share_product %}
+    <product-share data-url="{{ product.url | escape }}" data-copied="{{ 'product.copied_link' | t | escape }}">
+      <button type="button" hidden>{{ 'product.share' | t }}</button>
+      <span role="status"></span>
+      <label>{{ 'product.copy_link' | t }}
+        <input type="url" readonly value="{{ canonical_url | split: '?' | first | escape }}?variant={{ product.selected_or_first_available_variant.id }}">
+      </label>
+    </product-share>
+  {% endif %}
+  {% content_for 'blocks' %}
+{% endcapture %}
 <div class="region product-main" data-tone="{{ section.settings.tone }}">
   {% render 'purchase-view', product: product, host: section.id, featured: false, direct: true, offer: offer, extensions: extensions %}
 </div>
@@ -60,6 +71,13 @@
       ],
       "info": "t:help.tone",
       "default": "page"
+    },
+    {
+      "type": "checkbox",
+      "id": "share_product",
+      "label": "t:fields.share_product",
+      "info": "t:help.share_product",
+      "default": false
     }
   ],
   "enabled_on": {

@@ -13,14 +13,12 @@
   assign raised = palette.surface_2 | color_to_hex
   assign heading = settings.heading_font
   assign body = settings.body_font
-  assign emphasis = heading | font_modify: 'style', 'italic'
-  assign bold = body | font_modify: 'weight', 'bold'
-  assign display = heading | font_modify: 'weight', 'bold'
+  assign body_file = ''
   assign first = heading
   if heading.family == body.family
-    assign first = display | default: heading
-  else
-    assign display = nil
+    unless heading.system?
+      assign first = heading | font_modify: 'weight', 'bold' | default: heading
+    endunless
   endif
   assign tile = palette.surface_2
   if settings.picture_background == 'tint'
@@ -30,31 +28,43 @@
   endif
 -%}
 <meta name="theme-color" content="{{ palette.surface | color_to_hex }}">
-{% assign body_file = body | font_url %}
-{% assign heading_file = first | font_url %}
-{{ body_file | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
-{% if heading_file != body_file %}{{ heading_file | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}{% endif %}
+{% unless body.system? %}
+  {% assign body_file = body | font_url %}
+  {{ body_file | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+{% endunless %}
+{% unless first.system? %}
+  {% assign heading_file = first | font_url %}
+  {% if heading_file != body_file %}{{ heading_file | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}{% endif %}
+{% endunless %}
 <style>
   {%- liquid
-    assign faces = body | font_face: font_display: 'swap'
-    assign styles = 'bold,heading,display,emphasis' | split: ','
-    for style in styles
-      case style
-        when 'bold'
-          assign face = bold
-        when 'heading'
-          assign face = heading
-        when 'display'
-          assign face = display
-        when 'emphasis'
-          assign face = emphasis
-      endcase
-      if face
-        assign rule = face | font_face: font_display: 'swap'
-        unless faces contains rule
-          assign faces = faces | append: rule
-        endunless
+    assign faces = ''
+    assign fonts = 'body_font,heading_font' | split: ','
+    for key in fonts
+      assign family = settings[key]
+      if family.system?
+        continue
       endif
+      for weight in (1..2)
+        assign face = family
+        if weight == 2
+          assign face = family | font_modify: 'weight', 'bold'
+        endif
+        if face == blank
+          continue
+        endif
+        for style in (1..2)
+          if style == 2
+            assign face = face | font_modify: 'style', 'italic'
+          endif
+          if face
+            assign rule = face | font_face: font_display: 'swap'
+            unless faces contains rule
+              assign faces = faces | append: rule
+            endunless
+          endif
+        endfor
+      endfor
     endfor
     echo faces
   -%}
@@ -63,6 +73,7 @@
 @layer reset, tokens, base, components, skin;
 @layer tokens {
   :root {
+    {% if settings.larger_text %}font-size: 112.5%;{% endif %}
     --font-body: "{{ body.family }}", {{ body.fallback_families }};
     --font-heading: "{{ heading.family }}", {{ heading.fallback_families }};
     --heading-weight: {{ first.weight }};

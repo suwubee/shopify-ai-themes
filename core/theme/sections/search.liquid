@@ -1,7 +1,12 @@
 <div class="region" data-tone="{{ section.settings.tone }}">
   <browse-results class="wrap" data-spacing="{{ section.settings.listing_space }}" data-section="{{ section.id }}">
-    <h1 class="page-title">{{ 'general.search' | t }}{% if search.performed %} “{{ search.terms | escape }}”{% endif %}</h1>
-    <div class="query">{% render 'search-field' %}</div>
+    <h1 class="page-title">
+      {{ 'general.search' | t }}{% if search.performed %}
+        <span>“{{ search.terms | escape }}”</span>
+        <small class="match-count" role="status"><span class="visually-hidden">{{ 'browse.matches' | t }}</span> ({{ search.results_count | default: 0 }})</small>
+      {% endif %}
+    </h1>
+    <div class="query">{% render 'search-field', location: section.id %}</div>
     {% assign catalog_count = collections.all.products_count | default: 0 %}
     {% assign rows = nil %}
     {% assign pager = '' %}
@@ -27,10 +32,11 @@
         {% assign card_rendered = false %}
         {% for row in rows limit: 12 %}
           {% assign item = row %}
+          {% if forloop.index > 10 %}{% assign loading = 'lazy' %}{% endif %}
           {% if preview %}
             {% assign item = nil %}
           {% elsif item.object_type != 'product' %}
-            <a class="panel" href="{{ item.url }}">{{ item.title | escape }}</a>
+            <a class="panel" data-result="{{ item.url | escape }}" href="{{ item.url | escape }}">{{ item.title | escape }}</a>
             {% unless request.design_mode and forloop.last and card_rendered == false %}{% continue %}{% endunless %}
             {% assign item = nil %}
           {% endif %}

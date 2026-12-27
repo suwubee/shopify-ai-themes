@@ -14,7 +14,7 @@ Generated from the registry. Defaults describe core placements. Data requirement
 | A05 | First order benefit | coupon | H4 / bag | No | First order code and terms |
 | A06 | Regional service | localization | Header / footer | Yes | Enable multiple languages or countries |
 | A09 | Help and contact | contact, _footer-text | S6 / footer | Yes | Contact page or footer contact details |
-| A10 | Newsletter signup | newsletter, signup | Footer | Yes | Enable footer signup or supply signup title |
+| A10 | Newsletter signup | newsletter, signup | Footer / password | Yes | Enable footer or launch signup, or supply a signup title |
 | B01 | Shoppable lead | hero, quick-action | H1 | Yes | Catalog or a selected product |
 | B02 | Split scene | hero | H1 / feature | Yes | Lead picture and collection |
 | B03 | Category shortcuts | shortcuts, collection-tiles | H2 / directory | Yes | Available collections |
@@ -24,8 +24,8 @@ Generated from the registry. Defaults describe core placements. Data requirement
 | B07 | Guided question | gift-finder | H4 | No | Question and answers with destinations |
 | B08 | Buying guide | content, picture-text, columns, article-row | After H4 / L7 | No | Reviewed guide content |
 | B09 | Shop the scene | lookbook | Feature / after S8 | No | Scene and available tagged items |
-| C01 | Search suggestions | predictive-search | Header search | Yes | Search query and results |
-| C03 | Category filters | filters | L3 | Yes | Storefront filters |
+| C01 | Search suggestions | predictive-search | Header / search | Yes | Search term and available resources |
+| C03 | Category filters | filters | L3 | Yes | Storefront filters and optional samples |
 | C04 | Quick filter | filters | L3 / H2 | Yes | Enabled single filter |
 | C05 | Status badge | badge, stock | Card image | Yes | Availability, valid markdown or tracked low stock |
 | C06 | Unit and pack price | unit-price | Card price | Yes | Unit measurement and price |

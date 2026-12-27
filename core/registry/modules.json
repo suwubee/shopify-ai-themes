@@ -207,7 +207,7 @@
       "en": "Newsletter signup",
       "zh": "邮件订阅"
     },
-    "slot": "Footer",
+    "slot": "Footer / password",
     "route": "Theme",
     "status": "built",
     "rule": {
@@ -218,11 +218,11 @@
       "newsletter",
       "signup"
     ],
-    "slotZh": "页脚",
+    "slotZh": "页脚 / 密码页",
     "onByDefault": true,
     "fill": {
-      "en": "Enable footer signup or supply signup title",
-      "zh": "开启页脚订阅或填写订阅标题"
+      "en": "Enable footer or launch signup, or supply a signup title",
+      "zh": "打开页脚或开店订阅，或填写订阅标题"
     }
   },
   "B01": {
@@ -458,21 +458,21 @@
       "en": "Search suggestions",
       "zh": "搜索建议"
     },
-    "slot": "Header search",
+    "slot": "Header / search",
     "route": "Theme",
     "status": "built",
     "rule": {
-      "en": "Suggest matching items and categories. Keep full search on failure.",
-      "zh": "显示匹配商品和类别，建议失败仍能提交原词。"
+      "en": "Show products first, then optional queries, collections, articles and pages. Keep full search on failure.",
+      "zh": "先展示商品，可继续展示搜索词、系列、文章和页面。建议失败仍能提交原词。"
     },
     "components": [
       "predictive-search"
     ],
-    "slotZh": "搜索框下",
+    "slotZh": "页头 / 搜索页",
     "onByDefault": true,
     "fill": {
-      "en": "Search query and results",
-      "zh": "搜索词和结果"
+      "en": "Search term and available resources",
+      "zh": "搜索词和可用资源"
     }
   },
   "C02": {
@@ -507,8 +507,8 @@
     "route": "Theme",
     "status": "built",
     "rule": {
-      "en": "Render returned attributes and counts. Hide unavailable controls.",
-      "zh": "按实际返回的属性和数量显示，没条件就收起入口。"
+      "en": "Use returned counts, samples and removal URLs. Clear filters while preserving the term and order.",
+      "zh": "使用平台返回的数量、样本和移除链接。清除筛选时保留搜索词和排序。"
     },
     "components": [
       "filters"
@@ -516,8 +516,8 @@
     "slotZh": "L3",
     "onByDefault": true,
     "fill": {
-      "en": "Storefront filters",
-      "zh": "店铺筛选项"
+      "en": "Storefront filters and optional samples",
+      "zh": "店铺筛选项和可选样本"
     }
   },
   "C04": {

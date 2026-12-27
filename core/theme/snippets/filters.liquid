@@ -3,11 +3,11 @@
   @param {object} results - Collection or search drop.
   @param {string} destination - URL without filters.
 {% enddoc %}
-{% assign catalog_count = collections.all.products_count | default: 0 %}
-{% if catalog_count > 0 %}
+{% assign selected = results.sort_by | default: results.default_sort_by %}
+{% if results.filters != blank or results.sort_options != blank %}
   <form action="{{ destination | escape }}" class="facets">
     {% if request.page_type == 'search' %}<input name="q" type="hidden" value="{{ search.terms | escape }}">{% endif %}
-    {% if results.filters.size > 0 %}
+    {% if results.filters != blank %}
       <details class="sheet">
         <summary>{{ 'browse.filter' | t }} {% render 'icon', name: 'chevron' %}</summary>
         <div class="facet-list">
@@ -21,14 +21,24 @@
                     <input name="{{ filter.min_value.param_name }}" type="number" min="0" step="any"{% if filter.min_value.value %} value="{{ filter.min_value.value | divided_by: 100.0 }}"{% endif %}>
                   </label>
                   <label>{{ 'browse.maximum' | t }} ({{ cart.currency.iso_code }})
-                    <input name="{{ filter.max_value.param_name }}" type="number" min="0" step="any"{% if filter.max_value.value %} value="{{ filter.max_value.value | divided_by: 100.0 }}"{% endif %}>
+                    <input data-range="{{ 'browse.range' | t | escape }}" name="{{ filter.max_value.param_name }}" type="number" min="0" step="any"{% if filter.max_value.value %} value="{{ filter.max_value.value | divided_by: 100.0 }}"{% endif %}>
                   </label>
                 {% else %}
-                  {% for value in filter.values %}
-                    <label>
-                      <input type="checkbox" name="{{ value.param_name }}" value="{{ value.value | escape }}"{% if value.active %} checked{% elsif value.count == 0 %} disabled{% endif %}>
-                      {{ value.label | escape }} ({{ value.count }})
-                    </label>
+                  {% assign last_batch = filter.values.size | minus: 1 | divided_by: 50 %}
+                  {% for batch in (0..last_batch) %}
+                    {% assign start = batch | times: 50 %}
+                    {% for value in filter.values offset: start limit: 50 %}
+                      <label>
+                        <input type="checkbox" name="{{ value.param_name }}" value="{{ value.value | escape }}"{% if value.active %} checked{% elsif value.count == 0 %} disabled{% endif %}>
+                        {% assign sample = value.swatch.image | default: value.image %}
+                        {% if sample != blank %}
+                          <span class="swatch">{{ sample | image_url: width: 64 | image_tag: alt: '', loading: 'lazy' }}</span>
+                        {% elsif value.swatch.color %}
+                          <span class="swatch" style="background-color:{{ value.swatch.color | color_to_hex }}"></span>
+                        {% endif %}
+                        {{ value.label | escape }} ({{ value.count }})
+                      </label>
+                    {% endfor %}
                   {% endfor %}
                 {% endif %}
                 <button type="submit" class="button">{{ 'browse.apply' | t }}</button>
@@ -38,24 +48,41 @@
         </div>
       </details>
     {% endif %}
-    {% assign selected = results.sort_by | default: results.default_sort_by %}
-    <span class="select"><select name="sort_by" aria-label="{{ 'browse.sort' | t }}">
-      {% for order in results.sort_options %}
-        <option value="{{ order.value | escape }}"{% if selected == order.value %} selected{% endif %}>{{ order.name | escape }}</option>
-      {% endfor %}
-    </select>{% render 'icon', name: 'chevron' %}</span>
+    {% if results.sort_options != blank %}
+      <span class="select"><select name="sort_by" aria-label="{{ 'browse.sort' | t }}">
+        {% for order in results.sort_options %}
+          <option value="{{ order.value | escape }}"{% if selected == order.value %} selected{% endif %}>{{ order.name | escape }}</option>
+        {% endfor %}
+      </select>{% render 'icon', name: 'chevron' %}</span>
+    {% endif %}
     <noscript><button>{{ 'browse.apply' | t }}</button></noscript>
   </form>
-  <div class="active-filters">
-    {%- for filter in results.filters -%}
-      {%- for value in filter.active_values -%}
-        <a href="{{ value.url_to_remove | escape }}">{{ value.label | escape }} ×</a>
-      {%- endfor -%}
-      {%- if filter.type == 'price_range' -%}
-        {%- if filter.min_value.value or filter.max_value.value -%}
-          <a href="{{ filter.url_to_remove | escape }}">{{ filter.label | escape }} ×</a>
-        {%- endif -%}
-      {%- endif -%}
-    {%- endfor -%}
-  </div>
+  {% capture active %}
+    {% for filter in results.filters %}
+      {% assign last_batch = filter.active_values.size | default: 0 | minus: 1 | divided_by: 50 %}
+      {% for batch in (0..last_batch) %}
+        {% assign start = batch | times: 50 %}
+        {% for value in filter.active_values offset: start limit: 50 %}
+          <a href="{{ value.url_to_remove | escape }}"><span class="visually-hidden">{{ 'cart.remove' | t }}</span> {{ filter.label | escape }} · {{ value.label | escape }} ×</a>
+        {% endfor %}
+      {% endfor %}
+      {% if filter.type == 'price_range' %}
+        {% assign low = filter.min_value.value %}
+        {% assign high = filter.max_value.value %}
+        {% if low or high %}
+          <a href="{{ filter.url_to_remove | escape }}"><span class="visually-hidden">{{ 'cart.remove' | t }}</span> {{ filter.label | escape }} ·
+            {% if low %}{{ 'browse.minimum' | t }} {{ low | money }}{% endif %}
+            {% if high %}{{ 'browse.maximum' | t }} {{ high | money }}{% endif %} ×
+          </a>
+        {% endif %}
+      {% endif %}
+    {% endfor %}
+  {% endcapture %}
+  {% assign active = active | strip %}
+  {% if active != blank %}
+    <div class="active-filters">
+      {{ active }}
+      <a href="{{ destination | escape }}?{% if request.page_type == 'search' %}q={{ search.terms | url_encode }}&amp;{% endif %}sort_by={{ selected | url_encode }}">{{ 'browse.clear' | t }}</a>
+    </div>
+  {% endif %}
 {% endif %}

@@ -1,15 +1,17 @@
 <div class="region" data-tone="{{ section.settings.tone }}"{% render 'section-layout', above: section.settings.space_above, below: section.settings.space_below, width: section.settings.section_width, alignment: section.settings.alignment, reading: true %}>
   <div class="wrap reading">
-    {% form 'contact', class: 'fields' %}
+    {% assign form_id = 'Contact-' | append: section.id %}
+    {% assign label = 'forms.send' | t | append: ' · ' | append: section.index %}
+    {% form 'contact', class: 'fields', id: form_id, aria-label: label %}
       {% if form.posted_successfully? %}
-        <p role="status">{{ 'forms.thanks' | t }}</p>
-      {% else %}
-        {{ form.errors | default_errors }}
-        <label>{{ 'forms.name' | t }}<input name="contact[name]" autocomplete="name" value="{{ form.name | escape }}"></label>
-        <label>{{ 'forms.email' | t }}<input name="contact[email]" type="email" autocomplete="email" value="{{ form.email | escape }}" required></label>
-        <label>{{ 'forms.body' | t }}<textarea name="contact[body]" rows="6" required>{{ form.body | escape }}</textarea></label>
-        <button class="button">{{ 'forms.send' | t }}</button>
+        <p role="status" tabindex="-1" data-feedback>{{ 'forms.thanks' | t }}</p>
+      {% elsif form.errors %}
+        <div role="alert" tabindex="-1" data-feedback>{{ form.errors | default_errors }}</div>
       {% endif %}
+      <label>{{ 'forms.name' | t }}<input name="contact[name]" autocomplete="name" value="{{ form.name | escape }}"></label>
+      <label>{{ 'forms.email' | t }}<input name="contact[email]" type="email" autocomplete="email" value="{{ form.email | escape }}" required></label>
+      <label>{{ 'forms.body' | t }}<textarea name="contact[body]" rows="6" required>{{ form.body | escape }}</textarea></label>
+      <button class="button">{{ 'forms.send' | t }}</button>
     {% endform %}
   </div>
 </div>

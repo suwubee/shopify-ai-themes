@@ -5,11 +5,13 @@
   "aliases": {
     "en": [
       "Store footer",
-      "bottom links"
+      "bottom links",
+      "Social profiles"
     ],
     "zh": [
       "店铺页脚",
-      "底部链接"
+      "底部链接",
+      "社交主页"
     ]
   },
   "modules": [],
@@ -37,7 +39,14 @@
     "name": "shop.name",
     "payments": "shop.enabled_payment_types",
     "policies": "shop.policies",
-    "footer_layout": "section.settings.footer_layout"
+    "footer_layout": "section.settings.footer_layout",
+    "tiktok": "section.settings.tiktok",
+    "x": "section.settings.x",
+    "pinterest": "section.settings.pinterest",
+    "linkedin": "section.settings.linkedin",
+    "whatsapp": "section.settings.whatsapp",
+    "follow_shop": "section.settings.follow_shop",
+    "follow": "shop.features.follow_on_shop?"
   },
   "requires": {
     "all": []

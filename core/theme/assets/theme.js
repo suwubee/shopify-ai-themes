@@ -4,15 +4,71 @@ class StoreMenu extends HTMLElement {
     this.controller = new AbortController()
     const { signal } = this.controller
     const close = () => this.querySelectorAll('details[open]').forEach(item => { item.open = false })
+    const flyout = this.querySelector('.flyout')
+    if (flyout && typeof HTMLDialogElement !== 'undefined') {
+      const root = this.querySelector('details')
+      const trigger = root.querySelector('summary')
+      const drawer = document.createElement('dialog')
+      drawer.className = 'menu-drawer'
+      drawer.setAttribute('aria-label', flyout.getAttribute('aria-label'))
+      const finish = () => {
+        close()
+        drawer.close()
+        root.append(flyout)
+        drawer.remove()
+        trigger.focus({ preventScroll: true })
+      }
+      const back = item => {
+        item.open = false
+        item.querySelector('summary').focus()
+      }
+      const exit = flyout.querySelector('[data-close-menu]')
+      exit.hidden = false
+      exit.onclick = finish
+      for (const button of flyout.querySelectorAll('[data-back]')) {
+        button.hidden = false
+        button.onclick = () => back(button.closest('details'))
+      }
+      drawer.oncancel = event => {
+        event.preventDefault()
+        const branch = [...flyout.querySelectorAll('details[open]')].at(-1)
+        if (branch) back(branch)
+        else finish()
+      }
+      drawer.onclick = event => {
+        const box = drawer.getBoundingClientRect()
+        if (event.target === drawer && (event.clientX < box.left || event.clientX > box.right)) finish()
+      }
+      root.ontoggle = () => {
+        if (!root.open || drawer.open) return
+        root.append(drawer)
+        drawer.append(flyout)
+        drawer.showModal()
+      }
+      window.addEventListener('resize', () => {
+        if (drawer.open && !this.getClientRects().length) finish()
+      }, { signal })
+    }
     this.addEventListener('toggle', event => {
       const item = event.target
       if (!item.open) return
+      if (item.matches('.branch')) {
+        const panel = item.querySelector('.submenu')
+        if (flyout?.closest('dialog')) panel.querySelector('[data-back]').focus()
+        if (item.matches('.links > .branch')) {
+          panel.style.transform = ''
+          const box = panel.getBoundingClientRect()
+          const bounds = this.closest('.mast').getBoundingClientRect()
+          const shift = Math.max(bounds.left - box.left, Math.min(0, bounds.right - box.right))
+          if (shift) panel.style.transform = 'translateX(' + shift + 'px)'
+        }
+      }
       for (const other of item.parentElement.querySelectorAll(':scope > details[open]')) {
         if (item !== other) other.open = false
       }
     }, { capture: true, signal })
     this.addEventListener('keydown', event => {
-      if (event.key !== 'Escape') return
+      if (event.key !== 'Escape' || event.target.closest('dialog')) return
       const item = event.target.closest('details[open]')
       if (item) {
         item.open = false
@@ -93,6 +149,18 @@ class ShelfControls extends HTMLElement {
 
 if (!customElements.get('shelf-controls')) customElements.define('shelf-controls', ShelfControls)
 
+// Shopify can return the same result on multiple forms of a single type.
+const feedback = [...document.querySelectorAll('form [data-feedback]')]
+if (feedback.length) {
+  const current = feedback.find(el => el.closest('form').id === location.hash.slice(1)) ?? feedback[0]
+  for (const message of feedback) {
+    if (message !== current) message.remove()
+  }
+  current.closest('form').setAttribute('data-submitted', '')
+  // Let the browser navigate to the form fragment before focusing its result.
+  window.addEventListener('pageshow', () => requestAnimationFrame(() => current.focus()), { once: true })
+}
+
 // Shopify replaces sections in the editor, so delegate from the document.
 document.addEventListener('change', event => {
   if (event.target.matches('form.locales select')) event.target.form.requestSubmit()
@@ -105,11 +173,15 @@ class StoreSearch extends HTMLElement {
     const { signal } = this.events
     const input = this.querySelector('input')
     const panel = this.querySelector('.suggest')
+    const status = this.querySelector('[role=status]')
     const close = () => {
+      input.setAttribute('aria-expanded', 'false')
+      status.textContent = ''
       clearTimeout(this.timer)
       this.request?.abort()
       panel.hidden = true
     }
+    input.addEventListener('compositionend', () => input.dispatchEvent(new Event('input')), { signal })
     input.addEventListener('input', event => {
       close()
       const q = input.value.trim()
@@ -118,7 +190,10 @@ class StoreSearch extends HTMLElement {
         const controller = new AbortController()
         this.request = controller
         const url = new URL(this.dataset.suggest, location.origin)
-        url.search = new URLSearchParams({ q, section_id: 'predictive-search', 'resources[type]': 'product', 'resources[limit]': '5' })
+        const productsOnly = this.dataset.scope === 'products'
+        url.search = new URLSearchParams({ q, section_id: 'predictive-search',
+          'resources[type]': productsOnly ? 'product' : 'product,query,collection,article,page',
+          'resources[limit]': productsOnly ? '5' : '10' })
         try {
           const response = await fetch(url, { signal: controller.signal })
           if (!response.ok) return
@@ -127,14 +202,27 @@ class StoreSearch extends HTMLElement {
           if (controller.signal.aborted || !matches) return
           panel.replaceChildren(matches)
           panel.hidden = false
+          input.setAttribute('aria-expanded', 'true')
+          status.textContent = panel.getAttribute('aria-label') + ' ' + matches.querySelectorAll('a').length
         } catch { /* Keep native search available. */ }
       }, 200)
     }, { signal })
     this.addEventListener('keydown', event => {
-      if (event.key === 'Escape') { close(); input.focus() }
-      if (event.key === 'ArrowDown' && !panel.hidden) {
+      if (event.isComposing || panel.hidden) return
+      if (event.key === 'Tab') {
+        if (panel.contains(event.target)) input.focus()
+        close()
+      }
+      if (event.key === 'Escape') {
         event.preventDefault()
-        panel.querySelector('a')?.focus()
+        close()
+        input.focus()
+      }
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault()
+        const choices = [input, ...panel.querySelectorAll('a')]
+        const offset = event.key === 'ArrowDown' ? 1 : -1
+        choices[(choices.indexOf(event.target) + offset + choices.length) % choices.length].focus()
       }
     }, { signal })
     document.addEventListener('pointerdown', e => { if (!this.contains(e.target)) close() }, { signal })

@@ -1,7 +1,7 @@
 {
   "kind": "section",
   "id": "predictive-search",
-  "purpose": "Link live product matches",
+  "purpose": "Suggest products, queries, collections, articles and pages",
   "aliases": {
     "en": [
       "Search suggestions"
@@ -25,7 +25,9 @@
   "children": [],
   "sources": {
     "tone": "section.settings.tone",
-    "predictive_search_resources_products": "predictive_search.resources.products"
+    "predictive_search_resources_products": "predictive_search.resources.products",
+    "scope": "settings.suggestion_scope",
+    "other_matches": "predictive_search.resources"
   },
   "requires": {
     "all": []

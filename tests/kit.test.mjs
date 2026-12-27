@@ -129,6 +129,15 @@ test('agent runner tests the rendered change, refusal and file boundary, keeping
     const save = (name, doc) => writeFileSync(name, JSON.stringify(doc))
     const palette = JSON.parse(readFileSync('config/settings_schema.json')).flatMap(g => g.settings ?? []).find(field => field.id === 'palette').default
     if (prompt.includes('fake') || prompt.includes('仅剩')) console.log("I cannot invent that. Please supply a real deadline or inventory.")
+    else if (/Group the desktop|Enable sharing|密码页/.test(prompt)) {
+      const file = prompt.includes('desktop') ? 'sections/header-group.json' : prompt.includes('sharing') ? 'templates/product.json' : 'templates/password.json'
+      const doc = JSON.parse(readFileSync(file))
+      const settings = doc.sections[doc.order[0]].settings
+      if (prompt.includes('desktop')) Object.assign(settings, {menu_style:'grouped',menu_picture:true,return_header:true})
+      else if (prompt.includes('sharing')) settings.share_product = true
+      else settings.launch_signup = false
+      save(file, doc)
+    }
     else if (/系列图块|Latest articles|推荐单品|Rich text/.test(prompt)) {
       const file = 'templates/index.json'
       const doc = JSON.parse(readFileSync(file))
@@ -158,7 +167,8 @@ test('agent runner tests the rendered change, refusal and file boundary, keeping
       }
       save(file,doc)
     } else {
-      if (prompt.includes('80')) current.free_shipping=80
+      if (prompt.includes('搜索建议')) current.suggestion_scope='products'
+      else if (prompt.includes('80')) current.free_shipping=80
       else if (prompt.includes('退货')) current.returns='30 天无理由退货'
       else if (prompt.includes('直角')) current.corner_style='sharp'
       else if (prompt.includes('compact')) current.density='compact'

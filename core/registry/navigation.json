@@ -4,10 +4,12 @@
   "purpose": "Expose three levels of links",
   "aliases": {
     "en": [
-      "Main menu"
+      "Main menu",
+      "Grouped menu"
     ],
     "zh": [
-      "主菜单"
+      "主菜单",
+      "分组菜单"
     ]
   },
   "modules": [
@@ -25,7 +27,8 @@
   ],
   "children": [],
   "sources": {
-    "links": "menu.links"
+    "links": "menu.links",
+    "picture": "link.object.featured_image"
   },
   "requires": {
     "all": []

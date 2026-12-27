@@ -113,7 +113,7 @@ export function renderer({ dir = core, fixture = 'normal', locale = 'en', settin
   })
   installConditions(engine)
   for (const key of Object.keys(engine.filters)) {
-    if (!'replace_first prepend where slice upcase round newline_to_br downcase strip_html divided_by remove_first truncatewords at_most escape escape_once sort replace strip_newlines default append split times strip date plus minus first last size map join json'.split(' ').includes(key)) {
+    if (!'replace_first url_encode prepend where slice upcase round newline_to_br downcase strip_html divided_by remove_first truncatewords at_most escape escape_once sort replace strip_newlines default append split times strip date plus minus first last size map join json'.split(' ').includes(key)) {
       delete engine.filters[key]
     }
   }
@@ -148,6 +148,7 @@ export function renderer({ dir = core, fixture = 'normal', locale = 'en', settin
         '<button type="button" class="shopify-payment-button__button shopify-payment-button__button--unbranded">' + buy + '</button>' +
         '</shopify-accelerated-checkout><button type="button" class="shopify-payment-button__more-options">' + more + '</button></div>'
     },
+    login_button: () => '<button type="button" data-follow>Follow on Shop</button>',
     payment_type_svg_tag: type => '<svg width="58" height="32" viewBox="0 0 58 32" role="img"><title>' +
       escape(type) + '</title><text x="3" y="21" font-size="13" fill="currentColor">' + escape(type) + '</text></svg>',
     unit_price_with_measurement: (value, m) => filters.money(value) + '/' + (m.reference_value === 1 ? '' : m.reference_value) + m.reference_unit,
@@ -215,7 +216,7 @@ export function renderer({ dir = core, fixture = 'normal', locale = 'en', settin
           const action = { customer: '/contact', localization: '/localization', product: '/cart/add', contact: '/contact', new_comment: url.pathname + '/comments', storefront_password: '/password' }[type]
           if (!action) throw Error('Unknown form type ' + type)
           const attrs = { method: 'post', action: localized(action) }
-          for (const [, name, value] of this.args.matchAll(/(class|id):\s*('[^']+'|\w+)/g)) {
+          for (const [, name, value] of this.args.matchAll(/(class|id|aria-label):\s*('[^']+'|\w+)/g)) {
             attrs[name] = value.startsWith("'") ? value.slice(1, -1) : ctx.getSync([value])
           }
           if (type === 'product') attrs.enctype = 'multipart/form-data'
@@ -328,14 +329,19 @@ export function renderer({ dir = core, fixture = 'normal', locale = 'en', settin
     parse(token) {
       const dynamic = token.args.match(/^['"]blocks['"](?:,\s*closest\.product:\s*([\w.]+))?$/)
       if (dynamic) { this.product = dynamic[1]; return }
-      const m = token.args.match(/^['"]block['"],\s*type:\s*['"]([\w-]+)['"],\s*id:\s*['"]([\w-]+)['"](?:,\s*closest\.product:\s*([\w.]+))?(?:,\s*loading:\s*(\w+))?$/)
+      const m = token.args.match(/^['"]block['"],\s*type:\s*['"]([\w-]+)['"],\s*id:\s*['"]([\w-]+)['"](?:,\s*closest\.product:\s*([\w.]+))?(?:,\s*loading:\s*(\w+))?(?:,\s*(fallback|earlier):\s*([\w.]+))?$/)
       if (!m) throw Error('Unsupported content_for: ' + token.args)
-      ;[, this.type, this.id, this.product, this.loading] = m
+      ;[, this.type, this.id, this.product, this.loading, this.param, this.source] = m
     },
     render(ctx) {
       const entry = ctx.getSync(['_entry'])
       const parent = { section: ctx.getSync(['section']), closest: ctx.environments.closest ?? { product: globals.product } }
       if (this.product) parent.closest = { product: ctx.getSync(this.product.split('.')) }
+      if (this.type === '_footer-menu') {
+        parent.fallback = null
+        parent.earlier = ''
+        if (this.param) parent[this.param] = ctx.getSync(this.source.split('.'))
+      }
       if (this.loading) parent.loading = ctx.getSync([this.loading])
       if (!this.id) {
         return (entry.block_order ?? []).map(id => component('block', id, entry.blocks[id], parent)).join('')

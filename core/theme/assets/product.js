@@ -20,6 +20,7 @@ class MediaGallery extends HTMLElement {
       if (i !== index) {
         const previous = slides[index]
         previous?.querySelector('video')?.pause()
+        previous?.querySelector('model-viewer')?.controlsUI?.pause()
         const frame = previous?.querySelector('iframe')
         if (frame) frame.src = frame.src
       }
@@ -218,6 +219,11 @@ class ProductView extends HTMLElement {
       const facts = featured ? [] : await variantFacts(this, next, url, request.signal)
       if (request.signal.aborted) return
       const restore = choice === document.activeElement
+      const share = this.querySelector('product-share')
+      if (share) {
+        share.querySelector('label').hidden = true
+        share.querySelector('[role=status]').textContent = ''
+      }
       // Preserve merchant and app additions to the form, including file inputs.
       const oldFields = previous.querySelector('[data-variant-fields]')
       const newForm = next.querySelector('form.purchase')

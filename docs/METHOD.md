@@ -38,6 +38,12 @@ On a product page, lead with the category and the difference that matters. Write
 
 Try 8 px between related items and 12 px between groups. Hide the borders. Can you still tell which amount belongs to which product? Shrink the screenshot. Can you still point to the next action?
 
+### Find and return
+
+Keep one working search field at each width, including shops with articles alone. Put Shopify’s returned total beside the listing heading. Keep text beside samples. Clear criteria without losing the query or sort. A sparse directory page can lead to another page of groups or to all products. Keep full names on cards. In the 200-character fixture four complete listing pictures fit at 390 × 844 across all three themes. The ordinary target stays six.
+
+Use the grouped menu for deep trees and the returning header when people repeatedly switch categories. Check the last leaf, Escape, focus and the original scroll position. Test a portrait logo, a wide logo and the shop name. Use the shop footer menu once. Supply only verified social links. Confirm Shop eligibility and account navigation in a draft.
+
 ### Arrange content in the editor
 
 Start with Picture beside text, Equal columns or Rich text in Add section. For a sequence, alternate the picture side and set the first item on phones independently. Keep only complete links. Use two to four columns for comparable subjects and reading width for longer copy. Room above and below follow the store rhythm by default. Start or centre applies locally. Preserve the existing lead and first shelf when adding editorial content.

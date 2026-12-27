@@ -25,7 +25,8 @@
   "children": [],
   "sources": {
     "count": "group.products_count",
-    "image": "group.image"
+    "image": "group.image",
+    "featured_image": "group.featured_image"
   },
   "requires": {
     "all": [

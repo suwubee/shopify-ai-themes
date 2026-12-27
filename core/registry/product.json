@@ -4,10 +4,12 @@
   "purpose": "Keep selection, price and purchase together",
   "aliases": {
     "en": [
-      "Product purchase"
+      "Product purchase",
+      "Share product"
     ],
     "zh": [
-      "商品购买"
+      "商品购买",
+      "分享商品"
     ]
   },
   "modules": [
@@ -39,7 +41,8 @@
     "product_metafields_custom_key_spec_value": "product.metafields.custom.key_spec.value",
     "tax": "cart.taxes_included",
     "duty": "cart.duties_included",
-    "policy": "shop.shipping_policy"
+    "policy": "shop.shipping_policy",
+    "share_product": "section.settings.share_product"
   },
   "requires": {
     "all": [

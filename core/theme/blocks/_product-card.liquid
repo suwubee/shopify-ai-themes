@@ -4,7 +4,7 @@
 {% enddoc %}
 {% assign item = closest.product %}
 {% if item != blank %}
-  <div class="card{% unless item.featured_image %} card-compact{% endunless %}" {{ block.shopify_attributes }}>
+  <div class="card{% unless item.featured_image %} card-compact{% endunless %}" data-result="{{ item.id }}" {{ block.shopify_attributes }}>
     {% if item.featured_image %}
       <div class="picture">
         {{ item.featured_image | image_url: width: 800 | image_tag: loading: loading, widths: '200, 360, 540, 800', sizes: '(min-width: 1080px) 16vw, (min-width: 680px) 25vw, 50vw', alt: '' }}

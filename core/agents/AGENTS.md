@@ -16,6 +16,11 @@ Write new copy in the shop’s primary language. Read existing merchant copy or 
 
 | Request | Reuse | What must be true |
 | --- | --- | --- |
+| Deep navigation, 多级导航 | header menu_style, menu_picture, logo_size and return_header | Reuse the merchant menu and parent destinations. Account access uses account_menu when enabled. |
+| Mixed suggestions, 混合搜索 | global suggestion_scope | Products first. Keep native search and returned facet labels, counts and links. |
+| Footer links, 页脚链接 | primary _footer-menu, optional social URLs and follow_shop | Use the shop footer once. Confirm Shop eligibility and supplied URLs. |
+| Launch signup, 开店订阅 | password launch_signup | Keep password entry and consent separate. |
+| Share product, 分享商品 | product share_product | Share only the public variant. Test copy after changing the choice. |
 | Urgency, countdown, 倒计时 | deadline | Label in benefit or terms and a genuine ends_at with offset. Ask for missing facts and stop. |
 | Only X left, 仅剩 | stock | Use tracked variant inventory under low_stock_threshold, no overselling. Never hardcode X. |
 | Coupon, 优惠码 | coupon section after first shelf or coupon block | code + terms suffice. An undated offer has no timer. |
@@ -163,13 +168,13 @@ Use the file kind and ID below. A snippet is rendered by its caller. Check the h
 - `blocks/faq` · FAQs, Frequently asked questions / 常见问题 · S8 H7 L7 · F10
 - `sections/featured-product` · Featured product / 推荐单品 · body S0 S5 · F01
 - `sections/featured-products` · Featured products, product shelf / 精选商品、商品货架 · H3 H6 L6 bag
-- `snippets/filters` · Filters / 筛选 · L3 · C03 C04
-- `sections/footer` · Store footer, bottom links / 店铺页脚、底部链接 · footer
-- `snippets/gallery` · Gallery / 图库 · S0 · F02
+- `snippets/filters` · Filters, Clear filters / 筛选、清除筛选 · L3 · C03 C04
+- `sections/footer` · Store footer, bottom links, Social profiles / 店铺页脚、底部链接、社交主页 · footer
+- `snippets/gallery` · Gallery, View in your space / 图库、在你的空间中查看 · S0 · F02
 - `sections/gift-finder` · Gift finder / 选礼助手 · H4 · B04 B07
 - `blocks/group` · Group, row or stack / 组合、横排或纵排 · body
 - `snippets/head` · Search and sharing / 搜索与分享 · layout
-- `sections/header` · Store header, navigation / 店铺页头、导航栏 · header
+- `sections/header` · Store header, navigation, Customer account menu / 店铺页头、导航栏、客户账户菜单 · header
 - `blocks/heading` · Heading, section title / 标题、小标题 · body
 - `sections/hero` · Main banner, cover image / 主横幅、首屏大图 · H1 · B01 B02
 - `snippets/icon` · Icon, symbol / 图标、符号 · header body card
@@ -179,13 +184,13 @@ Use the file kind and ID below. A snippet is rendered by its caller. Check the h
 - `blocks/lookbook` · Shop the look / 选购场景商品 · H6 S8 · B09
 - `snippets/mark` · Brand mark, logo detail / 品牌标记、品牌装饰 · header
 - `snippets/measurements` · Measurement rows / 测量数据行 · S4 S8
-- `snippets/navigation` · Main menu / 主菜单 · header · A04 B05
+- `snippets/navigation` · Main menu, Grouped menu / 主菜单、分组菜单 · header · A04 B05
 - `blocks/newsletter` · Newsletter / 邮件订阅 · footer H7 · A10
 - `snippets/no-results` · No matches / 无结果 · L6 · C10
 - `blocks/origin` · Documented origin / 产地证明 · S6 S8 · E09
 - `sections/page` · Page / 页面 · body
 - `snippets/pagination` · Pagination / 分页 · L5
-- `sections/password` · Password / 密码 · body
+- `sections/password` · Password, Launch signup / 密码、开店订阅 · body
 - `snippets/pickup` · Local pickup / 到店自提 · S6
 - `sections/picture-text` · Picture beside text / 图文并排 · body · B08
 - `snippets/placeholders` · Editor samples / 编辑器示意图 · body
@@ -194,7 +199,7 @@ Use the file kind and ID below. A snippet is rendered by its caller. Check the h
 - `sections/product-details` · Product details / 商品详情 · S8
 - `snippets/product-form` · Purchase form / 购买表单 · S4 S5 · D10 G01 G02
 - `snippets/product-row` · Numbered product / 带序号商品 · H5 H6 S8
-- `sections/product` · Product purchase / 商品购买 · S0 S1 S2 S3 S4 S5 S6 · F01
+- `sections/product` · Product purchase, Share product / 商品购买、分享商品 · S0 S1 S2 S3 S4 S5 S6 · F01
 - `blocks/promises` · Service promises / 服务承诺 · H7 S6 · G05
 - `snippets/prose` · Rich text / 富文本 · body
 - `snippets/purchase-offer` · Purchase offer / 购买优惠 · S3
@@ -225,7 +230,7 @@ Use the file kind and ID below. A snippet is rendered by its caller. Check the h
 - `snippets/swatch` · Option sample / 色样 · S4 card · F03
 - `blocks/testimonial` · Customer voices / 顾客心声 · S7 H7 · E03
 - `blocks/text` · Text, description / 文字、说明文案 · body
-- `snippets/theme-tokens` · Theme colours and sizing, primary colour, square corners, rounded corners / 主题配色和尺寸、主色调、直角、圆角 · layout
+- `snippets/theme-tokens` · Theme colours and sizing, primary colour, square corners, rounded corners, Larger text / 主题配色和尺寸、主色调、直角、圆角、放大文字 · layout
 - `snippets/unit-price` · Unit price / 单位价格 · bag card S1 · C06
 - `blocks/video` · Video demonstration / 视频演示 · S8 H6 · F07
 - `blocks/viewers` · Current viewers / 实时浏览 · S6 · E08

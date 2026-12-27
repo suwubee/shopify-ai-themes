@@ -219,8 +219,11 @@ versions(({ dir, serve, renderer, settings, header, shelves, home, hero: lead })
 
   test('footer provides three merchant menus, contact, socials, policies and payments', () => {
     const shop = renderer({ fixture: 'store' })
+    for (const id of ['primary', 'secondary', 'tertiary']) {
+      shop.globals.linklists[id] = { title: id, links: [{ title: id, url: '/pages/' + id }] }
+    }
     const blocks = Object.fromEntries(['primary', 'secondary', 'tertiary'].map(heading =>
-      [heading, { type: '_footer-menu', static: true, settings: { heading, menu: 'shop' } }]))
+      [heading, { type: '_footer-menu', static: true, settings: { heading, menu: heading } }]))
     blocks.contact = { type: '_footer-text', static: true, settings: { heading: 'Visit', text: '<p>Weekends</p>' } }
     const footer = shop.compose({ order: ['end'], sections: { end: {
       type: 'footer', blocks, settings: { instagram: '/social', youtube: '/watch', facebook: '/follow' }

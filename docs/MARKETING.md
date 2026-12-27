@@ -132,7 +132,7 @@ Update related readings together. If the source cannot guarantee a coherent snap
 | A07 | Campaign greeting | Landing title | Data | Match a trusted campaign to the landing item. Preserve title and price. |
 | A08 | Member benefits | Footer / account link | Data | Use active loyalty terms and membership status for personal benefits. |
 | A09 | Help and contact | S6 / footer | Theme | Give a working channel and hours. Offer a message form when offline. |
-| A10 | Newsletter signup | Footer | Theme | Show purpose and unsubscribe route. Collect a voluntary signup. Delivery is separate. |
+| A10 | Newsletter signup | Footer / password | Theme | Show purpose and unsubscribe route. Collect a voluntary signup. Delivery is separate. |
 | B01 | Shoppable lead | H1 | Theme | Link one available product or range. Direct add needs a fully specified item. |
 | B02 | Split scene | H1 / feature | Theme | Pair a licensed scene with the pictured item. Share the lead action. |
 | B03 | Category shortcuts | H2 / directory | Theme | Use populated collections and a way to browse the rest. |
@@ -143,9 +143,9 @@ Update related readings together. If the source cannot guarantee a coherent snap
 | B08 | Buying guide | After H4 / L7 | Theme | Use reviewed advice and direct links to the relevant products. |
 | B09 | Shop the scene | Feature / after S8 | Data | Map hotspots to items and separate prices. Add only chosen items. |
 | B10 | New arrivals | H6 | Data | Use first availability, a defined window and current stock. Retire old labels. |
-| C01 | Search suggestions | Header search | Theme | Suggest matching items and categories. Keep full search on failure. |
+| C01 | Search suggestions | Header / search | Theme | Show products first, then optional queries, collections, articles and pages. Keep full search on failure. |
 | C02 | Popular searches | Search focus | Data | Use reviewed anonymous aggregates. Label fallback categories honestly. |
-| C03 | Category filters | L3 | Theme | Render returned attributes and counts. Hide unavailable controls. |
+| C03 | Category filters | L3 | Theme | Use returned counts, samples and removal URLs. Clear filters while preserving the term and order. |
 | C04 | Quick filter | L3 / H2 | Theme | Use one reversible condition. Preserve the query when clearing it. |
 | C05 | Status badge | Card image | Theme | Choose one supported signal for the displayed item. Keep the subject visible. |
 | C06 | Unit and pack price | Card price | Theme | Use pack count and measured unit. Omit an unsupported unit comparison. |

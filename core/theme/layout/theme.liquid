@@ -7,8 +7,17 @@
     {{ content_for_header }}
     {% render 'theme-tokens' %}
     {{ 'base.css' | asset_url | stylesheet_tag }}
+    {% if request.design_mode or content_for_layout contains 'data-lead=' or content_for_layout contains 'data-shelf=' %}
+      {{ 'merchandising.css' | asset_url | stylesheet_tag }}
+    {% endif %}
     {% if request.design_mode or content_for_layout contains 'class="shortcut-row' %}
       {{ 'shortcuts.css' | asset_url | stylesheet_tag }}
+    {% endif %}
+    {% if request.design_mode or content_for_layout contains '<product-model' or content_for_layout contains '<product-share' %}
+      <script type="module" src="{{ 'product-extras.js' | asset_url }}"></script>
+    {% endif %}
+    {% if request.design_mode or content_for_layout contains '<product-model' %}
+      <link rel="stylesheet" href="https://cdn.shopify.com/shopifycloud/model-viewer-ui/assets/v1.0/model-viewer-ui.css">
     {% endif %}
     {{ 'cart.css' | asset_url | stylesheet_tag }}
     {% if request.page_type == 'product' or request.design_mode or content_for_layout contains 'data-featured-product' %}{{ 'product.css' | asset_url | stylesheet_tag }}{% endif %}

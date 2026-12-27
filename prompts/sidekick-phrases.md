@@ -9,6 +9,13 @@ Supply the page, primary language, real facts and any text in brackets. Paste on
 | In the theme settings, change only the accent to #a02848. | Palette accent |
 | In the theme settings, use Fraunces for headings across the store. | Heading font |
 | In the theme settings, use Nunito for body text. | Body font |
+| In the header, use a large logo and show navigation when I scroll up. | Logo size and returning header |
+| Use grouped desktop navigation with collection pictures. | Existing menu, grouped with optional pictures |
+| Set the customer account menu to [menu]. | Header account menu when enabled |
+| In theme settings, suggest products only while typing. | Suggestion scope, full search unchanged |
+| Use [profile URL] for LinkedIn in the footer. | Named footer icon |
+| Enable email signup on the password page. | Launch signup above password entry |
+| Enable sharing on the default product page. | Public variant link below purchase controls |
 | In the theme settings, make corners square across the store. | Shared corner style, check other surfaces |
 | In the theme settings, set Storewide spacing to Compact, including product cards. | Compact gaps storewide |
 | In the theme settings, set Storewide spacing to Comfortable, including product cards. | Comfortable gaps storewide |

@@ -2,12 +2,15 @@
 {% assign start = body | slice: 0, 3 | downcase %}
 <div class="region" data-tone="{{ section.settings.tone }}"{% render 'section-layout', above: section.settings.space_above, below: section.settings.space_below, width: section.settings.section_width, alignment: section.settings.alignment, reading: true %}>
   <div class="wrap reading">
+    <h1>{{ page.title | escape }}</h1>
     {% if start == '<h1' %}
+      {% assign body = body | replace: '</H1>', '</h1>' %}
       {% assign parts = body | split: '</h1>' %}
-      {{ parts.first | append: '</h1>' }}
-      {% assign body = body | remove_first: parts.first | remove_first: '</h1>' %}
-    {% else %}
-      <h1>{{ page.title | escape }}</h1>
+      {% assign leading = parts.first | strip_html | strip | escape_once %}
+      {% assign title = page.title | strip | escape_once %}
+      {% if leading == title and body contains '</h1>' %}
+        {% assign body = body | remove_first: parts.first | remove_first: '</h1>' %}
+      {% endif %}
     {% endif %}
     {% render 'prose', content: body %}
     {% content_for 'blocks' %}

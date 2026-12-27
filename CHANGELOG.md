@@ -2,6 +2,10 @@
 
 ## 0.1.0 (unreleased)
 
+- Added labelled listing counts, filter samples, clear-all links, mixed search suggestions and full product names. Improved return position and sparse collection navigation.
+- Added header account access, sized logos, grouped menus, a phone drawer and optional navigation on upward scroll. Added footer menu fallback, social icons, Follow on Shop and a compact empty notice hint.
+- Updated page headings, form feedback, password signup, font faces, larger text, optional variant sharing, model controls, link previews and image loading.
+
 - Added page layout presets and local spacing controls, collection tiles, article rows, publication details and moderated comment feedback. Added manual slides, external video on request, independent featured products, Custom Liquid and editor selection handling.
 
 - Initial MIT release candidate with Core, Joy, Market and Trail. Each builds a versioned upload archive with theme metadata and editing guides.

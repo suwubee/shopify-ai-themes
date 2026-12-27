@@ -5,16 +5,38 @@
       <div class="signature">
         <strong>{% render 'mark' %}{{ shop.name | escape }}</strong>
         {% if section.settings.footer_layout == 'signoff' %}<p>{{ 'forms.signoff' | t }}</p>{% endif %}
-        {% if section.settings.instagram != blank %}<a href="{{ section.settings.instagram | escape }}">{{ 'general.instagram' | t }}</a>{% endif %}
-        {% if section.settings.facebook != blank %}<a href="{{ section.settings.facebook | escape }}">{{ 'general.facebook' | t }}</a>{% endif %}
-        {% if section.settings.youtube != blank %}<a href="{{ section.settings.youtube | escape }}">{{ 'general.youtube' | t }}</a>{% endif %}
+        {% capture profiles %}
+          {% assign networks = 'instagram,facebook,youtube,tiktok,x,pinterest,linkedin,whatsapp' | split: ',' %}
+          {% assign seen = '|' %}
+          {% for network in networks %}
+            {% case network %}
+              {% when 'instagram' %}{% assign url = section.settings.instagram %}{% assign name = 'general.instagram' | t %}
+              {% when 'facebook' %}{% assign url = section.settings.facebook %}{% assign name = 'general.facebook' | t %}
+              {% when 'youtube' %}{% assign url = section.settings.youtube %}{% assign name = 'general.youtube' | t %}
+              {% when 'tiktok' %}{% assign url = section.settings.tiktok %}{% assign name = 'general.tiktok' | t %}
+              {% when 'x' %}{% assign url = section.settings.x %}{% assign name = 'general.x' | t %}
+              {% when 'pinterest' %}{% assign url = section.settings.pinterest %}{% assign name = 'general.pinterest' | t %}
+              {% when 'linkedin' %}{% assign url = section.settings.linkedin %}{% assign name = 'general.linkedin' | t %}
+              {% when 'whatsapp' %}{% assign url = section.settings.whatsapp %}{% assign name = 'general.whatsapp' | t %}
+            {% endcase %}
+            {% assign key = url | url_encode | prepend: '|' | append: '|' %}
+            {% if url == blank or seen contains key %}{% continue %}{% endif %}
+            {% assign seen = seen | append: key %}
+            <a href="{{ url | escape }}" aria-label="{{ name | escape }}">{% render 'icon', name: network %}</a>
+          {% endfor %}
+        {% endcapture %}
+        {% assign profiles = profiles | strip %}
+        {% if profiles != blank %}<div class="socials">{{ profiles }}</div>{% endif %}
+        {% if section.settings.follow_shop and shop.features.follow_on_shop? %}
+          {{ shop | login_button: action: 'follow' }}
+        {% endif %}
       </div>
-      {% capture first_menu %}{% content_for 'block', type: '_footer-menu', id: 'primary' %}{% endcapture %}
+      {% capture first_menu %}{% content_for 'block', type: '_footer-menu', id: 'primary', fallback: linklists.footer %}{% endcapture %}
       {% assign first_menu = first_menu | strip %}
       {% assign catalog_count = collections.all.products_count | default: 0 %}
       {% if section.settings.footer_layout == 'columns' and first_menu == blank and catalog_count > 0 %}
         {% capture group_links %}
-          {% for group in collections limit: 4 %}{% if group.products_count > 0 %}<a href="{{ group.url }}">{{ group.title | escape }}</a>{% endif %}{% endfor %}
+          {% for group in collections limit: 4 %}{% assign count = group.products_count | default: 0 %}{% if count > 0 %}<a href="{{ group.url }}">{{ group.title | escape }}</a>{% endif %}{% endfor %}
         {% endcapture %}
         {% assign group_links = group_links | strip %}
         {% if group_links != blank %}
@@ -30,8 +52,10 @@
           <a href="{{ routes.cart_url }}">{{ 'general.cart' | t }}</a>
         </nav>
       {% else %}{{ first_menu }}{% endif %}
-      {% content_for 'block', type: '_footer-menu', id: 'secondary' %}
-      {% content_for 'block', type: '_footer-menu', id: 'tertiary' %}
+      {% capture second_menu %}{% content_for 'block', type: '_footer-menu', id: 'secondary', earlier: first_menu %}{% endcapture %}
+      {{ second_menu }}
+      {% assign earlier = first_menu | append: second_menu %}
+      {% content_for 'block', type: '_footer-menu', id: 'tertiary', earlier: earlier %}
       {% content_for 'block', type: '_footer-text', id: 'contact' %}
       {% content_for 'blocks' %}
       {% if section.settings.newsletter %}
@@ -139,6 +163,43 @@
       "id": "youtube",
       "label": "t:fields.youtube",
       "info": "t:help.youtube"
+    },
+    {
+      "type": "url",
+      "id": "tiktok",
+      "label": "t:fields.tiktok",
+      "info": "t:help.tiktok"
+    },
+    {
+      "type": "url",
+      "id": "x",
+      "label": "t:fields.x",
+      "info": "t:help.x"
+    },
+    {
+      "type": "url",
+      "id": "pinterest",
+      "label": "t:fields.pinterest",
+      "info": "t:help.pinterest"
+    },
+    {
+      "type": "url",
+      "id": "linkedin",
+      "label": "t:fields.linkedin",
+      "info": "t:help.linkedin"
+    },
+    {
+      "type": "url",
+      "id": "whatsapp",
+      "label": "t:fields.whatsapp",
+      "info": "t:help.whatsapp"
+    },
+    {
+      "type": "checkbox",
+      "id": "follow_shop",
+      "label": "t:fields.follow_shop",
+      "info": "t:help.follow_shop",
+      "default": true
     },
     {
       "type": "select",

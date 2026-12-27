@@ -55,6 +55,13 @@
         "label": "t:fields.body_font",
         "info": "t:help.body_font",
         "default": "instrument_sans_n4"
+      },
+      {
+        "type": "checkbox",
+        "id": "larger_text",
+        "label": "t:fields.larger_text",
+        "info": "t:help.larger_text",
+        "default": false
       }
     ]
   },
@@ -148,6 +155,28 @@
           {
             "value": "below",
             "label": "t:choices.thumbnails_below"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "t:groups.search",
+    "settings": [
+      {
+        "type": "select",
+        "id": "suggestion_scope",
+        "label": "t:fields.suggestion_scope",
+        "info": "t:help.suggestion_scope",
+        "default": "mixed",
+        "options": [
+          {
+            "value": "products",
+            "label": "t:choices.suggestion_scope_products"
+          },
+          {
+            "value": "mixed",
+            "label": "t:choices.suggestion_scope_mixed"
           }
         ]
       }

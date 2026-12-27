@@ -22,6 +22,8 @@ Use page for reading, soft for related services and ink for a deliberate change 
 
 Use the heading and body fonts selected in the editor. Instrument Sans is the starting point. Keep small headings at or above −0.02em tracking. Reserve −0.04em for display sizes. Use clear sentence case, lining figures for amounts and natural Chinese spacing. Allow a long wordmark two lines. Soft corners start at 8 px. Match image, panel and control radii.
 
+Keep full product names in every list and align prices within the row. Use larger_text for a storewide increase. Fit the whole logo inside the header. Pair samples with text, keep the result count beside its heading and align footer links to the reading edge. In a deep phone menu, keep Back and Close within reach. Test the final destination by keyboard.
+
 ## Spacing and components
 
 Align sections to the same page grid. Use space between regions and gap within groups. Share boundaries of equal tones. Keep a 60 px phone header, a lead within half a screen, 44 px targets and a 56 px purchase action. Align prices across each row, cap one badge per card and put the name next to the price where both fit. Keep the image and decision column together. Use short disclosures for optional depth. Allow long copy to wrap.
