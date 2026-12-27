@@ -107,8 +107,8 @@
     "slotZh": "H4 或购物车",
     "onByDefault": false,
     "fill": {
-      "en": "First order code and terms",
-      "zh": "首单码与条件"
+      "en": "First order code with a headline or terms",
+      "zh": "首单码及优惠标题或适用条件"
     }
   },
   "A06": {
@@ -824,8 +824,8 @@
     "route": "Theme",
     "status": "built",
     "rule": {
-      "en": "Show code and terms. Report clipboard success only.",
-      "zh": "显示码和条件，只反馈是否复制成功。"
+      "en": "Show the code with a headline or terms. Report clipboard success only.",
+      "zh": "展示优惠码及优惠标题或适用条件，只反馈是否复制成功。"
     },
     "components": [
       "coupon",
@@ -835,8 +835,8 @@
     "slotZh": "H4 / S3",
     "onByDefault": true,
     "fill": {
-      "en": "Code and terms. The default product offer also reads custom.campaign",
-      "zh": "优惠码和条款。默认商品优惠区也读取 custom.campaign"
+      "en": "Code plus a headline or terms. The default product offer also reads custom.campaign",
+      "zh": "优惠码加优惠标题或适用条件。默认商品优惠区也读取 custom.campaign"
     }
   },
   "D08": {

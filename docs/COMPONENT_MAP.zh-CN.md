@@ -273,7 +273,7 @@
 | D04 | 买赠 | 应用 | 赠品规格库存和已验证折扣规则 | 核对赠品款式、库存、资格、领取步骤和退货条件。 |
 | D05 | 最低价商品优惠 | 应用 | 合格商品行和 Shopify 折扣分摊 | 列清范围，只有最低价一件享受优惠，减免看实际分摊。 |
 | D06 | 活动截止 | 已实现 | [活动时段](#snippet-campaign) · [真实活动倒计时](#block-deadline) | 填写标题及带时区偏移的真实截止时刻，到期收起。 |
-| D07 | 复制优惠码 | 已实现 | [主要优惠](#block-_offer) · [优惠码](#block-coupon) · [活动时段](#snippet-campaign) · [优惠码](#section-coupon) | 显示码和条件，只反馈是否复制成功。 |
+| D07 | 复制优惠码 | 已实现 | [主要优惠](#block-_offer) · [优惠码](#block-coupon) · [活动时段](#snippet-campaign) · [优惠码](#section-coupon) | 展示优惠码及优惠标题或适用条件，只反馈是否复制成功。 |
 | D08 | 固定套装 | 应用 | 组合规格、组件比例及库存同步 | 读取可售套装，逐项核对组成、数量、售价和库存。 |
 | D09 | 自选套装 | 应用 | 可选规格、数量、校验与定价服务 | 套装服务提供可选规格和数量，选齐并校验后再提交。 |
 | D10 | 定期配送 | 复用 | [购买表单](#snippet-product-form) ·  | 列计划、周期、续费价和取消方式，支持单买就保留单买。 |
@@ -755,7 +755,7 @@
 
 ### 优惠码
 
-[`blocks/coupon.liquid`](../core/theme/blocks/coupon.liquid) · 关联有效优惠码和使用条件
+[`blocks/coupon.liquid`](../core/theme/blocks/coupon.liquid) · 展示有效优惠码及优惠标题或适用条件
 
 - **页面与位置** — `*` · H4 · S3
 - **父级** — `content` · `_blocks` · `group` · `product-details` · `product`
@@ -763,13 +763,13 @@
 - **设置** — 分区或区块配色 `tone` (select) · 优惠标题 `benefit` (text) · 活动编号 `campaign_id` (text) · 优惠适用国家 `market` (text) · 优惠开始时间 `starts_at` (text) · 优惠码截止时间 `ends_at` (text) · 截止时间旁的时区 `time_zone` (text) · 优惠适用条件 `terms` (text) · 可复制的优惠码 `code` (text) · 区块展示方式 `display` (select)
 - **预设** — 优惠码
 - **数据** — `block.settings.campaign_id` · `block.settings.market` · `block.settings.starts_at` · `block.settings.ends_at` · `block.settings.time_zone` · `block.settings.terms` · `block.settings.code` · `block.settings.tone` · `block.settings.display` · `block.settings.benefit`
-- **前提** — 优惠码和条款
+- **前提** — 优惠码加优惠标题或适用条件
 - **紧凑布局参考** — 44 px
 - **空状态** — 隐藏，仅在编辑器提示
 - **冲突** — 其他主优惠
 - **模块与优先级** — A05 · D07
 - **AI 可做** — 在本位置调整布局和标签
-- **仅在以下情况询问** — 优惠码或条款缺失或相互矛盾
+- **仅在以下情况询问** — 缺少优惠码或优惠说明，或信息相互矛盾
 - **禁止** — 把复制说成已使用
 
 <a id="block-custom-liquid"></a>
@@ -900,12 +900,12 @@
 - **子级** — —
 - **设置** — —
 - **数据** — `campaign_id` · `starts_at` · `ends_at` · `market` · `time_zone` · `terms` · `code` · `benefit`
-- **前提** — 优惠码和条款，或标题及明确截止时刻
+- **前提** — 优惠标题或适用条件，另需优惠码或明确截止时刻
 - **空状态** — 隐藏
 - **冲突** — —
 - **模块与优先级** — D06 · D07
 - **AI 可做** — 在本位置调整布局和标签
-- **仅在以下情况询问** — 优惠条款与代码或截止时间与标题缺失或相互矛盾
+- **仅在以下情况询问** — 缺少优惠说明、优惠码或截止时间，或信息相互矛盾
 - **禁止** — 捏造宣传内容
 
 <a id="snippet-cart-body"></a>
@@ -1201,13 +1201,13 @@
 - **设置** — 分区或区块配色 `tone` (select) · 优惠标题 `benefit` (text) · 活动编号 `campaign_id` (text) · 优惠适用国家 `market` (text) · 优惠开始时间 `starts_at` (text) · 优惠码截止时间 `ends_at` (text) · 截止时间旁的时区 `time_zone` (text) · 优惠适用条件 `terms` (text) · 可复制的优惠码 `code` (text) · 区块展示方式 `display` (select) · 上方留白 `space_above` (select) · 下方留白 `space_below` (select) · 内容宽度 `section_width` (select) · 文字对齐 `alignment` (select)
 - **预设** — 优惠码
 - **数据** — `section.settings.tone` · `section.settings.campaign_id` · `section.settings.market` · `section.settings.starts_at` · `section.settings.ends_at` · `section.settings.time_zone` · `section.settings.terms` · `section.settings.code` · `section.settings.display` · `section.settings.benefit`
-- **前提** — 优惠码和条款
+- **前提** — 优惠码加优惠标题或适用条件
 - **紧凑布局参考** — 46 px
 - **空状态** — 隐藏
 - **冲突** — 其他主优惠
 - **模块与优先级** — A05 · D07
 - **AI 可做** — 在不改变含义的前提下精简条款
-- **仅在以下情况询问** — 优惠码或条款缺失或相互矛盾
+- **仅在以下情况询问** — 缺少优惠码或优惠说明，或信息相互矛盾
 - **禁止** — 编造优惠或紧迫感
 
 <a id="section-custom-liquid"></a>

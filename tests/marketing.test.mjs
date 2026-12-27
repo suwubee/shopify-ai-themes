@@ -75,7 +75,7 @@ test('eligibility, evidence, date and owner failures suppress unsupported claims
     assert.match(render(view, name, { ends_at: '2099-09-09T19:00:00+08:00' }), /<copy-coupon/)
   }
   for (const [type, fields] of Object.entries({
-    coupon: ['code', 'terms'], deadline: ['ends_at'], testimonial: ['quote', 'author'], ranking: ['basis', 'period', 'market', 'ranked'],
+    coupon: ['code'], deadline: ['ends_at'], testimonial: ['quote', 'author'], ranking: ['basis', 'period', 'market', 'ranked'],
     'before-after': ['conditions', 'source', 'before', 'after'], comparison: ['subject', 'other', 'basis', 'as_of', 'source', 'rows']
   })) for (const field of fields) absent(render(view, type, { [field]: '' }))
   for (const as_of of ['tomorrow', '2025-02-31', '2099-01-01']) absent(render(view, 'comparison', { as_of }))
@@ -245,6 +245,18 @@ test('empty product facts and an unconfigured history list leave no region heigh
   assert.equal(height, 0)
 })
 
+test('coupons and deadlines show one offer and retain distinct restrictions', () => {
+  const view = renderer({ path, fixture })
+  for (const type of ['coupon', 'deadline']) {
+    absent(render(view, type, { benefit: '', terms: '' }))
+    for (const terms of ['', '  First order  ', 'Online only']) {
+      const html = render(view, type, { benefit: ' First order', terms })
+      assert.equal(html.match(/First order/g)?.length, 1)
+      assert.equal(html.includes('Online only'), terms === 'Online only')
+    }
+  }
+})
+
 test('merchant statements suffice, time and country restrictions still apply', () => {
   const shop = renderer({ path, fixture })
   const show = (type, settings) => shop.compose(doc({ trial: { type, settings } }))
@@ -276,6 +288,7 @@ test('editor identifies only the missing proof in the active language', () => {
     expect('ranking', { period: '' }, 'period')
     expect('deadline', { ends_at: '' }, 'end')
     expect('deadline', { benefit: '', terms: '' }, 'benefit')
+    expect('coupon', { benefit: '', terms: '' }, 'benefit')
     expect('coupon', { starts_at: '2099-01-01T00:00:00Z' }, 'start')
     expect('testimonial', { author: '' }, 'author')
     const item = view.globals.product

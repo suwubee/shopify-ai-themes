@@ -154,7 +154,6 @@
     "viewers": "Positiven Wert für custom.live_viewers angeben.",
     "shippable": "Variante mit Versand wählen.",
     "code_missing": "Gutscheincode fehlt.",
-    "terms": "Bedingungen fehlen.",
     "benefit": "Vorteil oder Bedingungen angeben.",
     "end": "Künftiges Ende mit UTC-Versatz angeben.",
     "start": "Startzeit mit UTC-Versatz eingeben, spätestens jetzt."

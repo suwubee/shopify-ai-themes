@@ -154,8 +154,7 @@
     "viewers": "Provide a positive custom.live_viewers count.",
     "shippable": "Choose a variant that requires shipping.",
     "code_missing": "Enter the coupon code.",
-    "terms": "Enter the terms.",
-    "benefit": "Enter a benefit or terms.",
+    "benefit": "Enter an offer headline or terms.",
     "end": "Enter a future end time with UTC offset.",
     "start": "Enter a start time with UTC offset, no later than now."
   },

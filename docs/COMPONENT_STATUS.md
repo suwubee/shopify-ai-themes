@@ -11,7 +11,7 @@ Generated from the registry. Defaults describe core placements. Data requirement
 | A01 | Single announcement | _announcement | Announcement | Yes | Announcement text |
 | A02 | Free shipping terms | commerce-facts | Announcement / bag | Yes | Stated storewide shipping threshold |
 | A04 | Seasonal gift navigation | navigation, shortcuts | Header / H2 | No | Occasion menu links |
-| A05 | First order benefit | coupon | H4 / bag | No | First order code and terms |
+| A05 | First order benefit | coupon | H4 / bag | No | First order code with a headline or terms |
 | A06 | Regional service | localization | Header / footer | Yes | Enable multiple languages or countries |
 | A09 | Help and contact | contact, _footer-text | S6 / footer | Yes | Contact page or footer contact details |
 | A10 | Newsletter signup | newsletter, signup | Footer / password | Yes | Enable footer or launch signup, or supply a signup title |
@@ -36,7 +36,7 @@ Generated from the registry. Defaults describe core placements. Data requirement
 | D02 | Reference price and savings | price | S1 / card | Yes | Higher compare-at price |
 | D03 | Quantity tiers | quantity-breaks, _offer, quantity, cart-lines | S3 | Yes | Variant rules and breaks, eligible one-time units in the cart |
 | D06 | Deadline | deadline, campaign | Inside S3 / H4 | No | Label and end with UTC offset |
-| D07 | Copy coupon | coupon, campaign, _offer | H4 / S3 | Yes | Code and terms. The default product offer also reads custom.campaign |
+| D07 | Copy coupon | coupon, campaign, _offer | H4 / S3 | Yes | Code plus a headline or terms. The default product offer also reads custom.campaign |
 | D10 | Recurring delivery | product-form | S4 before buy | Yes | Variant allocations, frequencies and provider renewal terms |
 | E01 | Rating summary | rating, review-summary | S2 | Yes | Product rating and count |
 | E02 | Star distribution | review-summary | S7 top | No | Five counts matching total and mean |

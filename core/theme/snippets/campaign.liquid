@@ -79,22 +79,20 @@
   if deadline and ends_at == blank
     assign bad_end = true
   endif
+  assign detail = terms | strip
+  assign headline = benefit | strip | default: detail
   assign eligible = true
-  if wrong_market or bad_start or bad_end
+  if wrong_market or bad_start or bad_end or headline == blank
     assign eligible = false
-  elsif deadline
-    if benefit == blank and terms == blank
-      assign eligible = false
-    endif
-  elsif code == blank or terms == blank
+  elsif deadline != true and code == blank
     assign eligible = false
   endif
 %}
 {% if eligible %}
   <copy-coupon class="campaign{% if deadline %} timing{% endif %}"{% if ends_at != blank %} data-end="{{ finish }}"{% endif %} data-start="{{ start }}"{% if campaign_id != blank %} data-campaign="{{ campaign_id | escape }}"{% endif %}>
     <div>
-      <strong>{{ benefit | default: terms | escape }}</strong>
-      {% if benefit != blank and terms != blank %}<span>{{ terms | escape }}</span>{% endif %}
+      <strong>{{ headline | escape }}</strong>
+      {% if detail != blank and detail != headline %}<span>{{ detail | escape }}</span>{% endif %}
       {% if deadline and destination != blank and action_text != blank %}<a class="button" href="{{ destination | escape }}">{{ action_text | escape }}</a>{% endif %}
     </div>
     {% if ends_at != blank %}
@@ -123,10 +121,6 @@
   {% if wrong_market %}{{ 'editor.market' | t }} {% endif %}
   {% if bad_start %}{{ 'editor.start' | t }} {% endif %}
   {% if bad_end %}{{ 'editor.end' | t }} {% endif %}
-  {% if deadline %}
-    {% if benefit == blank and terms == blank %}{{ 'editor.benefit' | t }}{% endif %}
-  {% else %}
-    {% if code == blank %}{{ 'editor.code_missing' | t }} {% endif %}
-    {% if terms == blank %}{{ 'editor.terms' | t }}{% endif %}
-  {% endif %}
+  {% if deadline != true and code == blank %}{{ 'editor.code_missing' | t }} {% endif %}
+  {% if headline == blank %}{{ 'editor.benefit' | t }}{% endif %}
 {% endif %}

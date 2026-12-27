@@ -154,8 +154,7 @@
     "viewers": "提供大于零的 custom.live_viewers。",
     "shippable": "选择需要配送的规格。",
     "code_missing": "填写优惠码。",
-    "terms": "填写适用条款。",
-    "benefit": "填写优惠内容或条款。",
+    "benefit": "填写优惠标题或适用条件。",
     "end": "填写含时区偏移的未来截止时间。",
     "start": "填写含时区偏移且不晚于现在的开始时间。"
   },

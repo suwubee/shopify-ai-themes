@@ -381,8 +381,8 @@
       "slotZh": "H4 或购物车",
       "onByDefault": false,
       "fill": {
-        "en": "First order code and terms",
-        "zh": "首单码与条件"
+        "en": "First order code with a headline or terms",
+        "zh": "首单码及优惠标题或适用条件"
       }
     },
     "A06": {
@@ -1098,8 +1098,8 @@
       "route": "Theme",
       "status": "built",
       "rule": {
-        "en": "Show code and terms. Report clipboard success only.",
-        "zh": "显示码和条件，只反馈是否复制成功。"
+        "en": "Show the code with a headline or terms. Report clipboard success only.",
+        "zh": "展示优惠码及优惠标题或适用条件，只反馈是否复制成功。"
       },
       "components": [
         "coupon",
@@ -1109,8 +1109,8 @@
       "slotZh": "H4 / S3",
       "onByDefault": true,
       "fill": {
-        "en": "Code and terms. The default product offer also reads custom.campaign",
-        "zh": "优惠码和条款。默认商品优惠区也读取 custom.campaign"
+        "en": "Code plus a headline or terms. The default product offer also reads custom.campaign",
+        "zh": "优惠码加优惠标题或适用条件。默认商品优惠区也读取 custom.campaign"
       }
     },
     "D08": {
@@ -4425,7 +4425,7 @@
     {
       "kind": "block",
       "id": "coupon",
-      "purpose": "Connect an active code and its eligibility terms.",
+      "purpose": "Show an active code with a headline or terms.",
       "aliases": {
         "en": [
           "Coupon"
@@ -4467,7 +4467,7 @@
       },
       "requires": {
         "all": [
-          "Code and terms"
+          "Code plus a headline or terms"
         ]
       },
       "empty": "omit, editor guidance only",
@@ -4484,7 +4484,7 @@
           "adjust layout and labels within the slot"
         ],
         "ask": [
-          "missing or conflicting code or terms"
+          "missing code, missing offer text or conflicting details"
         ],
         "never": [
           "claim that copying applies a discount"
@@ -5278,7 +5278,7 @@
       },
       "requires": {
         "all": [
-          "Code and terms or a label and absolute deadline"
+          "Headline or terms with a coupon code or an absolute deadline"
         ]
       },
       "empty": "omit",
@@ -5293,7 +5293,7 @@
           "adjust layout and labels within the slot"
         ],
         "ask": [
-          "missing or conflicting coupon terms and code or deadline and label"
+          "missing offer text, missing code or deadline, or conflicting details"
         ],
         "never": [
           "invent claims"
@@ -7581,7 +7581,7 @@
       },
       "requires": {
         "all": [
-          "Code and terms"
+          "Code plus a headline or terms"
         ]
       },
       "empty": "omit",
@@ -7598,7 +7598,7 @@
           "shorten terms without changing meaning"
         ],
         "ask": [
-          "missing or conflicting code or terms"
+          "missing code, missing offer text or conflicting details"
         ],
         "never": [
           "invent discounts or urgency"
@@ -17110,8 +17110,8 @@
         "note": "Shows above product options when no volume price or product coupon takes priority. Leave blank to hide.",
         "question": "Shoppers open this question to read the answer. Both fields are required.",
         "answer": "Appears under the question when expanded. Leave blank to hide the pair.",
-        "code": "Shows beside Copy when terms are present. Create the discount in Shopify first.",
-        "terms": "Shown with the offer. Include minimum spend and exclusions. Required for a coupon.",
+        "code": "Shows beside Copy with a headline or terms. Create the discount in Shopify first.",
+        "terms": "Shown below the headline or on their own. Include any minimum spend and exclusions.",
         "ends_at": "Optional. Show the end beside the code and hide the ticket at that time. Include an offset, e.g. 2028-06-01T09:00:00+08:00.",
         "start_after": "Skip this many items at the start of the collection. The shelf stays hidden if none remain.",
         "dynamic_checkout": "Show eligible Shopify buttons below Add to cart and below Checkout on the cart page and in the drawer.",
@@ -17175,7 +17175,7 @@
         "remember_products": "With preference consent, save history in this browser only. Add Recently viewed where shoppers can see and clear it.",
         "signup": "Above the email field, explain what you send and how often. Leave blank to hide the form.",
         "display": "Automatic expands at 600 px but stays compact beside purchase controls and in product details. Showcase opens on phones too.",
-        "benefit": "Shown above the terms. Describe the benefit and put restrictions in the terms.",
+        "benefit": "Summarise the offer above the terms. Leave blank if the terms say it all.",
         "destination": "Opens the page or collection for this offer from the countdown button.",
         "action_text": "Shown on the button beside the deadline when a destination is set.",
         "rank_country": "Show this ranking only in the country that supplied the sales data. Enter its two-letter code.",
@@ -17643,8 +17643,8 @@
         "note": "显示在商品选项上方。阶梯价或商品优惠码优先，留空隐藏。",
         "question": "顾客点击问题展开答案。问题和答案都填好后才显示。",
         "answer": "展开后显示在问题下方。留空会隐藏整组问答。",
-        "code": "填写适用条件后，优惠码会显示在复制按钮旁。请先在 Shopify 创建折扣。",
-        "terms": "与优惠一起显示，请说明最低消费和例外。优惠码必须填写此项。",
+        "code": "填写优惠标题或适用条件后，优惠码会显示在复制按钮旁。请先在 Shopify 创建折扣。",
+        "terms": "显示在优惠标题下方，也可单独展示。如有最低消费和例外，请写明。",
         "ends_at": "可选。显示在优惠码旁，到时隐藏整张优惠券。请包含时区偏移量，如 2028-06-01T09:00:00+08:00。",
         "start_after": "本组从系列开头跳过指定数量的商品。没有剩余商品时，顾客看不到此货架。",
         "dynamic_checkout": "在商品页加购按钮和购物车页面、抽屉的结账按钮下方显示可用的 Shopify 快捷支付方式。",
@@ -17708,7 +17708,7 @@
         "remember_products": "获得偏好授权后仅在此浏览器保存记录。添加最近浏览区块，顾客可在该处查看和清除记录。",
         "signup": "显示在邮箱输入框上方。说明邮件内容和频率，留空隐藏表单。",
         "display": "自动模式在区块宽度达到 600 像素时展开，在购买栏和商品详情内保持紧凑。展示模式在手机上也展开。",
-        "benefit": "显示在条款上方，概括优惠内容。限制条件写在条款中。",
+        "benefit": "显示在条款上方，概括优惠内容。条款已说明优惠时可留空。",
         "destination": "顾客点击倒计时按钮后前往活动页面或商品系列。",
         "action_text": "设置链接后显示在截止时间旁的按钮上。",
         "rank_country": "榜单仅向销量数据所属国家展示。请填写两位国家代码。",

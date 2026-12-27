@@ -50,7 +50,7 @@ The base [offer block](../core/theme/blocks/_offer.liquid) checks D03, then D07 
 | Sales and rankings | Record product scope, market, window, unit, cancellations and returns. Rank by the same net measure throughout. A curated list can be called “Selected products”. Never relabel it as sales. |
 | Reviews | Use a real score, scale and positive count for the same object. Verify that five buckets sum to the count and their weighted mean rounds to the displayed score. If only the breakdown fails, retain the independently trusted summary. Keep critical reviews and source links. |
 | Discounts | For savings compare like quantities of the same variant, plan, market, currency and period. Confirm eligibility, exclusions, combination rules and treatment of existing items. Omit an unsupported saving. |
-| Coupon | Require a real code and terms. A copy button says **“Copied”**, never **“Applied”**. Wait for clipboard success. If denied, leave the code visible and selectable. A separate submission can request a code through the [Cart API](https://shopify.dev/docs/api/ajax/reference/cart). A request alone proves no saving. |
+| Coupon | Require a real code and either a headline or terms. Keep all restrictions. A copy button says **“Copied”**, never **“Applied”**. Wait for clipboard success. If denied, leave the code visible and selectable. A separate submission can request a code through the [Cart API](https://shopify.dev/docs/api/ajax/reference/cart). A request alone proves no saving. |
 | Comparisons and certificates | Name the **subjects, basis and date**. Keep source, method, unit and scope with each claim. Match conditions in before-and-after pictures. Label a package certificate as covering the package. Omit any unsupported claim. |
 
 **Check the arithmetic with a sample cart.** Suppose a verified price schedule quotes USD 48.00 for one unit and USD 38.40 each for three. Three cost USD 115.20. If one is already in the cart at USD 48.00 and the rule reprices all three, choosing a target of three adds **two** units and increases the total by **USD 67.20**. Savings against three at the regular price are **USD 28.80**. Label quantity added, amount added, final total and saving separately. This example assumes the rule counts items already in the cart.
@@ -99,7 +99,7 @@ The first six rows are Shopify standard definitions. The remaining `custom` keys
 | `custom.origin_proof` | `metaobject_reference` | Product or variant | Documented origin, covered item, reference and review date. |
 | `custom.certifications` | `list.metaobject_reference` | Product or variant | Subject, issuer, scope, evidence and validity. |
 | `custom.comparisons` | `list.metaobject_reference` | Product | Subjects, method, units, source and date for each row. |
-| `custom.campaign` | `metaobject_reference` | Product or collection | Code and terms, with optional scope and dates. |
+| `custom.campaign` | `metaobject_reference` | Product or collection | Code plus a headline or terms, with optional scope and dates. |
 | `custom.quantity_offers` | `json` | Variant | Optional display mirror with rule ID, scope, tiers, currency and expiry. Empty list opts out. |
 | `custom.shipping_terms` | `list.metaobject_reference` | Shop | Per market and method, include currency, eligible subtotal basis, threshold and policy link. |
 
@@ -109,7 +109,7 @@ For specifications, box contents and origin, the selected variant takes preceden
 
 - Each `custom.specifications` row needs `label` and `value`. Add `unit` and `method` where relevant. All four use `single_line_text_field`.
 - `custom.origin_proof` needs `origin` and `subject` (single-line text), `reference` (`url`) and `reviewed_at` (`date`). Name the covered item.
-- For a coupon, including product `custom.campaign`, the merchant supplies `code` and `terms` (single-line text). Optional single-line fields are `benefit`, `campaign_id`, `time_zone` and `market` (comma-separated country codes, blank for all). Optional `starts_at` and `ends_at` use `date_time`. Apply only to eligible variants. A deadline uses `benefit` or `terms` as its label and requires `ends_at`. Manual dates include an offset, for example `2028-06-01T09:00:00+08:00`.
+- For a coupon, including product `custom.campaign`, the merchant supplies `code` and either `benefit` or `terms` (single-line text). For coupons and deadlines, show identical lines once after trimming and keep distinct terms. Optional single-line fields are `campaign_id`, `time_zone` and `market` (comma-separated country codes, blank for all). Optional `starts_at` and `ends_at` use `date_time`. Apply only to eligible variants. A deadline uses `benefit` or `terms` as its label and requires `ends_at`. Manual dates include an offset, for example `2028-06-01T09:00:00+08:00`.
 - Pair `custom.live_viewers` with `custom.viewers_updated_at` on the product. Only positive observations less than 300 seconds old qualify. Read rating, count and distribution from the same product.
 - Viewing history defaults off and also requires Shopify preference consent. Store titles, paths and thumbnail URLs in the browser for this language and country, with a clear action. Keep prices and stock out of this history. Services can include verified support hours and warranty coverage. Delivery, returns and the shipping threshold remain global commerce facts.
 
@@ -167,7 +167,7 @@ Update related readings together. If the source cannot guarantee a coherent snap
 | D04 | Gift with purchase | S3 | Data | Verify gift variant, stock, qualifying rule, selection steps and return terms. |
 | D05 | Cheapest item deal | S3 | Data | Identify the eligible set and affected unit. Use actual allocations for savings. |
 | D06 | Deadline | Inside S3 / H4 | Theme | Give a label and real end with offset. Hide at expiry. |
-| D07 | Copy coupon | H4 / S3 | Theme | Show code and terms. Report clipboard success only. |
+| D07 | Copy coupon | H4 / S3 | Theme | Show the code with a headline or terms. Report clipboard success only. |
 | D08 | Fixed bundle | Purchase area / S8 | Data | Read a sellable bundle with component quantities, price and availability. |
 | D09 | Mix and match | Configurator before S5 | Data | Use a bundle service for allowed variants, counts and validation. |
 | D10 | Recurring delivery | S4 before buy | Data | Show plan, interval, renewal price and cancellation. Keep one-time buying when offered. |

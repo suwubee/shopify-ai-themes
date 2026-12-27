@@ -6,6 +6,7 @@
   @param {string} link - Link destination.
 {% enddoc %}
 {% assign plain = text | strip_html | replace: '&nbsp;', ' ' | strip %}
-{% if title != blank %}<h2>{{ title | escape }}</h2>{% endif %}
+{% assign heading = title | strip %}
+{% if heading != blank and heading != plain %}<h2>{{ heading | escape }}</h2>{% endif %}
 {% if plain != blank %}{% render 'prose', content: text %}{% endif %}
 {% if label != blank and link != blank %}<a class="button" href="{{ link | escape }}">{{ label | escape }}</a>{% endif %}

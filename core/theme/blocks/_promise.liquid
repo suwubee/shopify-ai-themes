@@ -1,10 +1,12 @@
 {% doc %}
   Write one commitment and its limits. No parameters.
 {% enddoc %}
-{% if block.settings.heading != blank or block.settings.promise != blank %}
+{% assign heading = block.settings.heading | strip %}
+{% assign promise = block.settings.promise | strip %}
+{% if heading != blank or promise != blank %}
   <li {{ block.shopify_attributes }}>
     {% render 'icon', name: 'warranty' %}
-    <div>{% if block.settings.heading != blank %}<strong>{{ block.settings.heading | escape }}</strong>{% endif %}{{ block.settings.promise | escape }}</div>
+    <div>{% if heading != blank %}<strong>{{ heading | escape }}</strong>{% endif %}{% if promise != heading %}{{ promise | escape }}{% endif %}</div>
   </li>
 {% elsif request.design_mode %}
   <li {{ block.shopify_attributes }}>

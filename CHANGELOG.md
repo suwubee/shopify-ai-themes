@@ -2,9 +2,11 @@
 
 ## 0.1.0 (unreleased)
 
+- Coupons now need a code and either a headline or terms. Matching lines display once in coupons, deadlines, promises, milestones, steps, banners, story copy and footer text.
+- The third draft confirmed timeline headings, short events and text logo sizing on the storefront. Documented when to retry Sidekick after uploading a theme.
 - Fixed text logo sizing and milestones with just a title or sentence. Added optional headings to Brand timeline, Specifications, In the box and Size guide.
 - Made short instructions, promises, unitless specifications, collection choices and videos visible with minimal input. Editor hints identify missing fields. Added a themed search clear button and more room in multiline fields.
-- Recorded the second development-store draft, added two editing requests and tested settings and Add section presets against rendered output. The fixes await a new store check.
+- Recorded the second development-store draft, added two editing requests and tested settings and Add section presets against rendered output.
 
 - Added the Brand timeline block and section preset with up to eight merchant-supplied events. Documented the 2026-12-27 Sidekick and Canvas trials and added editing evaluations for timelines and unnamed coupons.
 - Aligned desktop product galleries and search suggestions, separated password signup from the introduction and suppressed duplicate quantity pricing. Kept sharing on the product page and loaded optional gallery and shelf assets only when needed.

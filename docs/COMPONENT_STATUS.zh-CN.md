@@ -11,7 +11,7 @@
 | A01 | 单条公告 | _announcement | 公告 | 是 | 公告内容 |
 | A02 | 包邮条件 | commerce-facts | 公告或购物车 | 是 | 商家给出的全店包邮门槛 |
 | A04 | 节日礼物导航 | navigation, shortcuts | 菜单或 H2 | 否 | 场合菜单链接 |
-| A05 | 首单优惠 | coupon | H4 或购物车 | 否 | 首单码与条件 |
+| A05 | 首单优惠 | coupon | H4 或购物车 | 否 | 首单码及优惠标题或适用条件 |
 | A06 | 地区服务 | localization | 页头或页脚 | 是 | 启用多语言或多国家 |
 | A09 | 帮助与客服 | contact, _footer-text | S6 或页脚 | 是 | 联系页面或页脚联系方式 |
 | A10 | 邮件订阅 | newsletter, signup | 页脚 / 密码页 | 是 | 打开页脚或开店订阅，或填写订阅标题 |
@@ -36,7 +36,7 @@
 | D02 | 比较价和节省额 | price | S1 或卡片 | 是 | 更高的真实比较价 |
 | D03 | 数量阶梯 | quantity-breaks, _offer, quantity, cart-lines | S3 | 是 | 款式数量规则、阶梯价和购物车内符合条件的单买件数 |
 | D06 | 活动截止 | deadline, campaign | S3 或 H4 内 | 否 | 标题及带偏移的截止时刻 |
-| D07 | 复制优惠码 | coupon, campaign, _offer | H4 / S3 | 是 | 优惠码和条款。默认商品优惠区也读取 custom.campaign |
+| D07 | 复制优惠码 | coupon, campaign, _offer | H4 / S3 | 是 | 优惠码加优惠标题或适用条件。默认商品优惠区也读取 custom.campaign |
 | D10 | 定期配送 | product-form | S4 购买方式 | 是 | 款式可选计划、周期和服务商提供的续费条款 |
 | E01 | 评分摘要 | rating, review-summary | S2 | 是 | 商品评分及数量 |
 | E02 | 星级分布 | review-summary | S7 开头 | 否 | 五档数量与总数、均分一致 |

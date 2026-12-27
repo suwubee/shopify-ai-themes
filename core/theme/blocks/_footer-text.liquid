@@ -2,9 +2,10 @@
   Publish merchant contact details or business hours. No parameters.
 {% enddoc %}
 {% assign copy = block.settings.text | strip_html | replace: '&nbsp;', ' ' | strip %}
+{% assign heading = block.settings.heading | strip %}
 {% if copy != blank %}
   <div class="foot-text" {{ block.shopify_attributes }}>
-    {% if block.settings.heading != blank %}<h2>{{ block.settings.heading | escape }}</h2>{% endif %}
+    {% if heading != blank and heading != copy %}<h2>{{ heading | escape }}</h2>{% endif %}
     {{ block.settings.text }}
   </div>
 {% elsif request.design_mode %}

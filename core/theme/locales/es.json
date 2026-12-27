@@ -154,7 +154,6 @@
     "viewers": "Indica un número positivo para custom.live_viewers.",
     "shippable": "Elige una variante que requiera envío.",
     "code_missing": "Introduce el código.",
-    "terms": "Indica las condiciones.",
     "benefit": "Indica el beneficio o las condiciones.",
     "end": "Indica un fin futuro con desfase UTC.",
     "start": "Introduce el inicio con desfase UTC, no posterior a ahora."

@@ -4,7 +4,7 @@
 
 Three Shopify Online Store 2.0 themes share one buying path and a vocabulary for changing it. A merchant can ask for a warmer shop, a new shelf or a real offer. The theme gives an editor or coding agent named settings, existing blocks and rules for what to show when evidence is missing.
 
-In one English-language development store with one product, Sidekick edited settings and used the built-in Coupon section when named. Canvas read the theme guides, reused FAQs and built a missing timeline. [See the real-store trials](docs/AI_EDITING.md#tried-on-a-real-store).
+In one English-language development store with one product, Sidekick added a titled Brand timeline, enlarged the text logo and used the built-in Coupon section when named. Canvas read the theme guides, reused FAQs and built a missing timeline. [See the real-store trials](docs/AI_EDITING.md#tried-on-a-real-store).
 
 ## Choose a storefront
 
@@ -55,7 +55,7 @@ Shared Liquid, settings and native forms     Component registry + schemas
 | Merchant request | What to locate in a typical theme | Here |
 | --- | --- | --- |
 | Change the primary colour | The relevant schemes, overrides and button styles | One active palette brand key, with contrast derived for eleven tones |
-| Add an offer | Eligible sections, app or custom code | Coupon with code and terms. A real deadline is optional |
+| Add an offer | Eligible sections, app or custom code | Coupon with a code and either a headline or terms. A real deadline is optional |
 | Change the first screen | Theme-specific templates and assets | Hero, shortcuts, shelf composition and their instance order |
 | Preserve edits on upgrade | Differences from the installed version | Three-way merge into a fresh draft, with a conflict report |
 

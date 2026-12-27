@@ -109,6 +109,19 @@ The English-language development store had one product without a picture and no 
 | Make the logo one size larger | Sidekick found the setting. The text name stayed the same size. |
 | Check pages, buying and search | All 14 page types rendered without Liquid errors. The home banner and shelf showed the product. Adding it, changing quantity, saving a note, removing it and search suggestions worked. |
 
-The local fixes accept events without a sentence, add an optional timeline heading and resize text names. A further draft check is pending.
+### Theme editor · third draft · 2026-12-27
+
+We saved the edits and checked the storefront on the same development store.
+
+| Request or check | Observed result |
+| --- | --- |
+| Add a 品牌历程 titled “Our story so far” with events in 2019, 2022 and 2025 | Sidekick used Brand timeline. The heading and all three events appeared. |
+| Make the header logo one size larger | Standard changed to Large and the text name grew visibly. |
+| Use the theme’s own Coupon section for WELCOME10, 10% off your first order | Correct section on the first try. Required terms led Sidekick to repeat the headline in the terms. Shoppers saw it twice. |
+| Recheck 11 page types | No Liquid errors or missing translations. |
+
+Wait for the section list before asking Sidekick. Shopify took about four minutes to prepare this upload. While the list was grey, Sidekick said logo size was missing and offered to generate a block. An older draft opened immediately. The same request worked once the list loaded.
+
+The subsequent local coupon change accepts a code with either line and displays matching lines once.
 
 In these trials Sidekick in the editor relied on setting and section names. Name the component there. Canvas read AGENTS.md and DESIGN.md and found existing components from a description. New work in Canvas stays in that copy. To share it, bring the component into `core` using the [new component checklist](add-component.md). Brand timeline is now available as a preset.

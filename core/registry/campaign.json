@@ -40,7 +40,7 @@
   },
   "requires": {
     "all": [
-      "Code and terms or a label and absolute deadline"
+      "Headline or terms with a coupon code or an absolute deadline"
     ]
   },
   "empty": "omit",
@@ -55,7 +55,7 @@
       "adjust layout and labels within the slot"
     ],
     "ask": [
-      "missing or conflicting coupon terms and code or deadline and label"
+      "missing offer text, missing code or deadline, or conflicting details"
     ],
     "never": [
       "invent claims"

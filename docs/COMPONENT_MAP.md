@@ -274,7 +274,7 @@ The slot indicates intent. Check the host and page restrictions before adding an
 | D04 | Gift with purchase | app | Gift variant inventory and validated discount rule | Verify gift variant, stock, qualifying rule, selection steps and return terms. |
 | D05 | Cheapest item deal | app | Eligible line set and Shopify discount allocations | Identify the eligible set and affected unit. Use actual allocations for savings. |
 | D06 | Deadline | built | [Campaign window](#snippet-campaign) · [Countdown to a real date](#block-deadline) | Give a label and real end with offset. Hide at expiry. |
-| D07 | Copy coupon | built | [Primary offer](#block-_offer) · [Coupon](#block-coupon) · [Campaign window](#snippet-campaign) · [Coupon code](#section-coupon) | Show code and terms. Report clipboard success only. |
+| D07 | Copy coupon | built | [Primary offer](#block-_offer) · [Coupon](#block-coupon) · [Campaign window](#snippet-campaign) · [Coupon code](#section-coupon) | Show the code with a headline or terms. Report clipboard success only. |
 | D08 | Fixed bundle | app | Bundle variant, component ratios and inventory sync | Read a sellable bundle with component quantities, price and availability. |
 | D09 | Mix and match | app | Allowed variants, counts, validation and pricing service | Use a bundle service for allowed variants, counts and validation. |
 | D10 | Recurring delivery | shared | [Purchase form](#snippet-product-form) · subscription app and published renewal terms | Show plan, interval, renewal price and cancellation. Keep one-time buying when offered. |
@@ -756,7 +756,7 @@ The slot indicates intent. Check the host and page restrictions before adding an
 
 ### Coupon
 
-[`blocks/coupon.liquid`](../core/theme/blocks/coupon.liquid) · Connect an active code and its eligibility terms.
+[`blocks/coupon.liquid`](../core/theme/blocks/coupon.liquid) · Show an active code with a headline or terms.
 
 - **Pages / slots** — `*` · H4 · S3
 - **Hosts** — `content` · `_blocks` · `group` · `product-details` · `product`
@@ -764,13 +764,13 @@ The slot indicates intent. Check the host and page restrictions before adding an
 - **Settings** — Section or block colours `tone` (select) · Offer headline `benefit` (text) · Campaign reference `campaign_id` (text) · Countries for this offer `market` (text) · Offer start `starts_at` (text) · Coupon expiry `ends_at` (text) · Time zone beside expiry `time_zone` (text) · Offer terms `terms` (text) · Coupon code to copy `code` (text) · Block layout `display` (select)
 - **Presets** — Coupon
 - **Data** — `block.settings.campaign_id` · `block.settings.market` · `block.settings.starts_at` · `block.settings.ends_at` · `block.settings.time_zone` · `block.settings.terms` · `block.settings.code` · `block.settings.tone` · `block.settings.display` · `block.settings.benefit`
-- **Requires** — Code and terms
+- **Requires** — Code plus a headline or terms
 - **Compact reference** — 44 px
 - **Empty** — omit, editor guidance only
 - **Conflicts** — another primary offer
 - **Modules / priority** — A05 · D07
 - **AI may** — adjust layout and labels within the slot
-- **Ask only when** — missing or conflicting code or terms
+- **Ask only when** — missing code, missing offer text or conflicting details
 - **Never** — claim that copying applies a discount
 
 <a id="block-custom-liquid"></a>
@@ -901,12 +901,12 @@ The slot indicates intent. Check the host and page restrictions before adding an
 - **Children** — —
 - **Settings** — —
 - **Data** — `campaign_id` · `starts_at` · `ends_at` · `market` · `time_zone` · `terms` · `code` · `benefit`
-- **Requires** — Code and terms or a label and absolute deadline
+- **Requires** — Headline or terms with a coupon code or an absolute deadline
 - **Empty** — omit
 - **Conflicts** — —
 - **Modules / priority** — D06 · D07
 - **AI may** — adjust layout and labels within the slot
-- **Ask only when** — missing or conflicting coupon terms and code or deadline and label
+- **Ask only when** — missing offer text, missing code or deadline, or conflicting details
 - **Never** — invent claims
 
 <a id="snippet-cart-body"></a>
@@ -1202,13 +1202,13 @@ The slot indicates intent. Check the host and page restrictions before adding an
 - **Settings** — Section or block colours `tone` (select) · Offer headline `benefit` (text) · Campaign reference `campaign_id` (text) · Countries for this offer `market` (text) · Offer start `starts_at` (text) · Coupon expiry `ends_at` (text) · Time zone beside expiry `time_zone` (text) · Offer terms `terms` (text) · Coupon code to copy `code` (text) · Block layout `display` (select) · Room above `space_above` (select) · Room below `space_below` (select) · Content width `section_width` (select) · Text alignment `alignment` (select)
 - **Presets** — Coupon
 - **Data** — `section.settings.tone` · `section.settings.campaign_id` · `section.settings.market` · `section.settings.starts_at` · `section.settings.ends_at` · `section.settings.time_zone` · `section.settings.terms` · `section.settings.code` · `section.settings.display` · `section.settings.benefit`
-- **Requires** — Code and terms
+- **Requires** — Code plus a headline or terms
 - **Compact reference** — 46 px
 - **Empty** — omit
 - **Conflicts** — another primary offer
 - **Modules / priority** — A05 · D07
 - **AI may** — shorten terms without changing meaning
-- **Ask only when** — missing or conflicting code or terms
+- **Ask only when** — missing code, missing offer text or conflicting details
 - **Never** — invent discounts or urgency
 
 <a id="section-custom-liquid"></a>

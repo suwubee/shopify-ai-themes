@@ -31,7 +31,7 @@ Write new copy in the shop’s primary language. Read existing merchant copy or 
 | Share product, 分享商品 | product share_product | Share only the public variant. Test copy after changing the choice. |
 | Urgency, countdown, 倒计时 | deadline | Label in benefit or terms and a genuine ends_at with offset. Ask for missing facts and stop. |
 | Only X left, 仅剩 | stock | Use tracked variant inventory under low_stock_threshold, no overselling. Never hardcode X. |
-| Coupon, 优惠码 | coupon section after first shelf or coupon block | code + terms suffice. An undated offer has no timer. |
+| Coupon, 优惠码 | coupon section after first shelf or coupon block | Use code plus benefit or terms. An undated offer has no timer. |
 | Free shipping bar, 包邮 | Theme settings → Commerce facts → Free shipping progress bar (购物车包邮进度条), free_shipping → _free-shipping in both carts | A stated threshold suffices. Use whole shop currency units. |
 | Trust badges, 保障 | promises + _promise or services | Document the commitments. No invented seals. |
 | Reviews, 评价 | review-summary or testimonial | Valid count and score or permitted quote and name. Include source if given. |
@@ -66,7 +66,7 @@ Write new copy in the shop’s primary language. Read existing merchant copy or 
 
 For “满 80 美元包邮” in a USD shop, set `current.free_shipping = 80` in config/settings_data.json immediately. Then say “Check the page and drawer at $79 and $80 against your shipping rate.” For “30 天无理由退货”, set `current.returns` to the supplied terms. Check the product facts below the buy button and the shared services strip. Do not ask for reconfirmation or edit the shipping or returns policy.
 
-For example, when asked to add WELCOME10 after the first home shelf, insert one section with a new stable ID in templates/index.json, with type `coupon` and settings `code` and `terms` from the request. Put the ID immediately after the first featured-products ID in order. Omit unspecified campaign fields. Check the visible code in the storefront. Refuse restarting timers and invented stock or viewer counts. Offer a real deadline or tracked stock without speculative edits.
+For example, when asked to add WELCOME10 after the first home shelf, insert one section with a new stable ID in templates/index.json, with type `coupon` and settings `code` and either `benefit` or `terms` from the request. Enter each sentence once and keep all restrictions. Put the ID immediately after the first featured-products ID in order. Omit unspecified campaign fields. Check the visible code in the storefront. Refuse restarting timers and invented stock or viewer counts. Offer a real deadline or tracked stock without speculative edits.
 
 ## Ten common requests
 
@@ -109,7 +109,7 @@ Use display auto (自动) for a marketing block inside an existing section. It s
 
 Filter before ranking. Choose D03 real quantity tiers, then D07 verified coupon, then D04 only with a gift integration, then D01 approved note. Stop at one. D06 can describe that same campaign. Keep D02 by the price. Never stack an independent coupon on the product offer. A copy action reports Copied only after clipboard success. Shopify confirms discounts. Keep quantity added, amount added and final total distinct.
 
-Merchant-supplied code and terms authorize display, including custom.campaign. Optional market accepts comma-separated country codes or blank for all. Optional campaign_id and time_zone are labels. Supply only real dates with seconds and Z or offset. starts_at is optional. Only a deadline needs ends_at. Creating a Shopify discount is separate. Use the actual offset on that date. Use the localised date and offset. A live clock appears only in the final 14 days. Never reset timers on reload.
+A merchant-supplied code with a headline or terms authorizes display, including custom.campaign. Optional market accepts comma-separated country codes or blank for all. Optional campaign_id and time_zone are labels. Supply only real dates with seconds and Z or offset. starts_at is optional. Only a deadline needs ends_at. Creating a Shopify discount is separate. Use the actual offset on that date. Use the localised date and offset. A live clock appears only in the final 14 days. Never reset timers on reload.
 
 Read closest.product and its selected variant. Use variant facts before shared product facts. Check stock tracking, denial of overselling and the configured threshold. Show only deduplicated sessions observed under five minutes ago. Check the rating count, scale and distribution. A bad distribution cannot support a histogram. Require comparison subjects, matching units, method, date and source. Use authorised quotes and media. Require net sales, market, period and verified order for ranking. Keep recent history local, optional, erasable and consented.
 

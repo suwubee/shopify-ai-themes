@@ -154,7 +154,6 @@
     "viewers": "Indiquez un nombre positif pour custom.live_viewers.",
     "shippable": "Choisissez une variante à expédier.",
     "code_missing": "Ajoutez le code de réduction.",
-    "terms": "Ajoutez les conditions.",
     "benefit": "Indiquez un avantage ou les conditions.",
     "end": "Indiquez une fin future avec décalage UTC.",
     "start": "Indiquez un début avec décalage UTC, au plus tard maintenant."

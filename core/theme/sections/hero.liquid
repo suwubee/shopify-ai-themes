@@ -38,12 +38,18 @@
     assign single = feature | default: shelf.products.first
     assign title = single.title
   endif
+  assign heading = section.settings.heading | strip
+  assign second = section.settings.second_line | strip
+  if second == blank and feature and count > 1 and heading == blank
+    assign second = 'hero.line' | t
+  endif
+  assign heading = heading | default: title | strip
 %}
 <div class="wrap lead" data-lead="{{ section.settings.lead_style }}">
   <div class="hero{% if photo == blank and count > 0 %} hero-simple{% endif %}" data-tone="{{ section.settings.tone }}"{% render 'section-layout', above: section.settings.space_above, below: section.settings.space_below, width: section.settings.section_width, alignment: section.settings.alignment, reading: false %}>
     <div class="intro">
       {% if section.settings.lead_style == 'catalog' and count > 1 %}<small>{{ 'hero.count' | t: count: count }}</small>{% endif %}
-      <h1{% if request.page_type == 'page' %} class="page-heading"{% endif %}>{{ section.settings.heading | default: title | escape }}{% if section.settings.second_line != blank %}<em>{{ section.settings.second_line | escape }}</em>{% elsif feature and count > 1 and section.settings.heading == blank %}<em>{{ 'hero.line' | t }}</em>{% endif %}</h1>
+      <h1{% if request.page_type == 'page' %} class="page-heading"{% endif %}>{{ heading | escape }}{% if second != blank and second != heading %}<em>{{ second | escape }}</em>{% endif %}</h1>
       {% if feature and count > 0 %}
         <div class="hero-price">
           {% if count > 1 %}<a href="{{ feature.url }}"><span>{{ feature.title | escape }}</span></a>{% endif %}

@@ -1,5 +1,5 @@
 {% doc %}
-  Connect an active code and its eligibility terms. No parameters.
+  Show an active code with a headline or terms. No parameters.
 {% enddoc %}
 {% capture panel %}
   {% render 'campaign', explain: true, benefit: block.settings.benefit, destination: '', action_text: '', deadline: false, clock: false, campaign_id: block.settings.campaign_id, market: block.settings.market, starts_at: block.settings.starts_at, ends_at: block.settings.ends_at, time_zone: block.settings.time_zone, terms: block.settings.terms, code: block.settings.code %}

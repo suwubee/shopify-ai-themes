@@ -1,7 +1,7 @@
 {
   "kind": "block",
   "id": "coupon",
-  "purpose": "Connect an active code and its eligibility terms.",
+  "purpose": "Show an active code with a headline or terms.",
   "aliases": {
     "en": [
       "Coupon"
@@ -43,7 +43,7 @@
   },
   "requires": {
     "all": [
-      "Code and terms"
+      "Code plus a headline or terms"
     ]
   },
   "empty": "omit, editor guidance only",
@@ -60,7 +60,7 @@
       "adjust layout and labels within the slot"
     ],
     "ask": [
-      "missing or conflicting code or terms"
+      "missing code, missing offer text or conflicting details"
     ],
     "never": [
       "claim that copying applies a discount"

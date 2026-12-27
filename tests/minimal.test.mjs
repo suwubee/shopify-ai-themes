@@ -39,7 +39,7 @@ const inputs = {
   origin: [{}, 'Portugal'],
   viewers: [{}, '7 active sessions'],
   'recently-viewed': [{}, 'Lamp'],
-  coupon: [{ code: 'WELCOME', terms: 'First order only' }, 'WELCOME'],
+  coupon: [{ code: 'WELCOME10', benefit: '10% off your first order' }, 'WELCOME10'],
   'custom-liquid': [{ custom_liquid: '<p>Workshop hours</p>' }, 'Workshop hours'],
   'featured-product': [{ featured_item: 'lamp1' }, 'Lamp'],
   'featured-products': [{ collection: 'kitchen' }, 'Mug'],
@@ -107,5 +107,20 @@ test('every Add section preset shows a minimal request to shoppers', async t => 
     await page.goto(site.url + '/minimal-' + path)
     const expected = Object.fromEntries(names.map(name => [name, inputs[name][1]]))
     assert.deepEqual(await page.evaluate(check, expected), {})
+  }
+})
+
+test('repeated merchant lines appear once after trimming', () => {
+  const sections = { hero: section('hero', { heading: 'New season ', second_line: ' New season' }) }
+  for (const [type, item, settings] of [
+    ['promises', '_promise', { heading: 'Free repairs ', promise: ' Free repairs' }],
+    ['steps', '_step', { heading: 'Rinse gently ', instruction: ' Rinse gently' }],
+    ['timeline', '_milestone', { title: 'Studio opened ', sentence: ' Studio opened' }]
+  ]) sections[type] = section('content', {}, { group: section(type, {}, child(item, settings)) })
+  sections.story = section('picture-text', { title: ' Our studio', text: '<p><a href="/pages/studio">Our studio</a></p>' })
+  const html = renderer().compose(documentFor(sections))
+  assert.match(html, /href="\/pages\/studio"/)
+  for (const line of ['New season', 'Free repairs', 'Rinse gently', 'Studio opened', 'Our studio']) {
+    assert.equal(html.split(line).length, 2, line)
   }
 })

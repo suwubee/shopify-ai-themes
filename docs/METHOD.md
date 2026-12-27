@@ -172,4 +172,4 @@ Joy leads with a single purchasable object, a price and a gift menu. Its first s
 
 The test suite discovers folders under `themes/`. It reads the built templates, section defaults and saved settings to predict shelf counts, image loading and gallery position. A new theme needs no entry in a test file. The same limits on header height, complete pictures and compressed assets apply to every theme.
 
-Measure the built themes after the selected fonts settle. Include saved palettes, long names, real evidence and missing photos. Budget and occasion shortcuts require a menu with working destinations. Without it, show populated collections. A discount code and merchant terms can stand alone. Use an absolute end only for a real deadline.
+Measure the built themes after the selected fonts settle. Include saved palettes, long names, real evidence and missing photos. Budget and occasion shortcuts require a menu with working destinations. Without it, show populated collections. Show a discount code with a merchant headline or terms. Use an absolute end only for a real deadline.
