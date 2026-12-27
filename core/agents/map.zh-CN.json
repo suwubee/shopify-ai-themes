@@ -392,5 +392,8 @@
   "Group the selected price with the title above purchase controls and keep service terms below them": "将所选规格价格与标题置于购买区上方，服务条款放在购买区下方",
   "Add an eligible item or direct shoppers to its product options": "符合条件时直接加购，否则引导买家选择商品规格",
   "skip required options, selling plans or quantity rules": "跳过必选规格、销售计划或数量限制",
-  "prioritize thumbnails or secondary photos over the selected product image": "让缩略图或其他照片优先于当前所选的商品主图加载"
+  "prioritize thumbnails or secondary photos over the selected product image": "让缩略图或其他照片优先于当前所选的商品主图加载",
+  "Provide optional theme artwork for a banner or story": "为横幅或图文分区提供可选的主题配图",
+  "Supply fallback identity and sharing assets": "提供默认品牌标识和分享图",
+  "Supply optional navigation and support links": "提供可选导航和服务链接"
 }

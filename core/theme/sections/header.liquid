@@ -1,9 +1,35 @@
-{% content_for 'block', type: '_announcement', id: 'notice' %}
+{% capture notice %}{% content_for 'block', type: '_announcement', id: 'notice' %}{% endcapture %}
+{% if request.page_type == 'product' and request.design_mode == false %}
+  {% capture repeated %}{% render 'brand-defaults', part: 'product-notice' %}{% endcapture %}
+  {% assign repeated = repeated | strip | escape_once %}
+  {% assign message = notice | strip_html | strip %}
+  {% if repeated != blank and message == repeated %}{% assign notice = '' %}{% endif %}
+{% endif %}
+{{ notice }}
+{% capture wordmark %}{% render 'brand-defaults', part: 'wordmark' %}{% endcapture %}
+{% assign wordmark = wordmark | strip %}
 {% if request.page_type == 'index' %}
   {% assign logo = section.settings.logo | default: shop.brand.logo %}
+  {% liquid
+    if logo
+      assign logo_url = logo | image_url: width: 600
+    else
+      capture logo_url
+        render 'brand-defaults', part: 'logo-url'
+      endcapture
+      assign logo_url = logo_url | strip
+    endif
+    assign prefix = logo_url | slice: 0, 2
+    assign first_char = logo_url | slice: 0
+    if prefix == '//'
+      assign logo_url = logo_url | prepend: 'https:'
+    elsif first_char == '/'
+      assign logo_url = logo_url | prepend: request.origin
+    endif
+  %}
   <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"Organization","name":{{ shop.name | json }},"url":{{ routes.root_url | prepend: request.origin | json }}
-      {% if logo %},"logo":{{ logo | image_url: width: 600 | prepend: 'https:' | json }}{% endif %}}
+      {% if logo_url != blank %},"logo":{{ logo_url | json }}{% endif %}}
   </script>
 {% endif %}
 {% if section.settings.return_header or request.design_mode %}
@@ -15,6 +41,13 @@
       assign menu = section.settings.menu
       assign count = collections.all.products_count | default: 0
       assign link_count = menu.links.size | default: 0
+      assign brand_menu = ''
+      if link_count == 0
+        capture brand_menu
+          render 'brand-navigation', part: 'header'
+        endcapture
+        assign brand_menu = brand_menu | strip
+      endif
       assign menu_width = 0
       assign show_catalog = true
       if count == 0
@@ -27,30 +60,33 @@
         endif
       endfor
     %}
-    {% if count > 0 or link_count > 0 or localization.available_countries.size > 1 or localization.available_languages.size > 1 %}
+    {% if brand_menu != blank or count > 0 or link_count > 0 or localization.available_countries.size > 1 or localization.available_languages.size > 1 %}
       <store-menu class="mobile-menu{% if link_count > 6 or menu_width > 62 %} more-links{% endif %}">
         <details>
           <summary aria-label="{{ 'general.menu' | t }}">{% render 'icon', name: 'menu' %}</summary>
           <nav class="flyout" aria-label="{{ 'general.menu' | t }}">
             <button type="button" data-close-menu hidden>{{ 'general.close' | t }} ×</button>
-            {% render 'navigation', menu: menu, catalog: show_catalog, style: 'drawer', picture: false %}
+            {% if brand_menu != blank %}{{ brand_menu }}{% else %}{% render 'navigation', menu: menu, catalog: show_catalog, style: 'drawer', picture: false %}{% endif %}
+            {% if brand_menu != blank and shop.customer_accounts_enabled %}<a href="{{ routes.account_url }}">{{ 'general.account' | t }}</a>{% endif %}
             {% render 'localization', location: 'MenuLocale' %}
           </nav>
         </details>
       </store-menu>
     {% endif %}
     <a class="wordmark" data-size="{{ section.settings.logo_size }}" href="{{ routes.root_url }}">
-      {% render 'mark' %}
+      {% if wordmark == blank %}{% render 'mark' %}{% endif %}
       {% if section.settings.logo != blank %}
         {{ section.settings.logo | image_url: width: 360 | image_tag: alt: shop.name }}
+      {% elsif wordmark != blank %}
+        {{ wordmark }}
       {% else %}
         <span class="{% if shop.name.size > 28 %}long{% elsif shop.name.size > 9 %}medium{% endif %}">{{ shop.name | escape }}</span>
       {% endif %}
     </a>
-    {% if count > 0 or link_count > 0 %}
-      <store-menu class="desktop-menu" data-menu="{{ section.settings.menu_style }}">
+    {% if brand_menu != blank or count > 0 or link_count > 0 %}
+      <store-menu class="desktop-menu"{% if brand_menu != blank %} data-brand-menu{% endif %} data-menu="{{ section.settings.menu_style }}">
         <nav class="links" aria-label="{{ 'general.menu' | t }}">
-          {% render 'navigation', menu: menu, catalog: show_catalog, style: section.settings.menu_style, picture: section.settings.menu_picture %}
+          {% if brand_menu != blank %}{{ brand_menu }}{% else %}{% render 'navigation', menu: menu, catalog: show_catalog, style: section.settings.menu_style, picture: section.settings.menu_picture %}{% endif %}
         </nav>
       </store-menu>
     {% endif %}

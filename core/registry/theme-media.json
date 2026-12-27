@@ -1,0 +1,56 @@
+{
+  "kind": "snippet",
+  "id": "theme-media",
+  "purpose": "Provide optional theme artwork for a banner or story",
+  "aliases": {
+    "en": [
+      "Theme artwork",
+      "default banner"
+    ],
+    "zh": [
+      "主题配图",
+      "默认横幅"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "H1",
+    "body"
+  ],
+  "pages": [
+    "index"
+  ],
+  "parents": [
+    "hero",
+    "picture-text"
+  ],
+  "children": [],
+  "sources": {
+    "host": "placement",
+    "story_link": "link",
+    "priority": "priority",
+    "loading": "loading",
+    "count": "count"
+  },
+  "requires": {
+    "all": []
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout"
+    ],
+    "ask": [
+      "missing or conflicting brand asset"
+    ],
+    "never": [
+      "invent claims"
+    ]
+  }
+}

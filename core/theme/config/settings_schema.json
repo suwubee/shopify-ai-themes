@@ -243,6 +243,13 @@
       },
       {
         "type": "checkbox",
+        "id": "large_cards",
+        "label": "t:fields.large_cards",
+        "info": "t:help.large_cards",
+        "default": false
+      },
+      {
+        "type": "checkbox",
         "id": "card_hover",
         "label": "t:fields.card_hover",
         "info": "t:help.card_hover",

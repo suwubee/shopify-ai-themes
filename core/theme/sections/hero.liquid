@@ -38,18 +38,41 @@
     assign single = feature | default: shelf.products.first
     assign title = single.title
   endif
+  assign single_catalog = false
+  if request.page_type == 'index' and count == 1 and section.settings.lead_style == 'catalog' and fallback and photo != blank
+    if section.settings.collection == blank and section.settings.heading == blank and section.settings.second_line == blank
+      assign single_catalog = true
+      assign title = 'hero.title' | t
+    endif
+  endif
   assign heading = section.settings.heading | strip
   assign second = section.settings.second_line | strip
   if second == blank and feature and count > 1 and heading == blank
     assign second = 'hero.line' | t
   endif
   assign heading = heading | default: title | strip
+  assign index = section.index | default: 1
+  assign loading = 'lazy'
+  assign priority = 'auto'
+  if index == 1 and single_catalog == false
+    assign loading = 'eager'
+    assign priority = 'high'
+  endif
+  assign artwork = ''
+  if request.page_type == 'index' and section.settings.lead_style == 'range' and section.settings.image == blank and section.settings.collection == blank
+    capture artwork
+      render 'theme-media', placement: 'banner', loading: loading, priority: priority
+    endcapture
+    assign artwork = artwork | strip
+  endif
 %}
-<div class="wrap lead" data-lead="{{ section.settings.lead_style }}">
-  <div class="hero{% if photo == blank and count > 0 %} hero-simple{% endif %}" data-tone="{{ section.settings.tone }}"{% render 'section-layout', above: section.settings.space_above, below: section.settings.space_below, width: section.settings.section_width, alignment: section.settings.alignment, reading: false %}>
+<div class="wrap lead"{% if single_catalog %} data-single-catalog{% endif %}{% if artwork != blank %} data-theme-media{% endif %} data-lead="{{ section.settings.lead_style }}">
+  <div class="hero{% if artwork == blank and photo == blank and count > 0 %} hero-simple{% endif %}" data-tone="{{ section.settings.tone }}"{% render 'section-layout', above: section.settings.space_above, below: section.settings.space_below, width: section.settings.section_width, alignment: section.settings.alignment, reading: false %}>
     <div class="intro">
+      {% if artwork != blank %}{% render 'theme-media', placement: 'eyebrow' %}{% endif %}
       {% if section.settings.lead_style == 'catalog' and count > 1 %}<small>{{ 'hero.count' | t: count: count }}</small>{% endif %}
       <h1{% if request.page_type == 'page' %} class="page-heading"{% endif %}>{{ heading | escape }}{% if second != blank and second != heading %}<em>{{ second | escape }}</em>{% endif %}</h1>
+      {% if artwork != blank %}{% render 'theme-media', placement: 'caption', count: count %}{% endif %}
       {% if feature and count > 0 %}
         <div class="hero-price">
           {% if count > 1 %}<a href="{{ feature.url }}"><span>{{ feature.title | escape }}</span></a>{% endif %}
@@ -57,7 +80,7 @@
         </div>
         {% render 'quick-action', item: feature, host: section.id, banner: true %}
         <span role="alert" data-card-error class="error"></span>
-      {% elsif count == 1 %}
+      {% elsif count == 1 and artwork == blank %}
         <a class="button" href="{{ shelf.products.first.url }}">
           {{ 'hero.item' | t }} {% render 'icon', name: 'arrow' %}
         </a>
@@ -66,16 +89,14 @@
           {% if section.settings.collection == blank %}{{ 'general.catalog' | t }}{% else %}{{ shelf.title | escape }}{% endif %}
           {% render 'icon', name: 'arrow' %}
         </a>
-      {% else %}
+      {% elsif artwork == blank %}
         <p>{{ 'hero.soon' | t }}</p>
       {% endif %}
     </div>
-    {% if photo != blank %}
+    {% if artwork != blank %}
+      {{ artwork }}
+    {% elsif photo != blank %}
       {% if fallback %}<div class="hero-item">{% endif %}
-      {% assign index = section.index | default: 1 %}
-      {% assign loading = 'lazy' %}
-      {% assign priority = 'auto' %}
-      {% if index == 1 %}{% assign loading = 'eager' %}{% assign priority = 'high' %}{% endif %}
       {{ photo | image_url: width: 1680 | image_tag: widths: '400, 800, 1200, 1680', sizes: '(min-width: 760px) 60vw, 100vw', loading: loading, fetchpriority: priority }}
       {% if fallback %}</div>{% endif %}
     {% elsif count == 0 %}

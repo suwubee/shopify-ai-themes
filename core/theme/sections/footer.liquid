@@ -1,9 +1,11 @@
-<footer data-footer="{{ section.settings.footer_layout }}" data-tone="{{ section.settings.tone }}">
+{% capture wordmark %}{% render 'brand-defaults', part: 'wordmark' %}{% endcapture %}
+{% assign wordmark = wordmark | strip %}
+<footer{% if wordmark != blank %} data-brand-footer{% endif %} data-footer="{{ section.settings.footer_layout }}" data-tone="{{ section.settings.tone }}">
   {% render 'divider' %}
   <div class="wrap">
     <div class="footer-grid">
       <div class="signature">
-        <strong>{% render 'mark' %}{{ shop.name | escape }}</strong>
+        <strong>{% if wordmark != blank %}<a href="{{ routes.root_url }}">{{ wordmark }}</a>{% else %}{% render 'mark' %}{{ shop.name | escape }}{% endif %}</strong>
         {% if section.settings.footer_layout == 'signoff' %}<p>{{ 'forms.signoff' | t }}</p>{% endif %}
         {% capture profiles %}
           {% assign networks = 'instagram,facebook,youtube,tiktok,x,pinterest,linkedin,whatsapp' | split: ',' %}
@@ -44,10 +46,26 @@
         {% endfor %}
       {% endcapture %}
       {% assign choices = choices | strip %}
-      {% capture first_menu %}{% content_for 'block', type: '_footer-menu', id: 'primary', earlier: choices, column: 'primary' %}{% endcapture %}
+      {% liquid
+        assign groups = ''
+        assign care = ''
+        if section.settings.footer_layout == 'columns'
+          capture groups
+            render 'brand-navigation', part: 'footer'
+          endcapture
+          capture care
+            render 'brand-navigation', part: 'support'
+          endcapture
+          assign groups = groups | strip
+          assign care = care | strip
+        endif
+        assign earlier = choices | append: groups | append: care
+      %}
+      {{ groups }}
+      {% capture first_menu %}{% content_for 'block', type: '_footer-menu', id: 'primary', earlier: earlier, column: 'primary' %}{% endcapture %}
       {% assign first_menu = first_menu | strip %}
       {% assign catalog_count = collections.all.products_count | default: 0 %}
-      {% if section.settings.footer_layout == 'columns' and first_menu == blank and catalog_count > 0 %}
+      {% if section.settings.footer_layout == 'columns' and groups == blank and first_menu == blank and catalog_count > 0 %}
         {% capture group_links %}
           {% for group in collections limit: 4 %}{% assign count = group.products_count | default: 0 %}{% if count > 0 %}<a href="{{ group.url }}">{{ group.title | escape }}</a>{% endif %}{% endfor %}
         {% endcapture %}
@@ -65,12 +83,11 @@
           <a href="{{ routes.cart_url }}">{{ 'general.cart' | t }}</a>
         </nav>
       {% else %}{{ first_menu }}{% endif %}
-      {% assign earlier = choices | append: first_menu %}
+      {% assign earlier = earlier | append: first_menu %}
       {% capture second_menu %}{% content_for 'block', type: '_footer-menu', id: 'secondary', earlier: earlier, column: 'secondary' %}{% endcapture %}
       {{ second_menu }}
       {% assign earlier = earlier | append: second_menu %}
       {% content_for 'block', type: '_footer-menu', id: 'tertiary', earlier: earlier, column: 'tertiary' %}
-      {% assign care = '' %}
       {% assign legal = '' %}
       {% for policy in shop.policies %}
         {% if policy.url == blank or policy.title == blank %}{% continue %}{% endif %}
@@ -78,7 +95,7 @@
         {% if choices contains destination or care contains destination or legal contains destination %}{% continue %}{% endif %}
         {% capture entry %}<a {{ destination }}>{{ policy.title | escape }}</a>{% endcapture %}
         {% assign handle = policy.url | split: '/' | last %}
-        {% if handle == 'shipping-policy' or handle == 'refund-policy' or handle == 'subscription-policy' or handle == 'contact-information' %}
+        {% if handle == 'shipping-policy' or handle == 'refund-policy' or handle == 'subscription-policy' or handle == 'contact-information' and groups == blank %}
           {% assign care = care | append: entry %}
         {% else %}
           {% assign legal = legal | append: entry %}

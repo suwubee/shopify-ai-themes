@@ -113,3 +113,13 @@
     .shelf .grid .card:not(:only-child) h3 { font-size: .875rem; line-height: 1.25; }
   }
 }
+
+@layer skin {
+  /* With a single catalogue item, display its photo on the shelf. Keep it in a standalone lead. */
+  main:has(.shelf .card:only-child) .lead[data-single-catalog] {
+    .hero { grid-template-columns: minmax(0, 1fr); }
+    .hero-item { display: none; }
+    .intro { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 20px; padding: 12px; min-block-size: 0; }
+    h1 { font-size: clamp(1.25rem, 3vw, 2.25rem); }
+  }
+}

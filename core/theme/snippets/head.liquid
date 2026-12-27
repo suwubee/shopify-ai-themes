@@ -1,12 +1,40 @@
 {% doc %}
   Shared metadata and machine-readable storefront identity. No parameters.
 {% enddoc %}
-<title>{{ page_title | escape }}</title>
+{% liquid
+  assign search_title = page_title
+  assign description = page_description | default: shop.description | default: page_title
+  assign share_url = ''
+  if request.page_type == 'index'
+    if page_title == blank or page_title == shop.name
+      capture fallback_title
+        render 'brand-defaults', part: 'home-title'
+      endcapture
+      assign search_title = fallback_title | strip | default: page_title
+    endif
+    if page_description == blank or page_description == shop.name
+      if shop.description != blank and shop.description != shop.name
+        assign description = shop.description
+      else
+        capture fallback_description
+          render 'brand-defaults', part: 'home-description'
+        endcapture
+        assign description = fallback_description | strip | default: description
+      endif
+    endif
+    if page_image == blank
+      capture share_url
+        render 'brand-defaults', part: 'home-share'
+      endcapture
+      assign share_url = share_url | strip
+    endif
+  endif
+%}
+<title>{{ search_title | escape }}</title>
 <link rel="canonical" href="{{ canonical_url | escape }}">
-{% assign description = page_description | default: shop.description | default: page_title %}
 <meta name="description" content="{{ description | escape_once }}">
 <meta property="og:site_name" content="{{ shop.name | escape }}">
-<meta property="og:title" content="{{ page_title | escape }}">
+<meta property="og:title" content="{{ search_title | escape }}">
 {% liquid
   assign preview_url = canonical_url
   assign preview_image = page_image
@@ -23,9 +51,14 @@
 <meta property="og:url" content="{{ preview_url | escape }}">
 <meta property="og:description" content="{{ description | escape_once }}">
 <meta property="og:type" content="{% if request.page_type == 'product' %}product{% elsif request.page_type == 'article' %}article{% else %}website{% endif %}">
-<meta name="twitter:card" content="{% if preview_image %}summary_large_image{% else %}summary{% endif %}">
-{% if preview_image %}
-  {% capture source %}{{ preview_image | image_url: width: 1200 }}{% endcapture %}
+<meta name="twitter:card" content="{% if preview_image or share_url != blank %}summary_large_image{% else %}summary{% endif %}">
+{% if preview_image or share_url != blank %}
+  {% assign source = share_url %}
+  {% assign image_alt = search_title %}
+  {% if preview_image %}
+    {% assign source = preview_image | image_url: width: 1200 %}
+    {% assign image_alt = preview_image.alt | default: page_title %}
+  {% endif %}
   {% assign prefix = source | slice: 0, 2 %}
   {% if prefix == '//' %}
     {% assign source = source | prepend: 'https:' %}
@@ -33,12 +66,14 @@
     {% assign source = source | prepend: request.origin %}
   {% endif %}
   <meta property="og:image" content="{{ source | escape }}">
-  <meta property="og:image:alt" content="{{ preview_image.alt | default: page_title | escape }}">
+  <meta property="og:image:alt" content="{{ image_alt | escape }}">
 {% endif %}
 {% if settings.favicon %}
   <link rel="icon" href="{{ settings.favicon | image_url: width: 64 }}">
 {% else %}
-  <link rel="icon" href="{{ 'store.svg' | asset_url }}">
+  {% capture icon %}{% render 'brand-defaults', part: 'favicon' %}{% endcapture %}
+  {% assign icon = icon | strip | default: 'store.svg' %}
+  <link rel="icon" href="{{ icon | asset_url }}">
 {% endif %}
 {% if request.page_type == 'product' %}
   <script type="application/ld+json">{{ product | structured_data }}</script>

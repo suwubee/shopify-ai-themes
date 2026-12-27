@@ -294,32 +294,32 @@
   "locales": {
     "en.default": {
       "hero": {
-        "title": "Hike & camp"
+        "title": "Our collection"
       }
     },
     "zh-CN": {
       "hero": {
-        "title": "徒步与露营"
+        "title": "全店商品"
       }
     },
     "de": {
       "hero": {
-        "title": "Wandern & Campen"
+        "title": "Unser Sortiment"
       }
     },
     "fr": {
       "hero": {
-        "title": "Rando et camping"
+        "title": "Notre collection"
       }
     },
     "es": {
       "hero": {
-        "title": "Senderismo y camping"
+        "title": "Nuestra colección"
       }
     },
     "ja": {
       "hero": {
-        "title": "登山とキャンプ"
+        "title": "商品一覧"
       }
     }
   }

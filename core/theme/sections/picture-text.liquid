@@ -7,7 +7,14 @@
   <div class="region" data-tone="{{ section.settings.tone }}"{% render 'section-layout', above: section.settings.space_above, below: section.settings.space_below, width: section.settings.section_width, alignment: section.settings.alignment, reading: false %} data-editorial>
     <div class="wrap split-story" data-side="{{ section.settings.picture_side }}" data-first="{{ section.settings.phone_first }}" data-frame="{{ section.settings.framing }}">
       {% if photo != blank %}{{ photo | image_url: width: 1440 | image_tag: loading: 'lazy', widths: '360, 720, 1080, 1440', sizes: '(min-width: 760px) 50vw, 100vw' }}
-      {% elsif request.design_mode %}{% render 'storefront' %}{% endif %}
+      {% else %}
+        {% assign artwork = '' %}
+        {% if request.page_type == 'index' %}
+          {% capture artwork %}{% render 'theme-media', placement: 'story', link: section.settings.link %}{% endcapture %}
+          {% assign artwork = artwork | strip %}
+        {% endif %}
+        {% if artwork != blank %}{{ artwork }}{% elsif request.design_mode %}{% render 'storefront' %}{% endif %}
+      {% endif %}
       {% if copy != blank %}<div class="story-copy">{{ copy }}</div>{% endif %}
     </div>
   </div>

@@ -10,6 +10,9 @@
   @media (min-width: 1080px) {
     .grid { grid-template-columns: repeat(6, minmax(0, 1fr)); --column-gap: calc(var(--gap) * 1.35); column-gap: var(--column-gap); }
   }
+  @media (min-width: 1080px) {
+    .grid:has(> [data-large-card]) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
   .card { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: start; justify-content: start; }
   .card-link { display: block; min-block-size: 0; color: inherit; text-decoration: none; }
   .card-link:focus-visible { outline: none; }

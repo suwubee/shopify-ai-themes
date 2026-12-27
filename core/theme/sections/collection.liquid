@@ -1,13 +1,34 @@
 <div class="region" data-tone="{{ section.settings.tone }}">
-  <browse-results class="wrap" data-spacing="{{ section.settings.listing_space }}" data-section="{{ section.id }}">
+  {% liquid
+    assign single_catalog = false
+    if collection.all_products_count == 1 and collection.products_count == 1 and current_tags == blank
+      assign single_catalog = true
+      for filter in collection.filters
+        if filter.active_values.size > 0
+          assign single_catalog = false
+        elsif filter.type == 'price_range'
+          if filter.min_value.value != blank or filter.max_value.value != blank
+            assign single_catalog = false
+          endif
+        endif
+      endfor
+    endif
+  %}
+  <browse-results class="wrap"{% if single_catalog %} data-single-catalog{% endif %} data-spacing="{{ section.settings.listing_space }}" data-section="{{ section.id }}">
     <h1 class="page-title">
       {% if section.settings.show_collection_image and collection.image %}
         {{ collection.image | image_url: width: 160 | image_tag: alt: '', loading: 'eager' }}
       {% endif %}
-      {{ collection.title | escape }}
+      {% if collection.handle == 'all' and section.settings.catalog_label != blank %}
+        {{ section.settings.catalog_label | escape }}
+      {% else %}
+        {{ collection.title | escape }}
+      {% endif %}
       <small class="match-count" role="status"><span class="visually-hidden">{{ 'browse.matches' | t }}</span> ({{ collection.products_count | default: 0 }})</small>
     </h1>
-    {% render 'filters', host: section.id, results: collection, destination: collection.url %}
+    {% unless single_catalog %}
+      {% render 'filters', host: section.id, results: collection, destination: collection.url %}
+    {% endunless %}
     {% paginate collection.products by 12 %}
       {% assign rows = collection.products %}
       {% if rows == blank %}
@@ -89,6 +110,12 @@
       ],
       "info": "t:help.tone",
       "default": "page"
+    },
+    {
+      "type": "text",
+      "id": "catalog_label",
+      "label": "t:fields.catalog_label",
+      "info": "t:help.catalog_label"
     },
     {
       "type": "checkbox",

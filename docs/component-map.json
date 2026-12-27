@@ -3229,7 +3229,8 @@
         "variant_count": "closest.product.variants_count",
         "layout": "settings.card_layout",
         "spec": "closest.product.metafields.custom.key_spec",
-        "spec_count": "settings.spec_count"
+        "spec_count": "settings.spec_count",
+        "large_cards": "settings.large_cards"
       },
       "requires": {
         "all": [
@@ -5056,6 +5057,108 @@
       }
     },
     {
+      "kind": "snippet",
+      "id": "brand-defaults",
+      "purpose": "Supply fallback identity and sharing assets",
+      "aliases": {
+        "en": [
+          "Bundled identity"
+        ],
+        "zh": [
+          "内置品牌资料"
+        ]
+      },
+      "modules": [],
+      "slots": [
+        "layout",
+        "header",
+        "footer"
+      ],
+      "pages": [
+        "*"
+      ],
+      "parents": [
+        "head",
+        "header",
+        "footer"
+      ],
+      "children": [],
+      "sources": {},
+      "requires": {
+        "all": []
+      },
+      "empty": "omit",
+      "heightPx": {
+        "market": 0,
+        "joy": 0
+      },
+      "conflicts": [],
+      "priority": [],
+      "ai": {
+        "may": [
+          "adjust layout"
+        ],
+        "ask": [
+          "missing or conflicting brand asset"
+        ],
+        "never": [
+          "invent claims"
+        ]
+      },
+      "file": "snippets/brand-defaults.liquid",
+      "schema": null
+    },
+    {
+      "kind": "snippet",
+      "id": "brand-navigation",
+      "purpose": "Supply optional navigation and support links",
+      "aliases": {
+        "en": [
+          "Bundled navigation"
+        ],
+        "zh": [
+          "内置导航"
+        ]
+      },
+      "modules": [],
+      "slots": [
+        "header",
+        "footer"
+      ],
+      "pages": [
+        "*"
+      ],
+      "parents": [
+        "header",
+        "footer"
+      ],
+      "children": [],
+      "sources": {},
+      "requires": {
+        "all": []
+      },
+      "empty": "omit",
+      "heightPx": {
+        "market": 0,
+        "joy": 0
+      },
+      "conflicts": [],
+      "priority": [],
+      "ai": {
+        "may": [
+          "adjust layout"
+        ],
+        "ask": [
+          "missing or conflicting required shop value"
+        ],
+        "never": [
+          "omit parent links"
+        ]
+      },
+      "file": "snippets/brand-navigation.liquid",
+      "schema": null
+    },
+    {
       "kind": "block",
       "id": "button",
       "purpose": "Link to a chosen destination",
@@ -6171,7 +6274,9 @@
         "collection_products": "collection.products",
         "cover": "section.settings.show_collection_image",
         "listing_space": "section.settings.listing_space",
-        "count": "collection.products_count"
+        "count": "collection.products_count",
+        "catalog_label": "section.settings.catalog_label",
+        "catalog_size": "collection.all_products_count"
       },
       "requires": {
         "all": []
@@ -6251,6 +6356,12 @@
             ],
             "info": "t:help.tone",
             "default": "page"
+          },
+          {
+            "type": "text",
+            "id": "catalog_label",
+            "label": "t:fields.catalog_label",
+            "info": "t:help.catalog_label"
           },
           {
             "type": "checkbox",
@@ -16533,6 +16644,64 @@
     },
     {
       "kind": "snippet",
+      "id": "theme-media",
+      "purpose": "Provide optional theme artwork for a banner or story",
+      "aliases": {
+        "en": [
+          "Theme artwork",
+          "default banner"
+        ],
+        "zh": [
+          "主题配图",
+          "默认横幅"
+        ]
+      },
+      "modules": [],
+      "slots": [
+        "H1",
+        "body"
+      ],
+      "pages": [
+        "index"
+      ],
+      "parents": [
+        "hero",
+        "picture-text"
+      ],
+      "children": [],
+      "sources": {
+        "host": "placement",
+        "story_link": "link",
+        "priority": "priority",
+        "loading": "loading",
+        "count": "count"
+      },
+      "requires": {
+        "all": []
+      },
+      "empty": "omit",
+      "heightPx": {
+        "market": 0,
+        "joy": 0
+      },
+      "conflicts": [],
+      "priority": [],
+      "ai": {
+        "may": [
+          "adjust layout"
+        ],
+        "ask": [
+          "missing or conflicting brand asset"
+        ],
+        "never": [
+          "invent claims"
+        ]
+      },
+      "file": "snippets/theme-media.liquid",
+      "schema": null
+    },
+    {
+      "kind": "snippet",
       "id": "theme-tokens",
       "purpose": "Derive accessible colour pairs and layout variables",
       "aliases": {
@@ -17231,7 +17400,9 @@
         "movie_title": "Name the film above the play control. Leave blank for the video description or translated title.",
         "phone_image": "Replaces this slide’s picture on small screens. Keep the same subject and alternative text.",
         "featured_item": "Show the product here. Gift cards and products needing app input open their product page. Marked products use the theme’s personalisation field here when configured.",
-        "custom_liquid": "Shows here as entered. Use trusted code only. Check headings, keyboard access and privacy before publishing."
+        "custom_liquid": "Shows here as entered. Use trusted code only. Check headings, keyboard access and privacy before publishing.",
+        "large_cards": "Use four columns on wide screens and request photos sized for those columns.",
+        "catalog_label": "Optional title for the full catalog. Other collections keep their own titles."
       },
       "groups": {
         "colors": "Colours",
@@ -17487,7 +17658,9 @@
         "movie_title": "Video title",
         "phone_image": "Picture for phones",
         "featured_item": "Product to sell here",
-        "custom_liquid": "Custom Liquid code"
+        "custom_liquid": "Custom Liquid code",
+        "large_cards": "Large product cards",
+        "catalog_label": "All products heading"
       },
       "components": {
         "404": "Page not found",
@@ -17764,7 +17937,9 @@
         "movie_title": "在播放按钮上方显示片名，留空使用视频描述或默认译名。",
         "phone_image": "小屏幕用此图替代主图，保持主题与替代文字一致。",
         "featured_item": "在本节展示商品。礼品卡和需要应用收集信息的商品会打开商品页。已设置主题定制文字时，标记的商品可在此填写。",
-        "custom_liquid": "在此处显示代码输出。仅使用可信代码。发布前检查标题、键盘操作与隐私。"
+        "custom_liquid": "在此处显示代码输出。仅使用可信代码。发布前检查标题、键盘操作与隐私。",
+        "large_cards": "宽屏使用四列，商品图片按对应列宽加载。",
+        "catalog_label": "选填，仅应用于全部商品页，其他系列保留原标题。"
       },
       "groups": {
         "colors": "颜色",
@@ -18020,7 +18195,9 @@
         "movie_title": "视频标题",
         "phone_image": "手机图片",
         "featured_item": "要展示的商品",
-        "custom_liquid": "自定义 Liquid 代码"
+        "custom_liquid": "自定义 Liquid 代码",
+        "large_cards": "大号商品卡片",
+        "catalog_label": "全部商品页标题"
       },
       "components": {
         "404": "找不到页面",
@@ -18372,6 +18549,13 @@
               "label": "t:choices.cover"
             }
           ]
+        },
+        {
+          "type": "checkbox",
+          "id": "large_cards",
+          "label": "t:fields.large_cards",
+          "info": "t:help.large_cards",
+          "default": false
         },
         {
           "type": "checkbox",

@@ -1,0 +1,8 @@
+{% doc %}
+  Optional theme hook. Empty output preserves native defaults.
+  For wordmark return accessible inline image markup. For logo-url and home-share
+  return a single asset URL. For favicon return a filename from assets. For home-title and home-description return plain
+  text. For product-notice return only the message already displayed near the buy form.
+  @param {string} part - Requested identity or message fallback.
+{% enddoc %}
+{% if part == 'favicon' %}{{ 'store.svg' }}{% endif %}

@@ -1,0 +1,14 @@
+{% doc %}
+  Optional theme hook. Output links for an empty header menu, complete navigation
+  groups for a column footer, or links for the support column. Leave blank to use
+  the base layout. Policies, localization and the checkout flow stay in the core.
+  @param {string} part - header, footer or support.
+{% enddoc %}
+{% case part %}
+  {% when 'header' %}
+    {% # Optional links shared by the drawer and desktop menu. %}
+  {% when 'footer' %}
+    {% # Optional navigation groups before merchant menus. %}
+  {% when 'support' %}
+    {% # Optional service links above published policies. %}
+{% endcase %}

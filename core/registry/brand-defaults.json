@@ -1,0 +1,50 @@
+{
+  "kind": "snippet",
+  "id": "brand-defaults",
+  "purpose": "Supply fallback identity and sharing assets",
+  "aliases": {
+    "en": [
+      "Bundled identity"
+    ],
+    "zh": [
+      "内置品牌资料"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "layout",
+    "header",
+    "footer"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "head",
+    "header",
+    "footer"
+  ],
+  "children": [],
+  "sources": {},
+  "requires": {
+    "all": []
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout"
+    ],
+    "ask": [
+      "missing or conflicting brand asset"
+    ],
+    "never": [
+      "invent claims"
+    ]
+  }
+}

@@ -33,6 +33,21 @@ docs/             method, marketing rules, lessons, component map (generated)
 dist/             built themes (not committed)
 ```
 
+## Keep brand assets separate from shopping behaviour
+
+Use the manifest for colors, settings, translations and section composition. The build also accepts a small set of optional snippets under each theme’s `files/snippets/` directory. A store can supply its own snippets and assets in a private overlay. The reference themes ship without merchant content.
+
+| Hook | Responsibility |
+| --- | --- |
+| `mark` and `divider` | Decorative identity and separators |
+| `brand-defaults` | Fallback wordmark, asset references, home metadata and an exact duplicate announcement check |
+| `brand-navigation` | Optional header, footer and support links. Respect assigned merchant menus and retain policy and privacy links |
+| `theme-media` | Optional banner and story assets with responsive markup and loading hints. Selected images have priority |
+
+The core owns the collection, gallery, price, variant selection and purchase forms. Use `large_cards` for a wider desktop grid and the matching image sizes. Set `catalog_label` on the collection section for an optional heading at the all-products route. Keep individual collection titles. When the complete collection has one item, preserve controls for active filters.
+
+During an upgrade, check the build’s `replacements` list and review any pinned file against the updated base. Rebuild with and without the private overlay. Verify a new store, a single item and multiple rows with both gallery and merchant artwork. Confirm that missing assets and navigation fall back to Shopify data. Validate the resulting ZIP in an unpublished theme before switching a storefront.
+
 ## Colour derivation
 
 For every tone the fill `B` is a palette colour. `F` (text on `B`) is `on_surface` when its contrast with `B` is at least 4.6, otherwise black or white, whichever contrasts more; one of them always reaches 4.58. `ramp(X, F, T)` is the first of `X`, 10 % `F`, 20 % `F` … `F` whose contrast with `B` reaches `T`.

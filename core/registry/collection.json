@@ -31,7 +31,9 @@
     "collection_products": "collection.products",
     "cover": "section.settings.show_collection_image",
     "listing_space": "section.settings.listing_space",
-    "count": "collection.products_count"
+    "count": "collection.products_count",
+    "catalog_label": "section.settings.catalog_label",
+    "catalog_size": "collection.all_products_count"
   },
   "requires": {
     "all": []

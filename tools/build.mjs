@@ -6,7 +6,10 @@ import { guides } from './map.mjs'
 import { zip } from './lib/zip.mjs'
 import { check } from './lib/validate.mjs'
 
-const hooks = new Set(['snippets/mark.liquid', 'snippets/divider.liquid'])
+const hooks = new Set([
+  'snippets/mark.liquid', 'snippets/divider.liquid', 'snippets/brand-navigation.liquid',
+  'snippets/brand-defaults.liquid', 'snippets/theme-media.liquid'
+])
 export const digest = bytes => createHash('sha256').update(bytes).digest('hex')
 
 function patch(target, changes, path) {

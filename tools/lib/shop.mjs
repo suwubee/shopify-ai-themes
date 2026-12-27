@@ -145,7 +145,7 @@ export function loadShop(name = 'normal', params = new URLSearchParams()) {
     const handle = title.toLowerCase()
     const url = '/collections/' + handle
     const list = handle === 'all' ? products : products.filter((_, i) => items[i % items.length].category === title)
-    const group = { featured_image: list[0]?.featured_image ?? null, title, url, handle, products: list, products_count: list.length, image: data.navigation ? list[0]?.featured_image ?? null : null,
+    const group = { featured_image: list[0]?.featured_image ?? null, title, url, handle, products: list, all_products_count: list.length, products_count: list.length, image: data.navigation ? list[0]?.featured_image ?? null : null,
       description: data.collection_description ?? '<p>Useful objects and simple forms for the kitchen, the desk and the spaces in between.</p>' }
     collections[handle] = group
     if (handle !== 'all') {
@@ -271,6 +271,7 @@ export function pageContext(store, url, state) {
   })[path] ?? '404'
   const globals = {
     product, page, blog, article, cart: basket(store, state),
+    current_tags: null,
     collection: collection ? { ...collection, ...listing(collection.products, url) } : null,
     search: { results_count: listing(matches, url).results.length, performed: Boolean(terms), terms, ...listing(matches, url) },
     predictive_search: { results_count: listing(matches, url).results.length, performed: handle === 'suggest', resources: { products: matches.slice(0, 5), queries: [], collections: [], articles: [], pages: [] } },

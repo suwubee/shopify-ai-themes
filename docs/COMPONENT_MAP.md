@@ -11,14 +11,14 @@ The slot indicates intent. Check the host and page restrictions before adding an
 ### Site
 
 - **announcement · Before navigation** — [Announcement](#block-_announcement)
-- **body · Page content** — [Page not found](#section-404) · [Theme blocks](#section-_blocks) · [Column](#block-_column) · [Brand milestone](#block-_milestone) · [Promotion slide](#block-_slide) · [Article preview](#snippet-article-card) · [Latest articles](#section-article-row) · [Article](#section-article) · [Custom Liquid block](#block-custom-liquid) · [Blog](#section-blog) · [Button](#block-button) · [Publication date](#snippet-byline) · [Default shelf](#snippet-catalog) · [Collection preview](#snippet-collection-tile) · [Collection tiles](#section-collection-tiles) · [Equal columns](#section-columns) · [Contact form](#section-contact) · [Custom content](#section-content) · [Custom Liquid](#section-custom-liquid) · [Featured product](#section-featured-product) · [Group](#block-group) · [Heading](#block-heading) · [Icon](#snippet-icon) · [Image](#block-image) · [Collections](#section-list-collections) · [Message fields](#snippet-message-fields) · [Page](#section-page) · [Password](#section-password) · [Picture beside text](#section-picture-text) · [Editor samples](#snippet-placeholders) · [Rich text](#snippet-prose) · [Section spacing and width](#snippet-section-layout) · [Promotional slides](#section-slideshow) · [Story and action](#snippet-story-copy) · [Text](#block-text) · [Brand timeline](#block-timeline)
-- **footer · After content** — [Footer menu](#block-_footer-menu) · [Contact information](#block-_footer-text) · [Divider](#snippet-divider) · [Store footer](#section-footer) · [Country and language](#snippet-localization) · [Newsletter](#block-newsletter) · [Email signup](#snippet-signup)
-- **header · Navigation** — [Store header](#section-header) · [Icon](#snippet-icon) · [Country and language](#snippet-localization) · [Brand mark](#snippet-mark) · [Main menu](#snippet-navigation) · [Find products](#snippet-search-field)
-- **layout · Document head** — [Search and sharing](#snippet-head) · [Theme colours and sizing](#snippet-theme-tokens)
+- **body · Page content** — [Page not found](#section-404) · [Theme blocks](#section-_blocks) · [Column](#block-_column) · [Brand milestone](#block-_milestone) · [Promotion slide](#block-_slide) · [Article preview](#snippet-article-card) · [Latest articles](#section-article-row) · [Article](#section-article) · [Custom Liquid block](#block-custom-liquid) · [Blog](#section-blog) · [Button](#block-button) · [Publication date](#snippet-byline) · [Default shelf](#snippet-catalog) · [Collection preview](#snippet-collection-tile) · [Collection tiles](#section-collection-tiles) · [Equal columns](#section-columns) · [Contact form](#section-contact) · [Custom content](#section-content) · [Custom Liquid](#section-custom-liquid) · [Featured product](#section-featured-product) · [Group](#block-group) · [Heading](#block-heading) · [Icon](#snippet-icon) · [Image](#block-image) · [Collections](#section-list-collections) · [Message fields](#snippet-message-fields) · [Page](#section-page) · [Password](#section-password) · [Picture beside text](#section-picture-text) · [Editor samples](#snippet-placeholders) · [Rich text](#snippet-prose) · [Section spacing and width](#snippet-section-layout) · [Promotional slides](#section-slideshow) · [Story and action](#snippet-story-copy) · [Text](#block-text) · [Theme artwork](#snippet-theme-media) · [Brand timeline](#block-timeline)
+- **footer · After content** — [Footer menu](#block-_footer-menu) · [Contact information](#block-_footer-text) · [Bundled identity](#snippet-brand-defaults) · [Bundled navigation](#snippet-brand-navigation) · [Divider](#snippet-divider) · [Store footer](#section-footer) · [Country and language](#snippet-localization) · [Newsletter](#block-newsletter) · [Email signup](#snippet-signup)
+- **header · Navigation** — [Bundled identity](#snippet-brand-defaults) · [Bundled navigation](#snippet-brand-navigation) · [Store header](#section-header) · [Icon](#snippet-icon) · [Country and language](#snippet-localization) · [Brand mark](#snippet-mark) · [Main menu](#snippet-navigation) · [Find products](#snippet-search-field)
+- **layout · Document head** — [Bundled identity](#snippet-brand-defaults) · [Search and sharing](#snippet-head) · [Theme colours and sizing](#snippet-theme-tokens)
 
 ### Home
 
-- **H1 · Home lead** — [Main banner](#section-hero) · [Quick purchase](#snippet-quick-action) · [Promotional slides](#section-slideshow) · [Shop illustration](#snippet-storefront)
+- **H1 · Home lead** — [Main banner](#section-hero) · [Quick purchase](#snippet-quick-action) · [Promotional slides](#section-slideshow) · [Shop illustration](#snippet-storefront) · [Theme artwork](#snippet-theme-media)
 - **H2 · Collection shortcuts** — [Collection tiles](#section-collection-tiles) · [Collection links](#section-shortcuts)
 - **H3 · First shelf** — [Featured products](#section-featured-products)
 - **H4 · After first shelf** — [Gift choice](#block-_answer) · [Instruction step](#block-_step) · [Coupon](#block-coupon) · [Campaign window](#snippet-campaign) · [Coupon code](#section-coupon) · [Countdown to a real date](#block-deadline) · [Gift finder](#section-gift-finder) · [How it works](#block-steps)
@@ -56,13 +56,13 @@ The slot indicates intent. Check the host and page restrictions before adding an
 
 ### Template restrictions
 
-- `*` — [Announcement](#block-_announcement) · [Gift choice](#block-_answer) · [Theme blocks](#section-_blocks) · [Column](#block-_column) · [Footer menu](#block-_footer-menu) · [Contact information](#block-_footer-text) · [Free shipping progress bar](#block-_free-shipping) · [Brand milestone](#block-_milestone) · [Product card](#block-_product-card) · [Promise](#block-_promise) · [Question and answer](#block-_question) · [Promotion slide](#block-_slide) · [Instruction step](#block-_step) · [Related items](#snippet-add-ons) · [Article preview](#snippet-article-card) · [Latest articles](#section-article-row) · [Product label](#snippet-badge) · [Before and after](#block-before-after) · [Coupon](#block-coupon) · [Custom Liquid block](#block-custom-liquid) · [Button](#block-button) · [Add to cart](#snippet-buy-button) · [Publication date](#snippet-byline) · [Campaign window](#snippet-campaign) · [Cart content](#snippet-cart-body) · [Cart drawer](#section-cart-drawer) · [Cart products](#snippet-cart-lines) · [Order total](#snippet-cart-summary) · [Default shelf](#snippet-catalog) · [Variant picker](#snippet-choices) · [Collection preview](#snippet-collection-tile) · [Collection tiles](#section-collection-tiles) · [Equal columns](#section-columns) · [Store terms](#snippet-commerce-facts) · [Compare](#block-comparison) · [Contact form](#section-contact) · [Custom content](#section-content) · [Coupon code](#section-coupon) · [Custom Liquid](#section-custom-liquid) · [Countdown to a real date](#block-deadline) · [Divider](#snippet-divider) · [FAQs](#block-faq) · [Featured product](#section-featured-product) · [Featured products](#section-featured-products) · [Filters](#snippet-filters) · [Store footer](#section-footer) · [Gallery](#snippet-gallery) · [Gift finder](#section-gift-finder) · [Group](#block-group) · [Search and sharing](#snippet-head) · [Store header](#section-header) · [Heading](#block-heading) · [Icon](#snippet-icon) · [Image](#block-image) · [Country and language](#snippet-localization) · [Shop the look](#block-lookbook) · [Brand mark](#snippet-mark) · [Measurement rows](#snippet-measurements) · [Message fields](#snippet-message-fields) · [Main menu](#snippet-navigation) · [Newsletter](#block-newsletter) · [No matches](#snippet-no-results) · [Pagination](#snippet-pagination) · [Local pickup](#snippet-pickup) · [Picture beside text](#section-picture-text) · [Editor samples](#snippet-placeholders) · [Price](#snippet-price) · [Purchase form](#snippet-product-form) · [Numbered product](#snippet-product-row) · [Service promises](#block-promises) · [Rich text](#snippet-prose) · [Purchase offer](#snippet-purchase-offer) · [Product and purchase controls](#snippet-purchase-view) · [Volume pricing](#snippet-quantity-breaks) · [Quantity](#snippet-quantity) · [Quick purchase](#snippet-quick-action) · [Top five](#block-ranking) · [Review score](#snippet-rating) · [Recently viewed](#block-recently-viewed) · [Gift recipient](#snippet-recipient) · [Find products](#snippet-search-field) · [Section spacing and width](#snippet-section-layout) · [Delivery and returns](#section-services) · [Collection links](#section-shortcuts) · [Email signup](#snippet-signup) · [Size guide](#block-size-guide) · [Promotional slides](#section-slideshow) · [How it works](#block-steps) · [Mobile purchase](#snippet-sticky-buy) · [Shop illustration](#snippet-storefront) · [Story and action](#snippet-story-copy) · [Option sample](#snippet-swatch) · [Customer voices](#block-testimonial) · [Text](#block-text) · [Theme colours and sizing](#snippet-theme-tokens) · [Brand timeline](#block-timeline) · [Unit price](#snippet-unit-price) · [Video demonstration](#block-video)
+- `*` — [Announcement](#block-_announcement) · [Gift choice](#block-_answer) · [Theme blocks](#section-_blocks) · [Column](#block-_column) · [Footer menu](#block-_footer-menu) · [Contact information](#block-_footer-text) · [Free shipping progress bar](#block-_free-shipping) · [Brand milestone](#block-_milestone) · [Product card](#block-_product-card) · [Promise](#block-_promise) · [Question and answer](#block-_question) · [Promotion slide](#block-_slide) · [Instruction step](#block-_step) · [Related items](#snippet-add-ons) · [Article preview](#snippet-article-card) · [Latest articles](#section-article-row) · [Product label](#snippet-badge) · [Before and after](#block-before-after) · [Coupon](#block-coupon) · [Custom Liquid block](#block-custom-liquid) · [Bundled identity](#snippet-brand-defaults) · [Bundled navigation](#snippet-brand-navigation) · [Button](#block-button) · [Add to cart](#snippet-buy-button) · [Publication date](#snippet-byline) · [Campaign window](#snippet-campaign) · [Cart content](#snippet-cart-body) · [Cart drawer](#section-cart-drawer) · [Cart products](#snippet-cart-lines) · [Order total](#snippet-cart-summary) · [Default shelf](#snippet-catalog) · [Variant picker](#snippet-choices) · [Collection preview](#snippet-collection-tile) · [Collection tiles](#section-collection-tiles) · [Equal columns](#section-columns) · [Store terms](#snippet-commerce-facts) · [Compare](#block-comparison) · [Contact form](#section-contact) · [Custom content](#section-content) · [Coupon code](#section-coupon) · [Custom Liquid](#section-custom-liquid) · [Countdown to a real date](#block-deadline) · [Divider](#snippet-divider) · [FAQs](#block-faq) · [Featured product](#section-featured-product) · [Featured products](#section-featured-products) · [Filters](#snippet-filters) · [Store footer](#section-footer) · [Gallery](#snippet-gallery) · [Gift finder](#section-gift-finder) · [Group](#block-group) · [Search and sharing](#snippet-head) · [Store header](#section-header) · [Heading](#block-heading) · [Icon](#snippet-icon) · [Image](#block-image) · [Country and language](#snippet-localization) · [Shop the look](#block-lookbook) · [Brand mark](#snippet-mark) · [Measurement rows](#snippet-measurements) · [Message fields](#snippet-message-fields) · [Main menu](#snippet-navigation) · [Newsletter](#block-newsletter) · [No matches](#snippet-no-results) · [Pagination](#snippet-pagination) · [Local pickup](#snippet-pickup) · [Picture beside text](#section-picture-text) · [Editor samples](#snippet-placeholders) · [Price](#snippet-price) · [Purchase form](#snippet-product-form) · [Numbered product](#snippet-product-row) · [Service promises](#block-promises) · [Rich text](#snippet-prose) · [Purchase offer](#snippet-purchase-offer) · [Product and purchase controls](#snippet-purchase-view) · [Volume pricing](#snippet-quantity-breaks) · [Quantity](#snippet-quantity) · [Quick purchase](#snippet-quick-action) · [Top five](#block-ranking) · [Review score](#snippet-rating) · [Recently viewed](#block-recently-viewed) · [Gift recipient](#snippet-recipient) · [Find products](#snippet-search-field) · [Section spacing and width](#snippet-section-layout) · [Delivery and returns](#section-services) · [Collection links](#section-shortcuts) · [Email signup](#snippet-signup) · [Size guide](#block-size-guide) · [Promotional slides](#section-slideshow) · [How it works](#block-steps) · [Mobile purchase](#snippet-sticky-buy) · [Shop illustration](#snippet-storefront) · [Story and action](#snippet-story-copy) · [Option sample](#snippet-swatch) · [Customer voices](#block-testimonial) · [Text](#block-text) · [Theme colours and sizing](#snippet-theme-tokens) · [Brand timeline](#block-timeline) · [Unit price](#snippet-unit-price) · [Video demonstration](#block-video)
 - `404` — [Page not found](#section-404)
 - `article` — [Article](#section-article)
 - `blog` — [Blog](#section-blog)
 - `cart` — [Cart](#section-cart)
 - `collection` — [Collection](#section-collection)
-- `index` — [Main banner](#section-hero)
+- `index` — [Main banner](#section-hero) · [Theme artwork](#snippet-theme-media)
 - `list-collections` — [Collections](#section-list-collections)
 - `page` — [Main banner](#section-hero) · [Page](#section-page)
 - `password` — [Password](#section-password)
@@ -81,6 +81,8 @@ The slot indicates intent. Check the host and page restrictions before adding an
 - [Brand mark](#snippet-mark) · `snippet/mark` · 品牌标记 · 品牌装饰
 - [Brand milestone](#block-_milestone) · `block/_milestone` · 品牌里程碑
 - [Brand timeline](#block-timeline) · `block/timeline` · 品牌历程
+- [Bundled identity](#snippet-brand-defaults) · `snippet/brand-defaults` · 内置品牌资料
+- [Bundled navigation](#snippet-brand-navigation) · `snippet/brand-navigation` · 内置导航
 - [Button](#block-button) · `block/button` · 按钮 · 行动按钮
 - [call to action](#block-button) · `block/button` · 按钮 · 行动按钮
 - [Campaign window](#snippet-campaign) · `snippet/campaign` · 活动时段
@@ -111,6 +113,7 @@ The slot indicates intent. Check the host and page restrictions before adding an
 - [Custom Liquid block](#block-custom-liquid) · `block/custom-liquid` · 自定义 Liquid 区块
 - [Customer account menu](#section-header) · `section/header` · 店铺页头 · 导航栏 · 客户账户菜单
 - [Customer voices](#block-testimonial) · `block/testimonial` · 顾客心声
+- [default banner](#snippet-theme-media) · `snippet/theme-media` · 主题配图 · 默认横幅
 - [Default shelf](#snippet-catalog) · `snippet/catalog` · 默认货架
 - [Delivery](#block-delivery) · `block/delivery` · 配送
 - [Delivery and returns](#section-services) · `section/services` · 配送与退货
@@ -223,6 +226,7 @@ The slot indicates intent. Check the host and page restrictions before adding an
 - [Story and action](#snippet-story-copy) · `snippet/story-copy` · 图文和按钮
 - [symbol](#snippet-icon) · `snippet/icon` · 图标 · 符号
 - [Text](#block-text) · `block/text` · 文字 · 说明文案
+- [Theme artwork](#snippet-theme-media) · `snippet/theme-media` · 主题配图 · 默认横幅
 - [Theme blocks](#section-_blocks) · `section/_blocks` · 主题区块 · 生成的区块
 - [Theme colours and sizing](#snippet-theme-tokens) · `snippet/theme-tokens` · 主题配色和尺寸 · 主色调 · 直角 · 圆角 · 放大文字
 - [Top five](#block-ranking) · `block/ranking` · 销量前五
@@ -545,7 +549,7 @@ The slot indicates intent. Check the host and page restrictions before adding an
 - **Hosts** — `featured-products` · `collection` · `search`
 - **Children** — —
 - **Settings** — —
-- **Data** — `closest.product` · `settings.show_ratings` · `settings.show_badges` · `settings.card_hover` · `settings.card_swatches` · `product.metafields.custom.requires_customization` · `closest.product.variants_count` · `settings.card_layout` · `closest.product.metafields.custom.key_spec` · `settings.spec_count`
+- **Data** — `closest.product` · `settings.show_ratings` · `settings.show_badges` · `settings.card_hover` · `settings.card_swatches` · `product.metafields.custom.requires_customization` · `closest.product.variants_count` · `settings.card_layout` · `closest.product.metafields.custom.key_spec` · `settings.spec_count` · `settings.large_cards`
 - **Requires** — product
 - **Compact reference** — 320 px
 - **Empty** — omit, editor guidance only
@@ -832,6 +836,42 @@ The slot indicates intent. Check the host and page restrictions before adding an
 - **Ask only when** — missing or conflicting required content or evidence
 - **Never** — fabricate, extrapolate or reuse another product’s data
 
+<a id="snippet-brand-defaults"></a>
+
+### Bundled identity
+
+[`snippets/brand-defaults.liquid`](../core/theme/snippets/brand-defaults.liquid) · Supply fallback identity and sharing assets
+
+- **Pages / slots** — `*` · layout · header · footer
+- **Hosts** — `head` · `header` · `footer`
+- **Children** — —
+- **Settings** — —
+- **Data** — —
+- **Empty** — omit
+- **Conflicts** — —
+- **Modules / priority** — —
+- **AI may** — adjust layout
+- **Ask only when** — missing or conflicting brand asset
+- **Never** — invent claims
+
+<a id="snippet-brand-navigation"></a>
+
+### Bundled navigation
+
+[`snippets/brand-navigation.liquid`](../core/theme/snippets/brand-navigation.liquid) · Supply optional navigation and support links
+
+- **Pages / slots** — `*` · header · footer
+- **Hosts** — `header` · `footer`
+- **Children** — —
+- **Settings** — —
+- **Data** — —
+- **Empty** — omit
+- **Conflicts** — —
+- **Modules / priority** — —
+- **AI may** — adjust layout
+- **Ask only when** — missing or conflicting required shop value
+- **Never** — omit parent links
+
 <a id="block-button"></a>
 
 ### Button
@@ -1083,8 +1123,8 @@ The slot indicates intent. Check the host and page restrictions before adding an
 - **Pages / slots** — `collection` · L3 · L4 · L5 · L6
 - **Hosts** — `collection`
 - **Children** — `_product-card`
-- **Settings** — Section or block colours `tone` (select) · Collection title picture `show_collection_image` (checkbox) · Product grid spacing `listing_space` (select)
-- **Data** — `section.settings.tone` · `collection.products` · `section.settings.show_collection_image` · `section.settings.listing_space` · `collection.products_count`
+- **Settings** — Section or block colours `tone` (select) · All products heading `catalog_label` (text) · Collection title picture `show_collection_image` (checkbox) · Product grid spacing `listing_space` (select)
+- **Data** — `section.settings.tone` · `collection.products` · `section.settings.show_collection_image` · `section.settings.listing_space` · `collection.products_count` · `section.settings.catalog_label` · `collection.all_products_count`
 - **Empty** — omit
 - **Conflicts** — —
 - **Modules / priority** — —
@@ -2556,6 +2596,24 @@ The slot indicates intent. Check the host and page restrictions before adding an
 - **AI may** — improve readability
 - **Ask only when** — missing or conflicting shop terms
 - **Never** — invent warranties
+
+<a id="snippet-theme-media"></a>
+
+### Theme artwork
+
+[`snippets/theme-media.liquid`](../core/theme/snippets/theme-media.liquid) · Provide optional theme artwork for a banner or story
+
+- **Pages / slots** — `index` · H1 · body
+- **Hosts** — `hero` · `picture-text`
+- **Children** — —
+- **Settings** — —
+- **Data** — `placement` · `link` · `priority` · `loading` · `count`
+- **Empty** — omit
+- **Conflicts** — —
+- **Modules / priority** — —
+- **AI may** — adjust layout
+- **Ask only when** — missing or conflicting brand asset
+- **Never** — invent claims
 
 <a id="snippet-theme-tokens"></a>
 

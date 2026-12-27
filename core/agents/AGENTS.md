@@ -155,6 +155,8 @@ Use the file kind and ID below. A snippet is rendered by its caller. Check the h
 - `blocks/custom-liquid` · Custom Liquid block / 自定义 Liquid 区块 · body
 - `sections/blog` · Blog / 博客 · body
 - `blocks/box-contents` · In the box / 包装清单 · S8 · F08
+- `snippets/brand-defaults` · Bundled identity / 内置品牌资料 · layout header footer
+- `snippets/brand-navigation` · Bundled navigation / 内置导航 · header footer
 - `blocks/button` · Button, call to action / 按钮、行动按钮 · body
 - `snippets/buy-button` · Add to cart / 加入购物车 · S5
 - `snippets/byline` · Publication date / 发布日期 · body
@@ -245,6 +247,7 @@ Use the file kind and ID below. A snippet is rendered by its caller. Check the h
 - `snippets/swatch` · Option sample / 色样 · S4 card · F03
 - `blocks/testimonial` · Customer voices / 顾客心声 · S7 H7 · E03
 - `blocks/text` · Text, description / 文字、说明文案 · body
+- `snippets/theme-media` · Theme artwork, default banner / 主题配图、默认横幅 · H1 body
 - `snippets/theme-tokens` · Theme colours and sizing, primary colour, square corners, rounded corners, Larger text / 主题配色和尺寸、主色调、直角、圆角、放大文字 · layout
 - `blocks/timeline` · Brand timeline / 品牌历程 · body
 - `snippets/unit-price` · Unit price / 单位价格 · bag card S1 · C06

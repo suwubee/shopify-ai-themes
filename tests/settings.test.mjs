@@ -96,7 +96,8 @@ function removePictures(g) {
 function render(component, field, value, pictures) {
   const id = component.id
   const fixture = ['header', 'collection'].includes(id) ? 'navigation' : ['shortcuts', '_offer'].includes(id) ? 'normal' : 'marketing'
-  const view = renderer({ fixture, path: paths[id] ?? product })
+  const path = field === 'catalog_label' ? '/collections/all' : paths[id] ?? product
+  const view = renderer({ fixture, path })
   const g = view.globals
   if (id === 'shortcuts') g.linklists['main-menu'].links = [{ title: 'Care', url: '/pages/care' }]
   g.shop.features = { 'follow_on_shop?': true }

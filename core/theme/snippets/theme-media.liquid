@@ -1,0 +1,29 @@
+{% doc %}
+  Optional home artwork. Leave this hook empty for native catalog and editor fallbacks.
+  Return a banner before supplying an eyebrow or caption. Use the provided loading hints.
+  @param {string} placement - banner, eyebrow, caption or story.
+  @param {string} [loading] - Banner loading strategy.
+  @param {string} [priority] - Banner fetch priority.
+  @param {number} [count] - Collection size for the caption.
+  @param {string} [link] - Story destination.
+{% enddoc %}
+{%- case placement -%}
+  {%- when 'banner' -%}
+    {%- if loading == 'eager' and priority == 'high' -%}
+      {% # First section. Use a responsive image with explicit dimensions. %}
+    {%- else -%}
+      {% # Later sections. Defer their images to avoid competing with the lead. %}
+    {%- endif -%}
+  {%- when 'eyebrow' -%}
+    {% # Optional line before the native heading. %}
+  {%- when 'caption' -%}
+    {%- if count == 0 -%}
+      {% # Link to a published page while the collection is empty. %}
+    {%- else -%}
+      {% # The section supplies the collection link. %}
+    {%- endif -%}
+  {%- when 'story' -%}
+    {%- if link != blank -%}
+      {% # Match the destination to avoid repeating artwork in unrelated stories. %}
+    {%- endif -%}
+{%- endcase -%}

@@ -11,6 +11,8 @@
   .facet .panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .facet label { display: flex; align-items: center; min-block-size: 44px; gap: 12px; }
   .facet input[type=checkbox] { min-inline-size: 20px; min-block-size: 20px; accent-color: var(--color-action); }
+  browse-results[data-single-catalog] { grid-template-columns: minmax(0, 1fr); }
+  [data-single-catalog] .page-title { text-align: center; }
   .match-count { white-space: nowrap; padding-inline-start: .15em; color: var(--color-text-muted); font: var(--body-weight) .92rem var(--font-body); letter-spacing: normal; }
   .active-filters { column-gap: 5px; }
   .active-filters a { font-size: .88rem; padding-inline: 10px; text-decoration: none; }

@@ -40,7 +40,8 @@
     "variant_count": "closest.product.variants_count",
     "layout": "settings.card_layout",
     "spec": "closest.product.metafields.custom.key_spec",
-    "spec_count": "settings.spec_count"
+    "spec_count": "settings.spec_count",
+    "large_cards": "settings.large_cards"
   },
   "requires": {
     "all": [

@@ -166,7 +166,9 @@
     "movie_title": "Name the film above the play control. Leave blank for the video description or translated title.",
     "phone_image": "Replaces this slide’s picture on small screens. Keep the same subject and alternative text.",
     "featured_item": "Show the product here. Gift cards and products needing app input open their product page. Marked products use the theme’s personalisation field here when configured.",
-    "custom_liquid": "Shows here as entered. Use trusted code only. Check headings, keyboard access and privacy before publishing."
+    "custom_liquid": "Shows here as entered. Use trusted code only. Check headings, keyboard access and privacy before publishing.",
+    "large_cards": "Use four columns on wide screens and request photos sized for those columns.",
+    "catalog_label": "Optional title for the full catalog. Other collections keep their own titles."
   },
   "groups": {
     "colors": "Colours",
@@ -422,7 +424,9 @@
     "movie_title": "Video title",
     "phone_image": "Picture for phones",
     "featured_item": "Product to sell here",
-    "custom_liquid": "Custom Liquid code"
+    "custom_liquid": "Custom Liquid code",
+    "large_cards": "Large product cards",
+    "catalog_label": "All products heading"
   },
   "components": {
     "timeline": "Brand timeline",

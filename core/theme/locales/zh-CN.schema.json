@@ -166,7 +166,9 @@
     "movie_title": "在播放按钮上方显示片名，留空使用视频描述或默认译名。",
     "phone_image": "小屏幕用此图替代主图，保持主题与替代文字一致。",
     "featured_item": "在本节展示商品。礼品卡和需要应用收集信息的商品会打开商品页。已设置主题定制文字时，标记的商品可在此填写。",
-    "custom_liquid": "在此处显示代码输出。仅使用可信代码。发布前检查标题、键盘操作与隐私。"
+    "custom_liquid": "在此处显示代码输出。仅使用可信代码。发布前检查标题、键盘操作与隐私。",
+    "large_cards": "宽屏使用四列，商品图片按对应列宽加载。",
+    "catalog_label": "选填，仅应用于全部商品页，其他系列保留原标题。"
   },
   "groups": {
     "colors": "颜色",
@@ -422,7 +424,9 @@
     "movie_title": "视频标题",
     "phone_image": "手机图片",
     "featured_item": "要展示的商品",
-    "custom_liquid": "自定义 Liquid 代码"
+    "custom_liquid": "自定义 Liquid 代码",
+    "large_cards": "大号商品卡片",
+    "catalog_label": "全部商品页标题"
   },
   "components": {
     "timeline": "品牌历程",

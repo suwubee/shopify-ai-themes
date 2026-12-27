@@ -1,0 +1,48 @@
+{
+  "kind": "snippet",
+  "id": "brand-navigation",
+  "purpose": "Supply optional navigation and support links",
+  "aliases": {
+    "en": [
+      "Bundled navigation"
+    ],
+    "zh": [
+      "内置导航"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "header",
+    "footer"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "header",
+    "footer"
+  ],
+  "children": [],
+  "sources": {},
+  "requires": {
+    "all": []
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout"
+    ],
+    "ask": [
+      "missing or conflicting required shop value"
+    ],
+    "never": [
+      "omit parent links"
+    ]
+  }
+}
