@@ -4,6 +4,7 @@
     capture choice
       render 'catalog'
     endcapture
+    assign choice = choice | strip
     # A handle cannot contain spaces. Never use a captured diagnostic as a key.
     if choice == blank or choice contains ' '
       assign choice = 'all'
@@ -18,7 +19,7 @@
   endif
   assign products = nil
   if count > start_after
-    assign products = shelf.products | slice: start_after, limit
+    assign products = shelf.products
   endif
   assign preview = false
   if section.settings.empty_only and request.page_type == 'search' and search.performed and search.results_count > 0
@@ -30,6 +31,7 @@
   # Keep a single static ID. An editor-only iteration gives an empty shelf a selectable card.
   if products == blank and request.design_mode
     assign preview = true
+    assign start_after = 0
     assign products = (1..1)
   endif
 %}
@@ -59,7 +61,7 @@
         </div>
       {% endunless %}
       <div{% unless preview %} class="grid"{% endunless %}>
-        {% for row in products %}
+        {% for row in products offset: start_after limit: limit %}
           {% assign item = row %}
           {% if preview %}{% assign item = nil %}{% endif %}
           {% assign loading = 'lazy' %}

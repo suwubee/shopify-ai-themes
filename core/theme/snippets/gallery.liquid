@@ -10,8 +10,7 @@
     <div class="media-track" tabindex="0" aria-label="{{ product.title | escape }}">
       {% for batch in (0..last_batch) %}
         {% assign start = batch | times: 50 %}
-        {% assign items = product.media | slice: start, 50 %}
-        {% for item in items %}
+        {% for item in product.media offset: start limit: 50 %}
           {% assign number = start | plus: forloop.index %}
           {% assign loading = 'lazy' %}
           {% if item.id == current.id %}{% assign loading = 'eager' %}{% assign position = number %}{% endif %}
@@ -38,8 +37,7 @@
       <div class="thumbs">
         {% for batch in (0..last_batch) %}
           {% assign start = batch | times: 50 %}
-          {% assign items = product.media | slice: start, 50 %}
-          {% for item in items %}
+          {% for item in product.media offset: start limit: 50 %}
             {% assign number = start | plus: forloop.index %}
             <a href="{{ item.preview_image | image_url: width: 1800 }}" data-photo="{{ item.id }}" aria-label="{{ 'product.view' | t: number: number }}"{% if item.id == current.id %} aria-current="true"{% endif %}>
               {{ item.preview_image | image_url: width: 128 | image_tag: loading: 'eager', fetchpriority: 'low', alt: '' }}

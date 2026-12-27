@@ -137,7 +137,7 @@ Apply the [evidence and priority rules](MARKETING.md) to every placement, includ
 | --- | --- | --- | --- |
 | Changing a setting does nothing. | The code reads an old ID or a missing setting. | Map each visible setting to its consumer and preserve merchant values on upgrade. | Change every control, reload and compare the affected region. Check uncommon templates too. |
 | An upload passes local tests but a product shelf prints a Liquid error. | A simulator models only the empty drops it knows about. Missing handles and deleted selections can return empty strings on Shopify. | Exercise a missing resource in both the simulator and an unpublished store. Keep a regression fixture for every difference. | Scan the entire rendered response for Liquid errors on every page type, including empty searches and carts. |
-| The home editor stalls or a merchant cannot select an empty shelf. | The editor runs its own scripts and attaches block metadata. A local preview cannot reproduce sidebar loading. Shopify [allows conditional static blocks](https://shopify.dev/docs/storefronts/themes/architecture/blocks/theme-blocks/static-blocks#conditional-rendering), so a skipped iteration alone does not identify the cause. | Keep one static card ID and give it a small selectable hint with block attributes in design mode when no cards remain. Omit the empty shelf for visitors. | Open every template on a draft. Compare the missing-collection fix alone with the hint added, using the same products and offsets. |
+| A merchant cannot select an empty shelf. | The product loop has no iterations. | Give the static card a selectable hint with block attributes in design mode. Omit the empty shelf for visitors. | Select the hint with an empty collection and an offset past the last item. Check the visitor view too. |
 | Buy it now has different corners, colour or height. | The preview uses a stand-in. Shopify supplies the real controls and some wallets use closed shadow roots. | Match the exposed unbranded button and quantity to the main action. Use [Shopify wallet properties](https://shopify.dev/docs/storefronts/themes/pricing-payments/accelerated-checkout) for radius and height, at most 55 px. Preserve wallet branding. | Inspect real unbranded and branded options when available. Check keyboard focus, disabled buttons and More payment options. |
 | Sidekick suggests generating a shipping block or asks whether tighter cards affect the whole store. | The label named an amount without the visible progress bar. A request for cards alone conflicts with storewide spacing. | Name the customer-facing result, its location and its scope in both schema languages. Ask for shared values in theme settings. | Check the threshold in both carts and the returns row below the buy buttons. Verify that Compact changes gaps across the store. |
 | Two lines appear above an FAQ and an empty answer leaves a gap. | The group and first question both draw borders. Empty rich text can contain markup. | Give the group the first divider and separate only subsequent questions. Test stripped text before rendering a row. | Compare the height of a single complete answer with and without a blank second item. |
@@ -183,6 +183,24 @@ The linked limits apply to the specific Shopify feature or check named. [Our pac
 | A remove button reads a literal HTML entity. | An interpolated value was escaped twice. | [Storefront translations](https://shopify.dev/docs/storefronts/themes/architecture/locales/storefront-locale-files) escape output by default. Escape once for the destination context. Treat `_html` keys as exceptions requiring careful handling of untrusted values. | Use ampersands, quotes and angle brackets. Inspect visible text, accessible names and the DOM. |
 | The cart changes name or tone between pages. | Strings were written independently. | Keep a glossary and one form of address per locale. Review labels, errors, counts and accessible names together. | Walk from card through checkout entry with zero, one and several items. |
 | A key or variable appears as raw text. | Locale sets, plural forms or placeholders diverge. | Match used keys and interpolation variables across supported locales. Review obsolete keys and editor labels separately. | Compare key sets and render every locale with real substitutions. |
+
+## Measure Liquid in a draft
+
+Run the [diagnostic section](RELEASE.md#compare-liquid-on-an-unpublished-draft) before relying on the simulator. With one available product, automatic `all` and empty `frontpage`, the simulator used to trim all whitespace and slice JavaScript arrays. Both hid a broken hero and empty shelves. These are draft observations.
+
+| Probe | Result |
+| --- | --- |
+| Capture `render 'catalog'` after a snippet doc comment, ordinary tags or inside `liquid` | Both `"\nall"`, then `"all"` after `strip` |
+| Product counts for `all`, raw key, stripped key, `frontpage`, missing | `1`, `""`, `1`, `0`, `""` |
+| Missing collection equals blank / nil, count with `default: 0` | yes / no, `0` |
+| `collections.size`, `collections.all.products == blank` | `1`, no |
+| Products sliced at 0 for 2 | size 2, first null, one untitled loop iteration |
+| Products sliced at 6 for 2 | size 2, nonblank |
+| Filter available products, then one variant, then `first` | the product |
+| `(1..1)` equals blank / iterations | no / 1 |
+| Missing menu links size / blank, `'' == 0` | 0 / yes, no |
+
+Strip a captured handle before testing or indexing it. [Slice](https://shopify.dev/docs/api/liquid/filters/slice) can cut a drop’s text. Use [loop offset and limit](https://shopify.dev/docs/api/liquid/tags/for) for products and results. [First](https://shopify.dev/docs/api/liquid/filters/first) and [where](https://shopify.dev/docs/api/liquid/filters/where) explicitly support collection products. [Non-reference list metafields](https://shopify.dev/docs/api/liquid/objects/metafield) expose arrays.
 
 ## Testing
 

@@ -5,9 +5,63 @@ import { pagePaths } from './paths.mjs'
 import { versions } from './versions.mjs'
 
 const errors = /Liquid (?:syntax )?error[^<\n]*/i
-const handle = engine => engine.parseAndRenderSync("{% capture choice %}{% render 'catalog' %}{% endcapture %}{{ choice }}")
+const handle = engine => engine.parseAndRenderSync("{% capture choice %}{% render 'catalog' %}{% endcapture %}{{ choice | strip }}")
 
-test('catalog returns only a handle and preserves the curated and substantial collection thresholds', () => {
+test('left trim retains the first whitespace character unless the previous delimiter consumed it', () => {
+  const { engine } = renderer()
+  for (const [source, result] of [
+    [' \n  {%- echo 1 %}', ' 1'], ['text \n  {%- echo 1 %}', 'text1'],
+    ['{% echo 0 -%}\n  {%- echo 1 %}', '01'], ['{% echo 0 %}\n  {{- 1 }}', '0\n1']
+  ]) assert.equal(engine.parseAndRenderSync(source), result)
+})
+
+test('collection products and search results slice as text even through aliases and pagination', () => {
+  const { engine } = renderer({ path: '/collections/all', fixture: 'one-frontpage' })
+  for (const source of ['collections.all.products', 'collection.products', 'search.results']) {
+    const probe = `{% assign rows = ${source} %}{% assign cut = rows | slice: 0, 2 %}` +
+      '{{ cut | size }}|{{ cut | first | json }}|{% for row in cut %}once{{ row.title }}{% endfor %}|' +
+      '{% assign tail = rows | slice: 6, 2 %}{{ tail | size }}{% if tail == blank %}empty{% endif %}|' +
+      '{% for row in rows limit: 2 %}{{ row.id }}{% endfor %}|{% for row in rows offset: 6 limit: 2 %}extra{% endfor %}' +
+      "{{ rows | where: 'available', true | where: 'variants_count', 1 | slice: 0, 2 | size }}"
+    assert.equal(engine.parseAndRenderSync(probe), '2|null|once|2|1|1')
+    if (!source.startsWith('collections.')) {
+      assert.equal(engine.parseAndRenderSync(`{% paginate ${source} by 12 %}${probe}{% endpaginate %}`), '2|null|once|2|1|1')
+    }
+  }
+})
+
+test('one product with an empty frontpage supplies the hero and just one shelf card', () => {
+  const view = renderer({ fixture: 'one-frontpage' })
+  for (const capture of ["{% capture choice %}{% render 'catalog' %}{% endcapture %}",
+    "{% liquid\n capture choice\n render 'catalog'\n endcapture\n%}"]) {
+    assert.equal(view.engine.parseAndRenderSync(capture +
+      '{% assign clean = choice | strip %}{{ choice }}|{{ clean }}|{{ collections[choice].products_count }}|' +
+      '{{ collections[clean].products_count }}|{{ collections.frontpage.products_count }}|{{ collections.size }}'), '\nall|all||1|0|1')
+  }
+  const html = view.home()
+  assert.deepEqual([html.match(/<h1>(.*?)<\/h1>/)?.[1], (html.match(/class="card-link"/g) ?? []).length],
+    [view.globals.collections.all.products[0].title, 1])
+  assert.doesNotMatch(html, /coming soon|Liquid error/i)
+})
+
+test('an empty frontpage counts as a collection but leaves no empty footer column', () => {
+  const section = { type: 'footer', settings: { footer_layout: 'columns' } }
+  const footer = renderer({ fixture: 'one-frontpage' }).compose({ order: ['foot'], sections: { foot: section } })
+  assert.doesNotMatch(footer, /<h2>Collections<\/h2>/)
+  assert.match(footer, /href="\/collections\/all"/)
+})
+
+test('search cards match the current page in order', () => {
+  for (const page of [1, 2]) {
+    const view = renderer({ path: '/search?q=a&page=' + page })
+    const links = [...view.section('main').matchAll(/class="card-link" href="([^"]+)"/g)]
+    const expected = view.globals.search.results.slice((page - 1) * 12, page * 12)
+    assert.ok(expected.length > 0)
+    assert.deepEqual(links.map(link => link[1]), expected.map(product => product.url))
+  }
+})
+
+test('stripped catalog returns only a handle and preserves the curated and substantial collection thresholds', () => {
   const { engine, globals: { collections } } = renderer()
   assert.equal(handle(engine), 'all')
   collections.frontpage = { handle: 'frontpage', products_count: 3 }

@@ -4,6 +4,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { build, digest } from '../tools/build.mjs'
+import { diagnostic } from '../tools/diagnostic.mjs'
 import { checkRepository } from '../tools/check.mjs'
 import { core, files, json, pretty, read, root, themeNames } from '../tools/lib/files.mjs'
 
@@ -26,6 +27,20 @@ test('deterministic clean tree and byte-identical ZIP', t => {
   assert.deepEqual(first, readFileSync(join(options.dist, a.filename)))
   assert.equal(first.readUInt32LE(0), 0x04034b50)
   assert.equal(first.readUInt16LE(first.length - 12), files(core).length + 2)
+})
+
+test('only the diagnostic archive includes the real Liquid probes', t => {
+  const { dist } = sandbox(t)
+  const { filename } = build('core', { dist })
+  const normal = readFileSync(join(dist, filename))
+  const { archive, sample } = diagnostic('core', dist)
+  const section = 'sections/liquid-diagnostic.liquid'
+  assert.ok(readFileSync(archive).includes(section))
+  assert.ok(!normal.includes(section))
+  assert.deepEqual(readFileSync(join(dist, filename)), normal)
+  assert.match(sample, /counts .* = "1" \/ "" \/ "1" \/ "0" \/ ""/)
+  assert.match(sample, /slice 0,2 .* = 2 \/ yes \/ untitled/)
+  assert.match(sample, /missing links .* = 0 \/ yes/)
 })
 
 test('overlay defaults, locales, compositions, hooks and pinned replacements', t => {

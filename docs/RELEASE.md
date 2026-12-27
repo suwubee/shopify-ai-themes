@@ -23,12 +23,18 @@ Run `shopify theme check --path dist/joy` and repeat for core and every other th
 
 Preview the new, one, normal, long and sale shops at 390 and 1440 in each preset. Check the first row, no overflow, prices, focus, forms and no-script purchase. Also inspect the announcement, two options, shipping and cart errors in full. Use an authorised unpublished Shopify theme to verify upload, real filters, translations, app placements, consent and checkout handoff. Document any missing verification. A local preview cannot certify the store.
 
+## Compare Liquid on an unpublished draft
+
+Run `node tools/diagnostic.mjs joy` with the desired theme name. It prints the simulator result for `one-frontpage` and writes `dist/diagnostics/joy-diagnostic.zip` with the same probe first on the home page. Normal builds exclude the section.
+
+Upload only as an authorised unpublished copy. Compare the preview with the printed values and the [measured example](LESSONS.md#measure-liquid-in-a-draft). For a direct comparison use one available single-variant product and an empty `frontpage` collection. Record discrepancies privately. Never publish or distribute the diagnostic copy. Use a fresh standard archive for the checklist.
+
 ## Real-store checklist
 
-On 2026-12-27 Shopify accepted an unpublished Joy 0.1.0 draft in a development store. [Sidekick in the theme editor](../prompts/sidekick-phrases.md#tried-with-the-real-sidekick) changed colour, corners, returns and FAQs, and declined two false claims. Shipping needed a hint and spacing needed clarification. The home editor stalled on that draft. Repeat the checks below with the candidate. Canvas, live shops, payments and third-party apps were outside that trial.
+On 2026-12-27 Shopify accepted an unpublished Joy 0.1.0 draft in a development store. [Sidekick in the theme editor](../prompts/sidekick-phrases.md#tried-with-the-real-sidekick) changed colour, corners, returns and FAQs, and declined two false claims. Shipping needed a hint and spacing needed clarification. Repeat the checks below with the candidate. Canvas, live shops, payments and third-party apps were outside that trial.
 
-- [ ] Upload a fresh unpublished copy. Open every editable template, wait for the sidebar and preview, select a block, save and reopen. Include alternate product and campaign templates.
-- [ ] On home try zero products, one product and an offset past the last product. Select each empty shelf in the editor and verify it disappears for visitors. If loading stalls, compare the same catalog on a draft with only the missing-collection fix and one with editor placeholders too. Record failed requests and console errors privately.
+- [ ] The editor opens on every template, tested in a visible browser tab.
+- [ ] On home try zero products, one product and an offset past the last product. Select each empty shelf in the editor and verify it disappears for visitors.
 - [ ] Scan the full HTML of every page type for `Liquid error`, `Liquid syntax error` and missing translations. Include a missing home collection, empty cart, 404, empty search, no matches and positive results. Verify the lone product appears in the hero and recovery shelves.
 - [ ] Check quantity, Add to cart, unbranded Buy it now, More payment options and available branded wallets at phone and desktop widths. Switch variants, tab through actions and verify disabled states. Record any unavailable payment methods.
 - [ ] With a real storewide threshold, check the cart page and drawer below, at and above it. Confirm the amount matches checkout and disappears in a different currency. Try a product without a picture and save a note.

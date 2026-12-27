@@ -10,8 +10,7 @@
           {% assign last_batch = localization.available_countries.size | minus: 1 | divided_by: 50 %}
           {% for batch in (0..last_batch) %}
             {% assign start = batch | times: 50 %}
-            {% assign countries = localization.available_countries | slice: start, 50 %}
-            {% for country in countries %}
+            {% for country in localization.available_countries offset: start limit: 50 %}
               <option value="{{ country.iso_code }}"{% if country.iso_code == localization.country.iso_code %} selected{% endif %}>{{ country.name | escape }} ({{ country.currency.iso_code }})</option>
             {% endfor %}
           {% endfor %}

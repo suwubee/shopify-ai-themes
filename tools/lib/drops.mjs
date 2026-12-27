@@ -3,7 +3,7 @@ import { Drop, IfTag, UnlessTag, defaultOperators, isTruthy, toValue } from 'liq
 // A missing handle is blank but not nil. Preserve that identity through a
 // property chain, and expose the empty string to output, loops and filters.
 class MissingResource extends Drop {
-  liquidMethodMissing() { return this }
+  liquidMethodMissing(key) { return key === 'links' ? [] : this }
   valueOf() { return '' }
   toString() { return '' }
   toJSON() { return '' }

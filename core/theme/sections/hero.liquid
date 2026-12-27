@@ -4,6 +4,7 @@
     capture choice
       render 'catalog'
     endcapture
+    assign choice = choice | strip
     # A handle cannot contain spaces. Never use a captured diagnostic as a key.
     if choice == blank or choice contains ' '
       assign choice = 'all'

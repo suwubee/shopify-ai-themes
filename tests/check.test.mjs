@@ -20,6 +20,11 @@ const blocks = n => instances(n, () => ({ type: 'heading' }))
 const parent = (children, type = 'content') => ({ type, blocks: children, block_order: Object.keys(children) })
 const page = sections => ({ sections, order: Object.keys(sections) })
 const cases = [
+  ['drop-slice', f => f.append(hero, "{{ collection.products | slice: 1, 2 }}")],
+  ['drop-slice', f => f.append(hero, "{% liquid\n assign items = shelf.products\n echo items | slice: start, limit\n%}")],
+  ['drop-slice', f => f.append(hero, "{% assign rows = search.results | slice: 0, 12 %}")],
+  ['capture-key', f => f.replace(hero, 'assign choice = choice | strip', '')],
+  ['capture-key', f => f.append(hero, "{% capture raw_key %}{% render 'catalog' %}{% endcapture %}{{ collections[raw_key].title }}")],
   ['lookup-number', f => f.replace('snippets/catalog.liquid', ' | default: 0', '')],
   ['lookup-number', f => f.append(hero, "{% assign shelf = section.settings.collection | default: collections[key] %}{% if shelf.products_count > 0 %}{% endif %}")],
   ['lookup-number', f => f.append(hero, "{% if collections['gone'].products_count > 0 %}{% endif %}")],
@@ -137,6 +142,11 @@ const cases = [
 
 test('lookup checks allow real page objects, iteration, literals and numeric defaults', () => {
   checkLookups(hero, `
+    {% capture key %}{% render 'catalog' %}{% endcapture %}
+    {% assign clean = key | strip %}{{ collections[clean].products | where: 'available' | slice: 0, 1 }}
+    {% assign label = 'collections[key]' %}{{ label | slice: 1 }}
+    {% capture literal %}all{% endcapture %}{{ collections[literal].title }}
+    {% raw %}{{ collections[key].products | slice: 0, 2 }}{% endraw %}
     {% assign count = collections[handle].products_count | default: 0 %}
     {% if count > 0 and collection.products_count > 0 %}{% endif %}
     {% if collections.size > 0 and 'linklists.foo.links.size > 0' != blank %}{% endif %}

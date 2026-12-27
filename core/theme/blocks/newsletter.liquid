@@ -5,6 +5,7 @@
   {% if block.settings.signup != blank %}
     {% assign form_id = 'Signup-' | append: section.id | append: '-' | append: block.id %}
     {% capture signup %}{% render 'signup', form_id: form_id, title: block.settings.signup %}{% endcapture %}
+    {% assign signup = signup | strip %}
     <details class="fold reveal"{% if request.design_mode or signup contains 'role="alert"' or signup contains 'role="status"' %} open{% endif %}>
       <summary aria-controls="Panel-{{ section.id }}-{{ block.id }}">{{ block.settings.signup | escape }}</summary>
     </details>

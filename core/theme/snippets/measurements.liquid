@@ -24,6 +24,7 @@
   {% endfor %}
 {% endcapture %}
 {% assign body = body | strip %}
+{% assign headings = headings | strip %}
 {% if body != blank %}
   {% if subject != blank or headings != blank %}
     <table class="measurements">

@@ -1,4 +1,4 @@
-import { defaultOptions, Tokenizer, TokenizationError } from 'liquidjs'
+import { defaultOptions, TokenKind, Tokenizer, TokenizationError } from 'liquidjs'
 
 const indexes = new Set(['collections', 'pages', 'blogs', 'articles', 'linklists', 'all_products', 'metaobjects'])
 const pickers = new Set(['collection', 'page', 'blog', 'article', 'link_list', 'product', 'metaobject'])
@@ -7,9 +7,12 @@ const numeric = /^(?:size|length|[a-z_]+_count)$/
 // Limit this check to identifiable handle lookups, resource pickers and simple
 // local aliases. A page's collection and the members of a loop are real drops.
 export function checkLookups(file, source, fields, fail) {
-  if (!/(?:_count|size|length)\b/.test(source)) return
+  if (!/(?:_count|size|length|slice|capture)\b/.test(source)) return
   const settings = new Set(fields?.filter(f => pickers.has(f.type)).map(f => f.id))
   const aliases = new Map()
+  const captures = []
+  const unstripped = new Map()
+  let depth = 0
   function resolve(token) {
     if (!token?.props) return []
     const [root, ...keys] = token.props.map(p => p.content)
@@ -21,18 +24,50 @@ export function checkLookups(file, source, fields, fail) {
     if (indexes.has(root)) return path.length >= 2 && key !== 'size'
     return (root === 'section' || root === 'block') && key === 'settings' && settings.has(id)
   }
+  function isListing(path) {
+    if (path.join('.') === 'search.results') return true
+    return path.length > 1 && path.at(-1) === 'products' && !['recommendations', 'predictive_search'].includes(path[0])
+  }
   function inspect(tag) {
+    if (tag.kind === TokenKind.HTML || tag.name === '#') return
     if (tag.name === 'liquid') {
       for (const line of tag.tokenizer.readLiquidTagTokens()) inspect(line)
-    } else if (tag.name === 'assign') {
-      const match = tag.args.match(/^([\w-]+)\s*=\s*([^]+)$/)
-      if (!match) return
-      const [, name, source] = match
+      return
+    }
+    if (['if', 'unless', 'case', 'for'].includes(tag.name)) depth++
+    if (['endif', 'endunless', 'endcase', 'endfor'].includes(tag.name)) depth--
+    if (tag.name === 'capture') captures.push({ name: tag.args, rendered: false })
+    if (tag.name === 'render' && captures.length) captures.at(-1).rendered = true
+    if (tag.name === 'endcapture' && captures.length) {
+      const { name, rendered } = captures.pop()
+      if (rendered) unstripped.set(name, depth)
+      else unstripped.delete(name)
+    }
+    // Include keys in conditions, loop sources and render arguments. Ignore literals.
+    const code = (tag.args ?? tag.content).replace(/'[^']*'|"[^"]*"/g, '')
+    for (const [, key] of code.matchAll(/\[\s*([\w-]+)\s*\]/g)) {
+      if (unstripped.has(key)) fail('capture-key', file, 'Apply | strip to captured render ' + key + ' before lookup')
+    }
+    if (tag.name === 'assign' || tag.name === 'echo' || tag.kind === TokenKind.Output) {
+      const assignment = tag.name === 'assign' && tag.args.match(/^([\w-]+)\s*=\s*([^]+)$/)
+      const source = assignment ? assignment[2] : tag.args ?? tag.content
       const { initial, filters } = new Tokenizer(source, defaultOptions.operators).readFilteredValue()
-      // A default can itself be a resource, as in a shelf with a fallback.
       let path = resolve(initial.postfix[0])
-      for (const filter of filters) path = filter.name === 'default' ? resolve(filter.args[0]) : []
-      if (isLookup(path)) aliases.set(name, path)
+      const raw = path.length === 1 && unstripped.has(path[0])
+      for (const filter of filters) {
+        if (filter.name === 'slice' && isListing(path)) {
+          fail('drop-slice', file, 'Use for with offset and limit on ' + initial.postfix[0].getText())
+        }
+        // A default can itself be a resource, as in a shelf with a fallback.
+        if (filter.name !== 'default') path = []
+        else if (!isListing(path)) path = resolve(filter.args[0])
+      }
+      if (!assignment) return
+      const name = assignment[1]
+      if (raw && !filters.some(f => f.name === 'strip')) unstripped.set(name, depth)
+      // A conditional fallback leaves the raw capture on the other branch.
+      else if (unstripped.has(name) && depth <= unstripped.get(name)) unstripped.delete(name)
+      if (path.length && !raw) aliases.set(name, path)
       else aliases.delete(name)
     } else if (['for', 'capture'].includes(tag.name)) {
       aliases.delete(tag.args.split(/\s/)[0])
