@@ -1,6 +1,8 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## 0.1.0 (preview, 2026-12-27)
+
+See the [release notes](docs/releases/v0.1.0.md) for what has not been tested yet.
 
 - Coupons now need a code and either a headline or terms. Matching lines display once in coupons, deadlines, promises, milestones, steps, banners, story copy and footer text.
 - The third draft confirmed timeline headings, short events and text logo sizing on the storefront. Documented when to retry Sidekick after uploading a theme.
@@ -18,7 +20,7 @@
 - Shared purchasing rules across featured products and product pages. Kept form IDs and selections local to each instance.
 - Fitted picture backgrounds to the image, unified toned section spacing and preserved the banner gap across empty shelves. Updated play controls, volume pricing and specification labels.
 - Named built-in components in both Sidekick phrase lists.
-- Initial MIT release candidate with Core, Joy, Market and Trail. Each builds a versioned upload archive with theme metadata and editing guides.
+- Initial MIT release with Core, Joy, Market and Trail. Each builds a versioned upload archive with theme metadata and editing guides.
 - Added Trail’s hiking catalogue, three palettes and a fictional outdoor preview. Compare and Summary cards can show up to three measurements from a single value or list.
 - Tests discover themes and read layout settings from each build. New scaffolds include three presets. Scrolling shortcuts have navigation controls and desktop shelf widths account for fractional gaps.
 - Fixed the hero and recovery shelves when a collection or menu is missing. The preview and checker now catch unsafe numeric comparisons on resource lookups.

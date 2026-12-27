@@ -52,7 +52,7 @@ On 2026-12-27 an unpublished Joy 0.1.0 draft was [tried with Sidekick and Canvas
 
 ## Distribute
 
-Only a maintainer approving a public release should push a tag matching the package version, such as `v0.1.0`. The release workflow runs checks and browser tests, requires matching versioned archives, verifies the checksums and publishes those ZIPs and SHA256SUMS on GitHub Releases. It uses the workflow token with repository contents write permission. Check the published assets against the candidate. Upload the chosen ZIP to an unpublished theme first. Keep the live theme available for rollback.
+Only a maintainer approving a public release should push a tag matching the package version, such as `v0.1.0`. Write `docs/releases/<tag>.md` first. State what was tested and what was not. The release workflow runs checks and browser tests, requires those notes and matching versioned archives, verifies the checksums and publishes the ZIP of each theme under `themes/` with SHA256SUMS on GitHub Releases. Core stays a local build. Versions below 1.0.0 and versions with a suffix are marked as previews. It uses the workflow token with repository contents write permission. Check the published assets against the candidate. Upload the chosen ZIP to an unpublished theme first. Keep the live theme available for rollback.
 
 ## Upgrade an edited theme
 

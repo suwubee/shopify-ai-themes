@@ -25,17 +25,32 @@ jobs:
         run: |
           version=$(node -p "require('./package.json').version")
           test "$GITHUB_REF_NAME" = "v$version"
-          npm run build
-          test -f "dist/core-$version.zip"
+          test -f "docs/releases/$GITHUB_REF_NAME.md"
           for theme in themes/*/; do
             name=$(basename "$theme")
             node tools/build.mjs "$name"
             test -f "dist/$name-$version.zip"
+            mkdir -p dist/release
+            cp "dist/$name-$version.zip" dist/release/
           done
-          cd dist
-          sha256sum *-"$version".zip > SHA256SUMS
+          cd dist/release
+          sha256sum *.zip > SHA256SUMS
           sha256sum --check SHA256SUMS
       - name: Publish tag assets
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" dist/*-"${GITHUB_REF_NAME#v}".zip dist/SHA256SUMS --verify-tag --generate-notes
+        run: |
+          version=${GITHUB_REF_NAME#v}
+          title=$version
+          flags=()
+          case "$version" in
+            0.*|*-*)
+              title="$version preview"
+              flags+=(--prerelease)
+              ;;
+          esac
+          gh release create "$GITHUB_REF_NAME" dist/release/*.zip dist/release/SHA256SUMS \
+            --verify-tag \
+            --title "$title" \
+            --notes-file "docs/releases/$GITHUB_REF_NAME.md" \
+            "${flags[@]}"

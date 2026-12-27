@@ -32,7 +32,7 @@
 
 ## 商家快速开始
 
-1. 发布后从 [Releases](https://github.com/suwubee/shopify-ai-themes/releases) 下载带版本号的主题压缩包，例如 **joy-0.1.0.zip**、**market-0.1.0.zip** 或 **trail-0.1.0.zip**。首次发布前可按下方开发者步骤自行构建。选择主题附件，避免误用 GitHub 自动生成的源码包。
+1. 从 [Releases](https://github.com/suwubee/shopify-ai-themes/releases) 下载主题压缩包：**joy-0.1.0.zip**、**market-0.1.0.zip** 或 **trail-0.1.0.zip**。0.1.0 是预览版，请先看[尚未实测的部分](docs/releases/v0.1.0.md#尚未实测)。选择主题附件，避免误用 GitHub 自动生成的源码包。
 2. 在 Shopify 后台进入 **在线商店 → 模板 → 导入模板 → 上传 ZIP 文件**。保留当前主题，在未发布副本中选择菜单、图片和适用的交易信息。
 3. 试着对支持该操作的 Sidekick 说“主按钮改成森林绿，其他颜色保持”。也可以直接调整调色板的品牌色。阅读 [AI 编辑指南](docs/AI_EDITING.zh-CN.md)了解传统编辑器与 Canvas 的区别。发布前核对改动。
 4. 用手机验证真实规格、售罄商品、配送、语言、购物车和结账交接。主题中展示的优惠仍需在 Shopify 配置有效折扣。

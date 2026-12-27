@@ -28,11 +28,11 @@ In one English-language development store with one product, Sidekick added a tit
 
 ![The same product page with blue, forest green and berry controls](docs/images/brand.jpg)
 
-Screenshots use the fictional showroom, trail and marketing fixtures. Demo inventory, ratings, illustrations and menus stay in the preview. Each theme includes three palette presets. Core is also available as a neutral starting point.
+Screenshots use the fictional showroom, trail and marketing fixtures. Demo inventory, ratings, illustrations and menus stay in the preview. Each theme includes three palette presets. Core can also be built as a neutral starting point.
 
 ## For merchants
 
-1. Once a release is published, download its versioned theme ZIP from [Releases](https://github.com/suwubee/shopify-ai-themes/releases), for example **joy-0.1.0.zip**, **market-0.1.0.zip** or **trail-0.1.0.zip**. Before then, [build it locally](#for-theme-makers). GitHub’s source archive contains the entire project.
+1. Download a theme ZIP from [Releases](https://github.com/suwubee/shopify-ai-themes/releases): **joy-0.1.0.zip**, **market-0.1.0.zip** or **trail-0.1.0.zip**. Version 0.1.0 is a preview. Read [what has not been tested](docs/releases/v0.1.0.md#not-tested-yet) first. GitHub’s source archive contains the entire project.
 2. In Shopify admin open **Online Store → Themes → Import theme → Upload zip file**. Keep your current theme. Preview the uploaded draft, choose menus and images and enter only applicable commerce facts.
 3. Try “Use forest green for primary actions and keep the rest of my colours.” Ask Sidekick in a supported editing surface or change the Brand setting in the palette. The [editing guide](docs/AI_EDITING.md) explains classic editor and Canvas differences. Review changes before publishing.
 4. Test a real variant, a sold-out item, shipping, language, cart and checkout handoff on a phone. An offer shown in the theme still needs an active discount in Shopify.
