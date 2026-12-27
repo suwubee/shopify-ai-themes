@@ -26,21 +26,22 @@
       <div class="lines">
         <form id="{{ form_id }}" action="{{ routes.cart_url }}" method="post">
           {{ progress }}
-          {% render 'cart-lines' %}
+          {% render 'cart-lines', form_id: form_id %}
           {% if settings.cart_note %}
             <details class="note"{% if cart.note != blank %} open{% endif %}>
               <summary>{{ 'cart.add_note' | t }} {% render 'icon', name: 'chevron' %}</summary>
-              <textarea aria-label="{{ 'cart.note' | t }}" name="note" rows="2">{{ cart.note | escape }}</textarea>
+              <label class="visually-hidden" for="{{ form_id }}-note">{{ 'cart.note' | t }}</label>
+              <textarea id="{{ form_id }}-note" aria-describedby="{{ form_id }}-error" name="note" rows="2">{{ cart.note | escape }}</textarea>
             </details>
           {% endif %}
           <button class="update" name="update" type="submit">{{ 'cart.update' | t }}</button>
         </form>
         {% assign apps = apps | strip %}
         {% if apps != blank %}<div class="cart-apps">{{ apps }}</div>{% endif %}
-        {% unless drawer %}{% render 'add-ons', section_id: section_id, intent: 'complementary' %}{% endunless %}
       </div>
       {% render 'cart-summary', form_id: form_id %}
+      {% unless drawer %}{% render 'add-ons', section_id: section_id, intent: 'complementary' %}{% endunless %}
     </div>
   {% endif %}
-  <div role="alert" class="error" data-cart-error></div>
+  <div role="alert" tabindex="-1" id="CartForm-{{ section_id }}-error" class="error" data-cart-error></div>
 </div>

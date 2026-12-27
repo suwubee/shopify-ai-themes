@@ -18,11 +18,12 @@
     "*"
   ],
   "parents": [
-    "product-form"
+    "purchase-view"
   ],
   "children": [],
   "sources": {
-    "options": "product.options_with_values"
+    "options": "product.options_with_values",
+    "sibling": "product_option_value.product_url"
   },
   "requires": {
     "all": []

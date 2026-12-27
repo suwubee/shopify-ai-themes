@@ -1,0 +1,19 @@
+.gift {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  inline-size: min(100%, 440px);
+  gap: 14px;
+  padding: clamp(20px, 5vw, 36px);
+  border-radius: var(--radius);
+}
+.gift strong { font-size: 2rem; }
+.gift code { font-size: 1.2rem; letter-spacing: .04em; user-select: all; }
+.gift [data-qr] { background: var(--paper); color-scheme: light; padding: 24px; place-self: center; }
+.gift-actions { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 18px; }
+.gift-actions button { text-decoration: underline; color: var(--color-link); }
+.gift-actions + p:empty { display: none; }
+@media print {
+  .gift, .gift ~ p, .empty h1 { color: var(--print); background: var(--paper); color-scheme: light; }
+  .gift { break-inside: avoid; border: 1px solid; }
+  .gift-actions, .gift-actions ~ *, .gift ~ a { display: none; }
+}

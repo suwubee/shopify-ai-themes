@@ -1,13 +1,17 @@
 {
   "kind": "snippet",
   "id": "product-form",
-  "purpose": "Submit a variant and selling plan",
+  "purpose": "Collect plan, recipient and personalisation choices before purchase",
   "aliases": {
     "en": [
-      "Purchase form"
+      "Purchase form",
+      "Personalisation",
+      "Selling plans"
     ],
     "zh": [
-      "购买表单"
+      "购买表单",
+      "定制文字",
+      "销售计划"
     ]
   },
   "modules": [
@@ -29,7 +33,11 @@
   "children": [],
   "sources": {
     "checkout": "settings.dynamic_checkout",
-    "plans": "variant.selling_plan_allocations"
+    "plans": "variant.selling_plan_allocations",
+    "custom": "product.metafields.custom.requires_customization.value",
+    "label": "settings.personalization_label",
+    "limit": "settings.personalization_limit",
+    "required": "settings.personalization_required"
   },
   "requires": {
     "all": [
@@ -52,7 +60,8 @@
     ],
     "never": [
       "enable an unavailable variant",
-      "omit a required selling plan"
+      "substitute a renewal without consent",
+      "bypass required text with a shortcut"
     ]
   }
 }

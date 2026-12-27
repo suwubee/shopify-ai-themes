@@ -69,7 +69,18 @@
     "previous_media": "前のメディア",
     "next_media": "次のメディア",
     "support": "サポート",
-    "warranty": "保証"
+    "warranty": "保証",
+    "unavailable": "選択できません",
+    "available": "購入可能",
+    "limit": "{{ count }}文字まで",
+    "sku": "SKU",
+    "retry": "選択内容を読み込めません。もう一度選んでください。",
+    "rules": "最小 {{ min }} 点・{{ step }} 点単位",
+    "maximum": "最大 {{ max }} 点",
+    "in_cart": "カートに {{ count }} 点",
+    "next": "次の価格",
+    "choose_plan": "プランを選択",
+    "renewal": "継続価格"
   },
   "editor": {
     "empty": "コンテンツを追加",
@@ -88,7 +99,7 @@
     "update": "カートを更新",
     "remove_item": "{{ title }}を削除",
     "remove": "削除",
-    "total": "合計",
+    "total": "概算合計",
     "checkout": "ご購入手続きへ",
     "remaining": "あと{{ amount }}で送料無料",
     "reached": "送料無料の金額に達しました",
@@ -98,7 +109,15 @@
     "more": "数量を増やす",
     "single": "カートに1点、合計{{ total }}。",
     "summary": "カートに{{ count }}点、合計{{ total }}。",
-    "add_note": "備考を追加"
+    "add_note": "備考を追加",
+    "each": "1点 {{ price }}",
+    "line_total": "商品小計",
+    "tax": "税金は決済時に計算されます。",
+    "duty": "関税がかかる場合は別途請求されます。",
+    "delivery": "送料は決済時に計算されます。",
+    "adjusted": "数量が {{ count }} に変更されました。決済前にご確認ください。",
+    "unsaved": "変更を保存できません。カートを確認して再度更新してください。",
+    "saved": "注文メモを保存しました。"
   },
   "browse": {
     "collections": "コレクション",
@@ -138,7 +157,13 @@
     "send": "ギフトとして送る",
     "email": "受取人のメールアドレス",
     "name": "受取人のお名前（任意）",
-    "date": "送信日（任意）"
+    "date": "送信日（任意）",
+    "spent": "残高がありません。",
+    "scan": "ギフトカード利用用のQRコード",
+    "wallet": "Appleウォレットに追加",
+    "print": "ギフトカードを印刷",
+    "manual": "コードを選択して手動でコピーしてください。",
+    "check": "入力内容をご確認ください。"
   },
   "marketing": {
     "coupon": "クーポン",

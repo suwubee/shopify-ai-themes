@@ -35,7 +35,7 @@
 3. 试着对支持该操作的 Sidekick 说“主按钮改成森林绿，其他颜色保持”。也可以直接调整调色板的品牌色。阅读 [AI 编辑指南](docs/AI_EDITING.zh-CN.md)了解传统编辑器与 Canvas 的区别。发布前核对改动。
 4. 用手机验证真实规格、售罄商品、配送、语言、购物车和结账交接。主题中展示的优惠仍需在 Shopify 配置有效折扣。
 
-[47 句常用说法](prompts/sidekick-phrases.zh-CN.md) · [换色](prompts/recolor.zh-CN.md) · [节日活动](prompts/season.zh-CN.md) · [添加组件](prompts/add-component.zh-CN.md)
+[51 句常用说法](prompts/sidekick-phrases.zh-CN.md) · [换色](prompts/recolor.zh-CN.md) · [节日活动](prompts/season.zh-CN.md) · [添加组件](prompts/add-component.zh-CN.md)
 
 ## 工作原理
 
@@ -60,6 +60,8 @@
 不同主题各有能力，许多已提供颜色方案和区块。这里同时公开[按位置查找的地图](docs/COMPONENT_MAP.zh-CN.md)、[机器可读目录](docs/component-map.json)和可重复运行的检查。
 
 **页面排版**可按需添加图文并排、等宽分栏、富文本、系列图块、最新文章、手动轮播、视频演示、推荐单品和自定义 Liquid。区段共用间距、宽度与对齐设置，修改只作用于当前区段。
+
+**购买流程**支持购物车抽屉或页面、Shopify 提供的快捷结账和分期说明、款式限购、购买周期、礼品卡收件人及已发行礼品卡。可选显示供应商和 SKU。为标记了 `custom.requires_customization` 的商品设置定制文字标题即可收集一行文字。详见[购买数据与核对方法](docs/MARKETING.zh-CN.md)。
 
 **营销组件**包括优惠码、真实倒计时、承诺、问答、步骤、对比表、前后对照、场景选购、证言、邮件订阅、视频、榜单、尺寸规格、评价摘要和可选浏览记录。[状态表](docs/COMPONENT_STATUS.zh-CN.md)记录 80 项需求，其中 39 项已实现，15 项复用，26 项需要后续开发、应用或其他平台入口。另有 12 种否决设计及替代方案。数据接入前看[营销规则](docs/MARKETING.zh-CN.md)。
 

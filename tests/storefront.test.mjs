@@ -312,7 +312,7 @@ versions(({ dir, serve, renderer, settings, header, shelves, home, hero: lead })
         assert.ok(Math.abs(box.x + box.width / 2 - 720) < 1)
       }
       if (settings.picture_background === 'cycle') {
-        const colors = await first.locator('.picture').evaluateAll(items => items.map(item => getComputedStyle(item).backgroundColor))
+        const colors = await first.locator('.picture img:first-child').evaluateAll(items => items.map(item => getComputedStyle(item).backgroundColor))
         assert.equal(new Set(colors).size, 6)
       }
       await page.setViewportSize({ width: 390, height: 844 })
@@ -395,13 +395,15 @@ versions(({ dir, serve, renderer, settings, header, shelves, home, hero: lead })
         const previous = el.textContent
         const box = () => el.closest('.card').getBoundingClientRect()
         const height = box().height
+        el.textContent = '32 L'
+        const compact = el.clientWidth < box().width / 2
         el.textContent = 'Packed length 42 cm · Total weight 200 g · Width 23 cm'
         const fits = el.getBoundingClientRect().right <= box().right + 1 && el.scrollWidth > el.clientWidth
         const change = box().height - height
         el.textContent = previous
-        return { fits, change }
+        return { fits, change, compact }
       })
-      assert.deepEqual(result, { fits: true, change: 0 })
+      assert.deepEqual(result, { fits: true, change: 0, compact: true })
     }
   })
 

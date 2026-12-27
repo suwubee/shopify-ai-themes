@@ -11,7 +11,7 @@
 ### 全站
 
 - **announcement · 导航前** — [公告](#block-_announcement)
-- **body · 正文** — [页面未找到](#section-404) · [主题区块](#section-_blocks) · [图文栏](#block-_column) · [推广幻灯片](#block-_slide) · [文章预览](#snippet-article-card) · [最新文章](#section-article-row) · [文章](#section-article) · [自定义 Liquid 区块](#block-custom-liquid) · [博客](#section-blog) · [按钮](#block-button) · [发布日期](#snippet-byline) · [默认货架](#snippet-catalog) · [系列预览](#snippet-collection-tile) · [系列图块](#section-collection-tiles) · [等宽分栏](#section-columns) · [联系表单](#section-contact) · [自定义内容](#section-content) · [自定义 Liquid](#section-custom-liquid) · [推荐单品](#section-featured-product) · [组合](#block-group) · [标题](#block-heading) · [图标](#snippet-icon) · [图片](#block-image) · [系列列表](#section-list-collections) · [页面](#section-page) · [密码](#section-password) · [图文并排](#section-picture-text) · [编辑器示意图](#snippet-placeholders) · [富文本](#snippet-prose) · [区段间距和宽度](#snippet-section-layout) · [手动轮播](#section-slideshow) · [图文和按钮](#snippet-story-copy) · [文字](#block-text)
+- **body · 正文** — [页面未找到](#section-404) · [主题区块](#section-_blocks) · [图文栏](#block-_column) · [推广幻灯片](#block-_slide) · [文章预览](#snippet-article-card) · [最新文章](#section-article-row) · [文章](#section-article) · [自定义 Liquid 区块](#block-custom-liquid) · [博客](#section-blog) · [按钮](#block-button) · [发布日期](#snippet-byline) · [默认货架](#snippet-catalog) · [系列预览](#snippet-collection-tile) · [系列图块](#section-collection-tiles) · [等宽分栏](#section-columns) · [联系表单](#section-contact) · [自定义内容](#section-content) · [自定义 Liquid](#section-custom-liquid) · [推荐单品](#section-featured-product) · [组合](#block-group) · [标题](#block-heading) · [图标](#snippet-icon) · [图片](#block-image) · [系列列表](#section-list-collections) · [留言字段](#snippet-message-fields) · [页面](#section-page) · [密码](#section-password) · [图文并排](#section-picture-text) · [编辑器示意图](#snippet-placeholders) · [富文本](#snippet-prose) · [区段间距和宽度](#snippet-section-layout) · [手动轮播](#section-slideshow) · [图文和按钮](#snippet-story-copy) · [文字](#block-text)
 - **footer · 正文之后** — [页脚菜单](#block-_footer-menu) · [联系信息](#block-_footer-text) · [分隔线](#snippet-divider) · [店铺页脚](#section-footer) · [国家与语言](#snippet-localization) · [邮件订阅](#block-newsletter) · [邮件注册](#snippet-signup)
 - **header · 导航** — [店铺页头](#section-header) · [图标](#snippet-icon) · [国家与语言](#snippet-localization) · [品牌标记](#snippet-mark) · [主菜单](#snippet-navigation) · [搜索商品](#snippet-search-field)
 - **layout · 文档头部** — [搜索与分享](#snippet-head) · [主题配色和尺寸](#snippet-theme-tokens)
@@ -39,11 +39,11 @@
 ### 商品页
 
 - **S0 · 商品媒体** — [推荐单品](#section-featured-product) · [图库](#snippet-gallery) · [商品购买](#section-product) · [商品和购买控件](#snippet-purchase-view)
-- **S1 · 商品与价格** — [商品购买](#section-product) · [数量](#snippet-quantity) · [单位价格](#snippet-unit-price)
+- **S1 · 商品与价格** — [商品购买](#section-product) · [单位价格](#snippet-unit-price)
 - **S2 · 证据** — [商品购买](#section-product) · [评分](#snippet-rating)
 - **S3 · 唯一主优惠** — [主要优惠](#block-_offer) · [优惠码](#block-coupon) · [活动时段](#snippet-campaign) · [真实活动倒计时](#block-deadline) · [商品购买](#section-product) · [购买优惠](#snippet-purchase-offer) · [数量折扣](#snippet-quantity-breaks)
 - **S4 · 选规格** — [规格选项](#snippet-choices) · [测量数据行](#snippet-measurements) · [购买表单](#snippet-product-form) · [商品购买](#section-product) · [礼品卡收件人](#snippet-recipient) · [尺码指南](#block-size-guide) · [色样](#snippet-swatch)
-- **S5 · 购买** — [加入购物车](#snippet-buy-button) · [推荐单品](#section-featured-product) · [购买表单](#snippet-product-form) · [商品购买](#section-product) · [商品和购买控件](#snippet-purchase-view) · [手机购买栏](#snippet-sticky-buy)
+- **S5 · 购买** — [加入购物车](#snippet-buy-button) · [推荐单品](#section-featured-product) · [购买表单](#snippet-product-form) · [商品购买](#section-product) · [商品和购买控件](#snippet-purchase-view) · [数量](#snippet-quantity) · [手机购买栏](#snippet-sticky-buy)
 - **S6 · 履约** — [承诺](#block-_promise) · [交易信息](#snippet-commerce-facts) · [配送](#block-delivery) · [产地证明](#block-origin) · [到店自提](#snippet-pickup) · [商品购买](#section-product) · [服务承诺](#block-promises) · [库存提醒](#block-stock) · [实时浏览](#block-viewers)
 - **S7 · 评价** — [评价概览](#block-review-summary) · [顾客心声](#block-testimonial)
 - **S8 · 购买后的详情** — [常见问题](#block-_faq) · [问题与答案](#block-_question) · [操作步骤](#block-_step) · [前后对照](#block-before-after) · [包装清单](#block-box-contents) · [对比](#block-comparison) · [常见问题](#block-faq) · [选购场景商品](#block-lookbook) · [测量数据行](#snippet-measurements) · [产地证明](#block-origin) · [商品详情](#section-product-details) · [带序号商品](#snippet-product-row) · [尺码指南](#block-size-guide) · [规格参数](#block-specs) · [使用步骤](#block-steps) · [视频演示](#block-video)
@@ -52,11 +52,11 @@
 
 ### 购物车
 
-- **bag · 购物车与抽屉** — [购物车包邮进度条](#block-_free-shipping) · [关联商品](#snippet-add-ons) · [购物车内容](#snippet-cart-body) · [购物车抽屉](#section-cart-drawer) · [购物车商品](#snippet-cart-lines) · [订单合计](#snippet-cart-summary) · [购物车](#section-cart) · [交易信息](#snippet-commerce-facts) · [精选商品](#section-featured-products) · [单位价格](#snippet-unit-price)
+- **bag · 购物车与抽屉** — [购物车包邮进度条](#block-_free-shipping) · [关联商品](#snippet-add-ons) · [购物车内容](#snippet-cart-body) · [购物车抽屉](#section-cart-drawer) · [购物车商品](#snippet-cart-lines) · [订单合计](#snippet-cart-summary) · [购物车](#section-cart) · [交易信息](#snippet-commerce-facts) · [精选商品](#section-featured-products) · [数量](#snippet-quantity) · [单位价格](#snippet-unit-price)
 
 ### 模板限制
 
-- `*` — [公告](#block-_announcement) · [选礼选项](#block-_answer) · [主题区块](#section-_blocks) · [图文栏](#block-_column) · [页脚菜单](#block-_footer-menu) · [联系信息](#block-_footer-text) · [购物车包邮进度条](#block-_free-shipping) · [商品卡片](#block-_product-card) · [承诺](#block-_promise) · [问题与答案](#block-_question) · [推广幻灯片](#block-_slide) · [操作步骤](#block-_step) · [关联商品](#snippet-add-ons) · [文章预览](#snippet-article-card) · [最新文章](#section-article-row) · [商品标签](#snippet-badge) · [前后对照](#block-before-after) · [优惠码](#block-coupon) · [自定义 Liquid 区块](#block-custom-liquid) · [按钮](#block-button) · [加入购物车](#snippet-buy-button) · [发布日期](#snippet-byline) · [活动时段](#snippet-campaign) · [购物车内容](#snippet-cart-body) · [购物车抽屉](#section-cart-drawer) · [购物车商品](#snippet-cart-lines) · [订单合计](#snippet-cart-summary) · [默认货架](#snippet-catalog) · [规格选项](#snippet-choices) · [系列预览](#snippet-collection-tile) · [系列图块](#section-collection-tiles) · [等宽分栏](#section-columns) · [交易信息](#snippet-commerce-facts) · [对比](#block-comparison) · [联系表单](#section-contact) · [自定义内容](#section-content) · [优惠码](#section-coupon) · [自定义 Liquid](#section-custom-liquid) · [真实活动倒计时](#block-deadline) · [分隔线](#snippet-divider) · [常见问题](#block-faq) · [推荐单品](#section-featured-product) · [精选商品](#section-featured-products) · [筛选](#snippet-filters) · [店铺页脚](#section-footer) · [图库](#snippet-gallery) · [选礼助手](#section-gift-finder) · [组合](#block-group) · [搜索与分享](#snippet-head) · [店铺页头](#section-header) · [标题](#block-heading) · [图标](#snippet-icon) · [图片](#block-image) · [国家与语言](#snippet-localization) · [选购场景商品](#block-lookbook) · [品牌标记](#snippet-mark) · [测量数据行](#snippet-measurements) · [主菜单](#snippet-navigation) · [邮件订阅](#block-newsletter) · [无结果](#snippet-no-results) · [分页](#snippet-pagination) · [到店自提](#snippet-pickup) · [图文并排](#section-picture-text) · [编辑器示意图](#snippet-placeholders) · [价格](#snippet-price) · [购买表单](#snippet-product-form) · [带序号商品](#snippet-product-row) · [服务承诺](#block-promises) · [富文本](#snippet-prose) · [购买优惠](#snippet-purchase-offer) · [商品和购买控件](#snippet-purchase-view) · [数量折扣](#snippet-quantity-breaks) · [数量](#snippet-quantity) · [快捷购买](#snippet-quick-action) · [销量前五](#block-ranking) · [评分](#snippet-rating) · [最近浏览](#block-recently-viewed) · [礼品卡收件人](#snippet-recipient) · [搜索商品](#snippet-search-field) · [区段间距和宽度](#snippet-section-layout) · [配送与退货](#section-services) · [系列快捷入口](#section-shortcuts) · [邮件注册](#snippet-signup) · [尺码指南](#block-size-guide) · [手动轮播](#section-slideshow) · [使用步骤](#block-steps) · [手机购买栏](#snippet-sticky-buy) · [店铺插画](#snippet-storefront) · [图文和按钮](#snippet-story-copy) · [色样](#snippet-swatch) · [顾客心声](#block-testimonial) · [文字](#block-text) · [主题配色和尺寸](#snippet-theme-tokens) · [单位价格](#snippet-unit-price) · [视频演示](#block-video)
+- `*` — [公告](#block-_announcement) · [选礼选项](#block-_answer) · [主题区块](#section-_blocks) · [图文栏](#block-_column) · [页脚菜单](#block-_footer-menu) · [联系信息](#block-_footer-text) · [购物车包邮进度条](#block-_free-shipping) · [商品卡片](#block-_product-card) · [承诺](#block-_promise) · [问题与答案](#block-_question) · [推广幻灯片](#block-_slide) · [操作步骤](#block-_step) · [关联商品](#snippet-add-ons) · [文章预览](#snippet-article-card) · [最新文章](#section-article-row) · [商品标签](#snippet-badge) · [前后对照](#block-before-after) · [优惠码](#block-coupon) · [自定义 Liquid 区块](#block-custom-liquid) · [按钮](#block-button) · [加入购物车](#snippet-buy-button) · [发布日期](#snippet-byline) · [活动时段](#snippet-campaign) · [购物车内容](#snippet-cart-body) · [购物车抽屉](#section-cart-drawer) · [购物车商品](#snippet-cart-lines) · [订单合计](#snippet-cart-summary) · [默认货架](#snippet-catalog) · [规格选项](#snippet-choices) · [系列预览](#snippet-collection-tile) · [系列图块](#section-collection-tiles) · [等宽分栏](#section-columns) · [交易信息](#snippet-commerce-facts) · [对比](#block-comparison) · [联系表单](#section-contact) · [自定义内容](#section-content) · [优惠码](#section-coupon) · [自定义 Liquid](#section-custom-liquid) · [真实活动倒计时](#block-deadline) · [分隔线](#snippet-divider) · [常见问题](#block-faq) · [推荐单品](#section-featured-product) · [精选商品](#section-featured-products) · [筛选](#snippet-filters) · [店铺页脚](#section-footer) · [图库](#snippet-gallery) · [选礼助手](#section-gift-finder) · [组合](#block-group) · [搜索与分享](#snippet-head) · [店铺页头](#section-header) · [标题](#block-heading) · [图标](#snippet-icon) · [图片](#block-image) · [国家与语言](#snippet-localization) · [选购场景商品](#block-lookbook) · [品牌标记](#snippet-mark) · [测量数据行](#snippet-measurements) · [留言字段](#snippet-message-fields) · [主菜单](#snippet-navigation) · [邮件订阅](#block-newsletter) · [无结果](#snippet-no-results) · [分页](#snippet-pagination) · [到店自提](#snippet-pickup) · [图文并排](#section-picture-text) · [编辑器示意图](#snippet-placeholders) · [价格](#snippet-price) · [购买表单](#snippet-product-form) · [带序号商品](#snippet-product-row) · [服务承诺](#block-promises) · [富文本](#snippet-prose) · [购买优惠](#snippet-purchase-offer) · [商品和购买控件](#snippet-purchase-view) · [数量折扣](#snippet-quantity-breaks) · [数量](#snippet-quantity) · [快捷购买](#snippet-quick-action) · [销量前五](#block-ranking) · [评分](#snippet-rating) · [最近浏览](#block-recently-viewed) · [礼品卡收件人](#snippet-recipient) · [搜索商品](#snippet-search-field) · [区段间距和宽度](#snippet-section-layout) · [配送与退货](#section-services) · [系列快捷入口](#section-shortcuts) · [邮件注册](#snippet-signup) · [尺码指南](#block-size-guide) · [手动轮播](#section-slideshow) · [使用步骤](#block-steps) · [手机购买栏](#snippet-sticky-buy) · [店铺插画](#snippet-storefront) · [图文和按钮](#snippet-story-copy) · [色样](#snippet-swatch) · [顾客心声](#block-testimonial) · [文字](#block-text) · [主题配色和尺寸](#snippet-theme-tokens) · [单位价格](#snippet-unit-price) · [视频演示](#block-video)
 - `404` — [页面未找到](#section-404)
 - `article` — [文章](#section-article)
 - `blog` — [博客](#section-blog)
@@ -98,6 +98,7 @@
 - [店铺页脚](#section-footer) · `section/footer` · Store footer · bottom links
 - [店铺页头](#section-header) · `section/header` · Store header · navigation
 - [订单合计](#snippet-cart-summary) · `snippet/cart-summary` · Order total
+- [定制文字](#snippet-product-form) · `snippet/product-form` · Purchase form · Personalisation · Selling plans
 - [对比](#block-comparison) · `block/comparison` · Compare
 - [发布日期](#snippet-byline) · `snippet/byline` · Publication date
 - [分隔线](#snippet-divider) · `snippet/divider` · Divider · section separator
@@ -108,7 +109,7 @@
 - [富文本](#snippet-prose) · `snippet/prose` · Rich text
 - [公告](#block-_announcement) · `block/_announcement` · Announcement · notice bar
 - [公告条](#block-_announcement) · `block/_announcement` · Announcement · notice bar
-- [购买表单](#snippet-product-form) · `snippet/product-form` · Purchase form
+- [购买表单](#snippet-product-form) · `snippet/product-form` · Purchase form · Personalisation · Selling plans
 - [购买优惠](#snippet-purchase-offer) · `snippet/purchase-offer` · Purchase offer
 - [购物车](#section-cart) · `section/cart` · Cart · Cart apps
 - [购物车包邮进度条](#block-_free-shipping) · `block/_free-shipping` · Free shipping progress bar · Free shipping progress · Free shipping bar
@@ -133,6 +134,7 @@
 - [礼品卡收件人](#snippet-recipient) · `snippet/recipient` · Gift recipient
 - [联系表单](#section-contact) · `section/contact` · Contact form
 - [联系信息](#block-_footer-text) · `block/_footer-text` · Contact information
+- [留言字段](#snippet-message-fields) · `snippet/message-fields` · Message fields
 - [密码](#section-password) · `section/password` · Password
 - [默认货架](#snippet-catalog) · `snippet/catalog` · Default shelf
 - [配送](#block-delivery) · `block/delivery` · Delivery
@@ -188,6 +190,7 @@
 - [系列图块](#section-collection-tiles) · `section/collection-tiles` · Collection tiles
 - [系列预览](#snippet-collection-tile) · `snippet/collection-tile` · Collection preview
 - [销量前五](#block-ranking) · `block/ranking` · Top five
+- [销售计划](#snippet-product-form) · `snippet/product-form` · Purchase form · Personalisation · Selling plans
 - [小标题](#block-heading) · `block/heading` · Heading · section title
 - [行动按钮](#block-button) · `block/button` · Button · call to action
 - [选购场景商品](#block-lookbook) · `block/lookbook` · Shop the look
@@ -256,7 +259,7 @@
 | C10 | 无结果引导 | 已实现 | [无结果](#snippet-no-results) | 保留原词，提供重置入口，备选商品单列。 |
 | D01 | 优惠摘要 | 已实现 | [主要优惠](#block-_offer) | 说清适用款、条件和在哪一步结算。 |
 | D02 | 比较价和节省额 | 已实现 | [价格](#snippet-price) | 用同款、同币种且确有依据的较高比较价。 |
-| D03 | 数量阶梯 | 已实现 | [主要优惠](#block-_offer) · [数量折扣](#snippet-quantity-breaks) | 按已有档位列件数、单价和总价，核对购买计划与累计口径。 |
+| D03 | 数量阶梯 | 已实现 | [主要优惠](#block-_offer) · [购物车商品](#snippet-cart-lines) · [数量折扣](#snippet-quantity-breaks) · [数量](#snippet-quantity) | 按已有档位列件数、单价和总价，核对购买计划与累计口径。 |
 | D04 | 买赠 | 应用 | 赠品规格库存和已验证折扣规则 | 核对赠品款式、库存、资格、领取步骤和退货条件。 |
 | D05 | 最低价商品优惠 | 应用 | 合格商品行和 Shopify 折扣分摊 | 列清范围，只有最低价一件享受优惠，减免看实际分摊。 |
 | D06 | 活动截止 | 已实现 | [活动时段](#snippet-campaign) · [真实活动倒计时](#block-deadline) | 填写标题及带时区偏移的真实截止时刻，到期收起。 |
@@ -285,7 +288,7 @@
 | F09 | 规格对照表 | 已实现 | [规格参数](#block-specs) | 同一属性用同一单位，缺项写未提供。 |
 | F10 | 常见问题 | 已实现 | [常见问题](#block-_faq) · [常见问题](#block-faq) | 据有效政策回答，影响购买的限制提前说明。 |
 | G01 | 主加购按钮 | 已实现 | [购买表单](#snippet-product-form) · [快捷购买](#snippet-quick-action) | 按所选款式和数量提交一次，收到确认才报成功。 |
-| G02 | 快捷结账 | 复用 | [购买表单](#snippet-product-form) | 选择完整才展示可用支付入口，主次分明。 |
+| G02 | 快捷结账 | 复用 | [订单合计](#snippet-cart-summary) · [购买表单](#snippet-product-form) | 选择完整才展示可用支付入口，主次分明。 |
 | G03 | 吸底购买栏 | 已实现 | [手机购买栏](#snippet-sticky-buy) | 与原按钮共用表单，避开原按钮、键盘和页脚。 |
 | G04 | 预计送达 | 复用 | [交易信息](#snippet-commerce-facts) · [配送](#block-delivery) ·  | 采用商家说明的配送时效或链接配送政策。计算送达日期需物流服务提供数据。 |
 | G05 | 服务与退换 | 已实现 | [交易信息](#snippet-commerce-facts) · [服务承诺](#block-promises) · [配送与退货](#section-services) | 商品页和服务栏共用商家给出的退货和配送条款，服务栏最多显示四项。 |
@@ -823,7 +826,7 @@
 [`snippets/buy-button.liquid`](../core/theme/snippets/buy-button.liquid) · 每次只提交一份商品表单
 
 - **页面与位置** — `*` · S5
-- **父级** — `product-form` · `sticky-buy`
+- **父级** — `product-form`
 - **子级** — —
 - **设置** — —
 - **数据** — `variant.price`
@@ -900,7 +903,7 @@
 - **父级** — `aside-group`
 - **子级** — `_free-shipping` · `@app` · `custom-liquid`
 - **设置** — 分区或区块配色 `tone` (select)
-- **数据** — `section.settings.tone` · `cart.items`
+- **数据** — `section.settings.tone` · `cart.items` · `settings.cart_mode`
 - **空状态** — 显示空购物车和继续购物链接，隐藏应用
 - **冲突** — —
 - **模块与优先级** — —
@@ -912,16 +915,16 @@
 
 ### 购物车商品
 
-[`snippets/cart-lines.liquid`](../core/theme/snippets/cart-lines.liquid) · 按行键编辑购物车
+[`snippets/cart-lines.liquid`](../core/theme/snippets/cart-lines.liquid) · 逐行列出选项名称、计划、折后单价和优惠
 
 - **页面与位置** — `*` · bag
 - **父级** — `cart-body`
 - **子级** — —
 - **设置** — —
-- **数据** — `cart.items`
+- **数据** — `cart.items` · `line.final_price` · `line.options_with_values`
 - **空状态** — 隐藏
 - **冲突** — —
-- **模块与优先级** — G10
+- **模块与优先级** — D03 · G10
 - **AI 可做** — 调整标题大小
 - **仅在以下情况询问** — 需显示的商品行属性缺失或相互矛盾
 - **禁止** — 仅按规格编号识别购物车行 · 捏造折扣
@@ -930,16 +933,16 @@
 
 ### 订单合计
 
-[`snippets/cart-summary.liquid`](../core/theme/snippets/cart-summary.liquid) · 显示 Shopify 实际分摊金额和总价
+[`snippets/cart-summary.liquid`](../core/theme/snippets/cart-summary.liquid) · 显示预计总额、已含费用、政策和可用的快捷结账
 
 - **页面与位置** — `*` · bag
 - **父级** — `cart-body`
 - **子级** — —
 - **设置** — —
-- **数据** — `cart.total_price`
+- **数据** — `cart.total_price` · `settings.dynamic_checkout` · `content_for_additional_checkout_buttons` · `cart.requires_shipping` · `cart.taxes_included` · `cart.duties_included`
 - **空状态** — 隐藏
 - **冲突** — —
-- **模块与优先级** — G10
+- **模块与优先级** — G02 · G10
 - **AI 可做** — 调整总价排版
 - **仅在以下情况询问** — 结账条款缺失或相互矛盾
 - **禁止** — 重算结账折扣 · 隐藏结账
@@ -987,10 +990,10 @@
 [`snippets/choices.liquid`](../core/theme/snippets/choices.liquid) · 链接到一个商品组合规格
 
 - **页面与位置** — `*` · S4
-- **父级** — `product-form`
+- **父级** — `purchase-view`
 - **子级** — —
 - **设置** — —
-- **数据** — `product.options_with_values`
+- **数据** — `product.options_with_values` · `product_option_value.product_url`
 - **空状态** — 隐藏
 - **冲突** — —
 - **模块与优先级** — —
@@ -1620,6 +1623,24 @@
 - **仅在以下情况询问** — 必要内容或依据缺失或相互矛盾
 - **禁止** — 捏造宣传内容
 
+<a id="snippet-message-fields"></a>
+
+### 留言字段
+
+[`snippets/message-fields.liquid`](../core/theme/snippets/message-fields.liquid) · 在相应留言字段旁显示错误
+
+- **页面与位置** — `*` · body
+- **父级** — `article` · `contact`
+- **子级** — —
+- **设置** — —
+- **数据** — `form.errors`
+- **空状态** — 无错误时隐藏
+- **冲突** — —
+- **模块与优先级** — —
+- **AI 可做** — 调整布局
+- **仅在以下情况询问** — 必要店铺设置缺失或相互矛盾
+- **禁止** — 捏造宣传内容
+
 <a id="snippet-navigation"></a>
 
 ### 主菜单
@@ -1867,20 +1888,20 @@
 
 ### 购买表单
 
-[`snippets/product-form.liquid`](../core/theme/snippets/product-form.liquid) · 提交规格和销售计划
+[`snippets/product-form.liquid`](../core/theme/snippets/product-form.liquid) · 购买前确认计划、收件人和定制文字
 
 - **页面与位置** — `*` · S4 · S5
 - **父级** — `product` · `purchase-view`
 - **子级** — —
 - **设置** — —
-- **数据** — `settings.dynamic_checkout` · `variant.selling_plan_allocations`
+- **数据** — `settings.dynamic_checkout` · `variant.selling_plan_allocations` · `product.metafields.custom.requires_customization.value` · `settings.personalization_label` · `settings.personalization_limit` · `settings.personalization_required`
 - **前提** — 商品
 - **空状态** — 不可用组合禁用购买
 - **冲突** — —
 - **模块与优先级** — D10 · G01 · G02
 - **AI 可做** — 缩短标签
 - **仅在以下情况询问** — 销售计划缺失或相互矛盾
-- **禁止** — 启用不可售规格 · 忽略必选销售计划
+- **禁止** — 启用不可售规格 · 未经同意替换续费计划 · 通过快捷操作跳过必填文字
 
 <a id="snippet-product-row"></a>
 
@@ -1911,7 +1932,7 @@
 - **父级** — `product`
 - **子级** — `_offer` · `@theme` · `@app`
 - **设置** — 分区或区块配色 `tone` (select)
-- **数据** — `section.settings.tone` · `product.selected_or_first_available_variant` · `product.metafields.custom.key_spec.value` · `cart.taxes_included` · `cart.duties_included` · `shop.shipping_policy`
+- **数据** — `section.settings.tone` · `product.selected_or_first_available_variant` · `product.metafields.custom.key_spec.value`
 - **前提** — 商品
 - **空状态** — 保留不可用规格
 - **冲突** — —
@@ -1987,7 +2008,7 @@
 - **父级** — `product` · `featured-product`
 - **子级** — —
 - **设置** — —
-- **数据** — `product.selected_or_first_available_variant` · `product.metafields.custom.key_spec.value`
+- **数据** — `product.selected_or_first_available_variant` · `product.metafields.custom.key_spec.value` · `cart.taxes_included` · `cart.duties_included` · `shop.shipping_policy` · `settings.show_identifiers` · `product.vendor` · `variant.sku`
 - **前提** — 启用的内容
 - **空状态** — 隐藏
 - **冲突** — —
@@ -2018,16 +2039,16 @@
 
 ### 数量
 
-[`snippets/quantity.liquid`](../core/theme/snippets/quantity.liquid) · 遵守最小数量和步长
+[`snippets/quantity.liquid`](../core/theme/snippets/quantity.liquid) · 计入车内同款数量，说明限购规则
 
-- **页面与位置** — `*` · S1
+- **页面与位置** — `*` · S5 · bag
 - **父级** — `cart-lines` · `product-form`
 - **子级** — —
 - **设置** — —
-- **数据** — `variant.quantity_rule`
+- **数据** — `variant.quantity_rule` · `cart.items`
 - **空状态** — 隐藏
 - **冲突** — —
-- **模块与优先级** — —
+- **模块与优先级** — D03
 - **AI 可做** — 调整布局
 - **仅在以下情况询问** — 必要店铺设置缺失或相互矛盾
 - **禁止** — 捏造宣传内容
@@ -2129,7 +2150,7 @@
 - **模块与优先级** — —
 - **AI 可做** — 调整布局
 - **仅在以下情况询问** — 必要店铺设置缺失或相互矛盾
-- **禁止** — 预填收件人资料
+- **禁止** — 编造收件人资料或在取消勾选后发送
 
 <a id="section-recommendations"></a>
 
@@ -2373,7 +2394,7 @@
 [`snippets/sticky-buy.liquid`](../core/theme/snippets/sticky-buy.liquid) · 确保购买入口可达
 
 - **页面与位置** — `*` · S5
-- **父级** — `product` · `purchase-view`
+- **父级** — `product-form`
 - **子级** — —
 - **设置** — —
 - **数据** — `product.featured_image`

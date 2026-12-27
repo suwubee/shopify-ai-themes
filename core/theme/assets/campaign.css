@@ -4,12 +4,13 @@
   .copy code { user-select: all; font-weight: bold; padding-inline: 10px; border: 1px dashed var(--color-control-border); border-radius: var(--radius); }
   .campaign output { font: bold 1.2rem var(--font-heading); color: var(--color-link); }
   .module:has(.campaign) { padding-block: 6px; }
+  .coupon-region .module { padding-block: 0; }
   [data-product-controls] .module[data-fact] { padding-inline: 0; }
 
   .campaign .copy button { padding-inline-end: 0; }
   .campaign { gap: 4px 10px; }
   .campaign small { font-size: .8rem; }
-  main:has([data-product-controls] :is(.offer, .campaign)) :is(.m-coupon, .coupon-region) { display: none; }
+  main:has(.product-main [data-product-controls] :is(.offer, .campaign)) :is(.m-coupon, .coupon-region) { display: none; }
   .module .campaign { display: grid; grid-template-columns: minmax(0,1fr) auto; }
   .module .campaign .copy { grid-column: 2; grid-row: 1; }
   .module .campaign:has(.expiry) .copy { grid-row: 1/3; }

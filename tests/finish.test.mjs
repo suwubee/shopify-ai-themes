@@ -74,7 +74,7 @@ test('Joy preserves product colour across six tints, white JPEGs, cutouts and op
     document.body.replaceChildren(sheet)
     await Promise.all([...document.images].map(image => image.decode()))
     // Each row starts on the next tint because the reference is a seventh child.
-    return [...sheet.querySelectorAll('.picture')].map(el => getComputedStyle(el).backgroundColor)
+    return [...sheet.querySelectorAll('.picture img')].map(el => getComputedStyle(el).backgroundColor)
   }, { samples, size })
   const tints = Array.from({ length: 6 }, (_, n) => {
     const channels = palette['tint_' + (n + 1)].slice(1).match(/../g)

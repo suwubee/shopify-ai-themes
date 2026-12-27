@@ -69,7 +69,18 @@
     "previous_media": "Vorheriges Medium",
     "next_media": "Nächstes Medium",
     "support": "Kundenservice",
-    "warranty": "Garantie"
+    "warranty": "Garantie",
+    "unavailable": "Nicht verfügbar",
+    "available": "Verfügbar",
+    "limit": "Bis zu {{ count }} Zeichen",
+    "sku": "Artikelnummer",
+    "retry": "Option konnte nicht geladen werden. Bitte erneut auswählen.",
+    "rules": "Mindestens {{ min }} · In Schritten von {{ step }}",
+    "maximum": "Höchstens {{ max }}",
+    "in_cart": "{{ count }} im Warenkorb",
+    "next": "Nächster Preis",
+    "choose_plan": "Option auswählen",
+    "renewal": "Folgepreis"
   },
   "editor": {
     "empty": "Inhalt hinzufügen",
@@ -88,7 +99,7 @@
     "update": "Warenkorb aktualisieren",
     "remove_item": "{{ title }} entfernen",
     "remove": "Entfernen",
-    "total": "Gesamt",
+    "total": "Geschätzter Gesamtbetrag",
     "checkout": "Zur Kasse",
     "remaining": "Noch {{ amount }} bis zum kostenlosen Versand",
     "reached": "Versandfreigrenze erreicht",
@@ -98,7 +109,15 @@
     "more": "Menge erhöhen",
     "single": "1 Artikel im Warenkorb, insgesamt {{ total }}.",
     "summary": "{{ count }} Artikel im Warenkorb, insgesamt {{ total }}.",
-    "add_note": "Notiz hinzufügen"
+    "add_note": "Notiz hinzufügen",
+    "each": "Je {{ price }}",
+    "line_total": "Positionssumme",
+    "tax": "Steuern werden an der Kasse berechnet.",
+    "duty": "Eventuelle Zölle kommen hinzu.",
+    "delivery": "Versandkosten werden an der Kasse berechnet.",
+    "adjusted": "Menge auf {{ count }} angepasst. Bitte vor der Zahlung prüfen.",
+    "unsaved": "Änderungen nicht gespeichert. Warenkorb prüfen und erneut aktualisieren.",
+    "saved": "Bestellnotiz gespeichert."
   },
   "browse": {
     "collections": "Kollektionen",
@@ -138,7 +157,13 @@
     "send": "Als Geschenk senden",
     "email": "E-Mail des Empfängers",
     "name": "Name des Empfängers (optional)",
-    "date": "Versanddatum (optional)"
+    "date": "Versanddatum (optional)",
+    "spent": "Kein Guthaben mehr.",
+    "scan": "Zum Einlösen scannen",
+    "wallet": "Zu Apple Wallet hinzufügen",
+    "print": "Geschenkkarte drucken",
+    "manual": "Code auswählen und manuell kopieren.",
+    "check": "Bitte dieses Feld prüfen."
   },
   "marketing": {
     "coupon": "Gutschein",

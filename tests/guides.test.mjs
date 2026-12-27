@@ -46,6 +46,19 @@ test('maps and marked source guides are current and cover the public contract', 
   }
 })
 
+test('phrase and evaluation counts match the published lists in both languages', () => {
+  const cases = json(join(root, 'evals/cases.json'))
+  assert.ok(read(join(root, 'evals/README.md')).includes(cases.length + ' requests'))
+  for (const suffix of ['', '.zh-CN']) {
+    const table = read(join(root, 'prompts/sidekick-phrases' + suffix + '.md')).split('## ')[0]
+    const requests = table.split('\n').filter(line => line.startsWith('| ')).slice(2).map(line => line.split('|')[1])
+    assert.ok(read(join(root, 'README' + suffix + '.md')).includes('[' + requests.length + ' '))
+    for (const name of ['Coupon', 'Free shipping progress bar', 'Featured product', 'Video demonstration']) {
+      assert.ok(requests.some(line => /built-in|主题自带/.test(line) && line.includes(name)), name)
+    }
+  }
+})
+
 test('registry distinguishes stated shop terms from missing values and third-party services', () => {
   const { components, modules } = catalog()
   const component = id => components.find(c => c.id === id)

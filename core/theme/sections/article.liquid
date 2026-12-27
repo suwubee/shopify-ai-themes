@@ -13,15 +13,10 @@
         {% endfor %}
         {% render 'pagination', pager: paginate %}
       {% endpaginate %}
-      {% form 'new_comment', article, class: 'fields' %}
-        {% if form.posted_successfully? %}
-          <p role="status">{% if blog.moderated? %}{{ 'forms.pending' | t }}{% else %}{{ 'forms.thanks' | t }}{% endif %}</p>
-        {% elsif form.errors %}
-          <div role="alert" tabindex="-1" autofocus>{{ form.errors | default_errors }}</div>
-        {% endif %}
-        <label>{{ 'forms.name' | t }}<input name="comment[author]" autocomplete="name" value="{{ form.author | escape }}" required></label>
-        <label>{{ 'forms.email' | t }}<input name="comment[email]" autocomplete="email" type="email" value="{{ form.email | escape }}" required></label>
-        <label>{{ 'forms.body' | t }}<textarea name="comment[body]" required>{{ form.body | escape }}</textarea></label>
+      {% assign form_id = 'Message-' | append: section.id %}
+      {% form 'new_comment', article, id: form_id, class: 'fields' %}
+        {% if form.posted_successfully? %}<p role="status">{% if blog.moderated? %}{{ 'forms.pending' | t }}{% else %}{{ 'forms.thanks' | t }}{% endif %}</p>{% endif %}
+        {% render 'message-fields', entry: form, group: 'comment', form_id: form_id %}
         <button class="button">{{ 'forms.post' | t }}</button>
       {% endform %}
     {% endif %}

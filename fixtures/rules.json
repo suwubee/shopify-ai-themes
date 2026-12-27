@@ -1,0 +1,9 @@
+{
+  "extends": "normal",
+  "tiers": true,
+  "quantityRule": { "min": 2, "increment": 2, "max": 10 },
+  "cart": [
+    { "id": 101, "quantity": 2, "key": "101:a", "properties": { "Text": "A" } },
+    { "id": 101, "quantity": 2, "key": "101:b", "properties": { "Text": "B" } }
+  ]
+}

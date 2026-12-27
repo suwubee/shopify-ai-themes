@@ -6,7 +6,8 @@
   {% form 'localization', id: location, class: 'locales' %}
     {% if localization.available_countries.size > 1 %}
       <span class="select">
-        <select name="country_code" aria-label="{{ 'general.region' | t }}">
+        <label class="visually-hidden" for="{{ location }}-country_code">{{ 'general.region' | t }}</label>
+        <select id="{{ location }}-country_code" name="country_code" aria-label="{{ 'general.region' | t }}">
           {% assign last_batch = localization.available_countries.size | minus: 1 | divided_by: 50 %}
           {% for batch in (0..last_batch) %}
             {% assign start = batch | times: 50 %}
@@ -20,7 +21,8 @@
     {% endif %}
     {% if localization.available_languages.size > 1 %}
       <span class="select">
-        <select name="language_code" aria-label="{{ 'general.language' | t }}">
+        <label class="visually-hidden" for="{{ location }}-language_code">{{ 'general.language' | t }}</label>
+        <select id="{{ location }}-language_code" name="language_code" aria-label="{{ 'general.language' | t }}">
           {% for language in localization.available_languages %}
             <option value="{{ language.iso_code }}"{% if language.iso_code == localization.language.iso_code %} selected{% endif %}>{{ language.endonym_name | escape }}</option>
           {% endfor %}

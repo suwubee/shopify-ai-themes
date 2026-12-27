@@ -15,7 +15,7 @@
     assign spec = spec | first | default: ''
   endif
 %}
-{% if direct %}<product-view class="wrap product" data-section="{{ host }}"{% if featured %} data-featured{% endif %} data-error="{{ 'general.retry' | t }}">{% else %}<div class="wrap product">{% endif %}
+{% if direct %}<product-view class="wrap product" data-section="{{ host }}"{% if featured %} data-featured{% endif %} data-error="{{ 'product.retry' | t }}">{% else %}<div class="wrap product">{% endif %}
   <div data-product-media>{% render 'gallery', product: product, variant: chosen %}</div>
   <div class="decision">
     <div data-product-controls>
@@ -25,9 +25,24 @@
         {% else %}
           <h1>{{ product.title | escape }}</h1>
         {% endif %}
-        {% render 'price', purchase: false, product: product, variant: chosen %}
+        {% if chosen != blank %}
+          {% unless chosen.requires_selling_plan and chosen.selling_plan_allocations == blank %}
+            {% render 'price', purchase: false, product: product, variant: chosen %}
+            {% if chosen.selling_plan_allocations != blank or chosen.quantity_price_breaks != blank %}
+              <span class="price" data-effective hidden></span>
+            {% endif %}
+          {% endunless %}
+        {% endif %}
       </div>
-      {% if cart.taxes_included or cart.duties_included or shop.shipping_policy != blank %}
+      {% if settings.show_identifiers %}
+        {% if product.vendor != blank or chosen.sku != blank %}
+          <div class="price-note">
+            {% if product.vendor != blank %}<span>{{ product.vendor | escape }}</span>{% endif %}
+            {% if chosen.sku != blank %}<span>{{ 'product.sku' | t }} {{ chosen.sku | escape }}</span>{% endif %}
+          </div>
+        {% endif %}
+      {% endif %}
+      {% if chosen != blank %}
         <div class="price-note">
           {% if cart.taxes_included %}<span>{{ 'product.tax' | t }}</span>{% endif %}
           {% if cart.duties_included %}<span>{{ 'product.duty' | t }}</span>{% endif %}
@@ -41,14 +56,24 @@
       {% if evidence != blank %}<div class="evidence">{{ evidence }}</div>{% endif %}
       {% if direct %}
         {{ offer }}
-        {% render 'product-form', product: product, variant: chosen, form_id: form_id %}
-        {% render 'pickup', variant: chosen %}
-        {% unless featured %}{% render 'sticky-buy', product: product, variant: chosen, form_id: form_id %}{% endunless %}
+        {% render 'choices', product: product %}
+        {% render 'product-form', product: product, variant: chosen, form_id: form_id, native_gift: false, featured: featured %}
+        {% if product.gift_card? and chosen.available %}
+          {% assign gift_id = form_id | append: '-gift' %}
+          <noscript>
+            <details class="fold" open>
+              <summary>{{ 'gift.send' | t }}</summary>
+              {% render 'product-form', product: product, variant: chosen, form_id: gift_id, native_gift: true, featured: false %}
+            </details>
+          </noscript>
+        {% endif %}
+        {% if chosen != blank %}{% render 'pickup', variant: chosen %}{% endif %}
       {% else %}
         <a class="button" href="{{ product.url | escape }}">{{ 'hero.item' | t }}</a>
       {% endif %}
     </div>
-    <p role="alert" class="error" data-buy-error></p>
+    <div class="visually-hidden" role="status" data-choice-status data-available="{{ 'product.available' | t }}"></div>
+    <p id="{{ form_id }}-error" role="alert" class="error" data-buy-error></p>
     <div data-product-facts>{% render 'commerce-facts', mode: 'product', shippable: chosen.requires_shipping %}</div>
     {{ extensions }}
   </div>

@@ -69,7 +69,18 @@
     "previous_media": "Média précédent",
     "next_media": "Média suivant",
     "support": "Assistance",
-    "warranty": "Garantie"
+    "warranty": "Garantie",
+    "unavailable": "Indisponible",
+    "available": "Disponible",
+    "limit": "{{ count }} caractères maximum",
+    "sku": "Référence",
+    "retry": "Impossible de charger cette option. Sélectionnez-la à nouveau.",
+    "rules": "Minimum {{ min }} · Par {{ step }}",
+    "maximum": "Maximum {{ max }}",
+    "in_cart": "{{ count }} dans le panier",
+    "next": "Prochain tarif",
+    "choose_plan": "Choisir un forfait",
+    "renewal": "Prix récurrent"
   },
   "editor": {
     "empty": "Ajouter du contenu",
@@ -88,7 +99,7 @@
     "update": "Actualiser le panier",
     "remove_item": "Retirer {{ title }}",
     "remove": "Retirer",
-    "total": "Total",
+    "total": "Total estimé",
     "checkout": "Payer",
     "remaining": "Encore {{ amount }} pour la livraison offerte",
     "reached": "Seuil de livraison offerte atteint",
@@ -98,7 +109,15 @@
     "more": "Augmenter la quantité",
     "single": "1 article dans votre panier, total {{ total }}.",
     "summary": "{{ count }} articles dans votre panier, total {{ total }}.",
-    "add_note": "Ajouter une note"
+    "add_note": "Ajouter une note",
+    "each": "{{ price }} l’unité",
+    "line_total": "Total de la ligne",
+    "tax": "Taxes calculées au paiement.",
+    "duty": "Droits éventuels en supplément.",
+    "delivery": "Frais de port calculés au paiement.",
+    "adjusted": "Quantité ajustée à {{ count }}. Vérifiez avant de payer.",
+    "unsaved": "Modifications non enregistrées. Vérifiez et mettez à jour le panier.",
+    "saved": "Note enregistrée."
   },
   "browse": {
     "collections": "Collections",
@@ -138,7 +157,13 @@
     "send": "Envoyer en cadeau",
     "email": "E-mail du destinataire",
     "name": "Nom du destinataire (facultatif)",
-    "date": "Date d’envoi (facultatif)"
+    "date": "Date d’envoi (facultatif)",
+    "spent": "Solde épuisé.",
+    "scan": "Scanner pour utiliser cette carte",
+    "wallet": "Ajouter à Apple Cartes",
+    "print": "Imprimer la carte",
+    "manual": "Sélectionnez et copiez le code manuellement.",
+    "check": "Vérifiez ce champ."
   },
   "marketing": {
     "coupon": "Code promo",

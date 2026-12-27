@@ -11,7 +11,7 @@ The slot indicates intent. Check the host and page restrictions before adding an
 ### Site
 
 - **announcement · Before navigation** — [Announcement](#block-_announcement)
-- **body · Page content** — [Page not found](#section-404) · [Theme blocks](#section-_blocks) · [Column](#block-_column) · [Promotion slide](#block-_slide) · [Article preview](#snippet-article-card) · [Latest articles](#section-article-row) · [Article](#section-article) · [Custom Liquid block](#block-custom-liquid) · [Blog](#section-blog) · [Button](#block-button) · [Publication date](#snippet-byline) · [Default shelf](#snippet-catalog) · [Collection preview](#snippet-collection-tile) · [Collection tiles](#section-collection-tiles) · [Equal columns](#section-columns) · [Contact form](#section-contact) · [Custom content](#section-content) · [Custom Liquid](#section-custom-liquid) · [Featured product](#section-featured-product) · [Group](#block-group) · [Heading](#block-heading) · [Icon](#snippet-icon) · [Image](#block-image) · [Collections](#section-list-collections) · [Page](#section-page) · [Password](#section-password) · [Picture beside text](#section-picture-text) · [Editor samples](#snippet-placeholders) · [Rich text](#snippet-prose) · [Section spacing and width](#snippet-section-layout) · [Promotional slides](#section-slideshow) · [Story and action](#snippet-story-copy) · [Text](#block-text)
+- **body · Page content** — [Page not found](#section-404) · [Theme blocks](#section-_blocks) · [Column](#block-_column) · [Promotion slide](#block-_slide) · [Article preview](#snippet-article-card) · [Latest articles](#section-article-row) · [Article](#section-article) · [Custom Liquid block](#block-custom-liquid) · [Blog](#section-blog) · [Button](#block-button) · [Publication date](#snippet-byline) · [Default shelf](#snippet-catalog) · [Collection preview](#snippet-collection-tile) · [Collection tiles](#section-collection-tiles) · [Equal columns](#section-columns) · [Contact form](#section-contact) · [Custom content](#section-content) · [Custom Liquid](#section-custom-liquid) · [Featured product](#section-featured-product) · [Group](#block-group) · [Heading](#block-heading) · [Icon](#snippet-icon) · [Image](#block-image) · [Collections](#section-list-collections) · [Message fields](#snippet-message-fields) · [Page](#section-page) · [Password](#section-password) · [Picture beside text](#section-picture-text) · [Editor samples](#snippet-placeholders) · [Rich text](#snippet-prose) · [Section spacing and width](#snippet-section-layout) · [Promotional slides](#section-slideshow) · [Story and action](#snippet-story-copy) · [Text](#block-text)
 - **footer · After content** — [Footer menu](#block-_footer-menu) · [Contact information](#block-_footer-text) · [Divider](#snippet-divider) · [Store footer](#section-footer) · [Country and language](#snippet-localization) · [Newsletter](#block-newsletter) · [Email signup](#snippet-signup)
 - **header · Navigation** — [Store header](#section-header) · [Icon](#snippet-icon) · [Country and language](#snippet-localization) · [Brand mark](#snippet-mark) · [Main menu](#snippet-navigation) · [Find products](#snippet-search-field)
 - **layout · Document head** — [Search and sharing](#snippet-head) · [Theme colours and sizing](#snippet-theme-tokens)
@@ -39,11 +39,11 @@ The slot indicates intent. Check the host and page restrictions before adding an
 ### Product
 
 - **S0 · Product media** — [Featured product](#section-featured-product) · [Gallery](#snippet-gallery) · [Product purchase](#section-product) · [Product and purchase controls](#snippet-purchase-view)
-- **S1 · Identity and price** — [Product purchase](#section-product) · [Quantity](#snippet-quantity) · [Unit price](#snippet-unit-price)
+- **S1 · Identity and price** — [Product purchase](#section-product) · [Unit price](#snippet-unit-price)
 - **S2 · Evidence** — [Product purchase](#section-product) · [Review score](#snippet-rating)
 - **S3 · One primary offer** — [Primary offer](#block-_offer) · [Coupon](#block-coupon) · [Campaign window](#snippet-campaign) · [Countdown to a real date](#block-deadline) · [Product purchase](#section-product) · [Purchase offer](#snippet-purchase-offer) · [Volume pricing](#snippet-quantity-breaks)
 - **S4 · Option selection** — [Variant picker](#snippet-choices) · [Measurement rows](#snippet-measurements) · [Purchase form](#snippet-product-form) · [Product purchase](#section-product) · [Gift recipient](#snippet-recipient) · [Size guide](#block-size-guide) · [Option sample](#snippet-swatch)
-- **S5 · Purchase** — [Add to cart](#snippet-buy-button) · [Featured product](#section-featured-product) · [Purchase form](#snippet-product-form) · [Product purchase](#section-product) · [Product and purchase controls](#snippet-purchase-view) · [Mobile purchase](#snippet-sticky-buy)
+- **S5 · Purchase** — [Add to cart](#snippet-buy-button) · [Featured product](#section-featured-product) · [Purchase form](#snippet-product-form) · [Product purchase](#section-product) · [Product and purchase controls](#snippet-purchase-view) · [Quantity](#snippet-quantity) · [Mobile purchase](#snippet-sticky-buy)
 - **S6 · Fulfilment** — [Promise](#block-_promise) · [Store terms](#snippet-commerce-facts) · [Delivery](#block-delivery) · [Documented origin](#block-origin) · [Local pickup](#snippet-pickup) · [Product purchase](#section-product) · [Service promises](#block-promises) · [Low stock](#block-stock) · [Current viewers](#block-viewers)
 - **S7 · Reviews** — [Review summary](#block-review-summary) · [Customer voices](#block-testimonial)
 - **S8 · Details after purchase controls** — [Question and answer](#block-_faq) · [Question and answer](#block-_question) · [Instruction step](#block-_step) · [Before and after](#block-before-after) · [In the box](#block-box-contents) · [Compare](#block-comparison) · [FAQs](#block-faq) · [Shop the look](#block-lookbook) · [Measurement rows](#snippet-measurements) · [Documented origin](#block-origin) · [Product details](#section-product-details) · [Numbered product](#snippet-product-row) · [Size guide](#block-size-guide) · [Specifications](#block-specs) · [How it works](#block-steps) · [Video demonstration](#block-video)
@@ -52,11 +52,11 @@ The slot indicates intent. Check the host and page restrictions before adding an
 
 ### Cart
 
-- **bag · Cart and drawer** — [Free shipping progress bar](#block-_free-shipping) · [Related items](#snippet-add-ons) · [Cart content](#snippet-cart-body) · [Cart drawer](#section-cart-drawer) · [Cart products](#snippet-cart-lines) · [Order total](#snippet-cart-summary) · [Cart](#section-cart) · [Store terms](#snippet-commerce-facts) · [Featured products](#section-featured-products) · [Unit price](#snippet-unit-price)
+- **bag · Cart and drawer** — [Free shipping progress bar](#block-_free-shipping) · [Related items](#snippet-add-ons) · [Cart content](#snippet-cart-body) · [Cart drawer](#section-cart-drawer) · [Cart products](#snippet-cart-lines) · [Order total](#snippet-cart-summary) · [Cart](#section-cart) · [Store terms](#snippet-commerce-facts) · [Featured products](#section-featured-products) · [Quantity](#snippet-quantity) · [Unit price](#snippet-unit-price)
 
 ### Template restrictions
 
-- `*` — [Announcement](#block-_announcement) · [Gift choice](#block-_answer) · [Theme blocks](#section-_blocks) · [Column](#block-_column) · [Footer menu](#block-_footer-menu) · [Contact information](#block-_footer-text) · [Free shipping progress bar](#block-_free-shipping) · [Product card](#block-_product-card) · [Promise](#block-_promise) · [Question and answer](#block-_question) · [Promotion slide](#block-_slide) · [Instruction step](#block-_step) · [Related items](#snippet-add-ons) · [Article preview](#snippet-article-card) · [Latest articles](#section-article-row) · [Product label](#snippet-badge) · [Before and after](#block-before-after) · [Coupon](#block-coupon) · [Custom Liquid block](#block-custom-liquid) · [Button](#block-button) · [Add to cart](#snippet-buy-button) · [Publication date](#snippet-byline) · [Campaign window](#snippet-campaign) · [Cart content](#snippet-cart-body) · [Cart drawer](#section-cart-drawer) · [Cart products](#snippet-cart-lines) · [Order total](#snippet-cart-summary) · [Default shelf](#snippet-catalog) · [Variant picker](#snippet-choices) · [Collection preview](#snippet-collection-tile) · [Collection tiles](#section-collection-tiles) · [Equal columns](#section-columns) · [Store terms](#snippet-commerce-facts) · [Compare](#block-comparison) · [Contact form](#section-contact) · [Custom content](#section-content) · [Coupon code](#section-coupon) · [Custom Liquid](#section-custom-liquid) · [Countdown to a real date](#block-deadline) · [Divider](#snippet-divider) · [FAQs](#block-faq) · [Featured product](#section-featured-product) · [Featured products](#section-featured-products) · [Filters](#snippet-filters) · [Store footer](#section-footer) · [Gallery](#snippet-gallery) · [Gift finder](#section-gift-finder) · [Group](#block-group) · [Search and sharing](#snippet-head) · [Store header](#section-header) · [Heading](#block-heading) · [Icon](#snippet-icon) · [Image](#block-image) · [Country and language](#snippet-localization) · [Shop the look](#block-lookbook) · [Brand mark](#snippet-mark) · [Measurement rows](#snippet-measurements) · [Main menu](#snippet-navigation) · [Newsletter](#block-newsletter) · [No matches](#snippet-no-results) · [Pagination](#snippet-pagination) · [Local pickup](#snippet-pickup) · [Picture beside text](#section-picture-text) · [Editor samples](#snippet-placeholders) · [Price](#snippet-price) · [Purchase form](#snippet-product-form) · [Numbered product](#snippet-product-row) · [Service promises](#block-promises) · [Rich text](#snippet-prose) · [Purchase offer](#snippet-purchase-offer) · [Product and purchase controls](#snippet-purchase-view) · [Volume pricing](#snippet-quantity-breaks) · [Quantity](#snippet-quantity) · [Quick purchase](#snippet-quick-action) · [Top five](#block-ranking) · [Review score](#snippet-rating) · [Recently viewed](#block-recently-viewed) · [Gift recipient](#snippet-recipient) · [Find products](#snippet-search-field) · [Section spacing and width](#snippet-section-layout) · [Delivery and returns](#section-services) · [Collection links](#section-shortcuts) · [Email signup](#snippet-signup) · [Size guide](#block-size-guide) · [Promotional slides](#section-slideshow) · [How it works](#block-steps) · [Mobile purchase](#snippet-sticky-buy) · [Shop illustration](#snippet-storefront) · [Story and action](#snippet-story-copy) · [Option sample](#snippet-swatch) · [Customer voices](#block-testimonial) · [Text](#block-text) · [Theme colours and sizing](#snippet-theme-tokens) · [Unit price](#snippet-unit-price) · [Video demonstration](#block-video)
+- `*` — [Announcement](#block-_announcement) · [Gift choice](#block-_answer) · [Theme blocks](#section-_blocks) · [Column](#block-_column) · [Footer menu](#block-_footer-menu) · [Contact information](#block-_footer-text) · [Free shipping progress bar](#block-_free-shipping) · [Product card](#block-_product-card) · [Promise](#block-_promise) · [Question and answer](#block-_question) · [Promotion slide](#block-_slide) · [Instruction step](#block-_step) · [Related items](#snippet-add-ons) · [Article preview](#snippet-article-card) · [Latest articles](#section-article-row) · [Product label](#snippet-badge) · [Before and after](#block-before-after) · [Coupon](#block-coupon) · [Custom Liquid block](#block-custom-liquid) · [Button](#block-button) · [Add to cart](#snippet-buy-button) · [Publication date](#snippet-byline) · [Campaign window](#snippet-campaign) · [Cart content](#snippet-cart-body) · [Cart drawer](#section-cart-drawer) · [Cart products](#snippet-cart-lines) · [Order total](#snippet-cart-summary) · [Default shelf](#snippet-catalog) · [Variant picker](#snippet-choices) · [Collection preview](#snippet-collection-tile) · [Collection tiles](#section-collection-tiles) · [Equal columns](#section-columns) · [Store terms](#snippet-commerce-facts) · [Compare](#block-comparison) · [Contact form](#section-contact) · [Custom content](#section-content) · [Coupon code](#section-coupon) · [Custom Liquid](#section-custom-liquid) · [Countdown to a real date](#block-deadline) · [Divider](#snippet-divider) · [FAQs](#block-faq) · [Featured product](#section-featured-product) · [Featured products](#section-featured-products) · [Filters](#snippet-filters) · [Store footer](#section-footer) · [Gallery](#snippet-gallery) · [Gift finder](#section-gift-finder) · [Group](#block-group) · [Search and sharing](#snippet-head) · [Store header](#section-header) · [Heading](#block-heading) · [Icon](#snippet-icon) · [Image](#block-image) · [Country and language](#snippet-localization) · [Shop the look](#block-lookbook) · [Brand mark](#snippet-mark) · [Measurement rows](#snippet-measurements) · [Message fields](#snippet-message-fields) · [Main menu](#snippet-navigation) · [Newsletter](#block-newsletter) · [No matches](#snippet-no-results) · [Pagination](#snippet-pagination) · [Local pickup](#snippet-pickup) · [Picture beside text](#section-picture-text) · [Editor samples](#snippet-placeholders) · [Price](#snippet-price) · [Purchase form](#snippet-product-form) · [Numbered product](#snippet-product-row) · [Service promises](#block-promises) · [Rich text](#snippet-prose) · [Purchase offer](#snippet-purchase-offer) · [Product and purchase controls](#snippet-purchase-view) · [Volume pricing](#snippet-quantity-breaks) · [Quantity](#snippet-quantity) · [Quick purchase](#snippet-quick-action) · [Top five](#block-ranking) · [Review score](#snippet-rating) · [Recently viewed](#block-recently-viewed) · [Gift recipient](#snippet-recipient) · [Find products](#snippet-search-field) · [Section spacing and width](#snippet-section-layout) · [Delivery and returns](#section-services) · [Collection links](#section-shortcuts) · [Email signup](#snippet-signup) · [Size guide](#block-size-guide) · [Promotional slides](#section-slideshow) · [How it works](#block-steps) · [Mobile purchase](#snippet-sticky-buy) · [Shop illustration](#snippet-storefront) · [Story and action](#snippet-story-copy) · [Option sample](#snippet-swatch) · [Customer voices](#block-testimonial) · [Text](#block-text) · [Theme colours and sizing](#snippet-theme-tokens) · [Unit price](#snippet-unit-price) · [Video demonstration](#block-video)
 - `404` — [Page not found](#section-404)
 - `article` — [Article](#section-article)
 - `blog` — [Blog](#section-blog)
@@ -146,6 +146,7 @@ The slot indicates intent. Check the host and page restrictions before adding an
 - [Main banner](#section-hero) · `section/hero` · 主横幅 · 首屏大图
 - [Main menu](#snippet-navigation) · `snippet/navigation` · 主菜单
 - [Measurement rows](#snippet-measurements) · `snippet/measurements` · 测量数据行
+- [Message fields](#snippet-message-fields) · `snippet/message-fields` · 留言字段
 - [Mobile purchase](#snippet-sticky-buy) · `snippet/sticky-buy` · 手机购买栏
 - [navigation](#section-header) · `section/header` · 店铺页头 · 导航栏
 - [Newsletter](#block-newsletter) · `block/newsletter` · 邮件订阅
@@ -159,6 +160,7 @@ The slot indicates intent. Check the host and page restrictions before adding an
 - [Page not found](#section-404) · `section/404` · 页面未找到
 - [Pagination](#snippet-pagination) · `snippet/pagination` · 分页
 - [Password](#section-password) · `section/password` · 密码
+- [Personalisation](#snippet-product-form) · `snippet/product-form` · 购买表单 · 定制文字 · 销售计划
 - [photo](#block-image) · `block/image` · 图片 · 照片
 - [Picture beside text](#section-picture-text) · `section/picture-text` · 图文并排
 - [Price](#snippet-price) · `snippet/price` · 价格 · 促销价
@@ -176,7 +178,7 @@ The slot indicates intent. Check the host and page restrictions before adding an
 - [Promotion slide](#block-_slide) · `block/_slide` · 推广幻灯片
 - [Promotional slides](#section-slideshow) · `section/slideshow` · 手动轮播
 - [Publication date](#snippet-byline) · `snippet/byline` · 发布日期
-- [Purchase form](#snippet-product-form) · `snippet/product-form` · 购买表单
+- [Purchase form](#snippet-product-form) · `snippet/product-form` · 购买表单 · 定制文字 · 销售计划
 - [Purchase offer](#snippet-purchase-offer) · `snippet/purchase-offer` · 购买优惠
 - [Quantity](#snippet-quantity) · `snippet/quantity` · 数量
 - [Question and answer](#block-_faq) · `block/_faq` · 常见问题
@@ -199,6 +201,7 @@ The slot indicates intent. Check the host and page restrictions before adding an
 - [section separator](#snippet-divider) · `snippet/divider` · 分隔线 · 分隔线
 - [Section spacing and width](#snippet-section-layout) · `snippet/section-layout` · 区段间距和宽度
 - [section title](#block-heading) · `block/heading` · 标题 · 小标题
+- [Selling plans](#snippet-product-form) · `snippet/product-form` · 购买表单 · 定制文字 · 销售计划
 - [Service promises](#block-promises) · `block/promises` · 服务承诺
 - [Shop illustration](#snippet-storefront) · `snippet/storefront` · 店铺插画
 - [Shop the look](#block-lookbook) · `block/lookbook` · 选购场景商品
@@ -257,7 +260,7 @@ The slot indicates intent. Check the host and page restrictions before adding an
 | C10 | Empty results | built | [No matches](#snippet-no-results) | Keep the query, offer a reset and mark alternatives separately. |
 | D01 | Offer summary | built | [Primary offer](#block-_offer) | Name the eligible item, condition and where savings are settled. |
 | D02 | Reference price and savings | built | [Price](#snippet-price) | Use a higher verified price for the same variant and currency. |
-| D03 | Quantity tiers | built | [Primary offer](#block-_offer) · [Volume pricing](#snippet-quantity-breaks) | Show supplied break quantities, unit prices and totals. Check the plan and cart basis. |
+| D03 | Quantity tiers | built | [Primary offer](#block-_offer) · [Cart products](#snippet-cart-lines) · [Volume pricing](#snippet-quantity-breaks) · [Quantity](#snippet-quantity) | Show supplied break quantities, unit prices and totals. Check the plan and cart basis. |
 | D04 | Gift with purchase | app | Gift variant inventory and validated discount rule | Verify gift variant, stock, qualifying rule, selection steps and return terms. |
 | D05 | Cheapest item deal | app | Eligible line set and Shopify discount allocations | Identify the eligible set and affected unit. Use actual allocations for savings. |
 | D06 | Deadline | built | [Campaign window](#snippet-campaign) · [Countdown to a real date](#block-deadline) | Give a label and real end with offset. Hide at expiry. |
@@ -286,7 +289,7 @@ The slot indicates intent. Check the host and page restrictions before adding an
 | F09 | Specification table | built | [Specifications](#block-specs) | Align attributes and units. Mark missing values as unknown. |
 | F10 | Common questions | built | [Question and answer](#block-_faq) · [FAQs](#block-faq) | Use current policy answers. Repeat purchase restrictions before submission. |
 | G01 | Add to cart | built | [Purchase form](#snippet-product-form) · [Quick purchase](#snippet-quick-action) | Submit the selected variant and quantity once. Confirm from the response. |
-| G02 | Accelerated checkout | shared | [Purchase form](#snippet-product-form) | Use available payment controls with complete choices. Keep the main action clear. |
+| G02 | Accelerated checkout | shared | [Order total](#snippet-cart-summary) · [Purchase form](#snippet-product-form) | Use available payment controls with complete choices. Keep the main action clear. |
 | G03 | Sticky purchase | built | [Mobile purchase](#snippet-sticky-buy) | Share the form and yield to the original button, keyboard and footer. |
 | G04 | Delivery estimate | shared | [Store terms](#snippet-commerce-facts) · [Delivery](#block-delivery) · stated delivery window or policy, carrier quote for calculated dates | Use the stated delivery window or link the policy. A calculated arrival date needs a carrier quote. |
 | G05 | Service and returns | built | [Store terms](#snippet-commerce-facts) · [Service promises](#block-promises) · [Delivery and returns](#section-services) | Use stated returns and delivery terms on product pages and in services. Show up to four service facts. |
@@ -824,7 +827,7 @@ The slot indicates intent. Check the host and page restrictions before adding an
 [`snippets/buy-button.liquid`](../core/theme/snippets/buy-button.liquid) · Submit exactly one product form
 
 - **Pages / slots** — `*` · S5
-- **Hosts** — `product-form` · `sticky-buy`
+- **Hosts** — `product-form`
 - **Children** — —
 - **Settings** — —
 - **Data** — `variant.price`
@@ -901,7 +904,7 @@ The slot indicates intent. Check the host and page restrictions before adding an
 - **Hosts** — `aside-group`
 - **Children** — `_free-shipping` · `@app` · `custom-liquid`
 - **Settings** — Section or block colours `tone` (select)
-- **Data** — `section.settings.tone` · `cart.items`
+- **Data** — `section.settings.tone` · `cart.items` · `settings.cart_mode`
 - **Empty** — show the empty cart and onward link, omit apps
 - **Conflicts** — —
 - **Modules / priority** — —
@@ -913,16 +916,16 @@ The slot indicates intent. Check the host and page restrictions before adding an
 
 ### Cart products
 
-[`snippets/cart-lines.liquid`](../core/theme/snippets/cart-lines.liquid) · Edit individual line keys
+[`snippets/cart-lines.liquid`](../core/theme/snippets/cart-lines.liquid) · Show named options, plans, price per piece and discounts for each editable line
 
 - **Pages / slots** — `*` · bag
 - **Hosts** — `cart-body`
 - **Children** — —
 - **Settings** — —
-- **Data** — `cart.items`
+- **Data** — `cart.items` · `line.final_price` · `line.options_with_values`
 - **Empty** — omit
 - **Conflicts** — —
-- **Modules / priority** — G10
+- **Modules / priority** — D03 · G10
 - **AI may** — adjust title size
 - **Ask only when** — missing or conflicting line properties to display
 - **Never** — identify a line using only its variant ID · invent discounts
@@ -931,16 +934,16 @@ The slot indicates intent. Check the host and page restrictions before adding an
 
 ### Order total
 
-[`snippets/cart-summary.liquid`](../core/theme/snippets/cart-summary.liquid) · Display actual Shopify allocations and total
+[`snippets/cart-summary.liquid`](../core/theme/snippets/cart-summary.liquid) · Show the estimated total, included costs, policies and eligible express checkout
 
 - **Pages / slots** — `*` · bag
 - **Hosts** — `cart-body`
 - **Children** — —
 - **Settings** — —
-- **Data** — `cart.total_price`
+- **Data** — `cart.total_price` · `settings.dynamic_checkout` · `content_for_additional_checkout_buttons` · `cart.requires_shipping` · `cart.taxes_included` · `cart.duties_included`
 - **Empty** — omit
 - **Conflicts** — —
-- **Modules / priority** — G10
+- **Modules / priority** — G02 · G10
 - **AI may** — adjust total typography
 - **Ask only when** — missing or conflicting checkout terms
 - **Never** — recalculate checkout discounts · hide checkout
@@ -988,10 +991,10 @@ The slot indicates intent. Check the host and page restrictions before adding an
 [`snippets/choices.liquid`](../core/theme/snippets/choices.liquid) · Link to a product combination
 
 - **Pages / slots** — `*` · S4
-- **Hosts** — `product-form`
+- **Hosts** — `purchase-view`
 - **Children** — —
 - **Settings** — —
-- **Data** — `product.options_with_values`
+- **Data** — `product.options_with_values` · `product_option_value.product_url`
 - **Empty** — omit
 - **Conflicts** — —
 - **Modules / priority** — —
@@ -1621,6 +1624,24 @@ The slot indicates intent. Check the host and page restrictions before adding an
 - **Ask only when** — missing or conflicting required content or evidence
 - **Never** — invent claims
 
+<a id="snippet-message-fields"></a>
+
+### Message fields
+
+[`snippets/message-fields.liquid`](../core/theme/snippets/message-fields.liquid) · Keep message errors beside the submitted fields
+
+- **Pages / slots** — `*` · body
+- **Hosts** — `article` · `contact`
+- **Children** — —
+- **Settings** — —
+- **Data** — `form.errors`
+- **Empty** — omit empty errors
+- **Conflicts** — —
+- **Modules / priority** — —
+- **AI may** — adjust layout
+- **Ask only when** — missing or conflicting required shop value
+- **Never** — invent claims
+
 <a id="snippet-navigation"></a>
 
 ### Main menu
@@ -1868,20 +1889,20 @@ The slot indicates intent. Check the host and page restrictions before adding an
 
 ### Purchase form
 
-[`snippets/product-form.liquid`](../core/theme/snippets/product-form.liquid) · Submit a variant and selling plan
+[`snippets/product-form.liquid`](../core/theme/snippets/product-form.liquid) · Collect plan, recipient and personalisation choices before purchase
 
 - **Pages / slots** — `*` · S4 · S5
 - **Hosts** — `product` · `purchase-view`
 - **Children** — —
 - **Settings** — —
-- **Data** — `settings.dynamic_checkout` · `variant.selling_plan_allocations`
+- **Data** — `settings.dynamic_checkout` · `variant.selling_plan_allocations` · `product.metafields.custom.requires_customization.value` · `settings.personalization_label` · `settings.personalization_limit` · `settings.personalization_required`
 - **Requires** — product
 - **Empty** — unavailable combination disables purchase
 - **Conflicts** — —
 - **Modules / priority** — D10 · G01 · G02
 - **AI may** — shorten labels
 - **Ask only when** — missing or conflicting selling plan
-- **Never** — enable an unavailable variant · omit a required selling plan
+- **Never** — enable an unavailable variant · substitute a renewal without consent · bypass required text with a shortcut
 
 <a id="snippet-product-row"></a>
 
@@ -1912,7 +1933,7 @@ The slot indicates intent. Check the host and page restrictions before adding an
 - **Hosts** — `product`
 - **Children** — `_offer` · `@theme` · `@app`
 - **Settings** — Section or block colours `tone` (select)
-- **Data** — `section.settings.tone` · `product.selected_or_first_available_variant` · `product.metafields.custom.key_spec.value` · `cart.taxes_included` · `cart.duties_included` · `shop.shipping_policy`
+- **Data** — `section.settings.tone` · `product.selected_or_first_available_variant` · `product.metafields.custom.key_spec.value`
 - **Requires** — product
 - **Empty** — retain unavailable variant
 - **Conflicts** — —
@@ -1988,7 +2009,7 @@ The slot indicates intent. Check the host and page restrictions before adding an
 - **Hosts** — `product` · `featured-product`
 - **Children** — —
 - **Settings** — —
-- **Data** — `product.selected_or_first_available_variant` · `product.metafields.custom.key_spec.value`
+- **Data** — `product.selected_or_first_available_variant` · `product.metafields.custom.key_spec.value` · `cart.taxes_included` · `cart.duties_included` · `shop.shipping_policy` · `settings.show_identifiers` · `product.vendor` · `variant.sku`
 - **Requires** — enabled content
 - **Empty** — omit
 - **Conflicts** — —
@@ -2019,16 +2040,16 @@ The slot indicates intent. Check the host and page restrictions before adding an
 
 ### Quantity
 
-[`snippets/quantity.liquid`](../core/theme/snippets/quantity.liquid) · Respect minimums and increments
+[`snippets/quantity.liquid`](../core/theme/snippets/quantity.liquid) · Count the variant already in the cart and explain order limits
 
-- **Pages / slots** — `*` · S1
+- **Pages / slots** — `*` · S5 · bag
 - **Hosts** — `cart-lines` · `product-form`
 - **Children** — —
 - **Settings** — —
-- **Data** — `variant.quantity_rule`
+- **Data** — `variant.quantity_rule` · `cart.items`
 - **Empty** — omit
 - **Conflicts** — —
-- **Modules / priority** — —
+- **Modules / priority** — D03
 - **AI may** — adjust layout
 - **Ask only when** — missing or conflicting required shop value
 - **Never** — invent claims
@@ -2130,7 +2151,7 @@ The slot indicates intent. Check the host and page restrictions before adding an
 - **Modules / priority** — —
 - **AI may** — adjust layout
 - **Ask only when** — missing or conflicting required shop value
-- **Never** — prepopulate recipient details
+- **Never** — invent recipient details or send them after opt-out
 
 <a id="section-recommendations"></a>
 
@@ -2374,7 +2395,7 @@ The slot indicates intent. Check the host and page restrictions before adding an
 [`snippets/sticky-buy.liquid`](../core/theme/snippets/sticky-buy.liquid) · Keep the purchase action reachable
 
 - **Pages / slots** — `*` · S5
-- **Hosts** — `product` · `purchase-view`
+- **Hosts** — `product-form`
 - **Children** — —
 - **Settings** — —
 - **Data** — `product.featured_image`

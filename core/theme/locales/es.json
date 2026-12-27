@@ -69,7 +69,18 @@
     "previous_media": "Contenido anterior",
     "next_media": "Contenido siguiente",
     "support": "Atención al cliente",
-    "warranty": "Garantía"
+    "warranty": "Garantía",
+    "unavailable": "No disponible",
+    "available": "Disponible",
+    "limit": "Hasta {{ count }} caracteres",
+    "sku": "SKU",
+    "retry": "No se pudo cargar esta opción. Vuelve a elegirla.",
+    "rules": "Mínimo {{ min }} · Incremento {{ step }}",
+    "maximum": "Máximo {{ max }}",
+    "in_cart": "{{ count }} en el carrito",
+    "next": "Siguiente precio",
+    "choose_plan": "Elige un plan",
+    "renewal": "Precio recurrente"
   },
   "editor": {
     "empty": "Añadir contenido",
@@ -88,7 +99,7 @@
     "update": "Actualizar carrito",
     "remove_item": "Eliminar {{ title }}",
     "remove": "Eliminar",
-    "total": "Total",
+    "total": "Total estimado",
     "checkout": "Finalizar compra",
     "remaining": "Faltan {{ amount }} para el envío gratis",
     "reached": "Has alcanzado el mínimo para el envío gratis",
@@ -98,7 +109,15 @@
     "more": "Aumentar cantidad",
     "single": "1 artículo en tu carrito, total {{ total }}.",
     "summary": "{{ count }} artículos en tu carrito, total {{ total }}.",
-    "add_note": "Añadir una nota"
+    "add_note": "Añadir una nota",
+    "each": "{{ price }} por unidad",
+    "line_total": "Subtotal del artículo",
+    "tax": "Impuestos calculados al pagar.",
+    "duty": "Los posibles aranceles se cobran aparte.",
+    "delivery": "Envío calculado al pagar.",
+    "adjusted": "Cantidad ajustada a {{ count }}. Comprueba antes de pagar.",
+    "unsaved": "Cambios sin guardar. Revisa y actualiza el carrito.",
+    "saved": "Nota guardada."
   },
   "browse": {
     "collections": "Colecciones",
@@ -138,7 +157,13 @@
     "send": "Enviar como regalo",
     "email": "Correo del destinatario",
     "name": "Nombre del destinatario (opcional)",
-    "date": "Fecha de envío (opcional)"
+    "date": "Fecha de envío (opcional)",
+    "spent": "Saldo agotado.",
+    "scan": "Escanea para canjear la tarjeta",
+    "wallet": "Añadir a Apple Wallet",
+    "print": "Imprimir tarjeta",
+    "manual": "Selecciona el código y cópialo manualmente.",
+    "check": "Revisa este campo."
   },
   "marketing": {
     "coupon": "Cupón",

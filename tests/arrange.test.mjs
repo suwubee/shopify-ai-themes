@@ -95,7 +95,7 @@ test('custom Liquid displays at every app host, preserves native forms and omits
 test('features share plan rules, with a product-page route for gifts or personalization', () => {
   const doc = documentFor({first:section('featured-product',{featured_item:'mug1'})})
   const plan = renderer({fixture:'required'}).compose(doc)
-  assert.match(plan, /name="selling_plan" value="801"/)
+  assert.match(plan, /name="selling_plan"[^>]*required>[^]*?<option value="801"[^>]*selected>/)
   assert.doesNotMatch(plan, /accelerated|sticky-buy/)
   const gift = renderer({fixture:'gift'}).compose(doc)
   assert.doesNotMatch(gift,/class="purchase"/)
@@ -150,11 +150,15 @@ test('an inline variant refresh stays local and a different featured form buys i
     await first.locator('[data-choice="'+id+'"][aria-current]').waitFor()
   }
   assert.equal(await page.locator('product-view').count(),2)
+  assert.ok(await first.locator('.accelerated').isVisible())
   await choose(3)
   assert.ok(await first.locator('.buy').isDisabled())
+  assert.equal(await first.locator('.accelerated').count(), 0)
+  assert.ok(await second.locator('.accelerated').isVisible())
   await choose(2)
   assert.equal(page.url(),start)
   assert.equal(await first.locator('.specimen').getAttribute('data-media'),'11')
+  assert.ok(await first.locator('.accelerated').isVisible())
   assert.equal(await first.locator('.buy').getAttribute('form'), 'Buy-feature')
   assert.equal(await first.locator('input[name=id]').inputValue(),'102')
   assert.equal(await first.locator('[data-example]').textContent(),'feature')
@@ -165,9 +169,117 @@ test('an inline variant refresh stays local and a different featured form buys i
   assert.equal(page.url(),start)
 })
 
+test('two featured purchases keep separate choices, field IDs and cart destinations', async t => {
+  const doc = documentFor({ feature: editorial.sections.feature, second: editorial.sections.second })
+  const options = { fixture: 'featured-choices', appBlocks }
+  const site = await serve(options)
+  const browser = await chromium.launch({ args: ['--no-sandbox'] })
+  t.after(async () => { await browser.close(); await site.close() })
+  const page = await browser.newPage()
+  page.setDefaultTimeout(4500)
+  const url = site.url + '/?view=campaign'
+  let settings = {}
+  await page.route(url, route => route.fulfill({contentType:'text/html', body:renderer({...options, settings}).home(doc)}))
+  await page.goto(url)
+  const first = page.locator('#shopify-section-feature')
+  const second = page.locator('#shopify-section-second')
+  const plan = first.locator('[name=selling_plan]')
+  const text = second.locator('.personalization input')
+  const requests = []
+  page.on('request', request => {
+    const address = new URL(request.url())
+    if (address.searchParams.has('section_id')) requests.push(address.search)
+  })
+  const checkIDs = async () => {
+    assert.deepEqual(await page.evaluate(() => {
+      const ids = [...document.querySelectorAll('[id]')].map(node => node.id)
+      const missing = [...document.querySelectorAll('product-view [aria-describedby]')]
+        .flatMap(node => node.getAttribute('aria-describedby').split(' ')).filter(id => !ids.includes(id))
+      return [...ids.filter((id,i) => ids.indexOf(id) !== i), ...missing]
+    }), [])
+    assert.equal(await page.locator('product-view .accelerated, .sticky-buy').count(), 0)
+  }
+  await checkIDs()
+  assert.ok(await first.locator('.buy').isDisabled())
+  await plan.selectOption('802')
+  await first.locator('[name=quantity]').fill('2')
+  await text.fill('Hello')
+  for (const view of [second, first]) {
+    await view.locator('[data-choice="2"]').click()
+    await view.locator('[data-choice="2"][aria-current]').waitFor()
+  }
+  await checkIDs()
+  assert.equal(page.url(), url)
+  assert.ok(requests.length === 2 && requests.every(q => q.endsWith('&section_id=featured-product') && !q.includes('view=')))
+  assert.equal(await first.locator('[name=quantity]').inputValue(), '2')
+  assert.equal(await plan.inputValue(), '')
+  assert.ok(await first.locator('.buy').isDisabled())
+  assert.equal(await text.inputValue(), 'Hello')
+  await plan.selectOption('801')
+  await second.locator('.buy').click()
+  await page.locator('.drawer[open]').waitFor()
+  assert.equal(site.state.lines[0].properties.Engraving, 'Hello')
+  assert.equal(site.state.lines[0].id, 202)
+  assert.equal(await second.locator('[data-existing-label]').innerText(), '1 in cart')
+  await page.keyboard.press('Escape')
+  await first.locator('.buy').click()
+  await page.locator('.drawer[open]').waitFor()
+  assert.deepEqual(site.state.lines.map(row => [row.id, row.quantity, row.selling_plan]), [[202,1,undefined],[102,2,801]])
+  settings = { cart_mode: 'page' }
+  await page.reload()
+  assert.equal(await page.locator('.drawer').count(), 0)
+  await text.fill('Again')
+  await second.locator('.buy').click()
+  await page.waitForURL('**/cart')
+  assert.equal(site.state.lines.at(-1).properties.Engraving, 'Again')
+})
+
+test('empty shelves do not remove space between a hero and a coloured section', async t => {
+  const empty = section('featured-products', {start_after: 50})
+  const coupon = section('coupon', { tone: 'soft', display: 'showcase', code: 'WELCOME', terms: 'First order' })
+  const { rich, feature } = editorial.sections
+  const doc = documentFor({ lead: section('hero'), empty, another: empty, coupon, rich, feature })
+  const page = await visit(t, { doc })
+  assert.equal(await page.locator('.shelf').count(), 0)
+  assert.ok(await page.locator('.coupon-region').isVisible())
+  for (const width of [390, 768, 1440]) {
+    await page.setViewportSize({ width, height: 900 })
+    const gaps = await page.evaluate(() => {
+      const rect = selector => document.querySelector(selector).getBoundingClientRect()
+      const region = rect('.coupon-region')
+      const ticket = rect('.coupon-region .campaign')
+      const rich = rect('#shopify-section-rich .region')
+      const gap = () => rect('.coupon-region').top - rect('.hero').bottom
+      const before = gap()
+      const empty = [...document.querySelectorAll('#shopify-section-empty, #shopify-section-another')]
+      empty.forEach(node => node.remove())
+      const after = gap()
+      document.querySelector('#shopify-section-lead').after(...empty)
+      return {
+        before, after, expected: parseFloat(getComputedStyle(document.body).getPropertyValue('--gap')),
+        edges: [ticket.top - region.top, region.bottom - ticket.bottom,
+          rect('#shopify-section-rich h2').top - rich.top, rich.bottom - rect('#shopify-section-rich p').bottom]
+      }
+    })
+    assert.equal(gaps.before, gaps.expected)
+    assert.equal(gaps.after, gaps.before)
+    assert.ok(gaps.edges[0] >= 28 && gaps.edges.every(n => Math.abs(n - gaps.edges[0]) < 1), JSON.stringify(gaps))
+  }
+})
+
 test('external film makes no early request, keeps a fallback and unloads on close', async t => {
   const page = await visit(t)
   const film = page.locator('.film')
+  assert.ok(await film.locator('.play').evaluate(el => {
+    const style = getComputedStyle(el)
+    const root = getComputedStyle(document.documentElement)
+    const sample = document.createElement('span')
+    sample.style.color = root.getPropertyValue('--color-action')
+    document.body.append(sample)
+    const correct = style.backgroundColor === getComputedStyle(sample).color && style.borderWidth === '0px'
+    sample.remove()
+    return correct
+  }))
   assert.equal(await film.locator('iframe').count(),0)
   assert.equal(await page.evaluate(()=>performance.getEntriesByType('resource').some(r=>r.name.includes('vimeo.com'))),false)
   await page.route('https://player.vimeo.com/**', route => route.abort())

@@ -69,7 +69,18 @@
     "previous_media": "上一个媒体",
     "next_media": "下一个媒体",
     "support": "客服",
-    "warranty": "保修"
+    "warranty": "保修",
+    "unavailable": "不可用",
+    "available": "可购买",
+    "limit": "最多 {{ count }} 个字符",
+    "sku": "SKU",
+    "retry": "无法加载此选项，请重新选择。",
+    "rules": "最少 {{ min }} 件 · 每次 {{ step }} 件",
+    "maximum": "最多 {{ max }} 件",
+    "in_cart": "购物车已有 {{ count }} 件",
+    "next": "下一档价格",
+    "choose_plan": "请选择方案",
+    "renewal": "续订价格"
   },
   "editor": {
     "empty": "请为此区块添加内容",
@@ -88,7 +99,7 @@
     "update": "更新购物车",
     "remove_item": "移除 {{ title }}",
     "remove": "移除",
-    "total": "合计",
+    "total": "预计总额",
     "checkout": "结账",
     "remaining": "还差 {{ amount }} 即可包邮",
     "reached": "已达到包邮门槛",
@@ -98,7 +109,15 @@
     "more": "增加数量",
     "single": "购物车中有 1 件商品，合计 {{ total }}。",
     "summary": "购物车中有 {{ count }} 件商品，合计 {{ total }}。",
-    "add_note": "添加订单备注"
+    "add_note": "添加订单备注",
+    "each": "每件 {{ price }}",
+    "line_total": "商品小计",
+    "tax": "税费在结账时计算。",
+    "duty": "如有关税，另行收取。",
+    "delivery": "运费在结账时计算。",
+    "adjusted": "数量已调整为 {{ count }}，请核对后再结账。",
+    "unsaved": "更改未保存。请核对购物车并重新更新。",
+    "saved": "订单备注已保存。"
   },
   "browse": {
     "collections": "商品系列",
@@ -138,7 +157,13 @@
     "send": "作为礼物发送",
     "email": "收件人邮箱",
     "name": "收件人姓名（选填）",
-    "date": "发送日期（选填）"
+    "date": "发送日期（选填）",
+    "spent": "余额已用完。",
+    "scan": "扫码使用礼品卡",
+    "wallet": "添加到 Apple 钱包",
+    "print": "打印礼品卡",
+    "manual": "请选择卡号并手动复制。",
+    "check": "请检查此项。"
   },
   "marketing": {
     "coupon": "优惠码",

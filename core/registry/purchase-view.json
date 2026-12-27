@@ -25,7 +25,13 @@
   "children": [],
   "sources": {
     "variant": "product.selected_or_first_available_variant",
-    "specification": "product.metafields.custom.key_spec.value"
+    "specification": "product.metafields.custom.key_spec.value",
+    "tax": "cart.taxes_included",
+    "duty": "cart.duties_included",
+    "policy": "shop.shipping_policy",
+    "identifiers": "settings.show_identifiers",
+    "vendor": "product.vendor",
+    "sku": "variant.sku"
   },
   "requires": {
     "all": [

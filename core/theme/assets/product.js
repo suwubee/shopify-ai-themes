@@ -141,28 +141,7 @@ class MediaGallery extends HTMLElement {
   }
 }
 
-class GiftRecipient extends HTMLElement {
-  connectedCallback() {
-    const toggle = this.querySelector('[type=checkbox]')
-    const fields = this.querySelector('.fields')
-    const date = fields.querySelector('[type=date]')
-    const today = new Date()
-    fields.querySelector('[type=hidden]').value = today.getTimezoneOffset()
-    const local = day => [day.getFullYear(), String(day.getMonth() + 1).padStart(2, '0'), String(day.getDate()).padStart(2, '0')].join('-')
-    date.min = local(today)
-    today.setDate(today.getDate() + 90)
-    date.max = local(today)
-    toggle.onchange = () => {
-      fields.hidden = !toggle.checked
-      for (const control of fields.querySelectorAll('input, textarea')) control.disabled = !toggle.checked
-      fields.querySelector('[type=email]').required = toggle.checked
-    }
-    toggle.onchange()
-  }
-}
-
 if (!customElements.get('media-gallery')) customElements.define('media-gallery', MediaGallery)
-if (!customElements.get('gift-recipient')) customElements.define('gift-recipient', GiftRecipient)
 
 class ProductView extends HTMLElement {
   connectedCallback() {
@@ -172,14 +151,24 @@ class ProductView extends HTMLElement {
     this.addEventListener('click', event => {
       const choice = event.target.closest('[data-choice]')
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
-      if (choice) {
+      if (choice && !choice.hasAttribute('data-linked')) {
         event.preventDefault()
         this.select(choice)
       }
     }, { signal })
-    for (const name of ['change', 'input']) this.addEventListener(name, () => this.update(), { signal })
+    this.addEventListener('submit', event => {
+      if (event.target.matches('.purchase') && (this.hasAttribute('data-loading') || this.querySelector('.purchase .buy').disabled)) event.preventDefault()
+    }, { signal })
+    for (const name of ['change', 'input']) this.addEventListener(name, event => {
+      if (event.target.matches('[name=quantity], [name=selling_plan]')) this.update(name === 'change' ? event.target.name : false)
+    }, { signal })
     for (const name of ['scroll', 'resize', 'focusin', 'focusout', 'toggle']) {
       window.addEventListener(name, () => this.position(), { signal, passive: true, capture: true })
+    }
+    const gift = this.querySelector('template[data-gift]')
+    if (gift) {
+      gift.replaceWith(gift.content)
+      this.querySelector('gift-recipient [aria-invalid]')?.focus()
     }
     this.observer = new ResizeObserver(() => this.position())
     this.observer.observe(this.querySelector('.decision'))
@@ -192,6 +181,10 @@ class ProductView extends HTMLElement {
     this.pending?.abort()
   }
 
+  recipientError(errors) {
+    return this.querySelector('gift-recipient')?.mark(errors)
+  }
+
   async select(choice) {
     if (this.hasAttribute('data-adding')) return
     this.pending?.abort()
@@ -202,8 +195,8 @@ class ProductView extends HTMLElement {
     const view = new URL(location.href).searchParams.get('view')
     if (view && !featured) url.searchParams.set('view', view)
     const previous = this.querySelector('form.purchase')
-    const count = previous.elements.quantity.value
-    const plan = previous.elements.selling_plan?.value
+    const count = previous.elements.quantity?.value ?? this.count
+    const plan = previous.elements.selling_plan?.value ?? this.plan
     this.busy(true)
     this.querySelector('[data-buy-error]').textContent = ''
     try {
@@ -213,16 +206,30 @@ class ProductView extends HTMLElement {
       const doc = new DOMParser().parseFromString(await response.text(), 'text/html')
       if (request.signal.aborted) return
       const next = doc.querySelector('product-view')
+      // DOMParser parses noscript children as live controls in an inert document.
+      next?.querySelector('[data-product-controls] > noscript')?.remove()
       const selectors = ['[data-product-media]', '[data-product-controls]', '[data-product-facts]']
       if (!next?.querySelector('.purchase') || selectors.some(s => !next.querySelector(s))) throw Error()
+      const incoming = next.querySelector('[data-variant-fields]')?.dataset.selected
+      if (url.searchParams.has('variant') && incoming !== url.searchParams.get('variant')) throw Error()
+      if (!next.querySelector('[data-choice="' + choice.dataset.choice + '"][aria-current]')) throw Error()
       const facts = featured ? [] : await variantFacts(this, next, url, request.signal)
       if (request.signal.aborted) return
       const restore = choice === document.activeElement
       // Preserve merchant and app additions to the form, including file inputs.
       const oldFields = previous.querySelector('[data-variant-fields]')
       const newForm = next.querySelector('form.purchase')
-      if (featured) newForm.querySelector('.buy').setAttribute('form', previous.getAttribute('id'))
-      oldFields.replaceWith(newForm.querySelector('[data-variant-fields]'))
+      const fields = newForm.querySelector('[data-variant-fields]')
+      if (featured) {
+        // Shopify renders the section by file name. Restore this instance's ID references.
+        for (const node of fields.querySelectorAll('[id], [for], [form], [aria-describedby]')) {
+          for (const attr of ['id', 'for', 'form', 'aria-describedby']) {
+            const value = node.getAttribute(attr)
+            if (value) node.setAttribute(attr, value.replaceAll(newForm.getAttribute('id'), previous.getAttribute('id')))
+          }
+        }
+      }
+      oldFields.replaceWith(fields)
       newForm.replaceWith(previous)
       for (const selector of selectors) this.querySelector(selector).replaceWith(next.querySelector(selector))
       for (const [range, replacement] of facts) {
@@ -230,14 +237,28 @@ class ProductView extends HTMLElement {
         range.insertNode(replacement)
       }
       this.dispatchEvent(new Event('product:changed', { bubbles: true }))
-      const { quantity, selling_plan: plans, id } = this.querySelector('form.purchase').elements
-      quantity.value = count
-      if (!quantity.validity.valid) quantity.value = quantity.min
-      if (plans?.querySelector('option[value="' + plan + '"]')) plans.value = plan
+      const { quantity, selling_plan: plans } = this.querySelector('form.purchase').elements
+      this.count = count
+      this.plan = plan
+      if (quantity && count) {
+        quantity.value = count
+        if (!quantity.validity.valid) quantity.value = quantity.min
+      }
+      if (plans && plan) {
+        if (![...plans.options].some(option => option.value === plan)) {
+          if (plans.required) plans.selectedIndex = 0
+          else {
+            const prompt = new Option(plans.labels[0].firstChild.textContent.trim(), '')
+            prompt.disabled = true
+            plans.prepend(prompt)
+            plans.selectedIndex = 0
+          }
+        } else plans.value = plan
+      }
       if (!featured) {
         const address = new URL(location.href)
         for (const key of ['variant', 'option_values']) address.searchParams.delete(key)
-        if (id.value) address.searchParams.set('variant', id.value)
+        if (incoming) address.searchParams.set('variant', incoming)
         else address.searchParams.set('option_values', url.searchParams.get('option_values'))
         history.replaceState(history.state, '', address)
       }
@@ -246,42 +267,102 @@ class ProductView extends HTMLElement {
         const target = selected?.closest('details')?.querySelector('summary') ?? selected
         target?.focus({ preventScroll: true })
       }
-      this.update()
+      this.busy(false, true)
     } catch {
-      if (!request.signal.aborted) this.querySelector('[data-buy-error]').textContent = this.dataset.error
-    } finally {
-      if (!request.signal.aborted) this.busy(false)
+      if (request.signal.aborted) return
+      this.removeAttribute('data-loading')
+      this.setAttribute('data-stale', '')
+      this.querySelector('[data-buy-error]').textContent = this.dataset.error
     }
   }
 
-  busy(value) {
+  busy(value, announce = false) {
     this.toggleAttribute('data-loading', value)
+    if (!value) this.removeAttribute('data-stale')
     const accelerated = this.querySelector('.accelerated')
     if (accelerated) accelerated.inert = value
-    for (const button of this.querySelectorAll('.buy:has([data-amount])')) button.disabled = value
+    if (value) {
+      for (const button of this.querySelectorAll('.buy')) button.disabled = true
+    } else this.update(announce)
   }
 
-  update() {
+  update(announce = false) {
     const fields = this.querySelector('form.purchase').elements
-    const count = fields.quantity.valueAsNumber
+    const status = this.querySelector('[data-choice-status]')
+    const describe = parts => {
+      const options = [...this.querySelectorAll('[data-choice][aria-current]')].map(el => el.querySelector('span:last-of-type').textContent)
+      status.textContent = [...options, ...parts].filter(Boolean).join(' · ')
+    }
+    if (!fields.quantity) {
+      if (announce) describe([this.querySelector('.buy').textContent.trim()])
+      this.position()
+      return
+    }
+    const quantity = fields.quantity
+    const count = quantity.valueAsNumber
+    const rule = quantity.dataset
     const plan = fields.selling_plan
-    const chosen = plan?.selectedOptions?.[0] ?? plan
+    const chosen = plan?.selectedOptions[0]
     let unit = chosen?.dataset.price || this.querySelector('.buy').dataset.unit
     const tiers = [...this.querySelectorAll('[data-break]')]
-    const active = tiers.filter(tier => count >= Number(tier.dataset.break)).at(-1)
+    const total = count + Number(rule.eligible)
+    const active = tiers.filter(tier => total >= Number(tier.dataset.break)).at(-1)
     for (const tier of tiers) {
       tier.hidden = Boolean(plan?.value)
       tier.classList.toggle('earned', tier === active)
     }
-    if (!plan?.value && active) unit = active.dataset.price
-    if (fields.quantity.validity.valid) {
-      for (const amount of this.querySelectorAll('[data-amount]')) {
-        amount.textContent = window.storeMoney(Number(unit) * count)
-      }
+    const hint = this.querySelector('[data-next-tier]')
+    if (hint) {
+      const next = tiers.find(tier => Number(tier.dataset.break) > total)
+      hint.hidden = !next || Boolean(plan?.value) || !quantity.validity.valid ||
+        quantity.max !== '' && Number(next.dataset.break) > Number(quantity.max) + Number(rule.eligible)
+      if (!hint.hidden) hint.firstElementChild.textContent = next.textContent.trim()
     }
-    const accelerated = this.querySelector('.accelerated')
-    if (accelerated) accelerated.hidden = Boolean(plan?.value)
+    if (!plan?.value && active) unit = active.dataset.price
+    for (const terms of this.querySelectorAll('[data-terms]')) terms.hidden = terms.dataset.terms !== plan.value
+    const limited = quantity.max !== '' && Number(quantity.max) < Number(quantity.min)
+    const missing = plan && (!chosen || chosen.disabled)
+    const ready = !limited && !missing && !this.matches('[data-loading], [data-stale]')
+    for (const amount of this.querySelectorAll('[data-amount]')) {
+      const action = amount.previousElementSibling
+      action.textContent = limited ? action.dataset.limit : action.dataset.add
+      amount.closest('button').disabled = !ready
+      amount.hidden = limited || missing || !quantity.validity.valid
+      if (!amount.hidden) amount.textContent = window.storeMoney(Number(unit) * count)
+    }
+    for (const control of this.querySelectorAll('.accelerated, shopify-payment-terms')) {
+      control.hidden = !ready || Boolean(plan?.value) || !quantity.validity.valid
+    }
+    const effective = this.querySelector('[data-effective]')
+    if (effective) {
+      const adjusted = !limited && !missing && (plan?.value || active)
+      effective.previousElementSibling.hidden = Boolean(adjusted)
+      effective.hidden = !adjusted
+      effective.textContent = window.storeMoney(Number(unit))
+    }
+    if (announce && (announce !== 'quantity' || unit !== this.lastPrice)) {
+      const price = plan?.value ? chosen.textContent.trim() : missing ? this.querySelector('.identity .price')?.textContent.trim() : window.storeMoney(Number(unit))
+      const availability = !limited && this.querySelector('.buy [data-amount]') ? status.dataset.available : this.querySelector('.buy').textContent.trim()
+      describe([price, availability])
+    }
+    if (announce || this.lastPrice === undefined) this.lastPrice = unit
     this.position()
+  }
+
+  cartChanged(cart) {
+    const { id, quantity } = this.querySelector('.purchase').elements
+    if (!id || !quantity) return
+    const rows = [...cart.querySelectorAll('[data-variant]')].filter(row => row.dataset.variant === id.value)
+    const sum = items => items.reduce((n, row) => n + Number(row.querySelector('item-quantity input').defaultValue), 0)
+    const existing = sum(rows)
+    const rule = quantity.dataset
+    rule.eligible = sum(rows.filter(row => !row.hasAttribute('data-plan')))
+    quantity.min = existing >= Number(rule.min) ? quantity.step : Number(rule.min) - existing
+    if (rule.cap) quantity.max = Number(rule.cap) - existing
+    const label = this.querySelector('[data-existing-label]')
+    label.hidden = !existing
+    label.textContent = label.dataset.existingLabel.replace('#', existing)
+    this.update()
   }
 
   position() {
@@ -292,7 +373,7 @@ class ProductView extends HTMLElement {
     const bottom = document.querySelector('footer')?.getBoundingClientRect().top ?? Infinity
     const typing = document.activeElement?.matches('input:not([type=radio],[type=checkbox]), textarea, select')
     // Leave room for the bottom gesture area before handing back to the inline button.
-    sticky.hidden = innerWidth >= 900 || bottom < innerHeight || typing ||
+    sticky.hidden = innerWidth >= 900 || bottom < innerHeight || typing || main === document.activeElement ||
       Boolean(document.querySelector('store-menu details[open], .suggest:not([hidden])')) ||
       Boolean(document.querySelector('dialog[open]')) || (rect.bottom > 0 && rect.bottom <= innerHeight - 24)
   }

@@ -1,4 +1,5 @@
 @layer components {
+  :root { --play-fill: var(--color-action); --play-ink: var(--color-on-action); }
   .module .stage > h2 { padding-block-start: 10px; }
   .entries strong { display: block; margin-block-end: 2px; }
   .module .newsletter h2 { display: none; }
@@ -131,6 +132,7 @@
 }
 
 @layer components {
+  :root { --play-fill: var(--color-action); --play-ink: var(--color-on-action); }
   /* A second container lets narrow, deliberately featured blocks keep the
      hierarchy of a campaign without relying on the size of the viewport. */
   .stage { container: compact / inline-size; }
@@ -205,8 +207,6 @@
       display: block; padding: 0; margin-block: 0 clamp(16px, 2.4cqi, 32px);
       font-size: clamp(1.65rem, 3.3cqi, 3rem); letter-spacing: -.018em;
     }
-    .stage > :first-child:not(.reveal), .stage > .reveal + .revealed { margin-block-start: clamp(16px, 3cqi, 44px); }
-    .stage > :last-child { margin-block-end: clamp(16px, 3cqi, 44px); }
     .stage .campaign {
       gap: 12px 4cqi; padding: clamp(16px, 3.6cqi, 50px);
       border-radius: var(--radius); border: 1px solid var(--color-control-border);
@@ -273,7 +273,7 @@
     .stage .film summary img, .stage .film .play { grid-area: 2/1; }
     .stage .film summary img { inline-size: 100%; block-size: auto; aspect-ratio: 16/8; max-block-size: 560px; object-fit: cover; }
     .stage .film summary > span:first-of-type { font: var(--heading-weight) clamp(1.6rem,3.4cqi,3rem)/1.15 var(--font-heading); }
-    .stage .film summary .play { justify-self: center; z-index: 1; margin: 0; aspect-ratio: 1; border-radius: var(--radius-round); background: var(--color-action); color: var(--color-on-action); padding: 18px; border: 2px solid var(--color-on-action); }
+    .stage .film summary .play { justify-self: center; z-index: 1; margin: 0; aspect-ratio: 1; border-radius: var(--radius-round); background: var(--play-fill); color: var(--play-ink); padding: 18px; }
     .stage .film .play svg { inline-size: clamp(24px, 4cqi, 52px); block-size: auto; }
     .stage .film .play span { position: absolute; clip-path: inset(50%); }
     .stage .film[open] summary img, .stage .film[open] summary .play { display: none; }

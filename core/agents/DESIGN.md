@@ -28,6 +28,8 @@ Align sections to the same page grid. Use space between regions and gap within g
 
 For an article or landing page, use a reading column for copy and the page grid for rows of pictures. Alternate the picture side in split stories. Choose phone order by meaning. Keep slides manual, use the same subject in both crops and put the action beside the picture. Give collection tiles the store’s shared shape. Keep an inline product’s gallery, options, terms and button together. Local spacing should leave one clear boundary between neighbouring sections.
 
+Keep named options, plans and line properties with the item. Align the final line amount with quantity controls and show the estimated total with currency before Checkout. Keep Shopify wallet buttons below the standard action. Give the gift card code quiet space for scanning and preserve a selectable text equivalent in print.
+
 For campaign pages, alternate broad imagery, short offers and evidence. Lead each screen with one action. The showcase presets keep a ticket, numbered cards, comparison columns, grouped quotations and an open signup recognisable at phone width. Use automatic presentation for embedded blocks. Under 600 px of available space or in product details it preserves the compact decision flow. Check both modes at 280 px and 1320 px, with and without scripts.
 
 Do show useful facts beside the choice they affect. Do leave source and scope with claims. Do preserve native controls, focus and reduced motion. Avoid decorative filler, competing calls to action, unsupported countdowns, ambiguous icons and text over busy photographs.

@@ -1,6 +1,8 @@
 # Sentences for Sidekick
 
-Supply the page, primary language, real facts and any text in brackets. Paste one sentence at a time on a duplicate. Ask for the existing setting or block. If the editor cannot make the change, use the listed control yourself.
+When adding a component, ask for the theme’s own section or block by its exact editor name and specify its position. For a built-in setting such as Free shipping progress bar, name the setting and say where it should appear.
+
+Supply the page, primary language, real facts and any text in brackets. Paste one sentence at a time on a duplicate. If the editor cannot make the change, use the listed control yourself.
 
 | Paste | Expected change |
 | --- | --- |
@@ -22,35 +24,39 @@ Supply the page, primary language, real facts and any text in brackets. Paste on
 | In the theme settings, show real colour swatches on product cards. | First swatch option |
 | In the theme settings, hide ratings on all product cards. | Card rating setting |
 | In the theme settings, use Compare for the product card layout. | Comparison card layout |
-| Put search above the category row. | Stacked header with search field |
-| Use an ink background only on the home banner. | Hero tone |
-| Feature this product in the lead with a price. | Product lead and selected product |
-| Use my gift menu as shortcut pills. | Destination menu and style |
-| Move services directly after the first shelf. | Home order |
-| Show six products in the first shelf. | Product limit |
-| Use a small-picture list for the second shelf. | List composition |
-| Add WELCOME10 after the first shelf with the terms “10% off a first order”. | Coupon section, no clock |
-| End this offer at [time with offset]. | Offer end, check the real discount separately |
-| Show a countdown to [real event and end]. | Label and end date, with a live clock only in the last 14 days |
-| Set the low stock threshold to [units] in the theme settings and use Low stock on product for tracked inventory. | Stock block and threshold |
-| On the default product page, add the existing FAQs block below the buy buttons with [question and answer]. | FAQs below the buy buttons |
-| Link my size chart page to the Size option. | Size guide and option name |
-| We already offer free shipping from 80 USD. In the theme settings, set Free shipping progress bar to 80 for the cart and drawer. | Cart progress in shop currency |
-| In the theme settings, show our delivery time of [approved text] below the buy buttons. | Commerce facts |
-| In the theme settings, show our 30-day no-questions-asked returns on product pages. | Product returns row and service strip |
-| In the theme settings, enable order notes in the cart and drawer. | Cart notes |
-| Put [message and link] above navigation. | Shared announcement |
-| Use the existing newsletter below the FAQ. | Newsletter placement with consent |
-| In the theme settings, remember viewed products with consent and add Recently viewed below the product details. | Preference consent and history block |
-| Add Picture beside text below the first shelf with [picture], [heading] and [copy]. Put the picture on the right and the text first on phones. | A responsive split with phone reading order |
-| Use Equal columns for [three subjects], each with its own picture and labelled link. | Three columns that stack on phones |
-| Add Rich text with [copy], centre it at reading width and leave a small space above. | Local spacing, measure and alignment |
-| Add Collection tiles for [collections] in this order. | Populated collections in the supplied order |
-| Show the latest three articles from [blog] with authors. | Latest articles with publication dates |
-| Add Promotional slides with [pictures, phone pictures, headings and links]. | Manual slides with optional phone art |
-| Show [captioned film link] with [poster and title] after the story. | Video demonstration, loaded on request |
-| Add Featured product for [product] below the story and keep its purchase options. | Independent gallery and form, or the product link for extra input |
-| Use this reviewed [Liquid] in a Custom Liquid section below the article. | Advanced placement, verify output in a draft |
+| In the theme’s built-in Header and navigation section, put search above the category row. | Stacked header with search field |
+| Use an ink background only on the home page’s built-in Main banner section. | Hero tone |
+| Use the theme’s built-in Main banner section to feature [product] with its price at the top of the home page. | Product lead and selected product |
+| Use the theme’s built-in Collection shortcuts section below the home banner, with my gift menu as pills. | Destination menu and style |
+| Move the theme’s built-in Delivery and returns section directly below the first Featured products section. | Home order |
+| Show six products in the theme’s first Featured products section. | Product limit |
+| Use a small-picture list in the theme’s second Featured products section. | List composition |
+| Use the theme’s built-in Coupon section below the first Featured products section on the home page with code WELCOME10 and terms “10% off a first order”. | Coupon section, no clock |
+| In that Coupon section, set Coupon expiry to [time with offset]. | Offer end, check the real discount separately |
+| Use the theme’s built-in Countdown to a real date section below the home banner for [real event and end time with offset]. | Label and end date, with a live clock only in the last 14 days |
+| Set Low stock threshold to [units] in the theme settings and use the theme’s built-in Low stock on product block below the buy buttons for tracked inventory. | Stock block and threshold |
+| Use the theme’s built-in FAQs block below the buy buttons on the default product page with [question and answer]. | FAQs below the buy buttons |
+| Use the theme’s built-in Size guide block on the product page to link my size chart page to the Size option. | Size guide and option name |
+| We already offer free shipping from 80 USD. In the theme settings, set the built-in Free shipping progress bar to 80 for the cart and drawer. | Cart progress in shop currency |
+| In the theme settings, set Delivery time on products to [approved text] below the buy buttons. | Commerce facts |
+| In the theme settings, set Returns on product pages to our 30-day no-questions-asked returns policy. | Product returns row and service strip |
+| In the theme settings, set Cart destination to Cart page. | Cart destination set to Cart page |
+| Turn off Express checkout in the theme settings. | Hide product and cart wallets, preserve standard actions |
+| In the theme settings, enable Show vendor and SKU for product pages. | Show vendor and SKU |
+| For products marked custom.requires_customization, use the theme’s built-in Personalisation label setting for “Engraving”, set Character limit to 24 and enable Require personalisation. | Set Personalisation label, Character limit and Require personalisation |
+| In the theme settings, enable Cart and drawer notes. | Cart notes |
+| Use the theme’s built-in Header announcement block above navigation with [message and link]. | Shared announcement |
+| Use the theme’s built-in Newsletter signup section below FAQs. | Newsletter placement with consent |
+| In the theme settings, enable Remember viewed products with consent and use the theme’s built-in Recently viewed products section below Product details. | Preference consent and history block |
+| Use the theme’s built-in Picture beside text section below the first Featured products section with [picture], [heading] and [copy]. Put the picture on the right and the text first on phones. | A responsive split with phone reading order |
+| Use the theme’s built-in Equal columns section at [position] for [three subjects], each with its own picture and labelled link. | Three columns that stack on phones |
+| Use the theme’s built-in Rich text section at [position] for [copy], centred at reading width with a small space above. | Local spacing, measure and alignment |
+| Use the theme’s built-in Collection tiles section at [position] for [collections] in this order. | Populated collections in the supplied order |
+| Use the theme’s built-in Latest articles section at [position] for the latest three articles from [blog] with authors. | Latest articles with publication dates |
+| Use the theme’s built-in Promotional slides section at [position] with [pictures, phone pictures, headings and links]. | Manual slides with optional phone art |
+| Use the theme’s built-in Video demonstration section after the story with [captioned film link, poster and title]. | Video demonstration, loaded on request |
+| Use the theme’s built-in Featured product section below the story for [product] and keep its purchase options. | Independent gallery and form, or the product link for extra input |
+| Use the theme’s built-in section named “Custom Liquid block” below the article with this reviewed [Liquid]. | Advanced placement, verify output in a draft |
 
 Check the changed instance on phone and desktop. Compare untouched pages, test the action and verify every claim before publishing.
 

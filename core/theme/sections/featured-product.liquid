@@ -7,7 +7,8 @@
 %}
 {% if item != blank %}
   {% assign direct = true %}
-  {% if item.gift_card? or item.metafields.custom.requires_customization.value == true %}
+  {% assign label = settings.personalization_label | strip %}
+  {% if item.gift_card? or item.metafields.custom.requires_customization.value == true and label == blank %}
     {% assign direct = false %}
   {% endif %}
   {% capture offer %}{% render 'purchase-offer', item: item, note: '', attributes: '' %}{% endcapture %}

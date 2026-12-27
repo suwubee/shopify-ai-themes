@@ -1,0 +1,12 @@
+{
+  "extends": "normal",
+  "multiplePlans": true,
+  "updates": {
+    "mug1": { "plan": "required" },
+    "lamp1": { "customize": true, "colors": ["Amber", "Cream"] }
+  },
+  "settings": {
+    "personalization_label": "Engraving",
+    "personalization_required": true
+  }
+}

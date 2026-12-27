@@ -29,7 +29,8 @@
   ],
   "sources": {
     "tone": "section.settings.tone",
-    "cart_items": "cart.items"
+    "cart_items": "cart.items",
+    "mode": "settings.cart_mode"
   },
   "requires": {
     "all": []

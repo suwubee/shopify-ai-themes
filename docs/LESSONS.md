@@ -19,6 +19,7 @@ Use the last column as a regression case. These are project rules and suggested 
 
 | Symptom | Cause | Rule | How to check |
 | --- | --- | --- | --- |
+| A banner touches a coupon when the shelves are empty. | The missing shelf supplied all the space. | Give the banner its own trailing gap. Use one shared inset for toned regions. | Measure with and without two empty sections and compare the coupon edges to rich text. |
 | An unrated card has a hole above its price. | A row reserves space for a neighbour's rating or pushes prices to the bottom. | Let price follow the last fact. Remove absent facts and gaps. | Mix reviewed, plain, discounted and long cards. Aim for at most 6 px of unused vertical gap. |
 | A phone listing shows four pictures where six should fit. | Quick add has its own row and cards are too tall. | Use a consistent frame. Start with pictures at 60–70% of card height. Fit the action in a clear corner. | Count whole pictures at 390 × 844. Allow a higher image share when optional text is absent. |
 | A wide listing loses its second row. | Navigation, heading and filters each consume a row. | Combine heading and controls where they fit. Calculate columns after margins and sidebar. | At 1440 × 900 show eight pictures from eight results. Repeat with ten and a sidebar. |
@@ -49,7 +50,7 @@ Use the last column as a regression case. These are project rules and suggested 
 
 | Symptom | Cause | Rule | How to check |
 | --- | --- | --- | --- |
-| Pale goods turn yellow or green. | Multiplying a white-background photograph by a saturated tile tints the subject. | Keep normal compositing for every product. Let the tile show through transparency or around fitted photos. A hairline defines white edges. | In Chromium compare the mean subject colour with an unstyled image at the same size. Require ΔE76 ≤ 3 on each of six tints for transparent, coloured-ground and white JPEG samples. Reject colour shifts. |
+| Pale goods turn yellow or green. | Multiplying a white-background photograph by a saturated tile tints the subject. | Keep normal compositing for every product. Paint the tile behind the fitted image so it shows through transparency without bands around opaque photos. A hairline defines white edges. | In Chromium compare the mean subject colour with an unstyled image at the same size. Require ΔE76 ≤ 3 on each of six tints for transparent, coloured-ground and white JPEG samples. Reject colour shifts. |
 | Scene photos have hazy edges. | A cutout treatment was applied to opaque images. | Default to untinted photos. Contain transparent cutouts and allow a separate treatment for white backgrounds. | Use a scene, square opaque image and transparent image with defaults. |
 | Tall objects lose their ends or desktop cards cut products in half. | Cover cropping and short fixed frames save height. | Fit the full subject in the gallery. Adjust columns to save space. Reserve cropping for safe compositions. | Try portrait, landscape, square and extreme aspect ratios. Check key parts and labels. |
 | A 399 × 532 portrait reports a ratio near 0.745 in one layout. | Chromium rounds each density-adjusted dimension when using `srcset`. | Decode `currentSrc` in a separate Image without width descriptors. Check fit on the original element. | Require exact source ratios and aligned prices in the mixed catalogue. |
@@ -85,6 +86,9 @@ Use the last column as a regression case. These are project rules and suggested 
 
 | Symptom | Cause | Rule | How to check |
 | --- | --- | --- | --- |
+| A fast refusal leaves the cart error unfocused. | A blur save redraws Checkout between pointer press and release. | Defer the focus change to submission and report a failed save there. | Hold Checkout while leaving a note, refuse the update and check focus, retained text and a deliberate retry. |
+| Checkout drops the last edit. | Blur starts a write while the next field or checkout is already active. | Preserve newer drafts across redraws, check the confirmed value, and resume ordinary checkout only after all saves succeed. | Delay a quantity change, type a note and immediately check out. Clamp the quantity, then lose a response after commit. |
+| The first tap after typing does nothing. | Leaving a field shows the sticky action between pointer down and up. | Keep the sticky action hidden while the inline button has focus. | Fill required text and tap once near the lower edge. Verify one line. |
 | Changing one engraving changes another. | A variant ID can identify several lines. | Add by variant ID. Change or remove by the latest line key, which can change with properties or discounts. | Add two personalised lines of the same variant. Change one, trigger a discount and remove the other. |
 | A custom message disappears. | Sending `properties` replaces the whole properties object. | Preserve required properties and plans. Omit properties on quantity-only edits. | Edit quantity, then change one property on a line with two. |
 | Rapid taps produce stale totals. | Writes race and old keys survive redraws. | Serialise writes. Coalesce pending quantities and refresh keys and totals after each response. | Rapidly increase then decrease. Refocus a second tab and compare with the current cart. |

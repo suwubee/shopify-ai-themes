@@ -17,7 +17,7 @@
           <div class="slide{% if item.id == current.id %} specimen{% endif %}" data-media="{{ item.id }}">
             {% case item.media_type %}
               {% when 'image' %}
-                <a class="picture" href="{{ item | image_url: width: 3000 }}" data-zoom-image aria-label="{{ 'product.zoom' | t }} {{ number }}">
+                <a class="picture" style="--ratio: {{ item.preview_image.aspect_ratio | default: 1 }}" href="{{ item | image_url: width: 3000 }}" data-zoom-image aria-label="{{ 'product.zoom' | t }} {{ number }}">
                   {{ item | image_url: width: 1600 | image_tag: widths: '480, 800, 1200, 1600', sizes: '(min-width: 900px) 50vw, 100vw', loading: loading }}
                 </a>
               {% when 'video' %}{{ item | video_tag: controls: true, playsinline: true, preload: 'none' }}

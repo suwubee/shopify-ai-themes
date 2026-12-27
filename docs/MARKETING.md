@@ -20,7 +20,15 @@ The cart page and drawer each accept `@app` between lines and totals in a nonemp
 
 Use Collection tiles for ordered categories and Picture beside text, Equal columns or Latest articles for a buying guide. Use manual Promotional slides for distinct destinations. Keep one action per slide. The Video demonstration preset accepts an authorised, captioned upload or a YouTube or Vimeo link with a title and poster. No provider frame loads before the shopper opens it.
 
-Featured product reuses the purchase flow and automatic offers. Gift cards and products with `custom.requires_customization` set to true link to the product page. Set this flag for mandatory app input. Apps and reviewed Custom Liquid can sit below the controls. Never use custom code to bypass purchase terms or evidence requirements.
+Featured product reuses the purchase flow and automatic offers. Gift cards link to the product page. Products marked `custom.requires_customization` use the configured text field here. Leave its label blank to direct shoppers to the product page for mandatory app input. Apps and reviewed Custom Liquid can sit below the controls. Never use custom code to bypass purchase terms or evidence requirements.
+
+### Purchase choices and checkout
+
+Set `cart_mode` to `drawer` (default) or `page`. The normal cart route works in either mode. `dynamic_checkout` controls eligible express buttons on products and both cart surfaces. Shopify supplies installment terms and payment methods. Leave checkout available when no method qualifies. Wait for note and quantity confirmation before handing off.
+
+Use `show_identifiers` for the vendor and selected SKU. For a product marked `custom.requires_customization`, set a public `personalization_label`, the `personalization_limit` (1–100, default 40) and optionally `personalization_required`. Leave the label blank when an app owns the field. Do not use a private key, brackets or a reserved gift property as a label. Test two messages on one variant. Enforce mandatory input on other sales channels and direct API requests separately.
+
+Count the variant across lines for order limits. Count one-time units for volume prices. The amount on Add to cart prices the additional units, while Shopify can also reprice existing units. Review the confirmed cart. Show the provider’s frequency, description and later price when supplied. Check renewal and cancellation terms in the subscription service before launch.
 
 ### Pick the first eligible message
 

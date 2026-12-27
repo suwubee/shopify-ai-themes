@@ -298,6 +298,53 @@
         "info": "t:help.returns"
       },
       {
+        "id": "cart_mode",
+        "type": "select",
+        "label": "t:fields.cart_mode",
+        "info": "t:help.cart_mode",
+        "options": [
+          {
+            "value": "drawer",
+            "label": "t:choices.cart_drawer"
+          },
+          {
+            "value": "page",
+            "label": "t:choices.cart_page"
+          }
+        ],
+        "default": "drawer"
+      },
+      {
+        "id": "show_identifiers",
+        "type": "checkbox",
+        "label": "t:fields.show_identifiers",
+        "info": "t:help.show_identifiers",
+        "default": false
+      },
+      {
+        "id": "personalization_label",
+        "type": "text",
+        "label": "t:fields.personalization_label",
+        "info": "t:help.personalization_label"
+      },
+      {
+        "id": "personalization_limit",
+        "type": "range",
+        "label": "t:fields.personalization_limit",
+        "info": "t:help.personalization_limit",
+        "min": 1,
+        "max": 100,
+        "step": 1,
+        "default": 40
+      },
+      {
+        "id": "personalization_required",
+        "type": "checkbox",
+        "label": "t:fields.personalization_required",
+        "info": "t:help.personalization_required",
+        "default": false
+      },
+      {
         "id": "cart_note",
         "type": "checkbox",
         "label": "t:fields.cart_note",

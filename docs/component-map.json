@@ -1009,13 +1009,15 @@
       },
       "components": [
         "quantity-breaks",
-        "_offer"
+        "_offer",
+        "quantity",
+        "cart-lines"
       ],
       "slotZh": "S3",
       "onByDefault": true,
       "fill": {
-        "en": "Shopify quantity price breaks",
-        "zh": "Shopify 数量阶梯价"
+        "en": "Variant rules and breaks, eligible one-time units in the cart",
+        "zh": "款式数量规则、阶梯价和购物车内符合条件的单买件数"
       }
     },
     "D04": {
@@ -1176,8 +1178,8 @@
       "slotZh": "S4 购买方式",
       "onByDefault": true,
       "fill": {
-        "en": "Selling plan allocations",
-        "zh": "可选订购计划"
+        "en": "Variant allocations, frequencies and provider renewal terms",
+        "zh": "款式可选计划、周期和服务商提供的续费条款"
       }
     },
     "E01": {
@@ -1653,8 +1655,8 @@
       "slotZh": "S5 或 H1",
       "onByDefault": true,
       "fill": {
-        "en": "Sellable product",
-        "zh": "可售商品"
+        "en": "Sellable variant with completed choices and any required personalisation",
+        "zh": "可售款式，完成选项和必填定制文字"
       }
     },
     "G02": {
@@ -1670,13 +1672,14 @@
         "zh": "选择完整才展示可用支付入口，主次分明。"
       },
       "components": [
-        "product-form"
+        "product-form",
+        "cart-summary"
       ],
       "slotZh": "S5 后或购物车",
       "onByDefault": true,
       "fill": {
-        "en": "Enable dynamic checkout for eligible product",
-        "zh": "为支持的商品开启快捷结账"
+        "en": "Express checkout enabled and Shopify controls available on the product, cart page or drawer",
+        "zh": "开启快捷结账，且 Shopify 在商品页、购物车页或抽屉提供可用按钮"
       }
     },
     "G03": {
@@ -1860,8 +1863,8 @@
       "slotZh": "购物车摘要",
       "onByDefault": true,
       "fill": {
-        "en": "Applied discounts",
-        "zh": "实际折扣"
+        "en": "Confirmed line prices, allocations and order total in the active currency",
+        "zh": "当前币种的商品行价格、减免和订单合计"
       }
     },
     "H01": {
@@ -5058,8 +5061,7 @@
         "*"
       ],
       "parents": [
-        "product-form",
-        "sticky-buy"
+        "product-form"
       ],
       "children": [],
       "sources": {
@@ -5296,7 +5298,8 @@
       ],
       "sources": {
         "tone": "section.settings.tone",
-        "cart_items": "cart.items"
+        "cart_items": "cart.items",
+        "mode": "settings.cart_mode"
       },
       "requires": {
         "all": []
@@ -5401,7 +5404,7 @@
     {
       "kind": "snippet",
       "id": "cart-lines",
-      "purpose": "Edit individual line keys",
+      "purpose": "Show named options, plans, price per piece and discounts for each editable line",
       "aliases": {
         "en": [
           "Cart products"
@@ -5411,6 +5414,7 @@
         ]
       },
       "modules": [
+        "D03",
         "G10"
       ],
       "slots": [
@@ -5424,7 +5428,9 @@
       ],
       "children": [],
       "sources": {
-        "cart_items": "cart.items"
+        "cart_items": "cart.items",
+        "piece": "line.final_price",
+        "options": "line.options_with_values"
       },
       "requires": {
         "all": []
@@ -5454,7 +5460,7 @@
     {
       "kind": "snippet",
       "id": "cart-summary",
-      "purpose": "Display actual Shopify allocations and total",
+      "purpose": "Show the estimated total, included costs, policies and eligible express checkout",
       "aliases": {
         "en": [
           "Order total"
@@ -5464,6 +5470,7 @@
         ]
       },
       "modules": [
+        "G02",
         "G10"
       ],
       "slots": [
@@ -5477,7 +5484,12 @@
       ],
       "children": [],
       "sources": {
-        "cart_total_price": "cart.total_price"
+        "cart_total_price": "cart.total_price",
+        "checkout": "settings.dynamic_checkout",
+        "wallets": "content_for_additional_checkout_buttons",
+        "shipping": "cart.requires_shipping",
+        "tax": "cart.taxes_included",
+        "duties": "cart.duties_included"
       },
       "requires": {
         "all": []
@@ -5708,11 +5720,12 @@
         "*"
       ],
       "parents": [
-        "product-form"
+        "purchase-view"
       ],
       "children": [],
       "sources": {
-        "options": "product.options_with_values"
+        "options": "product.options_with_values",
+        "sibling": "product_option_value.product_url"
       },
       "requires": {
         "all": []
@@ -10977,6 +10990,57 @@
     },
     {
       "kind": "snippet",
+      "id": "message-fields",
+      "purpose": "Keep message errors beside the submitted fields",
+      "aliases": {
+        "en": [
+          "Message fields"
+        ],
+        "zh": [
+          "留言字段"
+        ]
+      },
+      "modules": [],
+      "slots": [
+        "body"
+      ],
+      "pages": [
+        "*"
+      ],
+      "parents": [
+        "article",
+        "contact"
+      ],
+      "children": [],
+      "sources": {
+        "errors": "form.errors"
+      },
+      "requires": {
+        "all": []
+      },
+      "empty": "omit empty errors",
+      "heightPx": {
+        "market": 0,
+        "joy": 0
+      },
+      "conflicts": [],
+      "priority": [],
+      "ai": {
+        "may": [
+          "adjust layout"
+        ],
+        "ask": [
+          "missing or conflicting required shop value"
+        ],
+        "never": [
+          "invent claims"
+        ]
+      },
+      "file": "snippets/message-fields.liquid",
+      "schema": null
+    },
+    {
+      "kind": "snippet",
       "id": "navigation",
       "purpose": "Expose three levels of links",
       "aliases": {
@@ -12573,13 +12637,17 @@
     {
       "kind": "snippet",
       "id": "product-form",
-      "purpose": "Submit a variant and selling plan",
+      "purpose": "Collect plan, recipient and personalisation choices before purchase",
       "aliases": {
         "en": [
-          "Purchase form"
+          "Purchase form",
+          "Personalisation",
+          "Selling plans"
         ],
         "zh": [
-          "购买表单"
+          "购买表单",
+          "定制文字",
+          "销售计划"
         ]
       },
       "modules": [
@@ -12601,7 +12669,11 @@
       "children": [],
       "sources": {
         "checkout": "settings.dynamic_checkout",
-        "plans": "variant.selling_plan_allocations"
+        "plans": "variant.selling_plan_allocations",
+        "custom": "product.metafields.custom.requires_customization.value",
+        "label": "settings.personalization_label",
+        "limit": "settings.personalization_limit",
+        "required": "settings.personalization_required"
       },
       "requires": {
         "all": [
@@ -12624,7 +12696,8 @@
         ],
         "never": [
           "enable an unavailable variant",
-          "omit a required selling plan"
+          "substitute a renewal without consent",
+          "bypass required text with a shortcut"
         ]
       },
       "file": "snippets/product-form.liquid",
@@ -12723,10 +12796,7 @@
       "sources": {
         "tone": "section.settings.tone",
         "product_selected_or_first_available_variant": "product.selected_or_first_available_variant",
-        "product_metafields_custom_key_spec_value": "product.metafields.custom.key_spec.value",
-        "tax": "cart.taxes_included",
-        "duty": "cart.duties_included",
-        "policy": "shop.shipping_policy"
+        "product_metafields_custom_key_spec_value": "product.metafields.custom.key_spec.value"
       },
       "requires": {
         "all": [
@@ -13143,7 +13213,13 @@
       "children": [],
       "sources": {
         "variant": "product.selected_or_first_available_variant",
-        "specification": "product.metafields.custom.key_spec.value"
+        "specification": "product.metafields.custom.key_spec.value",
+        "tax": "cart.taxes_included",
+        "duty": "cart.duties_included",
+        "policy": "shop.shipping_policy",
+        "identifiers": "settings.show_identifiers",
+        "vendor": "product.vendor",
+        "sku": "variant.sku"
       },
       "requires": {
         "all": [
@@ -13227,7 +13303,7 @@
     {
       "kind": "snippet",
       "id": "quantity",
-      "purpose": "Respect minimums and increments",
+      "purpose": "Count the variant already in the cart and explain order limits",
       "aliases": {
         "en": [
           "Quantity"
@@ -13236,9 +13312,12 @@
           "数量"
         ]
       },
-      "modules": [],
+      "modules": [
+        "D03"
+      ],
       "slots": [
-        "S1"
+        "S5",
+        "bag"
       ],
       "pages": [
         "*"
@@ -13249,7 +13328,8 @@
       ],
       "children": [],
       "sources": {
-        "variant_quantity_rule": "variant.quantity_rule"
+        "variant_quantity_rule": "variant.quantity_rule",
+        "existing": "cart.items"
       },
       "requires": {
         "all": []
@@ -13780,7 +13860,7 @@
           "missing or conflicting required shop value"
         ],
         "never": [
-          "prepopulate recipient details"
+          "invent recipient details or send them after opt-out"
         ]
       },
       "file": "snippets/recipient.liquid",
@@ -15607,8 +15687,7 @@
         "*"
       ],
       "parents": [
-        "product",
-        "purchase-view"
+        "product-form"
       ],
       "children": [],
       "sources": {
@@ -16632,6 +16711,11 @@
         "free_shipping": "Shows how much more to spend in the cart and drawer. Enter the existing storewide threshold in whole units of shop currency. Blank or other currencies hide it. Shipping rates stay unchanged.",
         "delivery_time": "Shows the usual delivery window below the buy buttons for shippable products and in the delivery and services blocks.",
         "returns": "Shows your return window and conditions below the buy buttons and in the delivery and returns section. It leaves the shop policy unchanged.",
+        "cart_mode": "Open the drawer or go to the cart page after adding an item or selecting the cart icon.",
+        "show_identifiers": "Show the vendor and selected SKU under the product name when available.",
+        "personalization_label": "Ask for one line of text above Add to cart on products marked custom.requires_customization. Leave blank to hide.",
+        "personalization_limit": "Limit the text customers enter above Add to cart.",
+        "personalization_required": "Require text in the labelled product field before adding the item to the cart.",
         "cart_note": "Adds an optional note below cart items on both surfaces. Saved notes open automatically.",
         "expanded": "Shows the measurement table open when shoppers reach this block.",
         "note": "Shows above product options when no volume price or product coupon takes priority. Leave blank to hide.",
@@ -16641,7 +16725,7 @@
         "terms": "Shown with the offer. Include minimum spend and exclusions. Required for a coupon.",
         "ends_at": "Optional. Show the end beside the code and hide the ticket at that time. Include an offset, e.g. 2028-06-01T09:00:00+08:00.",
         "start_after": "Skip this many items at the start of the collection. The shelf stays hidden if none remain.",
-        "dynamic_checkout": "Shows Shopify’s Buy it now or wallet button below Add to cart for eligible one-time purchases.",
+        "dynamic_checkout": "Show eligible Shopify buttons below Add to cart and below Checkout on the cart page and in the drawer.",
         "card_hover": "Show the second image when a pointer rests on a product card.",
         "card_swatches": "Show up to four samples on each card from the first option with swatches.",
         "show_collection_image": "Shows the collection picture above its title on the collection page.",
@@ -16743,7 +16827,7 @@
         "poster": "Shown before play. Required for external videos.",
         "movie_title": "Name the film above its poster and for screen readers. Required for external video.",
         "phone_image": "Replaces this slide’s picture on small screens. Keep the same subject and alternative text.",
-        "featured_item": "Show the product here. Gift cards and products marked custom.requires_customization open their own page for extra input.",
+        "featured_item": "Show the product here. Gift cards and products needing app input open their product page. Marked products use the theme’s personalisation field here when configured.",
         "custom_liquid": "Shows here as entered. Use trusted code only. Check headings, keyboard access and privacy before publishing."
       },
       "groups": {
@@ -16822,7 +16906,9 @@
         "arrange_wide": "Wide",
         "arrange_natural": "Original",
         "arrange_compact": "Compact",
-        "arrange_roomy": "Roomy"
+        "arrange_roomy": "Roomy",
+        "cart_drawer": "Drawer",
+        "cart_page": "Cart page"
       },
       "fields": {
         "heading_font": "Store heading font",
@@ -16855,6 +16941,11 @@
         "free_shipping": "Free shipping progress bar",
         "delivery_time": "Delivery time on products",
         "returns": "Returns on product pages",
+        "cart_mode": "Cart destination",
+        "show_identifiers": "Show vendor and SKU",
+        "personalization_label": "Personalisation label",
+        "personalization_limit": "Character limit",
+        "personalization_required": "Require personalisation",
         "cart_note": "Cart and drawer notes",
         "expanded": "Open specifications",
         "note": "Product offer message",
@@ -16864,7 +16955,7 @@
         "terms": "Offer terms",
         "ends_at": "Coupon expiry",
         "start_after": "Products to skip",
-        "dynamic_checkout": "Buy it now on products",
+        "dynamic_checkout": "Express checkout",
         "card_hover": "Second photo on cards",
         "card_swatches": "Colour swatches on cards",
         "show_collection_image": "Collection title picture",
@@ -17106,6 +17197,11 @@
         "free_shipping": "在购物车页和购物车抽屉显示还差多少钱包邮。用店铺币种填写已生效的全店包邮门槛，填整数。留空或切换币种时隐藏。此处不修改运费。",
         "delivery_time": "在需配送商品的购买按钮下方、配送区块和服务说明栏显示通常送达时间。",
         "returns": "在商品页购买按钮下方及配送与退货分区显示退货期限和条件。此处不修改店铺政策。",
+        "cart_mode": "顾客加购或点购物车图标时，打开抽屉或前往购物车页面。",
+        "show_identifiers": "在商品页标题下显示供应商和当前款式的 SKU，缺失时隐藏。",
+        "personalization_label": "在标记 custom.requires_customization 的商品页加购按钮上方收集一行文字。留空则隐藏。",
+        "personalization_limit": "限制顾客在商品页加购按钮上方输入的文字长度。",
+        "personalization_required": "顾客必须填写商品页的定制文字才能加购。",
         "cart_note": "在购物车页和抽屉的商品下方增加备注入口。有备注时自动展开。",
         "expanded": "顾客看到此区块时，商品参数表默认展开。",
         "note": "显示在商品选项上方。阶梯价或商品优惠码优先，留空隐藏。",
@@ -17115,7 +17211,7 @@
         "terms": "与优惠一起显示，请说明最低消费和例外。优惠码必须填写此项。",
         "ends_at": "可选。显示在优惠码旁，到时隐藏整张优惠券。请包含时区偏移量，如 2028-06-01T09:00:00+08:00。",
         "start_after": "本组从系列开头跳过指定数量的商品。没有剩余商品时，顾客看不到此货架。",
-        "dynamic_checkout": "符合条件的单次购买会在加入购物车下方显示 Shopify 的立即购买或钱包按钮。",
+        "dynamic_checkout": "在商品页加购按钮和购物车页面、抽屉的结账按钮下方显示可用的 Shopify 快捷支付方式。",
         "card_hover": "鼠标悬停在商品卡片上时显示第二张图片。",
         "card_swatches": "从首个带色样的商品选项中取最多四个，显示在卡片上。",
         "show_collection_image": "在商品系列页标题上方显示该系列的图片。",
@@ -17217,7 +17313,7 @@
         "poster": "播放前显示。外部视频必填。",
         "movie_title": "在封面上方和屏幕阅读器中说明片名。外部视频必填。",
         "phone_image": "小屏幕用此图替代主图，保持主题与替代文字一致。",
-        "featured_item": "在本节展示商品。礼品卡及标记 custom.requires_customization 的商品需进入商品页填写信息。",
+        "featured_item": "在本节展示商品。礼品卡和需要应用收集信息的商品会打开商品页。已设置主题定制文字时，标记的商品可在此填写。",
         "custom_liquid": "在此处显示代码输出。仅使用可信代码。发布前检查标题、键盘操作与隐私。"
       },
       "groups": {
@@ -17296,7 +17392,9 @@
         "arrange_wide": "横幅",
         "arrange_natural": "原比例",
         "arrange_compact": "紧凑",
-        "arrange_roomy": "宽松"
+        "arrange_roomy": "宽松",
+        "cart_drawer": "抽屉",
+        "cart_page": "购物车页面"
       },
       "fields": {
         "heading_font": "全店标题字体",
@@ -17329,6 +17427,11 @@
         "free_shipping": "购物车包邮进度条",
         "delivery_time": "商品页配送时间",
         "returns": "商品页退货说明",
+        "cart_mode": "购物车打开方式",
+        "show_identifiers": "显示供应商和 SKU",
+        "personalization_label": "定制文字标题",
+        "personalization_limit": "定制字数上限",
+        "personalization_required": "定制文字必填",
         "cart_note": "购物车和抽屉订单备注",
         "expanded": "展开商品参数",
         "note": "商品页优惠说明",
@@ -17338,7 +17441,7 @@
         "terms": "优惠适用条件",
         "ends_at": "优惠码截止时间",
         "start_after": "货架跳过商品数",
-        "dynamic_checkout": "商品页立即购买",
+        "dynamic_checkout": "快捷结账",
         "card_hover": "商品卡片悬停图",
         "card_swatches": "商品卡片色样",
         "show_collection_image": "系列标题图片",
@@ -17846,6 +17949,53 @@
           "type": "text",
           "label": "t:fields.returns",
           "info": "t:help.returns"
+        },
+        {
+          "id": "cart_mode",
+          "type": "select",
+          "label": "t:fields.cart_mode",
+          "info": "t:help.cart_mode",
+          "options": [
+            {
+              "value": "drawer",
+              "label": "t:choices.cart_drawer"
+            },
+            {
+              "value": "page",
+              "label": "t:choices.cart_page"
+            }
+          ],
+          "default": "drawer"
+        },
+        {
+          "id": "show_identifiers",
+          "type": "checkbox",
+          "label": "t:fields.show_identifiers",
+          "info": "t:help.show_identifiers",
+          "default": false
+        },
+        {
+          "id": "personalization_label",
+          "type": "text",
+          "label": "t:fields.personalization_label",
+          "info": "t:help.personalization_label"
+        },
+        {
+          "id": "personalization_limit",
+          "type": "range",
+          "label": "t:fields.personalization_limit",
+          "info": "t:help.personalization_limit",
+          "min": 1,
+          "max": 100,
+          "step": 1,
+          "default": 40
+        },
+        {
+          "id": "personalization_required",
+          "type": "checkbox",
+          "label": "t:fields.personalization_required",
+          "info": "t:help.personalization_required",
+          "default": false
         },
         {
           "id": "cart_note",

@@ -23,6 +23,8 @@ Run `shopify theme check --path dist/joy` and repeat for core and every other th
 
 Preview the new, one, normal, long and sale shops at 390 and 1440 in each preset. Check the first row, no overflow, prices, focus, forms and no-script purchase. Also inspect the announcement, two options, shipping and cart errors in full. Use an authorised unpublished Shopify theme to verify upload, real filters, translations, app placements, consent and checkout handoff. Document any missing verification. A local preview cannot certify the store.
 
+For the purchase layout, check Joy, Market and Trail at 390, 768 and 1440 px. Use `bag` for the cart, `rules` for the drawer and product, `frequencies` for subscriptions, `combinations` for personalisation and `gift` for recipient fields. Check the tablet row alignment and compare the headline price to the selected tier or plan. Check the contact form and issued card separately. The local issued card shows the text fallback. The browser test simulates the QR constructor and verifies its identifier and 160 px dimensions.
+
 ## Compare Liquid on an unpublished draft
 
 Run `node tools/diagnostic.mjs joy` with the desired theme name. It prints the simulator result for `one-frontpage` and writes `dist/diagnostics/joy-diagnostic.zip` with the same probe first on the home page. Normal builds exclude the section.
@@ -36,6 +38,10 @@ On 2026-12-27 Shopify accepted an unpublished Joy 0.1.0 draft in a development s
 - [ ] The editor opens on every template, tested in a visible browser tab.
 - [ ] On home try zero products, one product and an offset past the last product. Select each empty shelf in the editor and verify it disappears for visitors.
 - [ ] Scan the full HTML of every page type for `Liquid error`, `Liquid syntax error` and missing translations. Include a missing home collection, empty cart, 404, empty search, no matches and positive results. Verify the lone product appears in the hero and recovery shelves.
+- [ ] Place a plan product and a personalised product together as separate Featured product sections. Switch variants in both. Check that each keeps its own fields, the page address stays unchanged and only eligible actions appear. Repeat with both cart destinations.
+- [ ] Try min 2, step 2, max 10 and a break at 6 with 4 units split across two messages. Compare final prices, order discounts, shipping policy, tax and duty wording with checkout. Check a digital-only cart.
+- [ ] Throttle note and quantity changes and check out immediately. Verify the saved values and any adjustment, then check express methods and variant installment terms with an eligible account.
+- [ ] Verify required and optional plans, missing combinations, sibling navigation and a refused recipient submission with and without scripts. Scan the issued QR on screen and in print and test the Wallet link. Never save an issued code in a fixture or screenshot.
 - [ ] Check quantity, Add to cart, unbranded Buy it now, More payment options and available branded wallets at phone and desktop widths. Switch variants, tab through actions and verify disabled states. Record any unavailable payment methods.
 - [ ] With a real storewide threshold, check the cart page and drawer below, at and above it. Confirm the amount matches checkout and disappears in a different currency. Try a product without a picture and save a note.
 - [ ] Try the [Sidekick phrases](../prompts/sidekick-phrases.md) on a duplicate. Include spacing, shipping progress, returns and one FAQ. Check saved settings, storefront placement, refusals and any follow-up needed. Record which browsers and integrations remain untested.

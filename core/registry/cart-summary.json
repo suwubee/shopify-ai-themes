@@ -1,7 +1,7 @@
 {
   "kind": "snippet",
   "id": "cart-summary",
-  "purpose": "Display actual Shopify allocations and total",
+  "purpose": "Show the estimated total, included costs, policies and eligible express checkout",
   "aliases": {
     "en": [
       "Order total"
@@ -11,6 +11,7 @@
     ]
   },
   "modules": [
+    "G02",
     "G10"
   ],
   "slots": [
@@ -24,7 +25,12 @@
   ],
   "children": [],
   "sources": {
-    "cart_total_price": "cart.total_price"
+    "cart_total_price": "cart.total_price",
+    "checkout": "settings.dynamic_checkout",
+    "wallets": "content_for_additional_checkout_buttons",
+    "shipping": "cart.requires_shipping",
+    "tax": "cart.taxes_included",
+    "duties": "cart.duties_included"
   },
   "requires": {
     "all": []

@@ -2,9 +2,11 @@
 
 [English](AI_EDITING.md) · [商家常用说法](../prompts/sidekick-phrases.zh-CN.md)
 
+添加组件时，请明确说“用主题自带的分区或区块”，写出编辑器中的准确名称和放置位置。使用主题设置时也要写明名称和显示位置，例如“购物车包邮进度条”。
+
 ## 先选编辑入口
 
-**主题编辑器。** 先打开要改的主题，已发布或未发布都可以，再对 [Sidekick](https://help.shopify.com/en/manual/ai-powered-tools/sidekick/help-and-guidance) 说需求。按 Shopify 的说明，它能修改颜色、间距等全局设置，修改分区和区块的设置，也能添加、移动、隐藏或移除主题里已有的分区和区块。看过预览后点“保存”，保存前不会生效。主题里没有的区块，它不能直接添加，要改用[生成区块](https://help.shopify.com/en/manual/online-store/themes/customizing-themes/theme-editor/sidekick)，这会新增 Liquid 文件。生成的区块可能和已有组件重复，所以先按名称请它添加现有组件。要展示优惠码，可以说“在第一排商品下方添加优惠码分区”，也可以手动添加“优惠码”分区再拖到位。Sidekick 对每家店有每日用量上限。不要假定这里的助手会读两份指南或能任意修改文件。
+**主题编辑器。** 先打开要改的主题，已发布或未发布都可以，再对 [Sidekick](https://help.shopify.com/en/manual/ai-powered-tools/sidekick/help-and-guidance) 说需求。按 Shopify 的说明，它能修改颜色、间距等全局设置，修改分区和区块的设置，也能添加、移动、隐藏或移除主题里已有的分区和区块。看过预览后点“保存”，保存前不会生效。主题里没有的区块，它不能直接添加，要改用[生成区块](https://help.shopify.com/en/manual/online-store/themes/customizing-themes/theme-editor/sidekick)，这会新增 Liquid 文件。实测时，直接说加优惠券会收到生成新区块的建议，点名主题自带的 Coupon 分区后就能复用。可以说“用主题自带的 Coupon（优惠码）分区，加在首页第一个 Featured products（精选商品货架）下面”，也可以手动添加“优惠码”分区再拖到位。Sidekick 对每家店有每日用量上限。不要假定这里的助手会读两份指南或能任意修改文件。
 
 **开发店铺试用记录（2026-12-27）** 在未发布的 Joy 0.1.0 草稿中，Sidekick 改了主色、圆角和退货说明，用现有的常见问题区块在购买按钮下方添加问答，并拒绝了两次虚假催单请求。包邮进度需要第二次提示，商品卡片间距需要澄清影响范围。全局设置要说清楚范围，如“在主题设置中把全店间距设为紧凑”。若店铺已设置全店满 80 包邮，也可说“在主题设置中把购物车包邮进度条设为 80”。[查看实际结果](../prompts/sidekick-phrases.zh-CN.md)。尚未实测 Canvas、营业中的店铺、支付或第三方应用。
 

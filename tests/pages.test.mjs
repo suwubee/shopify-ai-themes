@@ -100,10 +100,12 @@ versions(({ settings, shelves, shortcuts, serve, renderer }) => {
       await source.decode()
       return {
         ratio: source.naturalWidth / source.naturalHeight, fit: getComputedStyle(img).objectFit,
+        frame: img.getBoundingClientRect().width / img.getBoundingClientRect().height,
         blend: getComputedStyle(img).mixBlendMode, price: node.querySelector('.price').getBoundingClientRect().top
       }
     })))
     assert.deepEqual(checks.slice(0, 3).map(c => c.ratio), [1, 0.75, 1.5])
+    if (settings.picture_fit === 'contain') assert.ok(checks.every(c => Math.abs(c.frame - c.ratio) < .01))
     assert.equal(new Set(checks.map(c => c.price)).size, 1)
     assert.ok(checks.every(c => c.fit === settings.picture_fit && c.blend === 'normal'))
   })

@@ -1,3 +1,4 @@
+{% if settings.cart_mode != 'page' %}
 <cart-view data-section="{{ section.id }}" data-tone="{{ section.settings.tone }}">
   <dialog aria-labelledby="CartHeading" class="drawer">
     <div class="drawer-head">
@@ -10,6 +11,7 @@
     {% render 'cart-body', progress: progress, apps: apps, drawer: true, section_id: section.id %}
   </dialog>
 </cart-view>
+{% endif %}
 
 {% schema %}
 {
