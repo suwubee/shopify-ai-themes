@@ -1,11 +1,11 @@
 {% doc %}
-  Show a complete moment in the brand's history. No parameters.
+  Show an event in the brand's history. No parameters.
 {% enddoc %}
-{% if block.settings.year != blank and block.settings.title != blank and block.settings.sentence != blank %}
+{% if block.settings.title != blank or block.settings.sentence != blank %}
   <li {{ block.shopify_attributes }}>
-    <strong>{{ block.settings.year | escape }}</strong>
-    <h3>{{ block.settings.title | escape }}</h3>
-    <p>{{ block.settings.sentence | escape }}</p>
+    {% if block.settings.year != blank %}<strong>{{ block.settings.year | escape }}</strong>{% endif %}
+    {% if block.settings.title != blank %}<h3>{{ block.settings.title | escape }}</h3>{% endif %}
+    {% if block.settings.sentence != blank %}<p>{{ block.settings.sentence | escape }}</p>{% endif %}
   </li><!--milestone-->
 {% elsif request.design_mode %}
   <li {{ block.shopify_attributes }}><small>{{ 'editor.milestone' | t }}</small></li><!--milestone-->

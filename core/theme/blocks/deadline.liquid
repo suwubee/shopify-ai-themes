@@ -2,17 +2,17 @@
   Give a label and an absolute end time. No parameters.
 {% enddoc %}
 {% capture panel %}
-  {% render 'campaign', benefit: block.settings.benefit, destination: block.settings.destination, action_text: block.settings.action_text, code: '', campaign_id: block.settings.campaign_id, market: block.settings.market, starts_at: block.settings.starts_at, ends_at: block.settings.ends_at, time_zone: block.settings.time_zone, terms: block.settings.terms, deadline: true, clock: block.settings.clock %}
+  {% render 'campaign', explain: true, benefit: block.settings.benefit, destination: block.settings.destination, action_text: block.settings.action_text, code: '', campaign_id: block.settings.campaign_id, market: block.settings.market, starts_at: block.settings.starts_at, ends_at: block.settings.ends_at, time_zone: block.settings.time_zone, terms: block.settings.terms, deadline: true, clock: block.settings.clock %}
 {% endcapture %}
 {% assign panel = panel | strip %}
-{% if panel != blank %}
+{% if panel contains '<copy-coupon' %}
   <div class="module m-deadline" data-tone="{{ block.settings.tone }}" data-marketing data-display="{{ block.settings.display }}" {{ block.shopify_attributes }}>
     <div class="stage">{{ panel }}</div>
   </div>
 {% elsif request.design_mode %}
   <div class="module module-hint" data-marketing data-display="{{ block.settings.display }}" data-tone="{{ block.settings.tone }}" {{ block.shopify_attributes }}>
     <strong>{{ 'marketing.deadline' | t }}</strong>
-    <span>{{ 'guidance.deadline' | t }}</span>
+    <span>{{ panel }}</span>
   </div>
 {% endif %}
 

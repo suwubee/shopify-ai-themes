@@ -55,7 +55,7 @@
   {% assign feature_title = 'marketing.lookbook' | t %}
   <div class="module m-lookbook" data-tone="{{ block.settings.tone }}" data-marketing data-display="{{ block.settings.display }}" {{ block.shopify_attributes }}>
     <div class="stage">
-      <h2 class="feature-title">{{ block.settings.heading | default: feature_title | escape }}</h2>
+      <h2{% if block.settings.heading == blank %} class="feature-title"{% endif %}>{{ block.settings.heading | default: feature_title | escape }}</h2>
       {{ panel }}
     </div>
   </div>

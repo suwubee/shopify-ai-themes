@@ -18,7 +18,7 @@ These are positions in a design. A single section can cover several. For a new i
 
 The cart page and drawer each accept `@app` between lines and totals in a nonempty cart. The page uses a JSON template. The drawer uses an `aside` [section group](https://shopify.dev/docs/storefronts/themes/architecture/section-groups). Both are dynamic. Shopify excludes statically rendered sections. Check the app's [template and group restrictions](https://shopify.dev/docs/apps/build/online-store/theme-app-extensions/configuration) for each placement. Keep app forms separate from checkout. Test opt-in, removal and reinitialisation after section refresh. An installed app supplies protection, gift wrap or points.
 
-Use only merchant-supplied dates and events for Brand timeline. The preset leaves years empty. Use Collection tiles for ordered categories and Picture beside text, Equal columns or Latest articles for a buying guide. Use manual Promotional slides for distinct destinations. Keep one action per slide. The Video demonstration preset accepts an authorised, captioned upload or a YouTube or Vimeo link with a title and poster. No provider frame loads before the shopper opens it.
+Use only merchant-supplied dates and events for Brand timeline. The preset leaves years empty. Use Collection tiles for ordered categories and Picture beside text, Equal columns or Latest articles for a buying guide. Use manual Promotional slides for distinct destinations. Keep one action per slide. The Video demonstration preset accepts an authorised, captioned upload or a YouTube or Vimeo link. The title and poster are optional. No provider frame loads before the shopper opens it.
 
 Featured product reuses the purchase flow and automatic offers. Gift cards link to the product page. Products marked `custom.requires_customization` use the configured text field here. Leave its label blank to direct shoppers to the product page for mandatory app input. Apps and reviewed Custom Liquid can sit below the controls. Never use custom code to bypass purchase terms or evidence requirements.
 
@@ -85,7 +85,7 @@ The first six rows are Shopify standard definitions. The remaining `custom` keys
 | `shopify--discovery--product_recommendation.complementary_products` | `list.product_reference` | Product | Curated additions (G07). |
 | `shopify--discovery--product_recommendation.related_products` | `list.product_reference` | Product | Curated alternatives (G08). |
 | `custom.key_spec` | `single_line_text_field` or `list.single_line_text_field` | Product | Short measurements shared by all variants. The first appears on the product page. Compare and Summary cards use `spec_count` (1–3, default 1) in list order. Include units. Long text is truncated on cards. |
-| `custom.specifications` | `list.metaobject_reference` | Product or variant | Ordered rows with label, value, unit and measurement method. |
+| `custom.specifications` | `list.metaobject_reference` | Product or variant | Ordered rows with a label and value, plus a unit and measurement method when applicable. |
 | `custom.box_contents` | `multi_line_text_field` | Product or variant | Shipped items, counts and exclusions. |
 | `custom.gift_scene` | `file_reference` | Product | Approved scene image. Restrict to images. |
 | `custom.gift_packaging` | `single_line_text_field` | Product or variant | What wrapping is included or sold separately. |
@@ -107,7 +107,7 @@ The first six rows are Shopify standard definitions. The remaining `custom` keys
 
 For specifications, box contents and origin, the selected variant takes precedence over shared product facts. Define these fields on the referenced metaobjects.
 
-- Each `custom.specifications` row needs `label`, `value`, `unit` and `method`, each a `single_line_text_field`.
+- Each `custom.specifications` row needs `label` and `value`. Add `unit` and `method` where relevant. All four use `single_line_text_field`.
 - `custom.origin_proof` needs `origin` and `subject` (single-line text), `reference` (`url`) and `reviewed_at` (`date`). Name the covered item.
 - For a coupon, including product `custom.campaign`, the merchant supplies `code` and `terms` (single-line text). Optional single-line fields are `benefit`, `campaign_id`, `time_zone` and `market` (comma-separated country codes, blank for all). Optional `starts_at` and `ends_at` use `date_time`. Apply only to eligible variants. A deadline uses `benefit` or `terms` as its label and requires `ends_at`. Manual dates include an offset, for example `2028-06-01T09:00:00+08:00`.
 - Pair `custom.live_viewers` with `custom.viewers_updated_at` on the product. Only positive observations less than 300 seconds old qualify. Read rating, count and distribution from the same product.
@@ -187,7 +187,7 @@ Update related readings together. If the source cannot guarantee a coherent snap
 | F04 | Compatibility check | Before S4 | Data | Match model, protocol and exceptions. Return unknown if incomplete. |
 | F05 | Before and after | S8 | Data | Match conditions and record source, dates and elapsed use. |
 | F06 | Instructions | S8 | Theme | Use reviewed steps and cautions. Allow reading without sound. |
-| F07 | Short demonstration | S0 / S8 | Theme | Use authorised video, poster and captions. Play on request. |
+| F07 | Short demonstration | S0 / S8 | Theme | Use authorised captioned video. A poster is optional. Play on request. |
 | F08 | In the box | S8 / near S1 | Data | List shipped components and counts. Flag props sold separately. |
 | F09 | Specification table | S8 / C09 | Data | Align attributes and units. Mark missing values as unknown. |
 | F10 | Common questions | S8 / late home | Theme | Use current policy answers. Repeat purchase restrictions before submission. |

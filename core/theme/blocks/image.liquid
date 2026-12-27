@@ -6,7 +6,7 @@
     {{ block.settings.image | image_url: width: 1600 | image_tag: widths: '400, 800, 1200, 1600' }}
   </div>
 {% elsif request.design_mode %}
-  <span {{ block.shopify_attributes }}>{{ 'editor.empty' | t }}</span>
+  <span {{ block.shopify_attributes }}>{{ 'editor.image' | t }}</span>
 {% endif %}
 
 {% schema %}

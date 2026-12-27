@@ -1556,8 +1556,8 @@
       "route": "Theme",
       "status": "built",
       "rule": {
-        "en": "Use authorised video, poster and captions. Play on request.",
-        "zh": "用获准的视频、封面和字幕，点击才播放。"
+        "en": "Use authorised captioned video. A poster is optional. Play on request.",
+        "zh": "使用获准且带字幕的视频，封面可选，点击才播放。"
       },
       "components": [
         "video"
@@ -1565,8 +1565,8 @@
       "slotZh": "S0 或 S8",
       "onByDefault": false,
       "fill": {
-        "en": "Video with poster",
-        "zh": "带封面的视频"
+        "en": "Captioned upload or YouTube or Vimeo link",
+        "zh": "带字幕的上传视频或 YouTube 或 Vimeo 链接"
       }
     },
     "F08": {
@@ -2370,11 +2370,10 @@
       },
       "requires": {
         "all": [
-          "label",
-          "nonempty collection"
+          "populated collection with a title or custom label"
         ]
       },
-      "empty": "omit",
+      "empty": "omit, editor guidance only",
       "heightPx": {
         "market": 0,
         "joy": 0
@@ -2664,7 +2663,7 @@
       },
       "requires": {
         "all": [
-          "enabled content"
+          "picture, heading, text or labelled link"
         ]
       },
       "empty": "omit, editor guidance only",
@@ -3025,7 +3024,7 @@
     {
       "kind": "block",
       "id": "_milestone",
-      "purpose": "Show one dated brand milestone",
+      "purpose": "Show a brand event with an optional year",
       "aliases": {
         "en": [
           "Brand milestone"
@@ -3052,9 +3051,7 @@
       },
       "requires": {
         "all": [
-          "year",
-          "title",
-          "sentence"
+          "title or sentence"
         ]
       },
       "empty": "omit, editor guidance only",
@@ -3144,10 +3141,10 @@
       },
       "requires": {
         "all": [
-          "available variant"
+          "available variant and a volume price, eligible campaign or note"
         ]
       },
-      "empty": "omit",
+      "empty": "omit, editor guidance only",
       "heightPx": {
         "market": 44,
         "joy": 44
@@ -3295,7 +3292,7 @@
       },
       "requires": {
         "all": [
-          "Write one commitment and its limits."
+          "heading or service terms"
         ]
       },
       "empty": "omit, editor guidance only",
@@ -3456,7 +3453,7 @@
       },
       "requires": {
         "all": [
-          "enabled content"
+          "picture, heading or labelled link"
         ]
       },
       "empty": "omit, editor guidance only",
@@ -3558,7 +3555,7 @@
       },
       "requires": {
         "all": [
-          "Add one reviewed instruction."
+          "heading or instruction"
         ]
       },
       "empty": "omit, editor guidance only",
@@ -4951,11 +4948,12 @@
       "sources": {
         "tone": "block.settings.tone",
         "item": "closest.product",
-        "box_contents": "custom.box_contents"
+        "box_contents": "custom.box_contents",
+        "heading": "block.settings.heading"
       },
       "requires": {
         "all": [
-          "List shipped items, counts and exclusions on the product."
+          "product or variant box contents"
         ]
       },
       "empty": "omit, editor guidance only",
@@ -5039,6 +5037,12 @@
             ],
             "info": "t:help.tone",
             "default": "page"
+          },
+          {
+            "type": "text",
+            "id": "heading",
+            "label": "t:fields.heading",
+            "info": "t:help.heading"
           }
         ],
         "presets": [
@@ -9943,10 +9947,11 @@
       "priority": [],
       "ai": {
         "may": [
-          "choose the header tone"
+          "choose the header tone",
+          "size the shop name or logo image with logo_size"
         ],
         "ask": [
-          "missing or conflicting menu or logo"
+          "missing or conflicting menu or requested picture"
         ],
         "never": [
           "hide access to the cart"
@@ -15248,7 +15253,8 @@
         "guide": "block.settings.guide",
         "option_name": "block.settings.option_name",
         "rows": "block.settings.rows",
-        "tone": "block.settings.tone"
+        "tone": "block.settings.tone",
+        "heading": "block.settings.heading"
       },
       "requires": {
         "all": [
@@ -15350,6 +15356,12 @@
             "id": "rows",
             "label": "t:fields.rows",
             "info": "t:help.rows"
+          },
+          {
+            "type": "text",
+            "id": "heading",
+            "label": "t:fields.heading",
+            "info": "t:help.heading"
           }
         ],
         "presets": [
@@ -15621,7 +15633,7 @@
     {
       "kind": "block",
       "id": "specs",
-      "purpose": "Connect measured specification rows with units and methods.",
+      "purpose": "Show specification values with optional units and methods.",
       "aliases": {
         "en": [
           "Specifications"
@@ -15651,11 +15663,12 @@
         "tone": "block.settings.tone",
         "item": "closest.product",
         "specifications": "custom.specifications",
-        "expanded": "block.settings.expanded"
+        "expanded": "block.settings.expanded",
+        "heading": "block.settings.heading"
       },
       "requires": {
         "all": [
-          "Connect measured specification rows with units and methods."
+          "a label and value"
         ]
       },
       "empty": "omit, editor guidance only",
@@ -15746,6 +15759,12 @@
             "label": "t:fields.expanded",
             "info": "t:help.expanded",
             "default": false
+          },
+          {
+            "type": "text",
+            "id": "heading",
+            "label": "t:fields.heading",
+            "info": "t:help.heading"
           }
         ],
         "presets": [
@@ -16604,10 +16623,12 @@
       "children": [
         "_milestone"
       ],
-      "sources": {},
+      "sources": {
+        "heading": "block.settings.heading"
+      },
       "requires": {
         "all": [
-          "complete merchant milestones"
+          "at least one title or sentence"
         ]
       },
       "empty": "omit, editor guidance only",
@@ -16638,6 +16659,12 @@
           {
             "type": "paragraph",
             "content": "t:setup.timeline"
+          },
+          {
+            "type": "text",
+            "id": "heading",
+            "label": "t:fields.heading",
+            "info": "t:help.heading"
           }
         ],
         "blocks": [
@@ -16758,7 +16785,7 @@
       },
       "requires": {
         "all": [
-          "Choose a captioned demonstration video."
+          "captioned upload or YouTube or Vimeo link"
         ]
       },
       "empty": "omit, editor guidance only",
@@ -17030,9 +17057,9 @@
   "labels": {
     "en": {
       "help": {
-        "milestone_year": "Show the actual year beside this point on the timeline.",
-        "milestone_title": "Name the event below its year on the timeline.",
-        "milestone_sentence": "Describe what happened in one sentence below the milestone title.",
+        "milestone_year": "Optional year shown before the event on the timeline.",
+        "milestone_title": "Name the event on the timeline. A title or sentence is enough.",
+        "milestone_sentence": "Explain the event on the timeline. Leave blank if the title says enough.",
         "palette": "Brand (brand) colours buttons and links across the store. Use accent for offers, surface for pages, surface_2 for panels, on_surface for text and tint_1 to tint_6 for backgrounds. Text adjusts for contrast.",
         "heading_font": "Sets the type for page titles, product headings and section titles.",
         "body_font": "Sets the type for descriptions, menus, prices and controls across the store.",
@@ -17054,7 +17081,7 @@
         "return_header": "Bring navigation back at the top of the screen when customers scroll up.",
         "account_menu": "Choose the links in Shopify’s account panel in the header. Requires enabled accounts.",
         "logo": "Replaces the store name in the header. Leave blank to show the name.",
-        "logo_size": "Fit the complete logo in a smaller or larger space in the header.",
+        "logo_size": "Make the shop name or the logo picture smaller or larger in the header.",
         "heading": "Names this group of content. Leave blank for the default heading where available.",
         "image": "Shown in this block. Add alternative text for shoppers using a screen reader.",
         "collection": "Fills this shelf in collection order. Leave blank to use the home collection, another large collection or all products.",
@@ -17120,7 +17147,7 @@
         "rows": "Use one line per row in this table. Separate three cells with | and include units. The first size guide row supplies headings.",
         "quote": "Shows above the customer’s name. Quote their exact words with permission.",
         "author": "Shown under the quote. Use the name approved for publication.",
-        "promise": "Shown under the promise heading. Include limits for this market.",
+        "promise": "Describe the commitment or its limits beside the service icon, with or without a heading.",
         "instruction": "Shown beside the step number. Describe one action and any safety precautions.",
         "period": "Shown above the ranked products. Use the same start and end dates for all items.",
         "ranked": "The ranking shows the first five available products. Sort manually by net units sold in this country after returns and cancellations.",
@@ -17170,7 +17197,7 @@
         "banner_collection": "Sets the banner link and supplies a fallback product photo. Leave blank for automatic selection.",
         "banner_image": "Fills the main banner. Leave blank to use a product photo. Add alternative text.",
         "gift_collection": "This choice links to the selected collection. Empty collections hide the choice.",
-        "gift_choice": "Shows below the gift question when the selected collection has products.",
+        "gift_choice": "Label this gift choice under the question. Leave blank to use the collection name.",
         "gift_question": "Shown above the choices. Add a choice with text and a collection that has products.",
         "description_open": "Expands the description under Product details on first visit.",
         "empty_search": "Hide these shortcuts when the search page has results.",
@@ -17178,7 +17205,7 @@
         "footer_links": "Choose a menu for this footer column. Policy links appear separately below.",
         "footer_heading": "Above this column of links. Leave blank for the menu name.",
         "footer_contact": "Shows contact details or opening hours under this footer heading. Leave blank to hide the block.",
-        "promise_name": "Appears beside the icon when the terms below are also filled in.",
+        "promise_name": "Name the commitment beside the service icon. Include any limits here or in the terms.",
         "space_above": "Changes space above this section only. Standard follows the store rhythm.",
         "space_below": "Changes space below this section before the next one.",
         "section_width": "Use a reading column, the store grid or the full screen for this section.",
@@ -17191,9 +17218,9 @@
         "show_author": "Add the author beside the publication date here.",
         "journal": "Show the latest published articles from this blog here.",
         "post_limit": "Limit the number of dated links below the blog title.",
-        "external_film": "Show this film on request if no upload is selected. Supply a title, poster and captions.",
-        "poster": "Shown before play. Required for external videos.",
-        "movie_title": "Name the film above its poster and for screen readers. Required for external video.",
+        "external_film": "Play a captioned video on request if no upload is selected.",
+        "poster": "Optional picture shown before the customer starts the video.",
+        "movie_title": "Name the film above the play control. Leave blank for the video description or translated title.",
         "phone_image": "Replaces this slide’s picture on small screens. Keep the same subject and alternative text.",
         "featured_item": "Show the product here. Gift cards and products needing app input open their product page. Marked products use the theme’s personalisation field here when configured.",
         "custom_liquid": "Shows here as entered. Use trusted code only. Check headings, keyboard access and privacy before publishing."
@@ -17530,8 +17557,8 @@
         "custom-liquid": "Custom Liquid block"
       },
       "setup": {
-        "timeline": "Show up to eight real events in order in the page timeline. They run across on desktop and down on phones.",
-        "specs": "Use product or variant custom.specifications. Each row needs label, value, unit and method. Only complete measurements appear.",
+        "timeline": "Show up to eight events across the page or down the phone screen. Each needs a title or sentence. Years are optional.",
+        "specs": "Show product or variant custom.specifications rows with a label and value. Add the unit and method where relevant.",
         "box-contents": "Enter shipped items, counts and exclusions in custom.box_contents. The selected variant takes priority over the product.",
         "delivery": "Set Delivery time on products in Theme settings → Commerce facts or publish a shipping policy. This block appears for shippable variants.",
         "stock": "Set a low-stock threshold in theme settings. The selected variant must track inventory and stop selling at zero.",
@@ -17563,9 +17590,9 @@
     },
     "zh": {
       "help": {
-        "milestone_year": "真实年份显示在品牌历程的节点旁。",
-        "milestone_title": "年份下方显示这件事的名称。",
-        "milestone_sentence": "在历程标题下用一句话说明发生了什么。",
+        "milestone_year": "选填，在品牌历程事件前显示年份。",
+        "milestone_title": "在品牌历程中显示事件名称，标题和一句话至少填一项。",
+        "milestone_sentence": "在品牌历程中说明事件，标题已说明时可留空。",
         "palette": "全店主色调 brand 用于按钮与链接。优惠用 accent，页面用 surface，面板用 surface_2，文字用 on_surface，区域底色用 tint_1 至 tint_6。文字颜色会自动调整以便阅读。",
         "heading_font": "用于页面标题、商品标题和各分区标题。",
         "body_font": "用于全店的说明文字、菜单、价格和控件。",
@@ -17587,7 +17614,7 @@
         "return_header": "顾客向上滚动时，在屏幕顶部重新显示导航。",
         "account_menu": "选择页头 Shopify 账户面板内的链接。需先启用客户账户。",
         "logo": "显示在页头店名的位置。留空显示店名。",
-        "logo_size": "在页头调整标志的显示空间，始终保留完整图案。",
+        "logo_size": "调整页头店名文字或标志图片的大小。",
         "heading": "显示在这组内容上方。留空时，如有默认标题则使用默认标题。",
         "image": "显示在此区块内。请为使用读屏软件的顾客填写替代文字。",
         "collection": "按系列顺序填充此货架。留空时优先使用首页系列，其次选择商品较多的系列或全部商品。",
@@ -17653,7 +17680,7 @@
         "rows": "表格每行三列，用 | 隔开，注明单位。尺码表首行用作列名。",
         "quote": "显示在顾客署名上方，请获得授权并保留原话。",
         "author": "显示在引文下方。只使用获准公开的署名。",
-        "promise": "显示在承诺标题下方，请写明本地区的适用限制。",
+        "promise": "在服务图标旁说明承诺或适用限制，标题可留空。",
         "instruction": "显示在步骤编号旁，写明一项操作及安全注意事项。",
         "period": "显示在榜单上方，所有商品使用同一组起止日期。",
         "ranked": "榜单展示前五件可售商品。按本国扣除退货和取消后的净销量手动排序。",
@@ -17703,7 +17730,7 @@
         "banner_collection": "决定横幅链接和备用商品图。留空自动选取系列。",
         "banner_image": "显示在主横幅内。留空可使用商品图。请填写替代文字。",
         "gift_collection": "顾客点击此选项后进入所选商品系列。系列为空时隐藏选项。",
-        "gift_choice": "所选系列有商品时，显示在选礼问题下方。",
+        "gift_choice": "在问题下显示选项文字，留空使用系列名称。",
         "gift_question": "显示在选项上方。请添加一个选项，填写文字并选择有商品的系列。",
         "description_open": "顾客打开商品页时，详情区内的商品描述默认展开。",
         "empty_search": "搜索页有结果时隐藏这组快捷入口。",
@@ -17711,7 +17738,7 @@
         "footer_links": "选择本栏显示的菜单。政策链接在页脚下方单独展示。",
         "footer_heading": "显示在本栏链接上方。留空使用菜单名称。",
         "footer_contact": "在页脚标题下方展示联系方式或营业时间。留空隐藏区块。",
-        "promise_name": "同时填写下方条款后，显示在承诺图标旁。",
+        "promise_name": "在服务图标旁说明承诺，适用限制写在标题或条款中。",
         "space_above": "只调整本节上方的空间。标准跟随全店节奏。",
         "space_below": "调整本节与下一节之间的下方空间。",
         "section_width": "本节可用阅读栏、全店网格或全屏宽度。",
@@ -17724,9 +17751,9 @@
         "show_author": "在此处的发布日期旁显示作者姓名。",
         "journal": "在本行显示此博客最新发布的文章。",
         "post_limit": "限制博客标题下带日期的文章链接数量。",
-        "external_film": "未选择上传视频时，点击后加载此片。请提供标题、封面和字幕。",
-        "poster": "播放前显示。外部视频必填。",
-        "movie_title": "在封面上方和屏幕阅读器中说明片名。外部视频必填。",
+        "external_film": "未选上传视频时，顾客点击后播放此带字幕视频。",
+        "poster": "选填，顾客播放视频前显示的封面。",
+        "movie_title": "在播放按钮上方显示片名，留空使用视频描述或默认译名。",
         "phone_image": "小屏幕用此图替代主图，保持主题与替代文字一致。",
         "featured_item": "在本节展示商品。礼品卡和需要应用收集信息的商品会打开商品页。已设置主题定制文字时，标记的商品可在此填写。",
         "custom_liquid": "在此处显示代码输出。仅使用可信代码。发布前检查标题、键盘操作与隐私。"
@@ -18063,8 +18090,8 @@
         "custom-liquid": "自定义 Liquid 区块"
       },
       "setup": {
-        "timeline": "在页面的品牌历程中按顺序展示最多八条真实事件。电脑上横排，手机上竖排。",
-        "specs": "读取商品或规格的 custom.specifications。每行需填写 label、value、unit 和 method，仅展示完整测量值。",
+        "timeline": "在页面按顺序展示最多八个事件，电脑横排、手机竖排。每项填写标题或一句话，年份可选。",
+        "specs": "在商品页显示商品或规格 custom.specifications 中有名称和值的行。按需补充单位与测量方法。",
         "box-contents": "在 custom.box_contents 中填写随附物品、数量和不含项，优先显示已选规格的数据。",
         "delivery": "请在主题设置 → 交易信息中填写商品页配送时间，或发布配送政策。仅为需配送的规格显示此区块。",
         "stock": "在主题设置中填写低库存上限。仅当所选规格跟踪库存且不超卖时显示。",

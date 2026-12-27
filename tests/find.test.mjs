@@ -419,3 +419,16 @@ test('mixed search keeps the term and order when clearing two conditions without
   assert.deepEqual(Object.fromEntries(target.searchParams), { q: 'a', sort_by: 'price-ascending' })
   assert.equal(await native.locator('.active-filters').count(), 0)
 })
+
+test('clear a saved search by keyboard and keep focus in the empty field', async t => {
+  const { page, url } = await preview(t, { fixture: 'navigation' })
+  await page.goto(url + '/search?q=mug')
+  const input = page.locator('store-search input:visible').first()
+  const clear = page.locator('store-search [type=reset]:visible').first()
+  await input.press('Tab')
+  assert.ok(await clear.evaluate(el => el.matches(':focus') && el.offsetWidth >= 44 && el.offsetHeight >= 44))
+  await page.keyboard.press('Enter')
+  assert.equal(await input.inputValue(), '')
+  assert.ok(await input.evaluate(el => el.matches(':focus') && el.getAttribute('aria-expanded') === 'false'))
+  assert.equal(await clear.count(), 0)
+})

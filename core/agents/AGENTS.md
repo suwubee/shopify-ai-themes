@@ -2,6 +2,7 @@
 
 ## Start here
 
+- What an assistant can set must visibly do something. Ask for the least that makes sense, name what is missing.
 - Main colour → edit only `palette.brand` in the active `current` object or its named preset in `config/settings_data.json`. Keep section tones, all other settings and IDs. Record the previous value in DESIGN.md.
 - Look up the exact editor name below. Reuse Coupon (`sections/coupon.liquid`), FAQs (`blocks/faq.liquid` with `_question`) or Brand timeline (`blocks/timeline.liquid` with `_milestone`). Put the instance in the requested template or section group.
 - Missing component → add a reusable file in `blocks/`, a named Add section preset in `sections/content.liquid` and an editor hint for missing content. Reuse the section’s `.region`, `data-tone`, `.wrap` and `.stack`. For editorial blocks add `data-editorial` and use `@layer components` in `assets/editorial.css`. Reserve `@layer skin` in `assets/skin.css` for decoration. Use logical properties, `--space`, `--gap`, `--radius` and paired `--color-*` tokens.
@@ -23,7 +24,7 @@ Write new copy in the shop’s primary language. Read existing merchant copy or 
 
 | Request | Reuse | What must be true |
 | --- | --- | --- |
-| Deep navigation, 多级导航 | header menu_style, menu_picture, logo_size and return_header | Reuse the merchant menu and parent destinations. Account access uses account_menu when enabled. |
+| Deep navigation, 多级导航 | header menu_style, menu_picture, logo_size and return_header | Size the shop name or picture with logo_size. Reuse the merchant menu and parent destinations. Account access uses account_menu when enabled. |
 | Mixed suggestions, 混合搜索 | global suggestion_scope | Products first. Keep native search and returned facet labels, counts and links. |
 | Footer links, 页脚链接 | primary _footer-menu, optional social URLs and follow_shop | Use the shop footer once. Confirm Shop eligibility and supplied URLs. |
 | Launch signup, 开店订阅 | password launch_signup | Keep password entry and consent separate. |
@@ -47,12 +48,12 @@ Write new copy in the shop’s primary language. Read existing merchant copy or 
 | Before-after, 前后对比 | before-after | Two images, matching conditions and source. |
 | Picture beside text, 图文并排 | picture-text | picture_side and phone_first are independent. Supply the image and copy. |
 | Equal columns, 等宽分栏 | columns + _column | Two to four separate stories. Omit incomplete links. |
-| Brand timeline, 品牌历程 | timeline + _milestone | Up to eight events in order. Supply year, title and one sentence each. |
+| Brand timeline, 品牌历程 | timeline + _milestone | Up to eight events in order. Give a title or a sentence. Year and section heading are optional. |
 | Rich text, 富文本 | content with heading, text and button | Use section_width, alignment, space_above and space_below locally. |
 | Collection tiles, 系列图块 | collection-tiles | selection in order, empty for automatic. Only populated collections. |
 | Latest articles, 最新文章 | article-row | journal, post_limit and optional show_author. Use published posts. |
 | Slides, 手动轮播 | slideshow + _slide | Up to six, optional phone_image, no automatic movement. |
-| Video, 视频 | video in content | Captioned upload or YouTube/Vimeo link with poster and title. Play on request. |
+| Video, 视频 | video in content | Captioned upload or YouTube/Vimeo link. Poster and title are optional. Play on request. |
 | Featured product, 推荐单品 | featured-product | Set featured_item. Mark required input with custom.requires_customization. A configured label shows the field here. Leave it blank for app input on the product page. Keep variant changes local. |
 | Custom Liquid, 自定义代码 | custom-liquid section or block | Use supplied, reviewed Liquid only. Protect privacy, keyboard access and form boundaries. |
 | Best sellers, 热卖榜 | ranking | Net sales order, market, period and basis. |

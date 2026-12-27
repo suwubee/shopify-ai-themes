@@ -1,7 +1,7 @@
 {% doc %}
   Add one reviewed instruction. No parameters.
 {% enddoc %}
-{% if block.settings.instruction != blank %}
+{% if block.settings.heading != blank or block.settings.instruction != blank %}
   <li {{ block.shopify_attributes }}>
     {% if block.settings.image %}{{ block.settings.image | image_url: width: 740 | image_tag: loading: 'lazy' }}{% endif %}
     {% if block.settings.heading != blank %}<strong>{{ block.settings.heading | escape }}</strong>{% endif %}

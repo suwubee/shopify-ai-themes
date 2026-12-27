@@ -12,7 +12,7 @@
     {% if copy != blank %}<div class="story-copy">{{ copy }}</div>{% endif %}
   </div>
 {% elsif request.design_mode %}
-  <div class="wrap preview-cards" {{ block.shopify_attributes }}>{{ 'editor.empty' | t }}</div>
+  <div class="wrap preview-cards" {{ block.shopify_attributes }}>{{ 'editor.column' | t }}</div>
 {% endif %}
 
 {% schema %}

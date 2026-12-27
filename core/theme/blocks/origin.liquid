@@ -21,7 +21,18 @@
 {% elsif request.design_mode %}
   <div class="module module-hint" data-fact data-tone="{{ block.settings.tone }}" {{ block.shopify_attributes }}>
     <strong>{{ 'marketing.origin' | t }}</strong>
-    <span>{{ 'guidance.origin' | t }}</span>
+    <span>
+      {% if closest.product == blank %}
+        {{ 'editor.product' | t }}
+      {% else %}
+        {% if proof == blank %}{{ 'guidance.origin' | t }}{% else %}
+          {% if proof.origin.value == blank %}{{ 'editor.origin' | t }} {% endif %}
+          {% if proof.subject.value == blank %}{{ 'editor.scope' | t }} {% endif %}
+          {% if proof.reference.value == blank %}{{ 'editor.source' | t }} {% endif %}
+          {% if date <= 0 or date > now %}{{ 'editor.reviewed' | t }} {% endif %}
+        {% endif %}
+      {% endif %}
+    </span>
   </div>
 {% endif %}
 

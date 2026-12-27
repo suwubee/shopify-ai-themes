@@ -159,6 +159,12 @@ class StoreSearch extends HTMLElement {
       this.request?.abort()
       panel.hidden = true
     }
+    input.form.addEventListener('reset', event => {
+      event.preventDefault()
+      input.value = ''
+      close()
+      input.focus()
+    }, { signal })
     input.addEventListener('compositionend', () => input.dispatchEvent(new Event('input')), { signal })
     input.addEventListener('input', event => {
       close()

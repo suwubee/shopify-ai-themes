@@ -68,7 +68,7 @@ test('only the first section prioritises the first slide, and no empty widget re
   const missing = documentFor({
     slides: section('slideshow', {}, { first: section('_slide') }),
     feature: section('featured-product',{ featured_item: 'missing' }),
-    movie: section('content', {}, { movie: section('video',{ external_film:'https://youtu.be/example' }) }),
+    movie: section('content', {}, { movie: section('video',{ poster:'studio' }) }),
     code: section('custom-liquid', {custom_liquid:'  '})
   })
   assert.doesNotMatch(view.compose(missing), /class="region|Liquid error|<iframe|preview-cards/)

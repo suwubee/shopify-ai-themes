@@ -17,7 +17,21 @@
 {% elsif request.design_mode %}
   <div class="module module-hint" data-fact data-tone="{{ block.settings.tone }}" {{ block.shopify_attributes }}>
     <strong>{{ 'marketing.stock' | t }}</strong>
-    <span>{{ 'guidance.stock' | t }}</span>
+    <span>
+      {% if closest.product == blank %}
+        {{ 'editor.product' | t }}
+      {% else %}
+        {% if chosen == blank %}{{ 'editor.variant' | t }}{% else %}
+          {% if chosen.inventory_management == blank %}{{ 'editor.tracking' | t }} {% endif %}
+          {% if chosen.inventory_policy != 'deny' %}{{ 'editor.overselling' | t }} {% endif %}
+          {% if low_stock_limit <= 0 %}
+            {{ 'editor.threshold' | t }}
+          {% elsif chosen.available == false or chosen.inventory_quantity <= 0 or chosen.inventory_quantity > low_stock_limit %}
+            {{ 'guidance.stock' | t }}
+          {% endif %}
+        {% endif %}
+      {% endif %}
+    </span>
   </div>
 {% endif %}
 

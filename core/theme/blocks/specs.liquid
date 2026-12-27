@@ -1,6 +1,7 @@
 {% doc %}
-  Connect measured specification rows with units and methods. No parameters.
+  Show a label and value, plus a unit and method when supplied. No parameters.
 {% enddoc %}
+{% assign title = 'marketing.specs' | t %}
 {% if closest.product %}<!--variant:{{ block.id }}-->{% endif %}
 {% capture panel %}
   {% if closest.product %}
@@ -8,14 +9,14 @@
     {% assign rows = item.selected_or_first_available_variant.metafields.custom.specifications.value | default: item.metafields.custom.specifications.value %}
     {% capture facts %}
       {% for row in rows %}
-        {% if row.label.value != blank and row.value.value != blank and row.unit.value != blank and row.method.value != blank %}
-          <div><dt>{{ row.label.value | escape }}</dt><dd>{{ row.value.value | escape }} {{ row.unit.value | escape }}<small>{{ row.method.value | escape }}</small></dd></div>
+        {% if row.label.value != blank and row.value.value != blank %}
+          <div><dt>{{ row.label.value | escape }}</dt><dd>{{ row.value.value | escape }}{% if row.unit.value != blank %} {{ row.unit.value | escape }}{% endif %}{% if row.method.value != blank %}<small>{{ row.method.value | escape }}</small>{% endif %}</dd></div>
         {% endif %}
       {% endfor %}
     {% endcapture %}
     {% assign facts = facts | strip %}
     {% if facts != blank %}
-      <details class="fold"{% if block.settings.expanded %} open{% endif %}><summary>{{ 'marketing.specs' | t }}</summary><dl>{{ facts }}</dl></details>
+      <details class="fold"{% if block.settings.expanded %} open{% endif %}><summary>{{ block.settings.heading | default: title | escape }}</summary><dl>{{ facts }}</dl></details>
     {% endif %}
   {% endif %}
 {% endcapture %}
@@ -25,7 +26,9 @@
 {% elsif request.design_mode %}
   <div class="module module-hint" data-fact data-tone="{{ block.settings.tone }}" {{ block.shopify_attributes }}>
     <strong>{{ 'marketing.specs' | t }}</strong>
-    <span>{{ 'guidance.specs' | t }}</span>
+    <span>
+      {% if closest.product == blank %}{{ 'editor.product' | t }}{% else %}{{ 'guidance.specs' | t }}{% endif %}
+    </span>
   </div>
 {% endif %}
 
@@ -99,6 +102,12 @@
       "label": "t:fields.expanded",
       "info": "t:help.expanded",
       "default": false
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:fields.heading",
+      "info": "t:help.heading"
     }
   ],
   "presets": [

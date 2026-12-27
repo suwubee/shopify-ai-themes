@@ -11,6 +11,7 @@
   @param {string} terms - Eligibility and exclusions.
   @param {string} [code] - Discount code for a coupon.
   @param {boolean} [deadline] - Show the deadline without a code.
+  @param {boolean} explain - Report missing fields on the editable campaign itself.
   @param {boolean} [clock] - Include a live count.
 {% enddoc %}
 {% liquid
@@ -19,31 +20,27 @@
   assign start = starts_at | date: '%s' | plus: 0
   assign finish = ends_at | date: '%s' | plus: 0
   assign instants = starts_at | append: '|' | append: ends_at | split: '|'
-  assign valid = true
+  assign wrong_market = false
+  assign bad_start = false
+  assign bad_end = false
   unless market == blank or countries contains localization.country.iso_code
-    assign valid = false
+    assign wrong_market = true
   endunless
   if starts_at != blank
     if start <= 0 or start > now
-      assign valid = false
+      assign bad_start = true
     endif
   else
     assign start = 0
   endif
   if ends_at != blank and finish <= now
-    assign valid = false
-  endif
-  if deadline
-    if ends_at == blank or benefit == blank and terms == blank
-      assign valid = false
-    endif
-  elsif code == blank or terms == blank
-    assign valid = false
+    assign bad_end = true
   endif
   for instant in instants
     if instant == blank
       continue
     endif
+    assign malformed = false
     assign separator = instant | slice: 10, 1
     assign zone = instant | slice: 19, 1
     assign epoch = instant | date: '%s'
@@ -53,27 +50,47 @@
     assign minute = instant | slice: 14, 2 | plus: 0
     assign second = instant | slice: 17, 2 | plus: 0
     if minute > 59 or second > 59 or separator != 'T' or epoch == instant or epoch == blank or local_day != day or hour > 23
-      assign valid = false
+      assign malformed = true
     elsif zone == 'Z'
       unless instant.size == 20
-        assign valid = false
+        assign malformed = true
       endunless
     elsif zone == '+' or zone == '-'
       assign offset = instant | slice: 20, 2 | plus: 0
       assign minutes = instant | slice: 23, 2 | plus: 0
       assign colon = instant | slice: 22, 1
       if offset > 14 or minutes > 59 or offset == 14 and minutes != 0
-        assign valid = false
+        assign malformed = true
       endif
       unless instant.size == 25 and colon == ':'
-        assign valid = false
+        assign malformed = true
       endunless
     else
-      assign valid = false
+      assign malformed = true
+    endif
+    if malformed
+      if instant == starts_at
+        assign bad_start = true
+      else
+        assign bad_end = true
+      endif
     endif
   endfor
+  if deadline and ends_at == blank
+    assign bad_end = true
+  endif
+  assign eligible = true
+  if wrong_market or bad_start or bad_end
+    assign eligible = false
+  elsif deadline
+    if benefit == blank and terms == blank
+      assign eligible = false
+    endif
+  elsif code == blank or terms == blank
+    assign eligible = false
+  endif
 %}
-{% if valid %}
+{% if eligible %}
   <copy-coupon class="campaign{% if deadline %} timing{% endif %}"{% if ends_at != blank %} data-end="{{ finish }}"{% endif %} data-start="{{ start }}"{% if campaign_id != blank %} data-campaign="{{ campaign_id | escape }}"{% endif %}>
     <div>
       <strong>{{ benefit | default: terms | escape }}</strong>
@@ -102,4 +119,14 @@
       </div>
     {% endunless %}
   </copy-coupon>
+{% elsif request.design_mode and explain %}
+  {% if wrong_market %}{{ 'editor.market' | t }} {% endif %}
+  {% if bad_start %}{{ 'editor.start' | t }} {% endif %}
+  {% if bad_end %}{{ 'editor.end' | t }} {% endif %}
+  {% if deadline %}
+    {% if benefit == blank and terms == blank %}{{ 'editor.benefit' | t }}{% endif %}
+  {% else %}
+    {% if code == blank %}{{ 'editor.code_missing' | t }} {% endif %}
+    {% if terms == blank %}{{ 'editor.terms' | t }}{% endif %}
+  {% endif %}
 {% endif %}

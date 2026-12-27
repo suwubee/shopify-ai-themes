@@ -48,7 +48,7 @@
 | F03 | 色卡与试色 | swatch | S4 或卡片 | 是 | 选项色样 |
 | F05 | 前后效果对照 | before-after | S8 | 否 | 两图、同条件说明及来源 |
 | F06 | 使用步骤 | steps | S8 | 否 | 在 _step 中填步骤 |
-| F07 | 短视频演示 | video | S0 或 S8 | 否 | 带封面的视频 |
+| F07 | 短视频演示 | video | S0 或 S8 | 否 | 带字幕的上传视频或 YouTube 或 Vimeo 链接 |
 | F08 | 包装清单 | box-contents | S8 或 S1 旁 | 否 | custom.box_contents |
 | F09 | 规格对照表 | specs | S8 或比较栏 | 否 | custom.specifications 参数行。Market 和 Trail 商品页已放置。 |
 | F10 | 常见问题 | faq, _faq | S8 或首页后段 | 否 | 问题及答案 |

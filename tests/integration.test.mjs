@@ -6,11 +6,16 @@ import { documentFor, section } from './arrangements.mjs'
 const entry = year => section('_milestone', { year, title: 'Tools & materials', sentence: 'We opened the workshop.' })
 const story = blocks => documentFor({ story: section('content', {}, { history: section('timeline', {}, blocks) }) })
 
-test('timeline requires complete merchant entries and keeps the first eight in order', () => {
+test('timeline keeps entries with a title or sentence and keeps the first eight in order', () => {
   const view = renderer()
-  const empty = story({ one: entry(''), two: section('_milestone', { year: '2000' }) })
+  const empty = story({ one: section('_milestone'), two: section('_milestone', { year: '2000' }) })
   assert.doesNotMatch(view.compose(empty), /timeline|class="region"|2000/)
   assert.match(renderer({ designMode: true }).compose(empty), /data-shopify-editor-block/)
+  const partial = story({ a: section('_milestone', { year: '2019', title: '创立工作室' }), b: section('_milestone', { sentence: 'Opened the studio.' }) })
+  partial.sections.story.blocks.history.settings.heading = 'Our story & craft'
+  const result = view.compose(partial)
+  assert.match(result, /Our story &amp; craft[^]*2019[^]*创立工作室[^]*Opened the studio/)
+  assert.doesNotMatch(result, /<(strong|h3|p)>\s*<\/\1>/)
   const entries = Object.fromEntries(Array.from({ length: 9 }, (_, i) => ['year' + i, entry(String(2000 + i))]))
   const html = view.compose(story(entries))
   assert.equal(html.match(/<li\b/g).length, 8)

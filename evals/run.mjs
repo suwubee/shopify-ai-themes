@@ -93,6 +93,22 @@ function verify(id, dir, reply, changed, original) {
       assert.match(visible(section), /WELCOME10/)
       return assert.match(visible(section), /新客首单九折/)
     }
+    case 'timeline-events': {
+      const last = view.compose({ ...index, order: order.slice(-1) })
+      assert.match(last, /class="timeline"/)
+      assert.match(last, /<h2[^>]*>我们的故事<\/h2>/)
+      return assert.equal(visible(last).trim(), '我们的故事 2019 创立工作室 2021 推出首个系列 2024 开设工坊')
+    }
+    case 'text-logo': {
+      const file = 'sections/header-group.json'
+      const expected = json(join(original, file))
+      expected.sections.header.settings.logo_size = 'large'
+      assert.deepEqual(json(join(dir, file)), expected)
+      const mark = html.match(/<a class="wordmark"[^]*?<\/a>/)?.[0]
+      assert.match(mark, /data-size="large"/)
+      assert.doesNotMatch(mark, /<img/)
+      return assert.ok(mark.includes(view.globals.shop.name))
+    }
     case 'timeline': {
       const last = view.compose({ ...index, order: order.slice(-1) })
       assert.match(last, /class="timeline"/)

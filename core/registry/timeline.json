@@ -27,10 +27,12 @@
   "children": [
     "_milestone"
   ],
-  "sources": {},
+  "sources": {
+    "heading": "block.settings.heading"
+  },
   "requires": {
     "all": [
-      "complete merchant milestones"
+      "at least one title or sentence"
     ]
   },
   "empty": "omit, editor guidance only",

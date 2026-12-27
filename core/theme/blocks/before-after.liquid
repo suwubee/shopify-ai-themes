@@ -1,10 +1,11 @@
 {% doc %}
   Choose two pictures taken under matching conditions. Give dates and a source. No parameters.
 {% enddoc %}
+{% assign label = 'marketing.before-after' | t %}
 {% capture panel %}
   {% if block.settings.before != blank and block.settings.after != blank and block.settings.conditions != blank and block.settings.source != blank %}
     <details class="fold reveal">
-      <summary aria-controls="Panel-{{ section.id }}-{{ block.id }}"><span class="preview">{{ block.settings.before | image_url: width: 84 | image_tag: loading: 'lazy', alt: '' }}{{ 'marketing.before-after' | t }}</span></summary>
+      <summary aria-controls="Panel-{{ section.id }}-{{ block.id }}"><span class="preview">{{ block.settings.before | image_url: width: 84 | image_tag: loading: 'lazy', alt: '' }}{{ block.settings.heading | default: label | escape }}</span></summary>
     </details>
     <div class="revealed" id="Panel-{{ section.id }}-{{ block.id }}">
       <photo-pair>
@@ -21,17 +22,21 @@
 {% endcapture %}
 {% assign panel = panel | strip %}
 {% if panel != blank %}
-  {% assign feature_title = 'marketing.before-after' | t %}
   <div class="module m-before-after" data-tone="{{ block.settings.tone }}" data-marketing data-display="{{ block.settings.display }}" {{ block.shopify_attributes }}>
     <div class="stage">
-      <h2 class="feature-title">{{ block.settings.heading | default: feature_title | escape }}</h2>
+      <h2 class="feature-title">{{ block.settings.heading | default: label | escape }}</h2>
       {{ panel }}
     </div>
   </div>
 {% elsif request.design_mode %}
   <div class="module module-hint" data-marketing data-display="{{ block.settings.display }}" data-tone="{{ block.settings.tone }}" {{ block.shopify_attributes }}>
     <strong>{{ 'marketing.before-after' | t }}</strong>
-    <span>{{ 'guidance.before-after' | t }}</span>
+    <span>
+      {% if block.settings.before == blank %}{{ 'editor.before' | t }} {% endif %}
+      {% if block.settings.after == blank %}{{ 'editor.after' | t }} {% endif %}
+      {% if block.settings.conditions == blank %}{{ 'editor.conditions' | t }} {% endif %}
+      {% if block.settings.source == blank %}{{ 'editor.source' | t }} {% endif %}
+    </span>
   </div>
 {% endif %}
 

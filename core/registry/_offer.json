@@ -34,10 +34,10 @@
   },
   "requires": {
     "all": [
-      "available variant"
+      "available variant and a volume price, eligible campaign or note"
     ]
   },
-  "empty": "omit",
+  "empty": "omit, editor guidance only",
   "heightPx": {
     "market": 44,
     "joy": 44

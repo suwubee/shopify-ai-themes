@@ -2,7 +2,7 @@
 {% assign children = children | strip %}
 {% if children != blank or request.design_mode %}
   <div class="region" data-tone="{{ section.settings.tone }}"{% render 'section-layout', above: section.settings.space_above, below: section.settings.space_below, width: section.settings.section_width, alignment: section.settings.alignment, reading: false %}>
-    <div class="wrap stack content">{% if children != blank %}{{ children }}{% else %}<span>{{ 'editor.empty' | t }}</span>{% endif %}</div>
+    <div class="wrap stack content">{% if children != blank %}{{ children }}{% else %}<span>{{ 'editor.blocks' | t }}</span>{% endif %}</div>
   </div>
 {% endif %}
 

@@ -1,6 +1,7 @@
 {% doc %}
   Select a size chart page or enter headings and measurements. No parameters.
 {% enddoc %}
+{% assign title = 'marketing.size-guide' | t %}
 {% capture panel %}
   {% capture chart %}
     {% if block.settings.guide != blank and block.settings.guide.content != blank %}
@@ -12,7 +13,7 @@
   {% assign chart = chart | strip %}
   {% if chart != blank %}
     <size-chart data-option="{{ block.settings.option_name | escape }}" data-close="{{ 'general.close' | t }}">
-      <details class="fold"><summary>{{ 'marketing.size-guide' | t }}</summary><div class="chart">{{ chart }}</div></details>
+      <details class="fold"><summary>{{ block.settings.heading | default: title | escape }}</summary><div class="chart">{{ chart }}</div></details>
     </size-chart>
   {% endif %}
 {% endcapture %}
@@ -101,6 +102,12 @@
       "id": "rows",
       "label": "t:fields.rows",
       "info": "t:help.rows"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:fields.heading",
+      "info": "t:help.heading"
     }
   ],
   "presets": [

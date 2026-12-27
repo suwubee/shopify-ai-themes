@@ -4,7 +4,7 @@
 {% if block.settings.link != blank and block.settings.label != blank %}
   <a class="button" href="{{ block.settings.link | escape }}" {{ block.shopify_attributes }}>{{ block.settings.label | escape }}</a>
 {% elsif request.design_mode %}
-  <span {{ block.shopify_attributes }}>{{ 'editor.empty' | t }}</span>
+  <span {{ block.shopify_attributes }}>{% if block.settings.link == blank and block.settings.label == blank %}{{ 'editor.button' | t }}{% elsif block.settings.link == blank %}{{ 'editor.button_link' | t }}{% else %}{{ 'editor.button_label' | t }}{% endif %}</span>
 {% endif %}
 
 {% schema %}

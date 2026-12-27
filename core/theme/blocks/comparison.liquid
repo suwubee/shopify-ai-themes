@@ -1,16 +1,19 @@
 {% doc %}
   Name both items, the basis, date and source. Add comparable rows. No parameters.
 {% enddoc %}
+{% assign label = 'marketing.comparison' | t %}
 {% capture panel %}
   {% assign checked = block.settings.as_of | date: '%Y-%m-%d' %}
   {% assign today = 'now' | date: '%Y-%m-%d' %}
   {% assign epoch = block.settings.as_of | date: '%s' | plus: 0 %}
+  {% comment %}Keep the first comparison row out of size chart mode while checking missing names.{% endcomment %}
+  {% assign subject = block.settings.subject | default: label %}
+  {% capture table %}{% render 'measurements', rows: block.settings.rows, subject: subject, other: block.settings.other %}{% endcapture %}
+  {% assign table = table | strip %}
   {% if block.settings.subject != blank and block.settings.other != blank and block.settings.subject != block.settings.other and block.settings.basis != blank and block.settings.source != blank and epoch > 0 and checked == block.settings.as_of and checked <= today %}
-    {% capture table %}{% render 'measurements', rows: block.settings.rows, subject: block.settings.subject, other: block.settings.other %}{% endcapture %}
-    {% assign table = table | strip %}
     {% if table != blank %}
       <details class="fold reveal">
-        <summary aria-controls="Panel-{{ section.id }}-{{ block.id }}">{{ 'marketing.comparison' | t }} · {{ block.settings.subject | escape }} / {{ block.settings.other | escape }}</summary>
+        <summary aria-controls="Panel-{{ section.id }}-{{ block.id }}">{{ block.settings.heading | default: label | escape }} · {{ block.settings.subject | escape }} / {{ block.settings.other | escape }}</summary>
       </details>
       <div class="revealed" id="Panel-{{ section.id }}-{{ block.id }}">
         {{ table }}
@@ -21,17 +24,24 @@
 {% endcapture %}
 {% assign panel = panel | strip %}
 {% if panel != blank %}
-  {% assign feature_title = 'marketing.comparison' | t %}
   <div class="module m-comparison" data-tone="{{ block.settings.tone }}" data-marketing data-display="{{ block.settings.display }}" {{ block.shopify_attributes }}>
     <div class="stage">
-      <h2 class="feature-title">{{ block.settings.heading | default: feature_title | escape }}</h2>
+      <h2 class="feature-title">{{ block.settings.heading | default: label | escape }}</h2>
       {{ panel }}
     </div>
   </div>
 {% elsif request.design_mode %}
   <div class="module module-hint" data-marketing data-display="{{ block.settings.display }}" data-tone="{{ block.settings.tone }}" {{ block.shopify_attributes }}>
     <strong>{{ 'marketing.comparison' | t }}</strong>
-    <span>{{ 'guidance.comparison' | t }}</span>
+    <span>
+      {% if block.settings.subject == blank %}{{ 'editor.subject' | t }} {% endif %}
+      {% if block.settings.other == blank %}{{ 'editor.other' | t }} {% endif %}
+      {% if block.settings.basis == blank %}{{ 'editor.basis' | t }} {% endif %}
+      {% if block.settings.source == blank %}{{ 'editor.source' | t }} {% endif %}
+      {% if block.settings.subject != blank and block.settings.subject == block.settings.other %}{{ 'editor.distinct' | t }} {% endif %}
+      {% if epoch <= 0 or checked != block.settings.as_of or checked > today %}{{ 'editor.as_of' | t }} {% endif %}
+      {% if table == blank %}{{ 'editor.rows' | t }} {% endif %}
+    </span>
   </div>
 {% endif %}
 

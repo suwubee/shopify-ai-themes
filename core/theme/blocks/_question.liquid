@@ -8,7 +8,7 @@
     {% render 'prose', content: block.settings.answer %}
   </details>
 {% elsif request.design_mode %}
-  <div class="module-hint" {{ block.shopify_attributes }}>{{ 'guidance._question' | t }}</div>
+  <div class="module-hint" {{ block.shopify_attributes }}>{% if block.settings.question == blank and answer == blank %}{{ 'guidance._question' | t }}{% elsif answer == blank %}{{ 'editor.faq_answer' | t }}{% else %}{{ 'editor.faq_question' | t }}{% endif %}</div>
 {% endif %}
 
 {% schema %}

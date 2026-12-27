@@ -6,7 +6,8 @@
   {% assign destinations = section.settings.destinations.links | default: collections %}
   {% for group in destinations limit: 50 %}
     {% if section.settings.destinations.links == blank %}
-      {% if group.products_count == 0 %}{% continue %}{% endif %}
+      {% assign count = group.products_count | default: 0 %}
+      {% if count == 0 %}{% continue %}{% endif %}
     {% endif %}
     {% assign shown = shown | plus: 1 %}
     <a href="{{ group.url | escape }}"{% if section.settings.link_style == 'pills' %} data-tone="tint_{{ shown }}"{% endif %}>
@@ -31,6 +32,8 @@
       </shelf-controls>
     </div>
   </div>
+{% elsif request.design_mode and visible %}
+  <small class="wrap preview-cards">{{ 'editor.shortcuts' | t }}</small>
 {% endif %}
 
 {% schema %}

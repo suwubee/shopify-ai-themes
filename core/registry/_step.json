@@ -32,7 +32,7 @@
   },
   "requires": {
     "all": [
-      "Add one reviewed instruction."
+      "heading or instruction"
     ]
   },
   "empty": "omit, editor guidance only",

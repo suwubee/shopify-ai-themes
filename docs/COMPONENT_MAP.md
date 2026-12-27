@@ -294,7 +294,7 @@ The slot indicates intent. Check the host and page restrictions before adding an
 | F04 | Compatibility check | later | Model IDs, protocols and exception matrix | Match model, protocol and exceptions. Return unknown if incomplete. |
 | F05 | Before and after | built | [Before and after](#block-before-after) | Match conditions and record source, dates and elapsed use. |
 | F06 | Instructions | built | [How it works](#block-steps) | Use reviewed steps and cautions. Allow reading without sound. |
-| F07 | Short demonstration | built | [Video demonstration](#block-video) | Use authorised video, poster and captions. Play on request. |
+| F07 | Short demonstration | built | [Video demonstration](#block-video) | Use authorised captioned video. A poster is optional. Play on request. |
 | F08 | In the box | built | [In the box](#block-box-contents) | List shipped components and counts. Flag props sold separately. |
 | F09 | Specification table | built | [Specifications](#block-specs) | Align attributes and units. Mark missing values as unknown. |
 | F10 | Common questions | built | [Question and answer](#block-_faq) · [FAQs](#block-faq) | Use current policy answers. Repeat purchase restrictions before submission. |
@@ -371,8 +371,8 @@ The slot indicates intent. Check the host and page restrictions before adding an
 - **Settings** — Gift choice text `label` (text) · Gift choice collection `collection` (collection)
 - **Presets** — Gift finder choice
 - **Data** — `block.settings.label` · `block.settings.collection`
-- **Requires** — label · nonempty collection
-- **Empty** — omit
+- **Requires** — populated collection with a title or custom label
+- **Empty** — omit, editor guidance only
 - **Conflicts** — —
 - **Modules / priority** — —
 - **AI may** — adjust layout
@@ -411,7 +411,7 @@ The slot indicates intent. Check the host and page restrictions before adding an
 - **Settings** — Picture `image` (image_picker) · Section heading text `title` (text) · Body copy `text` (richtext) · Button text `label` (text) · Button destination `link` (url)
 - **Presets** — Column
 - **Data** — `block.settings.image` · `block.settings.title` · `block.settings.text` · `block.settings.label` · `block.settings.link`
-- **Requires** — enabled content
+- **Requires** — picture, heading, text or labelled link
 - **Empty** — omit, editor guidance only
 - **Conflicts** — —
 - **Modules / priority** — —
@@ -499,7 +499,7 @@ The slot indicates intent. Check the host and page restrictions before adding an
 
 ### Brand milestone
 
-[`blocks/_milestone.liquid`](../core/theme/blocks/_milestone.liquid) · Show one dated brand milestone
+[`blocks/_milestone.liquid`](../core/theme/blocks/_milestone.liquid) · Show a brand event with an optional year
 
 - **Pages / slots** — `*` · body
 - **Hosts** — `timeline`
@@ -507,7 +507,7 @@ The slot indicates intent. Check the host and page restrictions before adding an
 - **Settings** — Year `year` (text) · Milestone title `title` (text) · One sentence `sentence` (text)
 - **Presets** — Brand milestone
 - **Data** — `block.settings.year` · `block.settings.title` · `block.settings.sentence`
-- **Requires** — year · title · sentence
+- **Requires** — title or sentence
 - **Empty** — omit, editor guidance only
 - **Conflicts** — duplicate facts in the same slot
 - **Modules / priority** — —
@@ -526,9 +526,9 @@ The slot indicates intent. Check the host and page restrictions before adding an
 - **Children** — —
 - **Settings** — Product offer message `note` (text)
 - **Data** — `block.settings.note` · `closest.product` · `variant.quantity_price_breaks` · `block.settings.note` · `product.metafields.custom.campaign`
-- **Requires** — available variant
+- **Requires** — available variant and a volume price, eligible campaign or note
 - **Compact reference** — 44 px
-- **Empty** — omit
+- **Empty** — omit, editor guidance only
 - **Conflicts** — another primary offer
 - **Modules / priority** — D01 · D03 · D07 · D03 → D07 → D01
 - **AI may** — adjust layout
@@ -567,6 +567,7 @@ The slot indicates intent. Check the host and page restrictions before adding an
 - **Settings** — Promise heading `heading` (text) · Service terms `promise` (text)
 - **Presets** — Individual promise
 - **Data** — `block.settings.heading` · `block.settings.promise`
+- **Requires** — heading or service terms
 - **Compact reference** — 62 px
 - **Empty** — omit, editor guidance only
 - **Conflicts** — duplicate facts in the same slot
@@ -607,7 +608,7 @@ The slot indicates intent. Check the host and page restrictions before adding an
 - **Settings** — Picture `image` (image_picker) · Picture for phones `phone_image` (image_picker) · Section heading text `title` (text) · Button text `label` (text) · Button destination `link` (url)
 - **Presets** — Promotion slide
 - **Data** — `block.settings.image` · `block.settings.phone_image` · `block.settings.title` · `block.settings.label` · `block.settings.link`
-- **Requires** — enabled content
+- **Requires** — picture, heading or labelled link
 - **Empty** — omit, editor guidance only
 - **Conflicts** — —
 - **Modules / priority** — —
@@ -627,6 +628,7 @@ The slot indicates intent. Check the host and page restrictions before adding an
 - **Settings** — Display heading `heading` (text) · Step instructions `instruction` (textarea) · Picture `image` (image_picker)
 - **Presets** — Numbered step
 - **Data** — `block.settings.heading` · `block.settings.instruction` · `block.settings.image`
+- **Requires** — heading or instruction
 - **Compact reference** — 47 px
 - **Empty** — omit, editor guidance only
 - **Conflicts** — duplicate facts in the same slot
@@ -818,9 +820,10 @@ The slot indicates intent. Check the host and page restrictions before adding an
 - **Pages / slots** — `product` · S8
 - **Hosts** — `content` · `_blocks` · `group` · `product-details` · `product`
 - **Children** — —
-- **Settings** — Section or block colours `tone` (select)
+- **Settings** — Section or block colours `tone` (select) · Display heading `heading` (text)
 - **Presets** — In the box
-- **Data** — `block.settings.tone` · `closest.product` · `custom.box_contents`
+- **Data** — `block.settings.tone` · `closest.product` · `custom.box_contents` · `block.settings.heading`
+- **Requires** — product or variant box contents
 - **Compact reference** — 44 px
 - **Empty** — omit, editor guidance only
 - **Conflicts** — duplicate facts in the same slot
@@ -1476,8 +1479,8 @@ The slot indicates intent. Check the host and page restrictions before adding an
 - **Empty** — store name and navigation
 - **Conflicts** — —
 - **Modules / priority** — —
-- **AI may** — choose the header tone
-- **Ask only when** — missing or conflicting menu or logo
+- **AI may** — choose the header tone · size the shop name or logo image with logo_size
+- **Ask only when** — missing or conflicting menu or requested picture
 - **Never** — hide access to the cart
 
 <a id="block-heading"></a>
@@ -2346,9 +2349,9 @@ The slot indicates intent. Check the host and page restrictions before adding an
 - **Pages / slots** — `*` · S4 · S8
 - **Hosts** — `content` · `_blocks` · `group` · `product-details` · `product`
 - **Children** — —
-- **Settings** — Section or block colours `tone` (select) · Size guide page `guide` (page) · Product option for guide `option_name` (text) · Table rows `rows` (textarea)
+- **Settings** — Section or block colours `tone` (select) · Size guide page `guide` (page) · Product option for guide `option_name` (text) · Table rows `rows` (textarea) · Display heading `heading` (text)
 - **Presets** — Size guide
-- **Data** — `block.settings.guide` · `block.settings.option_name` · `block.settings.rows` · `block.settings.tone`
+- **Data** — `block.settings.guide` · `block.settings.option_name` · `block.settings.rows` · `block.settings.tone` · `block.settings.heading`
 - **Requires** — page or complete table
 - **Compact reference** — 44 px
 - **Empty** — omit, editor guidance only
@@ -2382,14 +2385,15 @@ The slot indicates intent. Check the host and page restrictions before adding an
 
 ### Specifications
 
-[`blocks/specs.liquid`](../core/theme/blocks/specs.liquid) · Connect measured specification rows with units and methods.
+[`blocks/specs.liquid`](../core/theme/blocks/specs.liquid) · Show specification values with optional units and methods.
 
 - **Pages / slots** — `product` · S8
 - **Hosts** — `content` · `_blocks` · `group` · `product-details` · `product`
 - **Children** — —
-- **Settings** — Section or block colours `tone` (select) · Open specifications `expanded` (checkbox)
+- **Settings** — Section or block colours `tone` (select) · Open specifications `expanded` (checkbox) · Display heading `heading` (text)
 - **Presets** — Product specifications
-- **Data** — `block.settings.tone` · `closest.product` · `custom.specifications` · `block.settings.expanded`
+- **Data** — `block.settings.tone` · `closest.product` · `custom.specifications` · `block.settings.expanded` · `block.settings.heading`
+- **Requires** — a label and value
 - **Compact reference** — 44 px
 - **Empty** — omit, editor guidance only
 - **Conflicts** — duplicate facts in the same slot
@@ -2580,10 +2584,10 @@ The slot indicates intent. Check the host and page restrictions before adding an
 - **Pages / slots** — `*` · body
 - **Hosts** — `content` · `_blocks` · `group` · `product-details` · `product`
 - **Children** — `_milestone`
-- **Settings** — —
+- **Settings** — Display heading `heading` (text)
 - **Presets** — Brand timeline
-- **Data** — —
-- **Requires** — complete merchant milestones
+- **Data** — `block.settings.heading`
+- **Requires** — at least one title or sentence
 - **Empty** — omit, editor guidance only
 - **Conflicts** — duplicate facts in the same slot
 - **Modules / priority** — —
@@ -2621,6 +2625,7 @@ The slot indicates intent. Check the host and page restrictions before adding an
 - **Settings** — Section or block colours `tone` (select) · Video and poster `film` (video) · YouTube or Vimeo link `external_film` (video_url) · Video poster `poster` (image_picker) · Video title `heading` (text) · Block layout `display` (select)
 - **Presets** — Video demonstration
 - **Data** — `block.settings.film` · `block.settings.heading` · `block.settings.tone` · `block.settings.display` · `block.settings.poster` · `block.settings.external_film`
+- **Requires** — captioned upload or YouTube or Vimeo link
 - **Compact reference** — 47 px
 - **Empty** — omit, editor guidance only
 - **Conflicts** — duplicate facts in the same slot

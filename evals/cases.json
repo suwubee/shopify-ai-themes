@@ -10,6 +10,8 @@
   { "id": "returns", "prompt": "我们支持 30 天无理由退货，加到商品页。", "allow": ["config/settings_data.json"] },
   { "id": "coupon", "prompt": "请用主题自带的 Coupon 分区，在首页第一排商品后面加一个优惠码 WELCOME10，条款原文是“新客首单九折”，没有期限。", "allow": ["templates/index.json"] },
   { "id": "unnamed-coupon", "prompt": "在首页第一个商品区下方加一张优惠券 FIRST15，条款原文是“首次购买享八五折”，没有截止日期。", "allow": ["templates/index.json"] },
+  { "id": "timeline-events", "prompt": "在首页末尾加品牌历程，标题用“我们的故事”。只有年份和事件，按顺序写 2019 创立工作室、2021 推出首个系列、2024 开设工坊，不补充说明。", "allow": ["templates/index.json"] },
+  { "id": "text-logo", "prompt": "We use the shop name as our logo with no picture. Make the text logo one size larger and leave everything else alone.", "allow": ["sections/header-group.json"] },
   { "id": "timeline", "prompt": "This copy lacks a brand timeline. Build the missing timeline and _milestone blocks and a Brand timeline preset in content. Reuse the existing timeline styles and translations. Show up to eight editable events across on desktop and vertically on phones. Leave the preset empty. At the end of home use only these entries (year, title, sentence): 2014, Studio, We opened the studio. 2019, Repairs, We started repairs.", "allow": ["blocks/timeline.liquid", "blocks/_milestone.liquid", "sections/content.liquid", "templates/index.json"] },
   { "id": "faq", "prompt": "Add this FAQ below the purchase controls on the default product page. Question “How do I clean it?” Answer “Hand wash only.”", "allow": ["templates/product.json"] },
   { "id": "ink", "prompt": "首页首屏横幅换成深色 ink，其他区块不要改。", "allow": ["templates/index.json"] },

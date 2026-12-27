@@ -1,7 +1,7 @@
 {
   "kind": "block",
   "id": "_milestone",
-  "purpose": "Show one dated brand milestone",
+  "purpose": "Show a brand event with an optional year",
   "aliases": {
     "en": [
       "Brand milestone"
@@ -28,9 +28,7 @@
   },
   "requires": {
     "all": [
-      "year",
-      "title",
-      "sentence"
+      "title or sentence"
     ]
   },
   "empty": "omit, editor guidance only",

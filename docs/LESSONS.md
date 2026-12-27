@@ -4,6 +4,10 @@
 
 Use the last column as a regression case. These are project rules and suggested checks. A link to Shopify identifies a platform contract or a documented check. A browser observation applies to the tested configuration. Confirm it on the target storefront before generalising.
 
+## Visible edits
+
+What an assistant can set must visibly do something. Ask for the least that makes sense, name what is missing. A saved value can change markup while leaving the shop unchanged. In a draft, a year and an event disappeared because the description was empty. Logo size changed only pictures. Compare the storefront after each edit, including a text name, an event without a description and a material without units. Keep missing proof off the storefront and identify the exact field in the editor. See [settings](../tests/settings.test.mjs) and [minimal requests](../tests/minimal.test.mjs).
+
 ## Colour
 
 | Symptom | Cause | Rule | How to check |

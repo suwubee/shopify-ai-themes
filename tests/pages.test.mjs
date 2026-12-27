@@ -16,6 +16,7 @@ versions(({ settings, shelves, shortcuts, serve, renderer }) => {
       const r = el.getBoundingClientRect()
       return r.width > 0 && r.height > 0 && r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth
     }
+    const fontFiles = performance.getEntriesByType('resource').filter(r => r.name.includes('.woff2')).map(r => r.name.split('/').at(-1))
     const pictures = [...document.querySelectorAll('browse-results .grid .picture img')]
     const targets = [...document.querySelectorAll('a,button,summary,input,select,textarea')].filter(node => {
       if (!node.checkVisibility() || node.matches('.skip:not(:focus)')) return false
@@ -31,7 +32,7 @@ versions(({ settings, shelves, shortcuts, serve, renderer }) => {
       text: document.body.innerText, titles: document.querySelectorAll('main h1').length,
       small: targets.map(n => n.outerHTML.slice(0, 85)),
       photos: pictures.filter(img => visible(img) && img.complete && img.naturalWidth > 0).length,
-      fonts: performance.getEntriesByType('resource').filter(r => r.name.includes('.woff2')).length
+      fonts: fontFiles.length, fontFiles
     }
   }
 

@@ -17,7 +17,10 @@
 {% elsif request.design_mode %}
   <div class="module module-hint" data-marketing="testimonial" data-display="{{ block.settings.display }}" data-tone="{{ block.settings.tone }}" {{ block.shopify_attributes }}>
     <strong>{{ 'marketing.testimonial' | t }}</strong>
-    <span>{{ 'guidance.testimonial' | t }}</span>
+    <span>
+      {% if block.settings.quote == blank %}{{ 'editor.quote' | t }} {% endif %}
+      {% if block.settings.author == blank %}{{ 'editor.author' | t }} {% endif %}
+    </span>
   </div>
 {% endif %}
 

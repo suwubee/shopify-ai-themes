@@ -1282,8 +1282,8 @@
     "route": "Theme",
     "status": "built",
     "rule": {
-      "en": "Use authorised video, poster and captions. Play on request.",
-      "zh": "用获准的视频、封面和字幕，点击才播放。"
+      "en": "Use authorised captioned video. A poster is optional. Play on request.",
+      "zh": "使用获准且带字幕的视频，封面可选，点击才播放。"
     },
     "components": [
       "video"
@@ -1291,8 +1291,8 @@
     "slotZh": "S0 或 S8",
     "onByDefault": false,
     "fill": {
-      "en": "Video with poster",
-      "zh": "带封面的视频"
+      "en": "Captioned upload or YouTube or Vimeo link",
+      "zh": "带字幕的上传视频或 YouTube 或 Vimeo 链接"
     }
   },
   "F08": {

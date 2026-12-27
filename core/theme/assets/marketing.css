@@ -276,6 +276,7 @@
     .stage .film summary .play { justify-self: center; z-index: 1; margin: 0; aspect-ratio: 1; border-radius: var(--radius-round); background: var(--play-fill); color: var(--play-ink); padding: 18px; }
     .stage .film .play svg { inline-size: clamp(24px, 4cqi, 52px); block-size: auto; }
     .stage .film .play span { position: absolute; clip-path: inset(50%); }
+    .stage .film summary:not(:has(img)) { display: flex; justify-content: space-between; }
     .stage .film[open] summary img, .stage .film[open] summary .play { display: none; }
     .stage .film[open] summary::after { content: '−'; justify-self: end; grid-area: 1/1; }
     .stage .film[open] summary > span:first-of-type { grid-area: 1/1; padding-inline-end: 40px; }

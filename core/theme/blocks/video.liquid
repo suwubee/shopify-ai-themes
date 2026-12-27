@@ -10,24 +10,23 @@
     {% assign poster = poster | default: film.preview_image %}
     {% assign title = title | default: film.alt %}
   {% endif %}
-  {% if poster != blank %}
-    {% if film != blank or remote != blank and title != blank %}
-      <details class="film">
-        <summary>
-          {{ poster | image_url: width: 1440 | image_tag: loading: 'lazy', alt: '' }}
-          <span>{{ title | escape }}</span>
-          <span class="play">{% render 'icon', name: 'play' %}<span>{{ 'marketing.play' | t }}</span></span>
-        </summary>
-        {% if film != blank %}
-          {{ film | video_tag: controls: true, playsinline: true, preload: 'none' }}
-        {% else %}
-          <template>
-            <iframe title="{{ title | escape }}" allowfullscreen src="{% if remote.type == 'youtube' %}https://www.youtube-nocookie.com/embed/{{ remote.id | escape }}{% else %}https://player.vimeo.com/video/{{ remote.id | escape }}?dnt=1{% endif %}"></iframe>
-          </template>
-          <a href="{{ remote | escape }}">{{ 'general.watch' | t }}</a>
-        {% endif %}
-      </details>
-    {% endif %}
+  {% if film != blank or remote != blank %}
+    {% if title == blank %}{% assign title = 'marketing.video' | t %}{% endif %}
+    <details class="film">
+      <summary>
+        {% if poster != blank %}{{ poster | image_url: width: 1440 | image_tag: loading: 'lazy', alt: '' }}{% endif %}
+        <span>{{ title | escape }}</span>
+        <span class="play">{% render 'icon', name: 'play' %}<span>{{ 'marketing.play' | t }}</span></span>
+      </summary>
+      {% if film != blank %}
+        {{ film | video_tag: controls: true, playsinline: true, preload: 'none' }}
+      {% else %}
+        <template>
+          <iframe title="{{ title | escape }}" allowfullscreen src="{% if remote.type == 'youtube' %}https://www.youtube-nocookie.com/embed/{{ remote.id | escape }}{% else %}https://player.vimeo.com/video/{{ remote.id | escape }}?dnt=1{% endif %}"></iframe>
+        </template>
+        <a href="{{ remote | escape }}">{{ 'general.watch' | t }}</a>
+      {% endif %}
+    </details>
   {% endif %}
 {% endcapture %}
 {% assign panel = panel | strip %}

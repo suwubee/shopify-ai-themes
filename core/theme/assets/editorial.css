@@ -163,7 +163,9 @@ main .story-copy .prose > :last-child { margin-block-end: 0; }
   .timeline li:last-child::before { display: none; }
   .timeline li::after { inline-size: .75rem; block-size: .75rem; margin: -.375rem; background: var(--color-link); border-radius: var(--radius-round); }
   .timeline strong { font: var(--heading-weight) 1.55rem/1.1 var(--font-heading); color: var(--color-link); }
-  .timeline h3 { margin-block: .6rem .25rem; line-height: 1.25; }
+  .timeline h3 { margin-block-end: .25rem; line-height: 1.25; }
+  .timeline strong + * { margin-block-start: .6rem; }
+  .timeline p:only-child { color: inherit; }
   .timeline p { color: var(--color-text-muted); max-inline-size: 40ch; }
   @container (min-width: 620px) {
     .timeline ol { grid-template-columns: repeat(auto-fit, minmax(50%, 1fr)); padding: 0; row-gap: calc(2 * var(--space)); }
@@ -173,7 +175,8 @@ main .story-copy .prose > :last-child { margin-block-end: 0; }
     .timeline li::after { margin-inline: 0; }
   }
   @container (min-width: 620px) and (max-width: 919px) {
-    .timeline li:nth-child(even)::before { display: none; }
+    .timeline ol:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .timeline ol:not(:has(> :nth-child(3):last-child)) li:nth-child(even)::before { display: none; }
   }
   @container (min-width: 920px) {
     .timeline ol { grid-template-columns: repeat(auto-fit, minmax(25%, 1fr)); }

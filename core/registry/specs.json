@@ -1,7 +1,7 @@
 {
   "kind": "block",
   "id": "specs",
-  "purpose": "Connect measured specification rows with units and methods.",
+  "purpose": "Show specification values with optional units and methods.",
   "aliases": {
     "en": [
       "Specifications"
@@ -31,11 +31,12 @@
     "tone": "block.settings.tone",
     "item": "closest.product",
     "specifications": "custom.specifications",
-    "expanded": "block.settings.expanded"
+    "expanded": "block.settings.expanded",
+    "heading": "block.settings.heading"
   },
   "requires": {
     "all": [
-      "Connect measured specification rows with units and methods."
+      "a label and value"
     ]
   },
   "empty": "omit, editor guidance only",

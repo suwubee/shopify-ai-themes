@@ -30,11 +30,12 @@
   "sources": {
     "tone": "block.settings.tone",
     "item": "closest.product",
-    "box_contents": "custom.box_contents"
+    "box_contents": "custom.box_contents",
+    "heading": "block.settings.heading"
   },
   "requires": {
     "all": [
-      "List shipped items, counts and exclusions on the product."
+      "product or variant box contents"
     ]
   },
   "empty": "omit, editor guidance only",

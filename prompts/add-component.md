@@ -15,3 +15,5 @@ An existing instance or a small JSON addition. If unavailable, expect a status e
 ## Check
 
 Inspect the chosen template with and without data, at 280 px and full width. Check the eligible state, other offers and keyboard access.
+
+- [ ] What an assistant can set must visibly do something. Ask for the least that makes sense, name what is missing. Try a one-sentence request and check the shopper view with and without optional artwork.

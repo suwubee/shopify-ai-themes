@@ -44,14 +44,25 @@
   {% assign feature_title = 'marketing.review-summary' | t %}
   <div class="module m-review-summary" data-tone="{{ block.settings.tone }}" data-marketing data-display="{{ block.settings.display }}" {{ block.shopify_attributes }}>
     <div class="stage">
-      <h2 class="feature-title">{{ block.settings.heading | default: feature_title | escape }}</h2>
+      <h2{% if block.settings.heading == blank %} class="feature-title"{% endif %}>{{ block.settings.heading | default: feature_title | escape }}</h2>
       {{ panel }}
     </div>
   </div>
 {% elsif request.design_mode %}
   <div class="module module-hint" data-marketing data-display="{{ block.settings.display }}" data-tone="{{ block.settings.tone }}" {{ block.shopify_attributes }}>
     <strong>{{ 'marketing.review-summary' | t }}</strong>
-    <span>{{ 'guidance.review-summary' | t }}</span>
+    <span>
+      {% if closest.product == blank %}
+        {{ 'editor.product' | t }}
+      {% else %}
+        {% assign reviews = closest.product.metafields.reviews %}
+        {% assign count = reviews.rating_count.value | default: 0 %}
+        {% assign value = reviews.rating.value.rating | default: 0 %}
+        {% assign scale = reviews.rating.value.scale_max | default: 0 %}
+        {% if count <= 0 %}{{ 'editor.review_count' | t }} {% endif %}
+        {% if value <= 0 or scale < value %}{{ 'guidance.review-summary' | t }}{% endif %}
+      {% endif %}
+    </span>
   </div>
 {% endif %}
 

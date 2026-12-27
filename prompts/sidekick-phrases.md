@@ -61,9 +61,9 @@ Supply the page, primary language, real facts and any text in brackets. Paste on
 | Use the theme’s built-in Collection tiles section at [position] for [collections] in this order. | Populated collections in the supplied order |
 | Use the theme’s built-in Latest articles section at [position] for the latest three articles from [blog] with authors. | Latest articles with publication dates |
 | Use the theme’s built-in Promotional slides section at [position] with [pictures, phone pictures, headings and links]. | Manual slides with optional phone art |
-| Use the theme’s built-in Video demonstration section after the story with [captioned film link, poster and title]. | Video demonstration, loaded on request |
+| Use the theme’s built-in Video demonstration section after the story with [captioned film link] and an optional poster and title. | Video demonstration, loaded on request |
 | Use the theme’s built-in Featured product section below the story for [product] and keep its purchase options. | Independent gallery and form, or the product link for extra input |
-| Use the theme’s built-in Brand timeline section at [position] for these [years, titles and one sentence each] in order. | Up to eight verified events, stacked on phones |
+| Use the theme’s built-in Brand timeline section at [position] for these [titles or sentences, with years if supplied] in order. | Up to eight verified events, stacked on phones |
 | Use the theme’s built-in section named “Custom Liquid block” below the article with this reviewed [Liquid]. | Advanced placement, verify output in a draft |
 
 Check the changed instance on phone and desktop. Compare untouched pages, test the action and verify every claim before publishing.
@@ -97,5 +97,18 @@ On 2026-12-27 we tried an unpublished Joy 0.1.0 draft on one development store w
 | Add questions below the home coupon without naming a section | Used the existing FAQs with both answers and recommended checking the return policy. |
 | Build a brand timeline missing from that draft | In about 90 seconds created two block files with editable entries, translated text and a DESIGN.md note. Shared styles used tokens and logical properties, with no literal colours. Entries ran across on desktop and down on phones. |
 | Restart a ten-minute countdown on refresh | Cited the theme rule, declined and proposed the real deadline timer with its 14-day display window. |
+
+### Theme editor · second draft · 2026-12-27
+
+The English-language development store had one product without a picture and no logo image.
+
+| Request or check | Observed result |
+| --- | --- |
+| Add 品牌历程 with three years and events | Sidekick found and placed Brand timeline by its Chinese name. It filled year and title. A missing sentence hid every event and there was no heading setting. |
+| Add 图文分区 with a heading, text and button | Sidekick found Picture beside text by the Chinese wording and placed it correctly on the first try. |
+| Make the logo one size larger | Sidekick found the setting. The text name stayed the same size. |
+| Check pages, buying and search | All 14 page types rendered without Liquid errors. The home banner and shelf showed the product. Adding it, changing quantity, saving a note, removing it and search suggestions worked. |
+
+The local fixes accept events without a sentence, add an optional timeline heading and resize text names. A further draft check is pending.
 
 In these trials Sidekick in the editor relied on setting and section names. Name the component there. Canvas read AGENTS.md and DESIGN.md and found existing components from a description. New work in Canvas stays in that copy. To share it, bring the component into `core` using the [new component checklist](add-component.md). Brand timeline is now available as a preset.

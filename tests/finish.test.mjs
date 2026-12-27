@@ -304,3 +304,44 @@ test('Joy ticket has a closed outline with matching notches across tones and dir
   }
   assert.deepEqual(failures, [])
 })
+
+for (const theme of themeNames()) test(theme + ' sizes picture and text logos without displacing header controls', async t => {
+  const { page } = await open(t, theme, 'navigation')
+  const dir = join(dist, theme)
+  const view = renderer({ dir, fixture: 'navigation' })
+  const group = json(join(dir, 'sections/header-group.json'))
+  const headers = ['Workshop', 'The Everyday Ceramics and Tableware Workshop', ''].map(name =>
+    ['small', 'standard', 'large'].map(size => {
+      view.globals.shop.name = name || 'Studio'
+      Object.assign(group.sections.header.settings, { logo_size: size, logo: name ? null : 'studio' })
+      return view.compose(group).match(/<header [^]*?<\/header>/)[0]
+    }))
+  for (const width of [390, 768, 1440]) {
+    await page.setViewportSize({ width, height: 844 })
+    for (const dir of ['ltr', 'rtl']) {
+      const sizes = await page.evaluate(async ({ dir, headers }) => {
+        document.documentElement.dir = dir
+        const sizes = []
+        for (const versions of headers) {
+          const values = []
+          for (const html of versions) {
+            document.querySelector('header').outerHTML = html
+            const label = document.querySelector('.wordmark span, .wordmark img')
+            if (label.decode) await label.decode()
+            values.push(label.decode ? label.height : parseFloat(getComputedStyle(label).fontSize))
+            const controls = [...document.querySelectorAll('.wordmark, .mast .utility, .header-search input, .header-search button')]
+              .map(el => el.getBoundingClientRect()).filter(r => r.width).sort((a, b) => a.left - b.left)
+            for (const [i, box] of controls.entries()) {
+              if (box.height < 44 || box.width < 44 || box.left < 0 || box.right > innerWidth ||
+                  (i && box.left + 0.5 < controls[i - 1].right)) throw Error(JSON.stringify(controls))
+            }
+            if (controls.length < 4 || document.documentElement.scrollWidth > innerWidth) throw Error('Missing or displaced controls')
+          }
+          sizes.push(values)
+        }
+        return sizes
+      }, { dir, headers })
+      for (const [a, b, c] of sizes) assert.ok(a < b && b < c, JSON.stringify({ theme, dir, width, sizes }))
+    }
+  }
+})

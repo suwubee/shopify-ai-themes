@@ -3,7 +3,7 @@
 {% enddoc %}
 {% assign plain = block.settings.text | strip_html | replace: '&nbsp;', ' ' | strip %}
 {% if plain != blank or request.design_mode %}
-  {% assign hint = 'editor.empty' | t %}
+  {% assign hint = 'editor.text' | t %}
   {% assign content = block.settings.text %}
   {% if plain == blank %}{% assign content = hint %}{% endif %}
   <div {{ block.shopify_attributes }}>{% render 'prose', content: content %}</div>

@@ -59,10 +59,11 @@
   "priority": [],
   "ai": {
     "may": [
-      "choose the header tone"
+      "choose the header tone",
+      "size the shop name or logo image with logo_size"
     ],
     "ask": [
-      "missing or conflicting menu or logo"
+      "missing or conflicting menu or requested picture"
     ],
     "never": [
       "hide access to the cart"

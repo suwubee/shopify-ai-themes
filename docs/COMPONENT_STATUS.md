@@ -48,7 +48,7 @@ Generated from the registry. Defaults describe core placements. Data requirement
 | F03 | Swatches | swatch | S4 / card | Yes | Option value swatches |
 | F05 | Before and after | before-after | S8 | No | Two images, matching conditions and source |
 | F06 | Instructions | steps | S8 | No | Instructions in _step children |
-| F07 | Short demonstration | video | S0 / S8 | No | Video with poster |
+| F07 | Short demonstration | video | S0 / S8 | No | Captioned upload or YouTube or Vimeo link |
 | F08 | In the box | box-contents | S8 / near S1 | No | custom.box_contents |
 | F09 | Specification table | specs | S8 / C09 | No | custom.specifications rows. Market and Trail include the table on products. |
 | F10 | Common questions | faq, _faq | S8 / late home | No | Question and answer pairs |

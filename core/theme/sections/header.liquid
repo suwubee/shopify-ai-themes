@@ -44,7 +44,7 @@
       {% if section.settings.logo != blank %}
         {{ section.settings.logo | image_url: width: 360 | image_tag: alt: shop.name }}
       {% else %}
-        <span class="{% if shop.name.size > 28 %}long{% elsif shop.name.size > 12 %}medium{% endif %}">{{ shop.name | escape }}</span>
+        <span class="{% if shop.name.size > 28 %}long{% elsif shop.name.size > 9 %}medium{% endif %}">{{ shop.name | escape }}</span>
       {% endif %}
     </a>
     {% if count > 0 or link_count > 0 %}

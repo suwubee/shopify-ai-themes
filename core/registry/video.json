@@ -38,7 +38,7 @@
   },
   "requires": {
     "all": [
-      "Choose a captioned demonstration video."
+      "captioned upload or YouTube or Vimeo link"
     ]
   },
   "empty": "omit, editor guidance only",

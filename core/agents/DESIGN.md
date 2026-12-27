@@ -12,6 +12,8 @@
 
 ## Position
 
+What an assistant can set must visibly do something. Ask for the least that makes sense, name what is missing. Test a short request in the storefront with and without optional pictures. Keep proof requirements for claims.
+
 A calm, compact catalogue for everyday purchases. Lead with one clear destination, evenly lit product pictures, a legible name and the actual price. Leave a short path from uncertainty to evidence to action. Empty space separates decisions. Remove it when a decision has no data.
 
 ## Colour by role

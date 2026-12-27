@@ -30,7 +30,7 @@
   },
   "requires": {
     "all": [
-      "Write one commitment and its limits."
+      "heading or service terms"
     ]
   },
   "empty": "omit, editor guidance only",

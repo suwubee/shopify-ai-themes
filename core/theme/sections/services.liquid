@@ -2,6 +2,8 @@
 {% assign facts = facts | strip %}
 {% if facts != blank %}
   <div class="region" data-tone="{{ section.settings.tone }}"{% render 'section-layout', above: section.settings.space_above, below: section.settings.space_below, width: section.settings.section_width, alignment: section.settings.alignment, reading: false %}><div class="wrap services">{{ facts }}</div></div>
+{% elsif request.design_mode %}
+  <small class="wrap preview-cards">{{ 'editor.services' | t }}</small>
 {% endif %}
 
 {% schema %}

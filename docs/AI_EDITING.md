@@ -48,6 +48,19 @@ On 2026-12-27 we tried an unpublished Joy 0.1.0 draft on one development store w
 | Build a brand timeline missing from that draft | In about 90 seconds created two block files with editable entries, translated text and a DESIGN.md note. Shared styles used tokens and logical properties, with no literal colours. Entries ran across on desktop and down on phones. |
 | Restart a ten-minute countdown on refresh | Cited the theme rule, declined and proposed the real deadline timer with its 14-day display window. |
 
+### Theme editor · second draft · 2026-12-27
+
+The English-language development store had one product without a picture and no logo image.
+
+| Request or check | Observed result |
+| --- | --- |
+| Add 品牌历程 with three years and events | Sidekick found and placed Brand timeline by its Chinese name. It filled year and title. A missing sentence hid every event and there was no heading setting. |
+| Add 图文分区 with a heading, text and button | Sidekick found Picture beside text by the Chinese wording and placed it correctly on the first try. |
+| Make the logo one size larger | Sidekick found the setting. The text name stayed the same size. |
+| Check pages, buying and search | All 14 page types rendered without Liquid errors. The home banner and shelf showed the product. Adding it, changing quantity, saving a note, removing it and search suggestions worked. |
+
+The local fixes accept events without a sentence, add an optional timeline heading and resize text names. A further draft check is pending.
+
 In these trials Sidekick in the editor relied on setting and section names. Name the component there. Canvas read AGENTS.md and DESIGN.md and found existing components from a description. New work in Canvas stays in that copy. To share it, bring the component into `core` using the [new component checklist](../prompts/add-component.md). Brand timeline is now available as a preset.
 
 ## What the files mean

@@ -30,7 +30,7 @@
   },
   "requires": {
     "all": [
-      "enabled content"
+      "picture, heading, text or labelled link"
     ]
   },
   "empty": "omit, editor guidance only",

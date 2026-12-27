@@ -6,6 +6,7 @@
   <form action="{{ routes.search_url }}" role="search">
     <label class="visually-hidden" for="Search-{{ host }}">{{ 'general.search' | t }}</label>
     <input id="Search-{{ host }}" type="search" name="q" value="{{ search.terms | escape }}" aria-label="{{ 'general.search' | t }}" placeholder="{{ 'general.search' | t }}" autocomplete="off" role="combobox" aria-autocomplete="list" aria-haspopup="dialog" aria-expanded="false" aria-controls="Suggestions-{{ host }}">
+    <button type="reset" aria-label="{{ 'browse.clear_search' | t }}">×</button>
     <button aria-label="{{ 'general.search' | t }}">{% render 'icon', name: 'search' %}</button>
   </form>
   <span class="visually-hidden" role="status"></span>

@@ -4,9 +4,12 @@
 {% assign title = 'marketing.ranking' | t %}
 {% capture panel %}
   {% assign country = block.settings.market | strip | upcase %}
-  {% if block.settings.ranked != blank and block.settings.basis != blank and block.settings.period != blank and country == localization.country.iso_code %}
+  {% assign list = nil %}
+  {% if block.settings.ranked != blank %}
     {% assign list = block.settings.ranked.products | where: 'available', true %}
-    {% if list.size > 0 %}
+  {% endif %}
+  {% if block.settings.basis != blank and block.settings.period != blank and country == localization.country.iso_code %}
+    {% if list != blank %}
       <div class="rank-heading"><h2>{{ block.settings.heading | default: title | escape }}</h2><span>{{ country | escape }} · {{ block.settings.period | escape }} · {{ block.settings.basis | escape }}</span></div>
       <ol class="item-list">
         {% for item in list limit: 5 %}{% render 'product-row', item: item, number: forloop.index %}{% endfor %}
@@ -22,7 +25,12 @@
 {% elsif request.design_mode %}
   <div class="module module-hint" data-marketing data-display="{{ block.settings.display }}" data-tone="{{ block.settings.tone }}" {{ block.shopify_attributes }}>
     <strong>{{ block.settings.heading | default: title | escape }}</strong>
-    <span>{{ 'guidance.ranking' | t }}</span>
+    <span>
+      {% if block.settings.basis == blank %}{{ 'editor.basis' | t }} {% endif %}
+      {% if block.settings.period == blank %}{{ 'editor.period' | t }} {% endif %}
+      {% if country != localization.country.iso_code %}{{ 'editor.market' | t }} {% endif %}
+      {% if list == blank %}{{ 'editor.ranked' | t }} {% endif %}
+    </span>
   </div>
 {% endif %}
 

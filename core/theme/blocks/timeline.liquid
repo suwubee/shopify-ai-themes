@@ -1,12 +1,13 @@
 {% doc %}
   Present up to eight merchant milestones in the chosen order. No parameters.
 {% enddoc %}
+{% assign title = 'general.timeline' | t %}
 {% capture entries %}{% content_for 'blocks' %}{% endcapture %}
 {% assign entries = entries | strip %}
 {% if entries != blank %}
   {% assign items = entries | split: '<!--milestone-->' %}
   <div class="timeline" data-editorial {{ block.shopify_attributes }}>
-    <h2>{{ 'general.timeline' | t }}</h2>
+    <h2>{{ block.settings.heading | default: title | escape }}</h2>
     <ol>
       {{ items | slice: 0, 8 | join: '' }}
     </ol>
@@ -24,6 +25,12 @@
     {
       "type": "paragraph",
       "content": "t:setup.timeline"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:fields.heading",
+      "info": "t:help.heading"
     }
   ],
   "blocks": [

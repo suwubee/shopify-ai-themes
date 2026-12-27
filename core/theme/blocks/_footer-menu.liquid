@@ -17,11 +17,12 @@
 {% assign links = links | strip %}
 {% if links != blank %}
   <nav class="foot-links" {{ block.shopify_attributes }}>
-    <h2>{{ block.settings.heading | default: menu.title | escape }}</h2>
+    {% assign heading = block.settings.heading | default: menu.title %}
+    {% if heading != blank %}<h2>{{ heading | escape }}</h2>{% endif %}
     {{ links }}
   </nav>
 {% elsif request.design_mode %}
-  <small {{ block.shopify_attributes }}>{{ 'editor.empty' | t }}</small>
+  <small {{ block.shopify_attributes }}>{{ 'editor.footer_menu' | t }}</small>
 {% endif %}
 
 {% schema %}

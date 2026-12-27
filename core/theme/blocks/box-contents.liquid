@@ -1,13 +1,14 @@
 {% doc %}
   List shipped items, counts and exclusions on the product. No parameters.
 {% enddoc %}
+{% assign title = 'marketing.box-contents' | t %}
 {% if closest.product %}<!--variant:{{ block.id }}-->{% endif %}
 {% capture panel %}
   {% if closest.product %}
     {% assign item = closest.product %}
     {% assign contents = item.selected_or_first_available_variant.metafields.custom.box_contents.value | default: item.metafields.custom.box_contents.value %}
     {% if contents != blank %}
-      <details class="fold"><summary>{{ 'marketing.box-contents' | t }}</summary><p>{{ contents | escape | newline_to_br }}</p></details>
+      <details class="fold"><summary>{{ block.settings.heading | default: title | escape }}</summary><p>{{ contents | escape | newline_to_br }}</p></details>
     {% endif %}
   {% endif %}
 {% endcapture %}
@@ -17,7 +18,9 @@
 {% elsif request.design_mode %}
   <div class="module module-hint" data-fact data-tone="{{ block.settings.tone }}" {{ block.shopify_attributes }}>
     <strong>{{ 'marketing.box-contents' | t }}</strong>
-    <span>{{ 'guidance.box-contents' | t }}</span>
+    <span>
+      {% if closest.product == blank %}{{ 'editor.product' | t }}{% else %}{{ 'guidance.box-contents' | t }}{% endif %}
+    </span>
   </div>
 {% endif %}
 
@@ -84,6 +87,12 @@
       ],
       "info": "t:help.tone",
       "default": "page"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:fields.heading",
+      "info": "t:help.heading"
     }
   ],
   "presets": [

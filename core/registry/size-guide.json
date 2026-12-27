@@ -30,7 +30,8 @@
     "guide": "block.settings.guide",
     "option_name": "block.settings.option_name",
     "rows": "block.settings.rows",
-    "tone": "block.settings.tone"
+    "tone": "block.settings.tone",
+    "heading": "block.settings.heading"
   },
   "requires": {
     "all": [

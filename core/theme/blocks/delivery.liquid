@@ -9,7 +9,7 @@
       {% capture terms %}{% render 'commerce-facts', mode: 'delivery' %}{% endcapture %}
       {% assign terms = terms | strip %}
       {% if terms != blank or shop.shipping_policy != blank %}
-        <div class="fact">{% render 'icon', name: 'truck' %}<span>{{ terms }}</span>
+        <div class="fact">{% render 'icon', name: 'truck' %}{% if terms != blank %}<span>{{ terms }}</span>{% endif %}
           {% if shop.shipping_policy != blank %}<a href="{{ shop.shipping_policy.url | escape }}">{{ shop.shipping_policy.title | escape }}</a>{% endif %}
         </div>
       {% endif %}
@@ -22,7 +22,13 @@
 {% elsif request.design_mode %}
   <div class="module module-hint" data-fact data-tone="{{ block.settings.tone }}" {{ block.shopify_attributes }}>
     <strong>{{ 'marketing.delivery' | t }}</strong>
-    <span>{{ 'guidance.delivery' | t }}</span>
+    <span>
+      {% if closest.product == blank %}
+        {{ 'editor.product' | t }}
+      {% else %}
+        {% if closest.product.selected_or_first_available_variant.requires_shipping %}{{ 'guidance.delivery' | t }}{% else %}{{ 'editor.shippable' | t }}{% endif %}
+      {% endif %}
+    </span>
   </div>
 {% endif %}
 

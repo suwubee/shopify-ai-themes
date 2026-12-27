@@ -259,3 +259,33 @@ test('merchant statements suffice, time and country restrictions still apply', (
   assert.match(show('testimonial', { quote: 'A useful size', author: 'Lee' }), /Lee/)
   assert.doesNotMatch(show('testimonial', { quote: 'A useful size', author: 'Lee' }), /<a /)
 })
+
+test('editor identifies only the missing proof in the active language', () => {
+  for (const locale of ['en', 'zh-CN', 'fr', 'de', 'es', 'ja']) {
+    const view = renderer({ fixture, path, locale, designMode: true })
+    const { editor } = json(join(core, 'locales', (locale === 'en' ? 'en.default' : locale) + '.json'))
+    const expect = (type, patch, key) => {
+      const html = render(view, type, patch)
+      const hint = html.match(/module-hint[^]*?<span>([^]*?)<\/span>/)?.[1]
+      assert.equal(hint?.trim(), editor[key], locale + ' ' + type + ' ' + key)
+    }
+    expect('comparison', { subject: '', rows: 'Weight | 1 g | 2 g' }, 'subject')
+    expect('comparison', { source: '' }, 'source')
+    expect('comparison', { basis: '' }, 'basis')
+    expect('before-after', { conditions: '' }, 'conditions')
+    expect('ranking', { period: '' }, 'period')
+    expect('deadline', { ends_at: '' }, 'end')
+    expect('deadline', { benefit: '', terms: '' }, 'benefit')
+    expect('coupon', { starts_at: '2099-01-01T00:00:00Z' }, 'start')
+    expect('testimonial', { author: '' }, 'author')
+    const item = view.globals.product
+    item.metafields.custom.origin_proof.value.reference.value = ''
+    expect('origin', {}, 'source')
+    item.metafields.reviews.rating_count.value = 0
+    expect('review-summary', {}, 'review_count')
+    item.selected_or_first_available_variant.inventory_policy = 'continue'
+    expect('stock', {}, 'overselling')
+    const header = view.compose({ sections: { head: { type: 'header' }, foot: { type: 'footer' } }, order: ['head', 'foot'] })
+    for (const key of ['announcement', 'footer_menu', 'footer_text']) assert.ok(header.includes(editor[key]), locale + ' ' + key)
+  }
+})

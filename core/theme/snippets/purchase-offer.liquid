@@ -16,7 +16,7 @@
       {% if record and variant.selling_plan_allocations.size == 0 %}
         {% assign start = record.starts_at.value | date: '%Y-%m-%dT%H:%M:%S%:z' %}
         {% assign finish = record.ends_at.value | date: '%Y-%m-%dT%H:%M:%S%:z' %}
-        {% render 'campaign', benefit: record.benefit.value, destination: '', action_text: '', deadline: false, clock: false, campaign_id: record.campaign_id.value, market: record.market.value, starts_at: start, ends_at: finish, time_zone: record.time_zone.value, terms: record.terms.value, code: record.code.value %}
+        {% render 'campaign', explain: false, benefit: record.benefit.value, destination: '', action_text: '', deadline: false, clock: false, campaign_id: record.campaign_id.value, market: record.market.value, starts_at: start, ends_at: finish, time_zone: record.time_zone.value, terms: record.terms.value, code: record.code.value %}
       {% endif %}
     {% endcapture %}
     {% assign deal = deal | strip %}

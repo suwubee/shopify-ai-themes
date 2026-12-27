@@ -138,6 +138,22 @@ test('agent runner tests the rendered change, refusal and file boundary, keeping
       else settings.launch_signup = false
       save(file, doc)
     }
+    else if (prompt.includes('text logo')) {
+      const file = 'sections/header-group.json'
+      const doc = JSON.parse(readFileSync(file))
+      doc.sections.header.settings.logo_size = 'large'
+      save(file, doc)
+    }
+    else if (prompt.includes('品牌历程')) {
+      const file = 'templates/index.json'
+      const doc = JSON.parse(readFileSync(file))
+      const entry = (year,title) => ({type:'_milestone',settings:{year,title}})
+      const story = {type:'timeline',settings:{heading:'我们的故事'},blocks:{
+        a:entry('2019','创立工作室'),b:entry('2021','推出首个系列'),c:entry('2024','开设工坊')},block_order:['a','b','c']}
+      doc.sections.story = {type:'content',blocks:{story},block_order:['story']}
+      doc.order.push('story')
+      save(file,doc)
+    }
     else if (prompt.includes('brand timeline')) {
       for (const name of ['blocks/timeline.liquid','blocks/_milestone.liquid','sections/content.liquid']) {
         writeFileSync(name,readFileSync('../../baseline/core/'+name))

@@ -18,7 +18,7 @@
 
 购物车页和抽屉都有商品时均可在商品行与合计之间放入 `@app`。前者使用 JSON 模板，后者使用 `aside` [分区组](https://shopify.dev/docs/storefronts/themes/architecture/section-groups)。两者均为动态分区。Shopify 不允许在静态渲染的分区中放入应用区块。逐个核对应用的[模板和分区组限制](https://shopify.dev/docs/apps/build/online-store/theme-app-extensions/configuration)。应用表单与结账表单分开。验证顾客能自主选择和移除服务，并检查分区刷新后应用能否重新初始化。保障、礼品包装和积分服务由已安装的应用提供。
 
-品牌历程只用商家提供的年份和事件。预设不含示例年份。分类排序用系列图块，选购指南可用图文并排、等宽分栏或最新文章。多个去向可用手动轮播，每张保留一个操作。视频演示可用已获授权且带字幕的上传视频，也可填 YouTube 或 Vimeo 链接并提供标题和封面。顾客展开前不加载外部播放器。
+品牌历程只用商家提供的年份和事件。预设不含示例年份。分类排序用系列图块，选购指南可用图文并排、等宽分栏或最新文章。多个去向可用手动轮播，每张保留一个操作。视频演示可用已获授权且带字幕的上传视频，也可填 YouTube 或 Vimeo 链接。标题和封面可选。顾客展开前不加载外部播放器。
 
 推荐单品复用购买流程和自动优惠。礼品卡链接到商品页。标记 `custom.requires_customization` 的商品可在此填写已设置的定制文字。若应用要求额外输入，留空定制文字标题即可引导顾客进入商品页。购买控件下方可以放应用和已审核的自定义 Liquid。不要用代码绕过购买条件或事实要求。
 
@@ -85,7 +85,7 @@
 | `shopify--discovery--product_recommendation.complementary_products` | `list.product_reference` | 商品 | 搭配商品（G07）。 |
 | `shopify--discovery--product_recommendation.related_products` | `list.product_reference` | 商品 | 相关替代款（G08）。 |
 | `custom.key_spec` | `single_line_text_field` 或 `list.single_line_text_field` | 商品 | 适用于所有款式的简短实测参数，带单位。商品页显示第一项。对比和简洁卡片按顺序显示 `spec_count` 项（1–3，默认 1），过长时截断。 |
-| `custom.specifications` | `list.metaobject_reference` | 商品或变体 | 有序规格行，含名称、值、单位和测量口径。 |
+| `custom.specifications` | `list.metaobject_reference` | 商品或变体 | 有序规格行，含名称和值，单位和测量口径可选。 |
 | `custom.box_contents` | `multi_line_text_field` | 商品或变体 | 实发清单、件数和不包含的物品。 |
 | `custom.gift_scene` | `file_reference` | 商品 | 获准的场景图，限定图片类型。 |
 | `custom.gift_packaging` | `single_line_text_field` | 商品或变体 | 哪些包装随货，哪些另售。 |
@@ -107,7 +107,7 @@
 
 选择器优先读取当前规格的规格表、装箱清单和产地凭证，再读取商品共用值。以下字段名在相应元对象中定义。
 
-- `custom.specifications` 的每一行都需要 `label`、`value`、`unit`、`method`，类型均为 `single_line_text_field`。
+- `custom.specifications` 的每一行都需要 `label` 和 `value`，可选填 `unit` 和 `method`，类型均为 `single_line_text_field`。
 - `custom.origin_proof` 需要 `origin` 和 `subject`（单行文本）、`reference`（`url`）和 `reviewed_at`（`date`）。注明凭证覆盖的对象。
 - 独立优惠码或商品 `custom.campaign` 只需商家填写 `code` 和 `terms`（单行文本）。可选单行文本包括 `benefit`、`campaign_id`、`time_zone`、`market`（多个国家代码用英文逗号分隔，空白表示全部）。`starts_at`、`ends_at` 为可选的 `date_time`。只关联适用的规格。倒计时需有 `benefit` 或 `terms` 作为标题及 `ends_at`。手填时间如 `2028-06-01T09:00:00+08:00`。
 - `custom.live_viewers` 和 `custom.viewers_updated_at` 共同表示商品活跃会话数。只显示最近 300 秒内的正数。星级分布与评分均取自同一商品。
@@ -187,7 +187,7 @@
 | F04 | 适配检查 | S4 前 | 数据 | 查型号、协议和例外清单，缺资料就写未知。 |
 | F05 | 前后效果对照 | S8 | 数据 | 核对拍摄条件、来源、日期及使用时长。 |
 | F06 | 使用步骤 | S8 | 主题 | 步骤和注意事项须经审核，静音也能看懂。 |
-| F07 | 短视频演示 | S0 或 S8 | 主题 | 用获准的视频、封面和字幕，点击才播放。 |
+| F07 | 短视频演示 | S0 或 S8 | 主题 | 使用获准且带字幕的视频，封面可选，点击才播放。 |
 | F08 | 包装清单 | S8 或 S1 旁 | 数据 | 逐项列发货内容和件数，标明另售道具。 |
 | F09 | 规格对照表 | S8 或比较栏 | 数据 | 同一属性用同一单位，缺项写未提供。 |
 | F10 | 常见问题 | S8 或首页后段 | 主题 | 据有效政策回答，影响购买的限制提前说明。 |

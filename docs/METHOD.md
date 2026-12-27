@@ -8,6 +8,8 @@ This is our design method for a person or an AI agent working from the [shared b
 
 ## Start with the question
 
+What an assistant can set must visibly do something. Ask for the least that makes sense, name what is missing. Check the storefront with minimal input and with optional pictures removed. Keep evidence requirements for claims.
+
 Write a one-sentence thesis before choosing colours. For example, “Help people rule out storage products that won't fit before they open a second tab.” Pick a product that makes the thesis difficult to satisfy. Try two sizes, several finishes, a long model name and one unavailable combination. List what you can prove about it, who supplies each fact and which fields vary by option.
 
 Sketch three journeys on the same data. Browse from home, search for a known model, then open a link to a particular finish. Sketch the return trip too. If opening a product loses the search term, filters or place in the list, comparison has become a memory test.
@@ -48,11 +50,11 @@ Use the grouped menu for deep trees and the returning header when people repeate
 
 Start with Picture beside text, Equal columns or Rich text in Add section. For a sequence, alternate the picture side and set the first item on phones independently. Keep only complete links. Use two to four columns for comparable subjects and reading width for longer copy. Room above and below follow the store rhythm by default. Start or centre applies locally. Preserve the existing lead and first shelf when adding editorial content.
 
-Brand timeline shows up to eight real events in editor order, across on desktop and down on phones. Supply a year, title and one sentence per entry. Incomplete entries disappear and an empty timeline takes no space.
+Brand timeline shows up to eight real events in editor order, across on desktop and down on phones. A title or sentence is enough. Show the year when supplied. A year alone stays hidden. Leave the heading blank to keep the translated title.
 
 Collection tiles follow a hand-picked list or up to six populated collections from the first 50. Each uses its own picture, then its first product’s picture, then a box symbol. Product grid spacing on search and collection pages is independent of storewide density. Latest articles follows the chosen blog’s publication order. Dates use the store language. Authors are optional on each surface. Comment pages follow the blog’s moderation policy.
 
-Promotional slides move by hand. Check the first image, phone crop, last link and reduced motion. Video demonstration accepts an upload or an external link with title and poster. Featured product keeps the gallery, terms and purchasing together. Custom Liquid is for reviewed integrations. Select a hidden slide, question, card or drawer in the editor, move the section and verify its state after deselection.
+Promotional slides move by hand. Check the first image, phone crop, last link and reduced motion. Video demonstration accepts an upload or an external link. Title and poster are optional. Featured product keeps the gallery, terms and purchasing together. Custom Liquid is for reviewed integrations. Select a hidden slide, question, card or drawer in the editor, move the section and verify its state after deselection.
 
 ## Spend the first screen in CSS pixels
 

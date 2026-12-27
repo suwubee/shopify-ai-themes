@@ -27,11 +27,10 @@
   },
   "requires": {
     "all": [
-      "label",
-      "nonempty collection"
+      "populated collection with a title or custom label"
     ]
   },
-  "empty": "omit",
+  "empty": "omit, editor guidance only",
   "heightPx": {
     "market": 0,
     "joy": 0

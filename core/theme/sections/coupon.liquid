@@ -1,5 +1,5 @@
 {% capture deal %}
-  {% render 'campaign', benefit: section.settings.benefit, destination: '', action_text: '', deadline: false, clock: false, campaign_id: section.settings.campaign_id, market: section.settings.market, starts_at: section.settings.starts_at, ends_at: section.settings.ends_at, time_zone: section.settings.time_zone, terms: section.settings.terms, code: section.settings.code %}
+  {% render 'campaign', explain: true, benefit: section.settings.benefit, destination: '', action_text: '', deadline: false, clock: false, campaign_id: section.settings.campaign_id, market: section.settings.market, starts_at: section.settings.starts_at, ends_at: section.settings.ends_at, time_zone: section.settings.time_zone, terms: section.settings.terms, code: section.settings.code %}
 {% endcapture %}
 {% assign deal = deal | strip %}
 {% if deal != blank or request.design_mode %}
@@ -7,12 +7,12 @@
     <div class="wrap">
       <div class="module m-coupon" data-marketing data-display="{{ section.settings.display }}">
         <div class="stage">
-          {% if deal != blank %}
+          {% if deal contains '<copy-coupon' %}
             {{ deal }}
           {% else %}
             <div class="module-hint">
               <strong>{{ 'marketing.coupon' | t }}</strong>
-              <span>{{ 'guidance.coupon' | t }}</span>
+              <span>{{ deal }}</span>
             </div>
           {% endif %}
         </div>

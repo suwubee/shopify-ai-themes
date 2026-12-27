@@ -10,6 +10,7 @@
         </details>
       {% endif %}
       {{ extra }}
+      {% if request.design_mode and product.description == blank and extra == blank %}<small>{{ 'editor.details' | t }}</small>{% endif %}
     </div>
   </div>
 {% endif %}

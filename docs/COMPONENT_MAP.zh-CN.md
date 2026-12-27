@@ -293,7 +293,7 @@
 | F04 | 适配检查 | 待开发 | 型号、协议及例外表 | 查型号、协议和例外清单，缺资料就写未知。 |
 | F05 | 前后效果对照 | 已实现 | [前后对照](#block-before-after) | 核对拍摄条件、来源、日期及使用时长。 |
 | F06 | 使用步骤 | 已实现 | [使用步骤](#block-steps) | 步骤和注意事项须经审核，静音也能看懂。 |
-| F07 | 短视频演示 | 已实现 | [视频演示](#block-video) | 用获准的视频、封面和字幕，点击才播放。 |
+| F07 | 短视频演示 | 已实现 | [视频演示](#block-video) | 使用获准且带字幕的视频，封面可选，点击才播放。 |
 | F08 | 包装清单 | 已实现 | [包装清单](#block-box-contents) | 逐项列发货内容和件数，标明另售道具。 |
 | F09 | 规格对照表 | 已实现 | [规格参数](#block-specs) | 同一属性用同一单位，缺项写未提供。 |
 | F10 | 常见问题 | 已实现 | [常见问题](#block-_faq) · [常见问题](#block-faq) | 据有效政策回答，影响购买的限制提前说明。 |
@@ -370,8 +370,8 @@
 - **设置** — 选礼选项文字 `label` (text) · 选礼选项对应系列 `collection` (collection)
 - **预设** — 选礼助手选项
 - **数据** — `block.settings.label` · `block.settings.collection`
-- **前提** — 标签 · 非空系列
-- **空状态** — 隐藏
+- **前提** — 有商品的系列，使用系列名称或自定义标签
+- **空状态** — 隐藏，仅在编辑器提示
 - **冲突** — —
 - **模块与优先级** — —
 - **AI 可做** — 调整布局
@@ -410,7 +410,7 @@
 - **设置** — 展示图片 `image` (image_picker) · 分区标题文字 `title` (text) · 正文内容 `text` (richtext) · 按钮文字 `label` (text) · 按钮链接 `link` (url)
 - **预设** — 图文栏
 - **数据** — `block.settings.image` · `block.settings.title` · `block.settings.text` · `block.settings.label` · `block.settings.link`
-- **前提** — 启用的内容
+- **前提** — 图片、标题、正文或带文字的链接
 - **空状态** — 隐藏，仅在编辑器提示
 - **冲突** — —
 - **模块与优先级** — —
@@ -498,7 +498,7 @@
 
 ### 品牌里程碑
 
-[`blocks/_milestone.liquid`](../core/theme/blocks/_milestone.liquid) · 展示一条有年份的品牌里程碑
+[`blocks/_milestone.liquid`](../core/theme/blocks/_milestone.liquid) · 展示品牌事件，年份可选
 
 - **页面与位置** — `*` · body
 - **父级** — `timeline`
@@ -506,7 +506,7 @@
 - **设置** — 年份 `year` (text) · 里程碑标题 `title` (text) · 一句说明 `sentence` (text)
 - **预设** — 品牌里程碑
 - **数据** — `block.settings.year` · `block.settings.title` · `block.settings.sentence`
-- **前提** — 年份 · 标题 · 一句说明
+- **前提** — 标题或一句说明
 - **空状态** — 隐藏，仅在编辑器提示
 - **冲突** — 同一位置重复信息
 - **模块与优先级** — —
@@ -525,9 +525,9 @@
 - **子级** — —
 - **设置** — 商品页优惠说明 `note` (text)
 - **数据** — `block.settings.note` · `closest.product` · `variant.quantity_price_breaks` · `block.settings.note` · `product.metafields.custom.campaign`
-- **前提** — 可售规格
+- **前提** — 可售款式，以及阶梯价、适用活动或说明中的一项
 - **紧凑布局参考** — 44 px
-- **空状态** — 隐藏
+- **空状态** — 隐藏，仅在编辑器提示
 - **冲突** — 其他主优惠
 - **模块与优先级** — D01 · D03 · D07 · D03 → D07 → D01
 - **AI 可做** — 调整布局
@@ -566,6 +566,7 @@
 - **设置** — 承诺标题 `heading` (text) · 服务承诺内容 `promise` (text)
 - **预设** — 单项服务承诺
 - **数据** — `block.settings.heading` · `block.settings.promise`
+- **前提** — 标题或服务条款
 - **紧凑布局参考** — 62 px
 - **空状态** — 隐藏，仅在编辑器提示
 - **冲突** — 同一位置重复信息
@@ -606,7 +607,7 @@
 - **设置** — 展示图片 `image` (image_picker) · 手机图片 `phone_image` (image_picker) · 分区标题文字 `title` (text) · 按钮文字 `label` (text) · 按钮链接 `link` (url)
 - **预设** — 推广幻灯片
 - **数据** — `block.settings.image` · `block.settings.phone_image` · `block.settings.title` · `block.settings.label` · `block.settings.link`
-- **前提** — 启用的内容
+- **前提** — 图片、标题或带文字的链接
 - **空状态** — 隐藏，仅在编辑器提示
 - **冲突** — —
 - **模块与优先级** — —
@@ -626,6 +627,7 @@
 - **设置** — 展示标题 `heading` (text) · 步骤说明 `instruction` (textarea) · 展示图片 `image` (image_picker)
 - **预设** — 单个操作步骤
 - **数据** — `block.settings.heading` · `block.settings.instruction` · `block.settings.image`
+- **前提** — 标题或操作说明
 - **紧凑布局参考** — 47 px
 - **空状态** — 隐藏，仅在编辑器提示
 - **冲突** — 同一位置重复信息
@@ -817,9 +819,10 @@
 - **页面与位置** — `product` · S8
 - **父级** — `content` · `_blocks` · `group` · `product-details` · `product`
 - **子级** — —
-- **设置** — 分区或区块配色 `tone` (select)
+- **设置** — 分区或区块配色 `tone` (select) · 展示标题 `heading` (text)
 - **预设** — 商品包装清单
-- **数据** — `block.settings.tone` · `closest.product` · `custom.box_contents`
+- **数据** — `block.settings.tone` · `closest.product` · `custom.box_contents` · `block.settings.heading`
+- **前提** — 商品或变体的包装清单
 - **紧凑布局参考** — 44 px
 - **空状态** — 隐藏，仅在编辑器提示
 - **冲突** — 同一位置重复信息
@@ -1475,8 +1478,8 @@
 - **空状态** — 店名与导航
 - **冲突** — —
 - **模块与优先级** — —
-- **AI 可做** — 选择页头色调
-- **仅在以下情况询问** — 菜单或标志缺失或相互矛盾
+- **AI 可做** — 选择页头色调 · 用 logo_size 调整文字店名或标志图片的大小
+- **仅在以下情况询问** — 菜单或指定的图片缺失或有冲突
 - **禁止** — 隐藏购物车入口
 
 <a id="block-heading"></a>
@@ -2345,9 +2348,9 @@
 - **页面与位置** — `*` · S4 · S8
 - **父级** — `content` · `_blocks` · `group` · `product-details` · `product`
 - **子级** — —
-- **设置** — 分区或区块配色 `tone` (select) · 尺码指南页面 `guide` (page) · 尺码指南关联选项 `option_name` (text) · 表格内容 `rows` (textarea)
+- **设置** — 分区或区块配色 `tone` (select) · 尺码指南页面 `guide` (page) · 尺码指南关联选项 `option_name` (text) · 表格内容 `rows` (textarea) · 展示标题 `heading` (text)
 - **预设** — 商品尺码指南
-- **数据** — `block.settings.guide` · `block.settings.option_name` · `block.settings.rows` · `block.settings.tone`
+- **数据** — `block.settings.guide` · `block.settings.option_name` · `block.settings.rows` · `block.settings.tone` · `block.settings.heading`
 - **前提** — 页面或完整表格
 - **紧凑布局参考** — 44 px
 - **空状态** — 隐藏，仅在编辑器提示
@@ -2381,14 +2384,15 @@
 
 ### 规格参数
 
-[`blocks/specs.liquid`](../core/theme/blocks/specs.liquid) · 展示包含单位和方法的实测规格
+[`blocks/specs.liquid`](../core/theme/blocks/specs.liquid) · 显示规格值，单位和测量方法可选
 
 - **页面与位置** — `product` · S8
 - **父级** — `content` · `_blocks` · `group` · `product-details` · `product`
 - **子级** — —
-- **设置** — 分区或区块配色 `tone` (select) · 展开商品参数 `expanded` (checkbox)
+- **设置** — 分区或区块配色 `tone` (select) · 展开商品参数 `expanded` (checkbox) · 展示标题 `heading` (text)
 - **预设** — 商品规格参数表
-- **数据** — `block.settings.tone` · `closest.product` · `custom.specifications` · `block.settings.expanded`
+- **数据** — `block.settings.tone` · `closest.product` · `custom.specifications` · `block.settings.expanded` · `block.settings.heading`
+- **前提** — 名称和值
 - **紧凑布局参考** — 44 px
 - **空状态** — 隐藏，仅在编辑器提示
 - **冲突** — 同一位置重复信息
@@ -2579,10 +2583,10 @@
 - **页面与位置** — `*` · body
 - **父级** — `content` · `_blocks` · `group` · `product-details` · `product`
 - **子级** — `_milestone`
-- **设置** — —
+- **设置** — 展示标题 `heading` (text)
 - **预设** — 品牌历程
-- **数据** — —
-- **前提** — 商家提供的完整里程碑
+- **数据** — `block.settings.heading`
+- **前提** — 至少一项有标题或说明
 - **空状态** — 隐藏，仅在编辑器提示
 - **冲突** — 同一位置重复信息
 - **模块与优先级** — —
@@ -2620,6 +2624,7 @@
 - **设置** — 分区或区块配色 `tone` (select) · 视频和封面 `film` (video) · YouTube 或 Vimeo 链接 `external_film` (video_url) · 视频封面 `poster` (image_picker) · 视频标题 `heading` (text) · 区块展示方式 `display` (select)
 - **预设** — 视频演示
 - **数据** — `block.settings.film` · `block.settings.heading` · `block.settings.tone` · `block.settings.display` · `block.settings.poster` · `block.settings.external_film`
+- **前提** — 带字幕的上传视频或 YouTube 或 Vimeo 链接
 - **紧凑布局参考** — 47 px
 - **空状态** — 隐藏，仅在编辑器提示
 - **冲突** — 同一位置重复信息

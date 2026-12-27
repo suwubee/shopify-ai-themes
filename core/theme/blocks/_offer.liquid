@@ -1,7 +1,14 @@
 {% doc %}
   Resolve one verified offer for the current combination. No parameters.
 {% enddoc %}
-{% render 'purchase-offer', item: closest.product, note: block.settings.note, attributes: block.shopify_attributes %}
+{% capture offer %}{% render 'purchase-offer', item: closest.product, note: block.settings.note, attributes: block.shopify_attributes %}{% endcapture %}
+{{ offer }}
+{% if request.design_mode %}
+  {% assign visible = offer | strip_html | strip %}
+  {% if visible == blank %}
+    <small {{ block.shopify_attributes }}>{{ 'editor.offer' | t }}</small>
+  {% endif %}
+{% endif %}
 
 {% schema %}
 {

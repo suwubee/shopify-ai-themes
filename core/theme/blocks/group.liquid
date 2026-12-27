@@ -4,7 +4,7 @@
 {% capture children %}{% content_for 'blocks' %}{% endcapture %}
 {% assign children = children | strip %}
 {% if children != blank or request.design_mode %}
-  <div class="stack {{ block.settings.direction }}" {{ block.shopify_attributes }}>{{ children }}</div>
+  <div class="stack {{ block.settings.direction }}" {{ block.shopify_attributes }}>{% if children != blank %}{{ children }}{% else %}{{ 'editor.group' | t }}{% endif %}</div>
 {% endif %}
 
 {% schema %}
