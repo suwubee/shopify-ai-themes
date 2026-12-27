@@ -75,6 +75,8 @@
     "tier": "Ab {{ count }} Stück je {{ price }}",
     "choose": "Optionen wählen",
     "zoom": "Bild vergrößern",
+    "zoom_out": "Verkleinern",
+    "zoom_reset": "Zoom zurücksetzen",
     "share": "Produkt teilen",
     "copied_link": "Link kopiert",
     "copy_link": "Link auswählen und kopieren",

@@ -75,6 +75,8 @@
     "tier": "{{ count }}+ at {{ price }} each",
     "choose": "Choose options",
     "zoom": "Enlarge image",
+    "zoom_out": "Zoom out",
+    "zoom_reset": "Reset zoom",
     "share": "Share product",
     "copied_link": "Link copied",
     "copy_link": "Select and copy the link",

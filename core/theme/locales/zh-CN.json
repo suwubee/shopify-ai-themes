@@ -75,6 +75,8 @@
     "tier": "{{ count }} 件起，每件 {{ price }}",
     "choose": "选择规格",
     "zoom": "放大图片",
+    "zoom_out": "缩小图片",
+    "zoom_reset": "重置缩放",
     "share": "分享商品",
     "copied_link": "链接已复制",
     "copy_link": "请选择并复制链接",

@@ -75,6 +75,8 @@
     "tier": "{{ count }}点以上で1点 {{ price }}",
     "choose": "オプションを選択",
     "zoom": "画像を拡大",
+    "zoom_out": "画像を縮小",
+    "zoom_reset": "拡大率をリセット",
     "share": "商品を共有",
     "copied_link": "リンクをコピーしました",
     "copy_link": "リンクを選択してコピー",

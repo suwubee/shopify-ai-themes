@@ -18,6 +18,8 @@ test('only the selected photo in the lead gallery gets high priority', () => {
   assert.match(lead[0], /sizes="[^"]*0\.75/)
   assert.match(lead[0], / 540w/)
   assert.ok(images.length > 2)
+  const hints = [...track.matchAll(/data-zoom-image[^>]*>\s*<img[^>]+>\s*<svg aria-hidden="true"/g)]
+  assert.equal(hints.length, images.length, 'Every photo link has a visible zoom cue, including without JavaScript')
   for (const img of images.filter(i => i !== lead[0])) {
     assert.match(img, /loading="lazy"/)
     assert.match(img, /fetchpriority="low"/)

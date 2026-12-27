@@ -51,6 +51,16 @@ class MediaGallery extends HTMLElement {
     this.resize = new ResizeObserver(() => reveal(index))
     this.resize.observe(track)
     track.addEventListener('scroll', () => mark(Math.round(direction * track.scrollLeft / track.clientWidth)), { signal })
+    // Defer the viewer and full-size source until a shopper inspects a photo.
+    let viewer
+    const details = () => viewer ??= import(this.dataset.viewer).then(m => m.load(this.dataset.viewerStyle))
+    track.addEventListener('pointerdown', event => {
+      if (event.target.closest('[data-zoom-image]')) details().catch(() => {})
+    }, { signal })
+    track.addEventListener('pointermove', event => {
+      if (event.pointerType !== 'mouse' || !event.target.matches('[data-zoom-image] > img')) return
+      details().then(({ magnify }) => magnify(event, signal), () => {})
+    }, { signal })
     this.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
       const thumb = event.target.closest('[data-photo]')
@@ -61,7 +71,9 @@ class MediaGallery extends HTMLElement {
       const photo = event.target.closest('[data-zoom-image]')
       if (photo && typeof HTMLDialogElement !== 'undefined') {
         event.preventDefault()
-        this.zoom(photo, slides, reveal)
+        details().then(({ openViewer }) => {
+          if (!signal.aborted && !this.querySelector('.zoom')) openViewer(this, photo, slides, reveal, signal)
+        }, () => { if (!signal.aborted) location.assign(photo.href) })
       }
     }, { signal })
     track.addEventListener('keydown', event => {
@@ -72,68 +84,6 @@ class MediaGallery extends HTMLElement {
         track.focus({ preventScroll: true })
       }
     }, { signal })
-  }
-
-  zoom(photo, slides, reveal) {
-    const photos = [...this.querySelectorAll('[data-zoom-image]')]
-    const modal = document.createElement('dialog')
-    modal.className = 'zoom'
-    modal.setAttribute('aria-label', this.dataset.zoom)
-    const close = document.createElement('button')
-    close.type = 'button'
-    close.textContent = '×'
-    close.setAttribute('aria-label', this.dataset.close)
-    const rail = document.createElement('div')
-    rail.className = 'media-track'
-    for (const link of photos) {
-      const img = new Image()
-      img.loading = 'lazy'
-      img.alt = link.querySelector('img').alt
-      img.src = link.href
-      const frame = document.createElement('figure')
-      frame.append(img)
-      img.onclick = event => {
-        if (!frame.classList.toggle('enlarged')) return
-        const box = frame.getBoundingClientRect()
-        frame.scrollLeft = (event.clientX - box.left) * 2 - box.width / 2
-        frame.scrollTop = (event.clientY - box.top) * 2 - box.height / 2
-      }
-      rail.append(frame)
-    }
-    modal.append(close, rail)
-    this.append(modal)
-    modal.showModal()
-    let current = photos.indexOf(photo)
-    const direction = this.matches(':dir(rtl)') ? -1 : 1
-    rail.scrollLeft = direction * current * rail.clientWidth
-    // Escape can arrive before a pending scroll event. Read the visible frame
-    // before the dialog closes and the rail loses its layout.
-    const remember = () => {
-      if (rail.clientWidth) current = Math.round(direction * rail.scrollLeft / rail.clientWidth)
-    }
-    modal.oncancel = remember
-    close.onclick = () => {
-      remember()
-      modal.close()
-    }
-    modal.onkeydown = event => {
-      remember()
-      if (event.key === '+' || event.key === '-') {
-        const frame = rail.children[current]
-        frame.classList.toggle('enlarged', event.key === '+')
-        frame.scrollLeft = frame.clientWidth / 2
-        frame.scrollTop = frame.clientHeight / 2
-      }
-      if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return
-      event.preventDefault()
-      rail.scrollLeft += rail.clientWidth * (event.key === 'ArrowRight' ? 1 : -1)
-    }
-    modal.onclose = () => {
-      const link = photos[current] ?? photo
-      modal.remove()
-      reveal(slides.indexOf(link.parentElement))
-      link.focus({ preventScroll: true })
-    }
   }
 
   disconnectedCallback() {

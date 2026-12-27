@@ -7,7 +7,11 @@
 {% assign current = variant.featured_media | default: product.featured_media %}
 {% if current %}
   {% assign last_batch = product.media.size | minus: 1 | divided_by: 50 %}
-  <media-gallery data-thumbnails="{{ settings.thumbnails }}" data-close="{{ 'general.close' | t }}" data-zoom="{{ 'product.zoom' | t }}">
+  <media-gallery data-thumbnails="{{ settings.thumbnails }}"
+    data-viewer="{{ 'zoom.js' | asset_url }}" data-viewer-style="{{ 'zoom.css' | asset_url }}"
+    data-close="{{ 'general.close' | t | escape }}" data-zoom="{{ 'product.zoom' | t | escape }}"
+    data-reduce="{{ 'product.zoom_out' | t | escape }}" data-reset="{{ 'product.zoom_reset' | t | escape }}"
+    data-previous="{{ 'product.previous_media' | t | escape }}" data-next="{{ 'product.next_media' | t | escape }}">
     <div class="media-track" tabindex="0" aria-label="{{ product.title | escape }}">
       {% for batch in (0..last_batch) %}
         {% assign start = batch | times: 50 %}
@@ -37,6 +41,7 @@
                 %}
                 <a class="picture" style="--ratio: {{ ratio }}" href="{{ item | image_url: width: 3000 }}" data-zoom-image aria-label="{{ 'product.zoom' | t }} {{ number }}">
                   {{ item | image_url: width: 1600 | image_tag: widths: '320, 450, 540, 640, 720, 800, 960, 1200, 1600', sizes: sizes, loading: loading, fetchpriority: priority }}
+                  {% render 'icon', name: 'magnify' %}
                 </a>
               {% when 'video' %}{{ item | video_tag: controls: true, playsinline: true, preload: 'none' }}
               {% when 'external_video' %}{{ item | external_video_tag: loading: 'lazy' }}

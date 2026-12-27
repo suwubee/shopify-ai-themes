@@ -75,6 +75,8 @@
     "tier": "Dès {{ count }}, {{ price }} par article",
     "choose": "Choisir les options",
     "zoom": "Agrandir l’image",
+    "zoom_out": "Réduire l’image",
+    "zoom_reset": "Réinitialiser le zoom",
     "share": "Partager le produit",
     "copied_link": "Lien copié",
     "copy_link": "Sélectionnez et copiez le lien",

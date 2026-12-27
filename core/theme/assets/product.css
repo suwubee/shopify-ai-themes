@@ -18,6 +18,11 @@
   }
   .slide :is(product-model > img, video, iframe, model-viewer) { display: block; inline-size: 100%; block-size: 100%; object-fit: contain; border: none; border-radius: var(--radius); }
   .slide .picture { block-size: 100%; aspect-ratio: auto; cursor: zoom-in; }
+  [data-zoom-image] > svg {
+    position: absolute; inset-block-end: 10px; inset-inline-end: 10px; pointer-events: none;
+    padding: 8px; width: 36px; height: 36px; border-radius: var(--radius-round);
+    background: var(--color-surface); color: var(--color-text); border: 1px solid var(--color-border);
+  }
   .slide .picture:focus-visible, .thumbs a:focus-visible { outline-offset: -4px; }
   media-gallery:not(:defined) .media-index { display: none; }
   media-gallery:not(:defined) .specimen { order: -1; }
@@ -43,11 +48,6 @@
       }
     }
   }
-  .zoom { padding: 0; margin: 0; max-inline-size: none; max-block-size: none; inline-size: 100%; background: var(--color-surface); color: var(--color-text); border: none; }
-  .zoom button { position: absolute; inset-block-start: 16px; inset-inline-end: 16px; background: var(--color-surface); border-radius: var(--radius-round); font-size: 1.8rem; }
-  .zoom figure { margin: 0; overflow: auto; block-size: 100dvh; }
-  .zoom img { inline-size: 100%; block-size: 100%; object-fit: contain; cursor: zoom-in; }
-  .zoom figure.enlarged img { inline-size: 200%; block-size: 200%; max-inline-size: none; cursor: zoom-out; }
   .choices small, .price-note { color: var(--color-text-muted); }
   .price-note { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; font-size: .85rem; margin-block: -6px; }
   .choice-list { flex: 1; }
