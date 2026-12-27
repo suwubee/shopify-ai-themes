@@ -4,6 +4,7 @@
 
 See the [release notes](docs/releases/v0.1.0.md) for what has not been tested yet.
 
+- Collection and search results keep portraits at full width beside square photos without cropping. Trail scales its default heading on narrow screens in all six languages.
 - Coupons now need a code and either a headline or terms. Matching lines display once in coupons, deadlines, promises, milestones, steps, banners, story copy and footer text.
 - The third draft confirmed timeline headings, short events and text logo sizing on the storefront. Documented when to retry Sidekick after uploading a theme.
 - Fixed text logo sizing and milestones with just a title or sentence. Added optional headings to Brand timeline, Specifications, In the box and Size guide.

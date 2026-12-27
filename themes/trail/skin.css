@@ -53,7 +53,7 @@
   .thumbs [aria-current] { border-color: currentColor; border-block-end-width: 6px; }
   @media (max-width: 679px) {
     .hero .intro { padding: 14px 10px; gap: 10px; }
-    .intro .page-heading { font-size: clamp(1.1rem, 5.2vw, 1.6rem); }
+    .intro h1 { font-size: clamp(1.25rem, 6.25vw, 1.6rem); }
     .intro h1:lang(es) { font-size: clamp(1.25rem, 6.2vw, 1.6rem); }
     .intro .button { padding-inline: 10px; font-size: .875rem; }
     [data-lead="catalog"] .hero > img { block-size: 100%; max-block-size: none; }

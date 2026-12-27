@@ -47,6 +47,9 @@
   .grid:not(:has(> .card > .picture:not([data-portrait]))) > .card:not(:only-child) .picture[data-portrait] {
     aspect-ratio: .75;
   }
+  /* Size a results row from its portraits. A later page can contain any mix. */
+  browse-results .grid > .card:not(:only-child) .picture:not([data-cover]) { align-self: stretch; }
+  browse-results .grid > .card:not(:only-child) .picture[data-portrait]:not([data-cover]) { aspect-ratio: .75; }
   .card:only-child .picture { aspect-ratio: clamp(.75, var(--ratio, 1), 1.4); }
   .card:only-child h3 { font-size: 1.125rem; }
   .card:only-child .price { font-size: 1.25rem; }

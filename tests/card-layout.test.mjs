@@ -69,3 +69,43 @@ versions(({ serve }) => {
     assert.ok(Math.abs(result[1] - result[2]) < 2)
   })
 })
+
+versions(({ serve }) => {
+  test('A square added to browse results keeps portraits readable and row edges aligned', async t => {
+    const site = await serve({ fixture: 'store', settings: { picture_fit: 'contain' } })
+    const browser = await chromium.launch({ args: ['--no-sandbox'] })
+    t.after(async () => { await browser.close(); await site.close() })
+    const page = await browser.newPage()
+    await page.goto(site.url + '/collections/all')
+    const grid = page.locator('browse-results .grid')
+    await grid.evaluate(node => {
+      const first = node.querySelector('.card:has(.picture)')
+      const cards = Array.from({ length: 12 }, (_, index) => {
+        const card = first.cloneNode(true)
+        const picture = card.querySelector('.picture')
+        picture.toggleAttribute('data-portrait', index !== 1)
+        picture.style.setProperty('--ratio', index === 1 ? '1' : '.75')
+        return card
+      })
+      node.replaceChildren(...cards)
+    })
+    for (const width of [320, 390, 768, 1440]) {
+      await page.setViewportSize({ width, height: 844 })
+      const [portrait, square] = await grid.locator('.picture').evaluateAll(tiles => tiles.slice(0, 2).map(tile => {
+        const photo = tile.querySelector('img')
+        const box = tile.getBoundingClientRect()
+        const picture = photo.getBoundingClientRect()
+        return {
+          width: picture.width / box.width, aspect: picture.width / picture.height,
+          top: box.y, bottom: box.bottom, fit: getComputedStyle(photo).objectFit,
+          label: tile.closest('.card').querySelector('h3').getBoundingClientRect().top
+        }
+      }))
+      const metrics = JSON.stringify({ width, portrait, square })
+      assert.ok(portrait.width > .94 && square.width > .98, metrics)
+      assert.ok(Math.abs(portrait.aspect - .75) < .01 && Math.abs(square.aspect - 1) < .01, metrics)
+      assert.ok(['top', 'bottom', 'label'].every(key => Math.abs(portrait[key] - square[key]) < 1), metrics)
+      assert.equal(portrait.fit, 'contain')
+    }
+  })
+})
