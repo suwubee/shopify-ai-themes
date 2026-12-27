@@ -1,13 +1,13 @@
 <div class="region" data-tone="{{ section.settings.tone }}">
   <browse-results class="wrap" data-section="{{ section.id }}">
     <h1 class="page-title">{{ 'general.search' | t }}{% if search.performed %} “{{ search.terms | escape }}”{% endif %}</h1>
-    <div class="query">{% render 'search-field' %}</div>
+    <div class="query">{% render 'search-field', host: section.id %}</div>
     {% assign catalog_count = collections.all.products_count | default: 0 %}
     {% assign rows = nil %}
     {% assign pager = '' %}
     {% assign loading = 'lazy' %}
     {% if search.performed %}
-      {% render 'filters', results: search, destination: routes.search_url %}
+      {% render 'filters', host: section.id, results: search, destination: routes.search_url %}
       {% paginate search.results by 12 %}
         {% assign rows = search.results | slice: 0, 12 %}
         {% if paginate.current_page == 1 %}{% assign loading = 'eager' %}{% endif %}

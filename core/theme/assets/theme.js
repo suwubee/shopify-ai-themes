@@ -1,3 +1,8 @@
+// Server-side validation returns a new document. Honour the submitted form anchor.
+const invalidField = 'input[aria-invalid=true], textarea[aria-invalid=true], select[aria-invalid=true]'
+const submitted = document.getElementById(location.hash.slice(1))
+;(submitted?.querySelector(invalidField) ?? document.querySelector(invalidField))?.focus()
+
 class StoreMenu extends HTMLElement {
   connectedCallback() {
     this.controller?.abort()

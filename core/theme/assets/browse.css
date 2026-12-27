@@ -24,7 +24,6 @@
     browse-results:not(:defined) .sheet[open] { inline-size: 100%; }
   }
   @media (max-width: 679px) {
-    browse-results > .prose { order: 2; }
     browse-results .grid { column-gap: 22px; }
     browse-results:has(.query) { row-gap: 8px; }
     browse-results .card h3 { margin-block: 5px 1px; font-size: .88rem; line-height: 1.23; }

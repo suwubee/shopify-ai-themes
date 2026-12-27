@@ -119,6 +119,8 @@ export async function serve(options = {}) {
         res.setHeader('Content-Type', media[extname(file)] ?? 'application/octet-stream')
         return res.end(entries.get(file))
       }
+      // Provider scripts are unavailable in the offline preview.
+      if (path === '/provider/vendor/qrcode.js') return res.writeHead(204).end()
       if (prefix && path !== prefix && !path.startsWith(prefix + '/')) return send('Locale prefix required', 404)
       path = path.slice(prefix.length) || '/'
       if (path === '/cart.js') return send(cartJson(basket(store, state)))

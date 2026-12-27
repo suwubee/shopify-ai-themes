@@ -6,7 +6,18 @@
 {% enddoc %}
 {% if item.available %}
   {% assign variant = item.variants.first %}
-  {% if item.metafields.custom.requires_customization.value != true and item.variants_count == 1 and variant.available and variant.selling_plan_allocations.size == 0 and variant.requires_selling_plan == false and item.gift_card? == false %}
+  {% liquid
+    assign ready = variant.available
+    assign in_cart = cart | item_count_for_variant: variant.id
+    assign requested = variant.quantity_rule.min | default: 1 | plus: in_cart
+    if variant.quantity_rule.max != blank and requested > variant.quantity_rule.max
+      assign ready = false
+    endif
+    if variant.inventory_management != blank and variant.inventory_policy == 'deny' and requested > variant.inventory_quantity
+      assign ready = false
+    endif
+  %}
+  {% if item.metafields.custom.requires_customization.value != true and item.variants_count == 1 and ready and variant.selling_plan_allocations.size == 0 and variant.requires_selling_plan == false and item.gift_card? == false %}
     {% assign quick_id = 'Quick-' | append: host | append: '-' | append: item.id %}
     {% form 'product', item, id: quick_id, class: 'quick-add' %}
       <input type="hidden" name="id" value="{{ variant.id }}">

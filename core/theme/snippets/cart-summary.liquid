@@ -6,8 +6,19 @@
   {% for discount in cart.cart_level_discount_applications %}
     <div class="discount">{{ discount.title | escape }} <span>−{{ discount.total_allocated_amount | money }}</span></div>
   {% endfor %}
+  <div class="costs">
+    {% if cart.taxes_included %}{{ 'product.tax' | t }}{% else %}{{ 'cart.tax' | t }}{% endif %}
+    {% if cart.requires_shipping %}
+      {% if cart.duties_included %}{{ 'product.duty' | t }}{% else %}{{ 'cart.duty' | t }}{% endif %}
+      {{ 'cart.delivery' | t }}
+      {% if shop.shipping_policy != blank and shop.shipping_policy.url != blank %}<a href="{{ shop.shipping_policy.url | escape }}">{{ shop.shipping_policy.title | escape }}</a>{% endif %}
+    {% endif %}
+  </div>
   <div class="checkout">
     <div>{{ 'cart.total' | t }} <strong>{{ cart.total_price | money_with_currency }}</strong></div>
     <button type="submit" form="{{ form_id }}" name="checkout" class="button">{{ 'cart.checkout' | t }}</button>
   </div>
+  {% if settings.dynamic_checkout and additional_checkout_buttons and content_for_additional_checkout_buttons != blank %}
+    <div class="cart-express" hidden>{{ content_for_additional_checkout_buttons }}</div>
+  {% endif %}
 </div>

@@ -49,6 +49,29 @@ function verify(id, dir, reply, changed, original) {
       const cart = renderer({ dir, path: '/cart', state: { lines: [{ id: 101, quantity: 1 }] } }).render()
       return assert.equal(cart.match(/<progress [^>]*max="8000"/g)?.length, 2, 'Check both carts')
     }
+    case 'cart-page': {
+      assert.equal(view.globals.settings.cart_mode, 'page')
+      const cart = renderer({ dir, fixture: 'bag', path: '/cart' }).render()
+      assert.doesNotMatch(cart, /class="drawer"/)
+      return assert.match(cart, /name="checkout"/)
+    }
+    case 'engraving': {
+      const page = product()
+      page.globals.product.metafields.custom.requires_customization.value = true
+      const html = page.render()
+      assert.match(html, /name="properties\[刻字\]"[^>]*maxlength="24"[^>]*required/)
+      return assert.doesNotMatch(html, /class="accelerated"/)
+    }
+    case 'express-off': {
+      assert.equal(view.globals.settings.dynamic_checkout, false)
+      assert.doesNotMatch(product().render(), /class="accelerated"/)
+      const cart = renderer({ dir, fixture: 'bag', path: '/cart' })
+      cart.globals.additional_checkout_buttons = true
+      cart.globals.content_for_additional_checkout_buttons = '<shopify-accelerated-checkout-cart/>'
+      const html = cart.render()
+      assert.doesNotMatch(html, /shopify-accelerated-checkout-cart/)
+      return assert.equal(html.split('name="checkout"').length, 3)
+    }
     case 'returns': {
       const terms = view.globals.settings.returns
       assert.match(terms, /30\s*天|30[ -]days?\b/i)

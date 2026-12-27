@@ -39,7 +39,10 @@
     "product_metafields_custom_key_spec_value": "product.metafields.custom.key_spec.value",
     "tax": "cart.taxes_included",
     "duty": "cart.duties_included",
-    "policy": "shop.shipping_policy"
+    "policy": "shop.shipping_policy",
+    "identifiers": "settings.show_identifiers",
+    "vendor": "product.vendor",
+    "sku": "variant.sku"
   },
   "requires": {
     "all": [

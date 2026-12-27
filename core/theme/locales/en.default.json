@@ -65,7 +65,18 @@
     "previous_media": "Previous media",
     "next_media": "Next media",
     "support": "Support",
-    "warranty": "Warranty"
+    "warranty": "Warranty",
+    "unavailable": "Unavailable",
+    "available": "Available",
+    "limit": "Up to {{ count }} characters",
+    "sku": "SKU",
+    "retry": "Couldn’t load this option. Select it again.",
+    "rules": "Minimum {{ min }} · Step {{ step }}",
+    "maximum": "Maximum {{ max }}",
+    "in_cart": "{{ count }} in cart",
+    "next": "Next price",
+    "choose_plan": "Choose a plan",
+    "renewal": "Recurring price"
   },
   "editor": {
     "empty": "Add content to this block",
@@ -79,7 +90,7 @@
     "update": "Update cart",
     "remove_item": "Remove {{ title }}",
     "remove": "Remove",
-    "total": "Total",
+    "total": "Estimated total",
     "checkout": "Checkout",
     "remaining": "{{ amount }} away from free shipping",
     "reached": "Free shipping threshold reached",
@@ -89,7 +100,15 @@
     "more": "Increase quantity",
     "single": "1 item in your cart, total {{ total }}.",
     "summary": "{{ count }} items in your cart, total {{ total }}.",
-    "add_note": "Add a note"
+    "add_note": "Add a note",
+    "each": "{{ price }} each",
+    "line_total": "Line total",
+    "tax": "Tax calculated at checkout.",
+    "duty": "Any duties are extra.",
+    "delivery": "Shipping calculated at checkout.",
+    "adjusted": "Quantity adjusted to {{ count }}. Review before checkout.",
+    "unsaved": "Changes not saved. Check your cart and update again.",
+    "saved": "Order note saved."
   },
   "browse": {
     "collections": "Collections",
@@ -128,7 +147,13 @@
     "send": "Send as a gift",
     "email": "Recipient email",
     "name": "Recipient name (optional)",
-    "date": "Send on (optional)"
+    "date": "Send on (optional)",
+    "spent": "No balance remaining.",
+    "scan": "Scan to redeem this gift card",
+    "wallet": "Add to Apple Wallet",
+    "print": "Print gift card",
+    "manual": "Select the code and copy it manually.",
+    "check": "Check this field."
   },
   "marketing": {
     "coupon": "Coupon",

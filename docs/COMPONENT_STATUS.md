@@ -34,10 +34,10 @@ Generated from the registry. Defaults describe core placements. Data requirement
 | C10 | Empty results | no-results | L6 | Yes | Empty result set |
 | D01 | Offer summary | _offer | S3 | Yes | Offer note if no higher priority deal |
 | D02 | Reference price and savings | price | S1 / card | Yes | Higher compare-at price |
-| D03 | Quantity tiers | quantity-breaks, _offer | S3 | Yes | Shopify quantity price breaks |
+| D03 | Quantity tiers | quantity-breaks, _offer, quantity, cart-lines | S3 | Yes | Variant rules and breaks, eligible one-time units in the cart |
 | D06 | Deadline | deadline, campaign | Inside S3 / H4 | No | Label and end with UTC offset |
 | D07 | Copy coupon | coupon, campaign, _offer | H4 / S3 | Yes | Code and terms. The default product offer also reads custom.campaign |
-| D10 | Recurring delivery | product-form | S4 before buy | Yes | Selling plan allocations |
+| D10 | Recurring delivery | product-form | S4 before buy | Yes | Variant allocations, frequencies and provider renewal terms |
 | E01 | Rating summary | rating, review-summary | S2 | Yes | Product rating and count |
 | E02 | Star distribution | review-summary | S7 top | No | Five counts matching total and mean |
 | E08 | Current viewers | viewers | S6 | No | Fresh deduplicated viewer count and time |
@@ -52,15 +52,15 @@ Generated from the registry. Defaults describe core placements. Data requirement
 | F08 | In the box | box-contents | S8 / near S1 | No | custom.box_contents |
 | F09 | Specification table | specs | S8 / C09 | No | custom.specifications rows. Market and Trail include the table on products. |
 | F10 | Common questions | faq, _faq | S8 / late home | No | Question and answer pairs |
-| G01 | Add to cart | product-form, quick-action | S5 / H1 | Yes | Sellable product |
-| G02 | Accelerated checkout | product-form | After S5 / bag | Yes | Enable dynamic checkout for eligible product |
+| G01 | Add to cart | product-form, quick-action | S5 / H1 | Yes | Sellable variant with completed choices and any required personalisation |
+| G02 | Accelerated checkout | product-form, cart-summary | After S5 / bag | Yes | Express checkout enabled and Shopify controls available on the product, cart page or drawer |
 | G03 | Sticky purchase | sticky-buy | Mobile S5 mirror | Yes | Buyable selection and main action out of view |
 | G04 | Delivery estimate | delivery, commerce-facts | S6 | Yes | Delivery window or policy |
 | G05 | Service and returns | promises, services, commerce-facts | S6 / H7 | Yes | Stated terms, such as a returns window in returns |
 | G06 | Shipping progress | _free-shipping, commerce-facts | Before bag total | Yes | Positive threshold in whole shop currency units |
 | G07 | Complementary items | recommendations, add-ons | S9 / below cart lines | Yes | Available complementary products |
 | G08 | Alternatives | recommendations, add-ons | S10 / sold out | Yes | Available related items |
-| G10 | Discount breakdown | cart-summary, cart-lines | Bag summary | Yes | Applied discounts |
+| G10 | Discount breakdown | cart-summary, cart-lines | Bag summary | Yes | Confirmed line prices, allocations and order total in the active currency |
 | H01 | Recently viewed | recently-viewed | After L5 / late home | No | Enable history, grant preference consent and visit products |
 
 ## 2. Not in the theme yet (26)

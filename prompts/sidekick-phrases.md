@@ -38,6 +38,10 @@ Supply the page, primary language, real facts and any text in brackets. Paste on
 | We already offer free shipping from 80 USD. In the theme settings, set Free shipping progress bar to 80 for the cart and drawer. | Cart progress in shop currency |
 | In the theme settings, show our delivery time of [approved text] below the buy buttons. | Commerce facts |
 | In the theme settings, show our 30-day no-questions-asked returns on product pages. | Product returns row and service strip |
+| In the theme settings, open the full cart after adding items. | Cart destination set to Cart page |
+| Turn off Express checkout in the theme settings. | Hide product and cart wallets, preserve standard actions |
+| Show the vendor and SKU on product pages. | Show vendor and SKU |
+| Products already marked custom.requires_customization need a required field named “Engraving” with a 24-character limit. | Set Personalisation label, Character limit and Require personalisation |
 | In the theme settings, enable order notes in the cart and drawer. | Cart notes |
 | Put [message and link] above navigation. | Shared announcement |
 | Use the existing newsletter below the FAQ. | Newsletter placement with consent |

@@ -12,12 +12,10 @@
         {% endfor %}
         {% render 'pagination', pager: paginate %}
       {% endpaginate %}
-      {% form 'new_comment', article, class: 'fields' %}
+      {% assign form_id = 'Message-' | append: section.id %}
+      {% form 'new_comment', article, id: form_id, class: 'fields' %}
         {% if form.posted_successfully? %}<p role="status">{{ 'forms.thanks' | t }}</p>{% endif %}
-        {{ form.errors | default_errors }}
-        <label>{{ 'forms.name' | t }}<input name="comment[author]" autocomplete="name" value="{{ form.author | escape }}" required></label>
-        <label>{{ 'forms.email' | t }}<input name="comment[email]" autocomplete="email" type="email" value="{{ form.email | escape }}" required></label>
-        <label>{{ 'forms.body' | t }}<textarea name="comment[body]" required>{{ form.body | escape }}</textarea></label>
+        {% render 'message-fields', entry: form, group: 'comment', form_id: form_id %}
         <button class="button">{{ 'forms.post' | t }}</button>
       {% endform %}
     {% endif %}

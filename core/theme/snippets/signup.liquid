@@ -10,10 +10,11 @@
   {% else %}
     <input type="hidden" name="contact[tags]" value="newsletter">
     <div>
-      <input type="email" name="contact[email]" autocomplete="email" aria-label="{{ 'forms.email' | t }}" placeholder="{{ 'forms.email' | t }}" required>
+      <label class="visually-hidden" for="{{ form_id }}-email">{{ 'forms.email' | t }}</label>
+      <input id="{{ form_id }}-email" value="{{ form.email | escape }}"{% if form.errors %} aria-invalid="true" aria-describedby="{{ form_id }}-error"{% endif %} type="email" name="contact[email]" autocomplete="email" aria-label="{{ 'forms.email' | t }}" placeholder="{{ 'forms.email' | t }}" required>
       <button class="button" aria-label="{{ 'forms.subscribe' | t }}">{% render 'icon', name: 'arrow' %}</button>
     </div>
     <small>{{ 'forms.consent' | t }}</small>
-    {% if form.errors %}<div class="error" role="alert">{{ form.errors | default_errors }}</div>{% endif %}
+    {% if form.errors %}<div class="error" id="{{ form_id }}-error" role="alert">{{ form.errors | default_errors }}</div>{% endif %}
   {% endif %}
 {% endform %}

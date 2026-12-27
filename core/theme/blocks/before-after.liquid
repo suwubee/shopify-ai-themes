@@ -11,7 +11,8 @@
         <div class="pair">
           <figure>{{ block.settings.before | image_url: width: 1400 | image_tag: loading: 'lazy' }}<figcaption>{{ 'marketing.before' | t }}</figcaption></figure>
           <figure>{{ block.settings.after | image_url: width: 1400 | image_tag: loading: 'lazy' }}<figcaption>{{ 'marketing.after' | t }}</figcaption></figure>
-          <input type="range" min="0" max="100" value="50" aria-label="{{ 'marketing.comparison' | t }}">
+          <label class="visually-hidden" for="Compare-{{ section.id }}-{{ block.id }}">{{ 'marketing.comparison' | t }}</label>
+          <input id="Compare-{{ section.id }}-{{ block.id }}" type="range" min="0" max="100" value="50" aria-label="{{ 'marketing.comparison' | t }}">
         </div>
       </photo-pair>
       <div class="attribution"><span>{{ block.settings.conditions | escape }}</span><a href="{{ block.settings.source | escape }}">{{ 'marketing.source' | t }}</a></div>

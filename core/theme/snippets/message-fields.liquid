@@ -1,0 +1,26 @@
+{% doc %}
+  Name, email and message fields for a contact form or article comment.
+  @param {object} entry - Shopify form values and errors.
+  @param {string} form_id - Unique form ID.
+  @param {string} group - contact or comment.
+{% enddoc %}
+{% assign fields = 'name,email,body' | split: ',' %}
+{% if entry.errors contains 'form' %}<div role="alert">{{ entry.errors | default_errors }}</div>{% endif %}
+{% for field in fields %}
+  {% assign key = field %}
+  {% if group == 'comment' and field == 'name' %}{% assign key = 'author' %}{% endif %}
+  {% assign id = form_id | append: '-' | append: key %}
+  <label for="{{ id }}">
+    {% case field %}
+      {% when 'name' %}{{ 'forms.name' | t }}
+      {% when 'email' %}{{ 'forms.email' | t }}
+      {% when 'body' %}{{ 'forms.body' | t }}
+    {% endcase %}
+    {% if field == 'body' %}
+      <textarea id="{{ id }}" name="{{ group }}[body]" rows="6" required{% if entry.errors contains key %} aria-invalid="true" aria-describedby="{{ id }}-error"{% endif %}>{{ entry.body | escape }}</textarea>
+    {% else %}
+      <input id="{{ id }}" name="{{ group }}[{{ key }}]" autocomplete="{{ field }}" value="{{ entry[key] | escape }}"{% if field == 'email' %} type="email"{% endif %}{% if field == 'email' or group == 'comment' %} required{% endif %}{% if entry.errors contains key %} aria-invalid="true" aria-describedby="{{ id }}-error"{% endif %}>
+    {% endif %}
+    {% if entry.errors contains key %}<small class="error" id="{{ id }}-error">{{ entry.errors.messages[key] | escape }}</small>{% endif %}
+  </label>
+{% endfor %}

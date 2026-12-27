@@ -1,13 +1,11 @@
 <div class="region" data-tone="{{ section.settings.tone }}">
   <div class="wrap reading">
-    {% form 'contact', class: 'fields' %}
+    {% assign form_id = 'Message-' | append: section.id %}
+    {% form 'contact', id: form_id, class: 'fields' %}
       {% if form.posted_successfully? %}
         <p role="status">{{ 'forms.thanks' | t }}</p>
       {% else %}
-        {{ form.errors | default_errors }}
-        <label>{{ 'forms.name' | t }}<input name="contact[name]" autocomplete="name" value="{{ form.name | escape }}"></label>
-        <label>{{ 'forms.email' | t }}<input name="contact[email]" type="email" autocomplete="email" value="{{ form.email | escape }}" required></label>
-        <label>{{ 'forms.body' | t }}<textarea name="contact[body]" rows="6" required>{{ form.body | escape }}</textarea></label>
+        {% render 'message-fields', entry: form, group: 'contact', form_id: form_id %}
         <button class="button">{{ 'forms.send' | t }}</button>
       {% endif %}
     {% endform %}

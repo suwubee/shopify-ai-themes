@@ -28,7 +28,7 @@ export function renderer({ dir = core, fixture = 'normal', locale = 'en', settin
       if (!resource || typeof resource !== 'object' || seen.has(resource)) return
       seen.add(resource)
       for (const [key, value] of Object.entries(resource)) {
-        if (['url', 'url_to_remove', 'canonical_url'].includes(key) && typeof value === 'string' && value.startsWith('/')) {
+        if (['url', 'product_url', 'url_to_remove', 'canonical_url'].includes(key) && typeof value === 'string' && value.startsWith('/')) {
           resource[key] = localized(value)
         } else localize(value)
       }
@@ -50,6 +50,7 @@ export function renderer({ dir = core, fixture = 'normal', locale = 'en', settin
       country: store.countries.find(c => c.iso_code === state?.country) ?? store.countries[0],
       language: store.languages.find(l => l.iso_code === locale) ?? store.languages[0]
     },
+    additional_checkout_buttons: false, content_for_additional_checkout_buttons: '',
     shop: { ...store.shop, metaobjects }, content_for_header: '', collections: handles(store.collections), ...page.globals,
     linklists: handles(menus), blogs: handles({ journal: blog }), articles: handles({ 'journal/morning': article }),
     pages: handles(page.pages),
@@ -93,6 +94,8 @@ export function renderer({ dir = core, fixture = 'normal', locale = 'en', settin
     },
     ...colorFilters, ...fontFilters,
     // Local stand-ins for Shopify-hosted controls and players.
+    item_count_for_variant: (cart, id) => cart.items.reduce((sum, row) => sum + (row.variant_id === id ? row.quantity : 0), 0),
+    payment_terms: () => '<shopify-payment-terms data-variant="' + globals.product.selected_or_first_available_variant.id + '"></shopify-payment-terms>',
     payment_button: () => {
       // Illustrate the exposed unbranded controls only. No payment or order is created.
       const [buy, more] = {
@@ -116,6 +119,7 @@ export function renderer({ dir = core, fixture = 'normal', locale = 'en', settin
     default_errors: errors => errors ? escape(errors) : '',
     format_code: value => value.match(/.{1,4}/g).join(' '),
     money_with_currency: cents => filters.money(cents) + ' ' + globals.cart.currency.iso_code,
+    shopify_asset_url: name => '/provider/' + name,
     asset_url: name => '/assets/' + name,
     stylesheet_tag: url => `<link rel="stylesheet" href="${escape(url)}">`,
     image_url: (image, ...args) => {
@@ -179,7 +183,7 @@ export function renderer({ dir = core, fixture = 'normal', locale = 'en', settin
           emitter.write('<input type="hidden" name="form_type" value="' + type + '">')
           const newsletter = type === 'customer'
           const errors = newsletter && url.searchParams.has('signup_error') ? 'Check your email address' : null
-          ctx.push({ form: { errors, name: '', body: '', email: '', author: '', 'posted_successfully?': url.searchParams.has(newsletter ? 'subscribed' : 'posted') } })
+          ctx.push({ form: { errors, message: '', send_on: '', name: '', body: '', email: '', author: '', ...state?.forms?.[type], 'posted_successfully?': url.searchParams.has(newsletter ? 'subscribed' : 'posted') } })
         } else {
           const [, key, prop, limit] = this.args.match(/^(\w+)(?:\.(\w+))? by (\d+)$/) ?? []
           if (!key) throw Error('Unsupported pagination ' + this.args)

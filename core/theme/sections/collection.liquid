@@ -6,8 +6,7 @@
       {% endif %}
       {{ collection.title | escape }}
     </h1>
-    {% render 'filters', results: collection, destination: collection.url %}
-    {% if collection.products_count > 0 and collection.description != blank %}{% render 'prose', content: collection.description %}{% endif %}
+    {% render 'filters', host: section.id, results: collection, destination: collection.url %}
     {% paginate collection.products by 12 %}
       {% assign rows = collection.products %}
       {% if rows == blank %}
@@ -27,6 +26,7 @@
         {% render 'pagination', pager: paginate %}
       {% endif %}
     {% endpaginate %}
+    {% if collection.products_count > 0 and collection.description != blank %}{% render 'prose', content: collection.description %}{% endif %}
   </browse-results>
 </div>
 

@@ -1,7 +1,7 @@
 {
   "kind": "snippet",
   "id": "cart-lines",
-  "purpose": "Edit individual line keys",
+  "purpose": "Show named options, plans, price per piece and discounts for each editable line",
   "aliases": {
     "en": [
       "Cart products"
@@ -11,6 +11,7 @@
     ]
   },
   "modules": [
+    "D03",
     "G10"
   ],
   "slots": [
@@ -24,7 +25,9 @@
   ],
   "children": [],
   "sources": {
-    "cart_items": "cart.items"
+    "cart_items": "cart.items",
+    "piece": "line.final_price",
+    "options": "line.options_with_values"
   },
   "requires": {
     "all": []

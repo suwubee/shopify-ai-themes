@@ -10,6 +10,8 @@
 - Shared browsing, product and cart flows, six storefront languages, campaign blocks and a bilingual component catalogue.
 - Preserved product colours on tinted tiles, aligned campaign and shelf content, localised dates and limited live countdowns to the last 14 days.
 - Unified corner settings across skins, added optional cart app placements and clarified how agents apply stated shop terms.
+- Added page or drawer selection, eligible express checkout on both carts, variant payment terms, named line prices and estimated costs. Cart edits wait for confirmation before checkout.
+- Distinguished unavailable combinations from sold-out variants. Added cart-aware limits, plan choices, optional vendor and SKU, personalisation for marked products, recipient recovery, issued card actions and explicit form labels.
 - Split lightweight product facts from campaign assets.
 - Updated the editing guide with what Shopify documents for Sidekick in the theme editor: global settings, existing sections and blocks, and saving.
 - Added fixture previews, browser tests, documentation link checks, recolouring, scaffolding, three-way upgrades and a local editing evaluation harness.

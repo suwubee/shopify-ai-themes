@@ -34,10 +34,10 @@
 | C10 | 无结果引导 | no-results | L6 | 是 | 搜索无结果 |
 | D01 | 优惠摘要 | _offer | S3 | 是 | 无优先优惠时填写说明 |
 | D02 | 比较价和节省额 | price | S1 或卡片 | 是 | 更高的真实比较价 |
-| D03 | 数量阶梯 | quantity-breaks, _offer | S3 | 是 | Shopify 数量阶梯价 |
+| D03 | 数量阶梯 | quantity-breaks, _offer, quantity, cart-lines | S3 | 是 | 款式数量规则、阶梯价和购物车内符合条件的单买件数 |
 | D06 | 活动截止 | deadline, campaign | S3 或 H4 内 | 否 | 标题及带偏移的截止时刻 |
 | D07 | 复制优惠码 | coupon, campaign, _offer | H4 / S3 | 是 | 优惠码和条款。默认商品优惠区也读取 custom.campaign |
-| D10 | 定期配送 | product-form | S4 购买方式 | 是 | 可选订购计划 |
+| D10 | 定期配送 | product-form | S4 购买方式 | 是 | 款式可选计划、周期和服务商提供的续费条款 |
 | E01 | 评分摘要 | rating, review-summary | S2 | 是 | 商品评分及数量 |
 | E02 | 星级分布 | review-summary | S7 开头 | 否 | 五档数量与总数、均分一致 |
 | E08 | 实时浏览 | viewers | S6 | 否 | 去重活跃人数及时间 |
@@ -52,15 +52,15 @@
 | F08 | 包装清单 | box-contents | S8 或 S1 旁 | 否 | custom.box_contents |
 | F09 | 规格对照表 | specs | S8 或比较栏 | 否 | custom.specifications 参数行。Market 和 Trail 商品页已放置。 |
 | F10 | 常见问题 | faq, _faq | S8 或首页后段 | 否 | 问题及答案 |
-| G01 | 主加购按钮 | product-form, quick-action | S5 或 H1 | 是 | 可售商品 |
-| G02 | 快捷结账 | product-form | S5 后或购物车 | 是 | 为支持的商品开启快捷结账 |
+| G01 | 主加购按钮 | product-form, quick-action | S5 或 H1 | 是 | 可售款式，完成选项和必填定制文字 |
+| G02 | 快捷结账 | product-form, cart-summary | S5 后或购物车 | 是 | 开启快捷结账，且 Shopify 在商品页、购物车页或抽屉提供可用按钮 |
 | G03 | 吸底购买栏 | sticky-buy | 手机端同步 S5 | 是 | 选择可售规格且主按钮离开视野 |
 | G04 | 预计送达 | delivery, commerce-facts | S6 | 是 | 配送时效或政策 |
 | G05 | 服务与退换 | promises, services, commerce-facts | S6 或 H7 | 是 | 商家给出的条款，如在 returns 填写退货期限 |
 | G06 | 包邮进度 | _free-shipping, commerce-facts | 购物车合计前 | 是 | 以店铺币种为单位的正整数门槛 |
 | G07 | 搭配加购 | recommendations, add-ons | S9 或购物车商品行下方 | 是 | 可售搭配商品 |
 | G08 | 同类替代 | recommendations, add-ons | S10 或缺货提示旁 | 是 | 可售相关商品 |
-| G10 | 减免明细 | cart-summary, cart-lines | 购物车摘要 | 是 | 实际折扣 |
+| G10 | 减免明细 | cart-summary, cart-lines | 购物车摘要 | 是 | 当前币种的商品行价格、减免和订单合计 |
 | H01 | 最近浏览 | recently-viewed | L5 后或首页后段 | 否 | 启用记录、同意偏好存储并浏览商品 |
 
 ## 2. 暂未实现 (26)

@@ -53,7 +53,7 @@
     {% endif %}
     {% if count > 0 %}
       {% if section.settings.search_style == 'field' and count > 6 %}
-        <div class="header-search">{% render 'search-field' %}</div>
+        <div class="header-search">{% render 'search-field', host: section.id %}</div>
       {% endif %}
       <a class="utility find" href="{{ routes.search_url }}" aria-label="{{ 'general.search' | t }}">{% render 'icon', name: 'search' %}</a>
     {% endif %}

@@ -1,0 +1,49 @@
+{
+  "kind": "snippet",
+  "id": "message-fields",
+  "purpose": "Keep message errors beside the submitted fields",
+  "aliases": {
+    "en": [
+      "Message fields"
+    ],
+    "zh": [
+      "留言字段"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "body"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "article",
+    "contact"
+  ],
+  "children": [],
+  "sources": {
+    "errors": "form.errors"
+  },
+  "requires": {
+    "all": []
+  },
+  "empty": "omit empty errors",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout"
+    ],
+    "ask": [
+      "missing or conflicting required shop value"
+    ],
+    "never": [
+      "invent claims"
+    ]
+  }
+}

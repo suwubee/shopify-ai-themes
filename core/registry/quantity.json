@@ -1,7 +1,7 @@
 {
   "kind": "snippet",
   "id": "quantity",
-  "purpose": "Respect minimums and increments",
+  "purpose": "Count the variant already in the cart and explain order limits",
   "aliases": {
     "en": [
       "Quantity"
@@ -10,9 +10,12 @@
       "数量"
     ]
   },
-  "modules": [],
+  "modules": [
+    "D03"
+  ],
   "slots": [
-    "S1"
+    "S5",
+    "bag"
   ],
   "pages": [
     "*"
@@ -23,7 +26,8 @@
   ],
   "children": [],
   "sources": {
-    "variant_quantity_rule": "variant.quantity_rule"
+    "variant_quantity_rule": "variant.quantity_rule",
+    "existing": "cart.items"
   },
   "requires": {
     "all": []

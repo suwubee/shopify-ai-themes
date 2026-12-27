@@ -63,6 +63,7 @@
 @layer reset, tokens, base, components, skin;
 @layer tokens {
   :root {
+    {% if request.page_type == 'gift_card' %}--paper: Canvas; --print: CanvasText;{% endif %}
     --font-body: "{{ body.family }}", {{ body.fallback_families }};
     --font-heading: "{{ heading.family }}", {{ heading.fallback_families }};
     --heading-weight: {{ first.weight }};

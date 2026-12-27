@@ -57,11 +57,15 @@ function productFor(item, index, data, params, items) {
           { pick_up_enabled: true, available: i === 0, pick_up_time: 'Ready in 2 hours', location: { name: 'Studio North' } },
           { pick_up_enabled: false, available: true, pick_up_time: '', location: { name: 'Warehouse' } }
         ] : [],
-        id: id * 100 + variants.length + 1, price, available, compare_at_price: p.compare_at_price ?? null,
+        sku: data.identifiers ? color : null, id: id * 100 + variants.length + 1, price, available, compare_at_price: p.compare_at_price ?? null,
         title: [color, size].filter(Boolean).join(' / '), options: [color, size].filter(Boolean),
         inventory_quantity: available ? 12 : 0, inventory_management: 'shopify', inventory_policy: 'deny',
-        quantity_rule: { min: 1, increment: 1, max: null }, featured_image: images[i % 2] ?? images[0] ?? null,
-        selling_plan_allocations: data.plan ? [{ price: price - 200, selling_plan: { id: 801, name: sample.plan } }] : [],
+        quantity_rule: data.quantityRule ?? { min: 1, increment: 1, max: null }, featured_image: images[i % 2] ?? images[0] ?? null,
+        selling_plan_allocations: data.plan ? [
+          { price: price - 200, unit_price: data.unit ? Math.round((price - 200) / 4) : null, price_adjustments: [], selling_plan: { id: 801, name: sample.plan, description: '', options: [] } },
+          ...data.multiplePlans && i === 0 ? [{ price: price - 400, unit_price: data.unit ? Math.round((price - 400) / 4) : null, price_adjustments: [{ price: price - 400 }, { price }],
+            selling_plan: { id: 802, name: 'Every 60 days', description: 'Cancel before the next delivery.', options: [] } }] : []
+        ] : [],
         quantity_price_breaks: data.tiers ? [{ minimum_quantity: 3, price: price - 300 }, { minimum_quantity: 6, price: price - 500 }] : []
       })
     }
@@ -81,11 +85,16 @@ function productFor(item, index, data, params, items) {
     variants[0].inventory_quantity = 3
     variants[1].metafields.custom.box_contents.value = 'One mug and a coaster'
   }
-  const chosen = variants.find(v => v.id === Number(params.get('variant'))) ?? variants.find(v => v.available) ?? variants[0]
   const groups = options ? [colors, ...(data.multi ? [sample.sizes] : [])] : []
+  if (options && data.missingPair) variants.splice(3, 1)
+  const ids = params.get('option_values')?.split(',')
+  const selected = ids && options ? groups.map((group, i) => group[Number(ids[i]) - i * 10 - 1]) : null
+  const chosen = selected ? variants.find(v => v.options.every((value, i) => selected[i] === value)) ?? null :
+    variants.find(v => v.id === Number(params.get('variant'))) ?? variants.find(v => v.available) ?? variants[0]
+  const values = selected ?? chosen.options
   const rating = p.rating ?? (data.evidence && options ? 4.8 : null)
   return {
-    object_type: 'product', id, title: data.title ?? p.title, url: '/products/' + p.handle, handle: p.handle,
+    object_type: 'product', vendor: data.identifiers ? 'Ceramics' : null, id, title: data.title ?? p.title, url: '/products/' + p.handle, handle: p.handle,
     media, featured_media: media[0] ?? null, variants_count: variants.length, 'gift_card?': Boolean(data.gift), price_max: variants.at(-1).price,
     images, featured_image: images[0] ?? null, price: p.price, price_varies: options && !p.compare_at_price,
     compare_at_price: p.compare_at_price ?? null, compare_at_price_varies: false,
@@ -93,14 +102,14 @@ function productFor(item, index, data, params, items) {
     available: p.available, has_only_default_variant: !options, variants, selected_or_first_available_variant: chosen,
     requires_selling_plan: data.plan === 'required',
     options_with_values: groups.map((group, n) => ({
-      name: n ? "Size" : "Colour", selected_value: chosen.options[n], position: n + 1,
+      name: n ? "Size" : "Colour", selected_value: values[n], position: n + 1,
       values: group.map((name, i) => ({
         swatch: data.swatches && n === 0 ? {
           color: ['#294d81', null, '#d3bda2', '#92c2b7', '#edbe46', '#923548'][i],
           image: i === 1 ? images[1] : null
         } : null,
-        id: n * 10 + i + 1, name, selected: chosen.options[n] === name,
-        variant: variants.find(v => v.options.every((x, j) => x === (n === j ? name : chosen.options[j]))) ?? null
+        product_url: data.missingPair && !n && i === 2 ? '/products/lamp1' : null, id: n * 10 + i + 1, name, selected: values[n] === name,
+        variant: variants.find(v => v.options.every((x, j) => x === (n === j ? name : values[j]))) ?? null
       }))
     })),
     metafields: {
@@ -166,16 +175,20 @@ export function loadShop(name = 'normal', params = new URLSearchParams()) {
 
 export function basket(store, state) {
   const data = store.data
-  const items = (state?.lines ?? data.cart ?? []).map(({ id, quantity, selling_plan, properties, key }, index) => {
+  const lines = state?.lines ?? data.cart ?? []
+  const items = lines.map(({ id, quantity, selling_plan, properties, key }, index) => {
     const product = store.products.find(p => p.variants.some(v => v.id === id))
     const variant = product.variants.find(v => v.id === id)
     const plan = variant.selling_plan_allocations.find(a => a.selling_plan.id === selling_plan)
-    const tier = variant.quantity_price_breaks.filter(t => t.minimum_quantity <= quantity).at(-1)
+    const eligible = lines.reduce((sum, row) => sum + (row.id === id && !row.selling_plan ? row.quantity : 0), 0)
+    const tier = variant.quantity_price_breaks.filter(t => t.minimum_quantity <= eligible).at(-1)
     const original = (plan?.price ?? tier?.price ?? variant.price) * quantity
     const discount = data.discounts && id === 101 ? 400 : 0
     return {
       key: key ?? (id + ':' + (selling_plan ?? 0)), quantity, id, variant, product, product_id: product.id,
       image: variant.featured_image, url: product.url + '?variant=' + id, url_to_remove: '/cart/change?line=' + (index + 1) + '&quantity=0',
+      variant_id: id, final_price: Math.round((original - discount) / quantity),
+      options_with_values: product.options_with_values.map(({ name }, i) => ({ name, value: variant.options[i] })),
       original_line_price: original, final_line_price: original - discount,
       line_level_discount_allocations: discount ? [{ amount: discount, discount_application: { title: 'Studio pair' } }] : [],
       selling_plan_allocation: plan ?? null, properties: Object.entries(properties ?? {}),
@@ -185,7 +198,7 @@ export function basket(store, state) {
   const subtotal = items.reduce((sum, item) => sum + item.final_line_price, 0)
   const savings = data.discounts && subtotal ? Math.min(500, subtotal) : 0
   return {
-    items, item_count: items.reduce((sum, line) => sum + line.quantity, 0),
+    items, requires_shipping: items.some(item => item.variant.requires_shipping), item_count: items.reduce((sum, line) => sum + line.quantity, 0),
     taxes_included: Boolean(data.unit), duties_included: Boolean(data.international),
     note: state?.note ?? '', total_price: subtotal - savings, currency: { iso_code: state?.currency ?? data.currency ?? 'USD' },
     cart_level_discount_applications: savings ? [{ title: 'Workshop credit', total_allocated_amount: savings }] : []
@@ -260,7 +273,7 @@ export function pageContext(store, url, state) {
     search: { results_count: listing(matches, url).results.length, performed: Boolean(terms), terms, ...listing(matches, url) },
     predictive_search: { results_count: listing(matches, url).results.length, performed: handle === 'suggest', resources: { products: matches.slice(0, 5) } },
     recommendations: { intent, 'performed?': path === 'recommendations', products_count: recs.length, products: recs },
-    gift_card: { enabled: true, expired: Boolean(store.data.expired), expires_on: '2028-05-01', balance: 7500, code: 'SAMPLE0000000000' },
+    gift_card: { qr_identifier: 'sample-issued-card', pass_url: null, enabled: true, expired: Boolean(store.data.expired), expires_on: '2028-05-01', balance: 7500, code: 'SAMPLE0000000000' },
     page_title: product?.title ?? collection?.title ?? ({ article, blog, page })[type]?.title ?? store.shop.name,
     page_image: product?.featured_image ?? image, page_description: null, canonical_url: url.pathname
   }

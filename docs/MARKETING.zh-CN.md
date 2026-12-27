@@ -18,6 +18,14 @@
 
 购物车页和抽屉都有商品时均可在商品行与合计之间放入 `@app`。前者使用 JSON 模板，后者使用 `aside` [分区组](https://shopify.dev/docs/storefronts/themes/architecture/section-groups)。两者均为动态分区。Shopify 不允许在静态渲染的分区中放入应用区块。逐个核对应用的[模板和分区组限制](https://shopify.dev/docs/apps/build/online-store/theme-app-extensions/configuration)。应用表单与结账表单分开。验证顾客能自主选择和移除服务，并检查分区刷新后应用能否重新初始化。保障、礼品包装和积分服务由已安装的应用提供。
 
+### 购买选项与结账
+
+`cart_mode` 可选 `drawer`（默认抽屉）或 `page`（购物车页），两种模式都保留购物车网址。`dynamic_checkout` 控制商品页和两种购物车里的快捷结账按钮，分期说明和可用支付方式由 Shopify 提供。无可用钱包时仍可正常结账。备注和数量保存确认后再进入结账。
+
+`show_identifiers` 显示供应商和所选款式的 SKU。商品标记 `custom.requires_customization` 后，设置公开的 `personalization_label`、长度 `personalization_limit`（1 至 100，默认 40）和是否必填 `personalization_required`。应用负责输入时留空标题。标题避免私有键、方括号及礼品卡保留属性。用同款两种刻字测试。其他销售渠道和直接 API 请求需要单独校验。
+
+限购累计同款各行数量，阶梯价仅累计单买件数。加购按钮显示新增件数的金额，原有商品也可能重新计价，以 Shopify 确认的购物车为准。按服务商资料显示周期、说明及后续价格。上线前向订阅服务商核对续订和取消条款。
+
 ### 先核资格，再排优先级
 
 缺资料、过期、不适用、互相矛盾的记录先排除。规格、库存、顾客资格、购买计划、市场或货币变了，就重新判断。没有合格内容，标题、外框、间距和指向空内容的链接一起去掉。

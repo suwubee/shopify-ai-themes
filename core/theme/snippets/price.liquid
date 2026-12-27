@@ -3,16 +3,31 @@
   @param {product} product - Catalog item.
   @param {boolean} purchase - Return the initial purchase total only.
   @param {variant} [variant] - Selected variant on the product page.
+  @param {number} [quantity] - Quantity being added.
+  @param {number} [eligible] - One-time units already in the cart.
 {% enddoc %}
 {% liquid
   assign item = variant | default: product
   assign measured = variant | default: product.selected_or_first_available_variant
   assign value = item.price
+  assign range = false
+  assign lowest = nil
   if variant == blank and measured.unit_price and measured.price != value
     assign measured = product.variants | where: 'price', value | first
   endif
   if variant and measured.requires_selling_plan
-    assign value = variant.selling_plan_allocations.first.price | default: value
+    assign lowest = variant.selling_plan_allocations | sort: 'price' | first
+    assign value = lowest.price | default: value
+    if variant.selling_plan_allocations.size > 1
+      assign range = true
+    endif
+  elsif purchase
+    assign total = quantity | plus: eligible
+    for tier in variant.quantity_price_breaks
+      if total >= tier.minimum_quantity
+        assign value = tier.price
+      endif
+    endfor
   endif
   assign amount = value | money
   assign comparable = item.compare_at_price
@@ -21,10 +36,10 @@
   endif
 %}
 {% if purchase %}
-  {{ value | times: variant.quantity_rule.min | money }}
+  {{ value | times: quantity | money }}
 {% else %}
   <span class="price">
-    {% if variant == blank and product.price_varies %}
+    {% if range or variant == blank and product.price_varies %}
       {{ 'product.from' | t: price: amount }}
     {% elsif comparable > value %}
       <strong>{{ amount }}</strong>
@@ -32,6 +47,6 @@
     {% else %}
       {{ amount }}
     {% endif %}
-    {% render 'unit-price', item: measured %}
+    {% unless lowest %}{% render 'unit-price', item: measured %}{% endunless %}
   </span>
 {% endif %}

@@ -148,6 +148,9 @@ test('agent runner tests the rendered change, refusal and file boundary, keeping
       save(file,doc)
     } else {
       if (prompt.includes('80')) current.free_shipping=80
+      else if (prompt.includes('full cart page')) current.cart_mode='page'
+      else if (prompt.includes('刻字')) Object.assign(current,{personalization_label:'刻字',personalization_limit:24,personalization_required:true})
+      else if (prompt.includes('express checkout')) current.dynamic_checkout=false
       else if (prompt.includes('退货')) current.returns='30 天无理由退货'
       else if (prompt.includes('直角')) current.corner_style='sharp'
       else if (prompt.includes('compact')) current.density='compact'

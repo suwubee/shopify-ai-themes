@@ -3,9 +3,58 @@
   @param {number} value - Initial quantity.
   @param {variant} variant - Source of increments and limits.
   @param {string} name - Field submitted to Shopify.
+  @param {string} field_id - Unique field prefix.
+  @param {string} context - Product and line name.
+  @param {number} [minimum] - Minimum additional quantity on product pages.
+  @param {number} [maximum] - Total order limit including tracked stock on product pages.
+  @param {number} [eligible] - Existing one-time quantity for tiers.
 {% enddoc %}
+{% liquid
+  assign rule = variant.quantity_rule
+  assign step = rule.increment | default: 1
+  if name == 'quantity'
+    assign cap = maximum
+  else
+    assign minimum = rule.min | default: 1
+    assign cap = rule.max
+    assign eligible = 0
+  endif
+  assign existing = cart | item_count_for_variant: variant.id
+  assign other = existing
+  if name == 'updates[]'
+    assign other = existing | minus: value
+    if other >= minimum
+      assign minimum = step
+    else
+      assign minimum = minimum | minus: other
+    endif
+  endif
+%}
 <item-quantity>
-  <button type="button" data-step="-1" aria-label="{{ 'cart.less' | t }}" hidden>−</button>
-  <input type="number" name="{{ name }}" aria-label="{{ 'cart.quantity' | t }}" required value="{{ value }}" min="{{ variant.quantity_rule.min | default: 1 }}" step="{{ variant.quantity_rule.increment | default: 1 }}"{% if variant.quantity_rule.max %} max="{{ variant.quantity_rule.max }}"{% endif %}>
-  <button type="button" data-step="1" aria-label="{{ 'cart.more' | t }}" hidden>+</button>
+  <label class="visually-hidden" for="{{ field_id }}-qty">{{ 'cart.quantity' | t }} · {{ context | escape_once }}</label>
+  <button type="button" data-step="-1" aria-label="{{ 'cart.less' | t }} · {{ context | escape_once }}" hidden>−</button>
+  <input type="number" name="{{ name }}" id="{{ field_id }}-qty" aria-describedby="{{ field_id }}-error {{ field_id }}-rules" data-existing="{{ existing }}" data-eligible="{{ eligible }}" data-min="{{ rule.min }}" data-cap="{{ cap }}" required value="{{ value }}" min="{{ minimum }}" step="{{ step }}"{% if cap != blank %} max="{{ cap | minus: other }}"{% endif %}>
+  <button type="button" data-step="1" aria-label="{{ 'cart.more' | t }} · {{ context | escape_once }}" hidden>+</button>
 </item-quantity>
+<small class="quantity-rules"{% if rule.min > 1 or step > 1 or rule.max != blank %} data-rules{% endif %} id="{{ field_id }}-rules">
+  {%- if rule.min > 1 or step > 1 or rule.max != blank %}
+    {{ 'product.rules' | t: min: rule.min, step: step }}
+    {% if rule.max != blank %} · {{ 'product.maximum' | t: max: rule.max }}{% endif %}
+  {%- endif -%}
+  {%- if name == 'quantity' -%}
+    <span data-existing-label="{{ 'product.in_cart' | t: count: '#' }}"{% if existing == 0 %} hidden{% endif %}>{{ 'product.in_cart' | t: count: existing }}</span>
+    {%- if variant.available and variant.requires_selling_plan == false and variant.quantity_price_breaks != blank -%}
+      {% assign total = value | plus: eligible %}
+      {% assign limit = cap | minus: existing | plus: eligible %}
+      {% assign upcoming = nil %}
+      {% for tier in variant.quantity_price_breaks %}
+        {% if cap != blank and tier.minimum_quantity > limit %}{% break %}{% endif %}
+        {% if tier.minimum_quantity > total %}
+          {% assign upcoming = tier %}
+          {% break %}
+        {% endif %}
+      {% endfor %}
+      <span data-next-tier{% unless upcoming %} hidden{% endunless %}>{{ 'product.next' | t }} · <bdi>{% if upcoming %}{% assign amount = upcoming.price | money %}{{ 'product.tier' | t: count: upcoming.minimum_quantity, price: amount }}{% endif %}</bdi></span>
+    {%- endif -%}
+  {%- endif -%}
+</small>

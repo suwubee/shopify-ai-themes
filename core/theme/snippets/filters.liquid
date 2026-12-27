@@ -2,6 +2,7 @@
   Submit real Shopify facet names and preserve search context.
   @param {object} results - Collection or search drop.
   @param {string} destination - URL without filters.
+  @param {string} host - Section ID.
 {% enddoc %}
 {% assign catalog_count = collections.all.products_count | default: 0 %}
 {% if catalog_count > 0 %}
@@ -13,20 +14,21 @@
         <div class="facet-list">
           <button type="button" data-dismiss hidden>{{ 'general.close' | t }}</button>
           {% for filter in results.filters %}
+            {% assign prefix = 'Filter-' | append: host | append: '-' | append: forloop.index %}
             <details class="facet">
               <summary>{{ filter.label | escape }} {% render 'icon', name: 'chevron' %}</summary>
               <div class="panel">
                 {% if filter.type == 'price_range' %}
-                  <label>{{ 'browse.minimum' | t }} ({{ cart.currency.iso_code }})
-                    <input name="{{ filter.min_value.param_name }}" type="number" min="0" step="any"{% if filter.min_value.value %} value="{{ filter.min_value.value | divided_by: 100.0 }}"{% endif %}>
+                  <label for="{{ prefix }}-min">{{ 'browse.minimum' | t }} ({{ cart.currency.iso_code }})
+                    <input id="{{ prefix }}-min" name="{{ filter.min_value.param_name }}" type="number" min="0" step="any"{% if filter.min_value.value %} value="{{ filter.min_value.value | divided_by: 100.0 }}"{% endif %}>
                   </label>
-                  <label>{{ 'browse.maximum' | t }} ({{ cart.currency.iso_code }})
-                    <input name="{{ filter.max_value.param_name }}" type="number" min="0" step="any"{% if filter.max_value.value %} value="{{ filter.max_value.value | divided_by: 100.0 }}"{% endif %}>
+                  <label for="{{ prefix }}-max">{{ 'browse.maximum' | t }} ({{ cart.currency.iso_code }})
+                    <input id="{{ prefix }}-max" name="{{ filter.max_value.param_name }}" type="number" min="0" step="any"{% if filter.max_value.value %} value="{{ filter.max_value.value | divided_by: 100.0 }}"{% endif %}>
                   </label>
                 {% else %}
                   {% for value in filter.values %}
-                    <label>
-                      <input type="checkbox" name="{{ value.param_name }}" value="{{ value.value | escape }}"{% if value.active %} checked{% elsif value.count == 0 %} disabled{% endif %}>
+                    <label for="{{ prefix }}-{{ forloop.index }}">
+                      <input id="{{ prefix }}-{{ forloop.index }}" type="checkbox" name="{{ value.param_name }}" value="{{ value.value | escape }}"{% if value.active %} checked{% elsif value.count == 0 %} disabled{% endif %}>
                       {{ value.label | escape }} ({{ value.count }})
                     </label>
                   {% endfor %}
@@ -39,7 +41,8 @@
       </details>
     {% endif %}
     {% assign selected = results.sort_by | default: results.default_sort_by %}
-    <span class="select"><select name="sort_by" aria-label="{{ 'browse.sort' | t }}">
+    <label class="visually-hidden" for="Sort-{{ host }}">{{ 'browse.sort' | t }}</label>
+    <span class="select"><select id="Sort-{{ host }}" name="sort_by" aria-label="{{ 'browse.sort' | t }}">
       {% for order in results.sort_options %}
         <option value="{{ order.value | escape }}"{% if selected == order.value %} selected{% endif %}>{{ order.name | escape }}</option>
       {% endfor %}

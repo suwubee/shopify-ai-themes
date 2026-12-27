@@ -327,9 +327,6 @@ main .table-scroll table { min-inline-size: 560px; }
   .fields label { text-align: start; font-weight: bold; }
   .fields input, .fields textarea { inline-size: 100%; margin-block-start: 6px; font-weight: normal; }
   .fields button { justify-self: start; }
-  .gift { padding: 8%; inline-size: min(100%, 460px); border-radius: var(--radius); display: grid; grid-template-columns: minmax(0,1fr); gap: var(--space); }
-  .gift strong { font-size: 1.85rem; }
-  .gift code { font-size: 1.25rem; }
   main.empty { align-content: center; }
   article.reading > img { inline-size: 100%; border-radius: var(--radius); }
   @media (max-width: 580px) {

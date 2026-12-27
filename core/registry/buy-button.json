@@ -18,8 +18,7 @@
     "*"
   ],
   "parents": [
-    "product-form",
-    "sticky-buy"
+    "product-form"
   ],
   "children": [],
   "sources": {

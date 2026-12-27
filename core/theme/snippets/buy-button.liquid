@@ -3,10 +3,17 @@
   @param {product} product - Subscription policy.
   @param {variant} variant - Source of unit price.
   @param {string} form_id - Form owner.
+  @param {boolean} blocked - No valid purchase within the limits.
+  @param {boolean} limited - Remaining order allowance is too small.
+  @param {number} minimum - Smallest addition.
+  @param {number} eligible - One-time units already in the cart.
 {% enddoc %}
-<button class="button buy" type="submit" form="{{ form_id }}" data-unit="{{ variant.price }}"{% unless variant.available %} disabled{% endunless %}>
-  {% if variant.available %}
-    {{ 'product.add' | t }} <span data-amount>{% render 'price', product: product, variant: variant, purchase: true %}</span>
+<button class="button buy" type="submit" form="{{ form_id }}" data-unit="{{ variant.price }}"{% if blocked or limited or variant.available == false %} disabled{% endif %}>
+  {% if blocked or variant == blank %}
+    {{ 'product.unavailable' | t }}
+  {% elsif variant.available %}
+    <span data-action data-add="{{ 'product.add' | t }}" data-limit="{{ 'product.unavailable' | t }}">{% if limited %}{{ 'product.unavailable' | t }}{% else %}{{ 'product.add' | t }}{% endif %}</span>
+    <span data-amount{% if limited %} hidden{% endif %}>{% unless variant.requires_selling_plan and variant.selling_plan_allocations.size > 1 %}{% render 'price', product: product, variant: variant, purchase: true, quantity: minimum, eligible: eligible %}{% endunless %}</span>
   {% else %}
     {{ 'product.sold' | t }}
   {% endif %}

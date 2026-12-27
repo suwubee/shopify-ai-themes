@@ -1,8 +1,11 @@
 {% doc %}
-  Render Shopify line keys, money, plan names, properties and discount allocations. No parameters.
+  Render Shopify line keys, money, plan names, properties and discount allocations.
+  @param {string} form_id - Page or drawer form ID.
 {% enddoc %}
 {% for line in cart.items %}
-  <div class="line" data-line="{{ line.key | escape }}">
+  {% assign field_id = form_id | append: '-' | append: forloop.index %}
+  {% capture context %}{{ line.product.title }} · {{ forloop.index }}{% endcapture %}
+  <div class="line" data-variant="{{ line.variant.id }}"{% if line.selling_plan_allocation %} data-plan{% endif %} data-line="{{ line.key | escape }}">
     <a href="{{ line.url }}" class="line-name">
       {% if line.image %}
         {{ line.image | image_url: width: 224 | image_tag: alt: '', loading: 'eager', fetchpriority: 'low' }}
@@ -11,26 +14,48 @@
       {% endif %}
       <span>{{ line.product.title | escape }}</span>
       <div class="line-info">
-        {% unless line.product.has_only_default_variant %}<div>{{ line.variant.title | escape }}</div>{% endunless %}
+        {% unless line.product.has_only_default_variant %}
+          {% for option in line.options_with_values %}
+            <div>{{ option.name | escape }}: {{ option.value | escape }}</div>
+          {% else %}
+            <div>{{ line.variant.title | escape }}</div>
+          {% endfor %}
+        {% endunless %}
         {% if line.selling_plan_allocation %}<div>{{ line.selling_plan_allocation.selling_plan.name | escape }}</div>{% endif %}
         {% for property in line.properties %}
           {% assign prefix = property.first | slice: 0 %}
-          {% if prefix != '_' and property.last != blank %}<div>{{ property.first | escape }} {{ property.last | escape }}</div>{% endif %}
+          {% if prefix != '_' and property.last != blank %}<div>{{ property.first | escape }}: {{ property.last | escape }}</div>{% endif %}
         {% endfor %}
+        {% assign piece = line.final_price | money %}
+        <div>{{ 'cart.each' | t: price: piece }} {% render 'unit-price', item: line %}</div>
+        {% unless line.selling_plan_allocation %}
+          {% assign eligible = 0 %}
+          {% for row in cart.items %}
+            {% if row.variant.id == line.variant.id and row.selling_plan_allocation == blank %}
+              {% assign eligible = eligible | plus: row.quantity %}
+            {% endif %}
+          {% endfor %}
+          {% for tier in line.variant.quantity_price_breaks %}
+            {% if tier.minimum_quantity > eligible %}
+              {% assign next_price = tier.price | money %}
+              <div>{{ 'product.next' | t }} · {{ 'product.tier' | t: count: tier.minimum_quantity, price: next_price }}</div>
+              {% break %}
+            {% endif %}
+          {% endfor %}
+        {% endunless %}
         {% for discount in line.line_level_discount_allocations %}
           <div>{{ discount.discount_application.title | escape }} −{{ discount.amount | money }}</div>
         {% endfor %}
       </div>
     </a>
     <div class="line-actions">
-      {% render 'quantity', value: line.quantity, variant: line.variant, name: 'updates[]' %}
-      <a data-remove href="{{ line.url_to_remove }}" aria-label="{{ 'cart.remove_item' | t: title: line.product.title | escape_once }}">{{ 'cart.remove' | t }}</a>
+      {% render 'quantity', value: line.quantity, variant: line.variant, name: 'updates[]', field_id: field_id, context: context %}
+      <a data-remove href="{{ line.url_to_remove }}" aria-label="{{ 'cart.remove_item' | t: title: context | escape_once }}">{{ 'cart.remove' | t }}</a>
       <div>
-        {% if line.original_line_price > line.final_line_price %}<s>{{ line.original_line_price | money }}</s>{% endif %}
-        <strong>{{ line.final_line_price | money }}</strong>
-        {% render 'unit-price', item: line %}
+        {% if line.original_line_price > line.final_line_price %}<s><span class="visually-hidden">{{ 'product.original' | t }}</span> {{ line.original_line_price | money }}</s>{% endif %}
+        <strong><span class="visually-hidden">{{ 'cart.line_total' | t }}</span> {{ line.final_line_price | money }}</strong>
       </div>
     </div>
-    <div role="alert" class="error" data-line-error></div>
+    <div role="alert" tabindex="-1" id="{{ field_id }}-error" class="error" data-line-error></div>
   </div>
 {% endfor %}

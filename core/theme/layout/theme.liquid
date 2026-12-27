@@ -51,7 +51,9 @@
     <main id="main" tabindex="-1">{{ content_for_layout }}</main>
     {% sections 'footer-group' %}
     {% sections 'drawer-group' %}
-    <div class="visually-hidden" data-cart-status data-add="{{ routes.cart_add_url }}.js" data-change="{{ routes.cart_change_url }}.js"
+    <div class="visually-hidden" data-cart-status data-actions="{{ 'cart-actions.js' | asset_url }}"
+      data-unsaved="{{ 'cart.unsaved' | t }}" data-saved="{{ 'cart.saved' | t }}" data-adjusted="{{ 'cart.adjusted' | t: count: '#' }}"
+      data-add="{{ routes.cart_add_url }}.js" data-change="{{ routes.cart_change_url }}.js"
       data-update="{{ routes.cart_update_url }}.js" data-error="{{ 'general.retry' | t }}" role="status" aria-live="polite"></div>
   </body>
 </html>

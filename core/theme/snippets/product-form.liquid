@@ -3,35 +3,106 @@
   @param {product} product - Product in this section.
   @param {variant} variant - Active variant, including unavailable ones.
   @param {string} form_id - Unique purchase form ID shared by the mobile action.
+  @param {boolean} native_gift - Separate opt-in form when scripting is disabled.
 {% enddoc %}
-{% render 'choices', product: product %}
 {% form 'product', product, id: form_id, class: 'purchase' %}
-  {% if product.gift_card? %}{% render 'recipient' %}{% endif %}
-  <div data-variant-fields>
-    <input type="hidden" name="id" value="{{ variant.id }}">
-    {% if variant.selling_plan_allocations.size > 0 %}
-      {% if variant.requires_selling_plan %}
-        {% assign allocation = variant.selling_plan_allocations.first %}
-        <input type="hidden" name="selling_plan" value="{{ allocation.selling_plan.id }}" data-price="{{ allocation.price }}">
-        <p>{{ 'product.subscription' | t }} {{ allocation.selling_plan.name | escape }} · {{ allocation.price | money }}</p>
-      {% else %}
-        <label>{{ 'product.plan' | t }}
-          <span class="select"><select name="selling_plan">
-            <option value="">{{ 'product.once' | t }} · {{ variant.price | money }}</option>
-            {% for plan in variant.selling_plan_allocations %}
-              <option value="{{ plan.selling_plan.id }}" data-price="{{ plan.price }}">{{ plan.selling_plan.name | escape }} · {{ plan.price | money }}</option>
-            {% endfor %}
-          </select>{% render 'icon', name: 'chevron' %}</span>
+  {% if native_gift %}
+    {% render 'recipient', entry: form, form_id: form_id, native_gift: true %}
+  {% elsif product.gift_card? %}
+    <template data-gift>{% render 'recipient', entry: form, form_id: form_id, native_gift: false %}</template>
+  {% endif %}
+  {% assign custom = product.metafields.custom.requires_customization.value %}
+  {% assign label = settings.personalization_label | strip %}
+  {% if custom == true and label != blank %}
+    <label class="personalization" for="{{ form_id }}-text">
+      {{ label | escape }}{% if settings.personalization_required %} *{% endif %}
+      <input id="{{ form_id }}-text" name="properties[{{ label | escape }}]" maxlength="{{ settings.personalization_limit }}" aria-describedby="{{ form_id }}-limit {{ form_id }}-error"{% if settings.personalization_required %} required pattern=".*\S.*"{% endif %}>
+      <small id="{{ form_id }}-limit">{{ 'product.limit' | t: count: settings.personalization_limit }}</small>
+    </label>
+  {% endif %}
+  {% liquid
+    assign minimum = variant.quantity_rule.min | default: 1
+    assign step = variant.quantity_rule.increment | default: 1
+    assign maximum = variant.quantity_rule.max
+    assign existing = 0
+    if variant != blank
+      assign existing = cart | item_count_for_variant: variant.id
+    endif
+    assign eligible = 0
+    for row in cart.items
+      if row.variant.id == variant.id and row.selling_plan_allocation == blank
+        assign eligible = eligible | plus: row.quantity
+      endif
+    endfor
+    if existing >= minimum
+      assign minimum = step
+    elsif existing > 0
+      assign minimum = minimum | minus: existing
+    endif
+    if variant.inventory_management != blank and variant.inventory_policy == 'deny'
+      assign maximum = maximum | default: variant.inventory_quantity | at_most: variant.inventory_quantity
+    endif
+    assign requested = existing | plus: minimum
+    assign blocked = false
+    assign limited = false
+    if variant == blank
+      assign blocked = true
+    elsif maximum != blank and requested > maximum and variant.available
+      assign limited = true
+    endif
+    if variant.requires_selling_plan and variant.selling_plan_allocations == blank
+      assign blocked = true
+    endif
+  %}
+  {% capture action %}{% render 'buy-button', variant: variant, product: product, form_id: form_id, blocked: blocked, limited: limited, minimum: minimum, eligible: eligible %}{% endcapture %}
+  <div data-variant-fields data-selected="{{ variant.id }}">
+    {% if variant != blank %}
+      {% unless blocked %}<input type="hidden" name="id" value="{{ variant.id }}">{% endunless %}
+      {% if variant.selling_plan_allocations != blank %}
+        <label for="{{ form_id }}-plan">
+          {% if variant.requires_selling_plan %}{{ 'product.subscription' | t }}{% else %}{{ 'product.plan' | t }}{% endif %}
+          <span class="select">
+            <select id="{{ form_id }}-plan" name="selling_plan" aria-describedby="{{ form_id }}-terms"{% if variant.requires_selling_plan %} required{% endif %}>
+              {% if variant.requires_selling_plan %}
+                <option value="" disabled{% if variant.selling_plan_allocations.size > 1 %} selected{% endif %}>{{ 'product.choose_plan' | t }}</option>
+              {% else %}
+                <option value="">{{ 'product.once' | t }} · {{ variant.price | money }}</option>
+              {% endif %}
+              {% for plan in variant.selling_plan_allocations %}
+                <option value="{{ plan.selling_plan.id }}" data-price="{{ plan.price }}"{% if variant.requires_selling_plan and forloop.length == 1 %} selected{% endif %}>{{ plan.selling_plan.name | escape }} · {{ plan.price | money }}</option>
+              {% endfor %}
+            </select>
+            {% render 'icon', name: 'chevron' %}
+          </span>
         </label>
+        <div id="{{ form_id }}-terms" class="plan-terms">
+          {% for plan in variant.selling_plan_allocations %}
+            <div data-terms="{{ plan.selling_plan.id }}">
+              <strong>{{ plan.selling_plan.name | escape }} · {{ plan.price | money }}</strong>
+              {% if variant.unit_price_measurement and plan.unit_price %}
+                <small class="unit">{{ plan.unit_price | unit_price_with_measurement: variant.unit_price_measurement }}</small>
+              {% endif %}
+              {% for option in plan.selling_plan.options %} · {{ option.name | escape }} {{ option.value | escape }}{% endfor %}
+              {% if plan.price_adjustments.size > 1 %} · {{ 'product.renewal' | t }} {{ plan.price_adjustments.last.price | money }}{% endif %}
+              {% if plan.selling_plan.description != blank %}<p>{{ plan.selling_plan.description | strip_html | escape }}</p>{% endif %}
+            </div>
+          {% endfor %}
+        </div>
       {% endif %}
+      <div class="buy-row">
+        {% render 'quantity', value: minimum, minimum: minimum, maximum: maximum, eligible: eligible, variant: variant, name: 'quantity', field_id: form_id, context: product.title %}
+        {{ action }}
+      </div>
+      {% if variant.available and limited == false and blocked == false and variant.requires_selling_plan == false and product.gift_card? == false %}
+        {% if settings.dynamic_checkout and custom != true %}
+          <div class="accelerated">{{ form | payment_button }}</div>
+        {% endif %}
+        {{ form | payment_terms }}
+      {% endif %}
+    {% else %}
+      {{ action }}
     {% endif %}
-    <div class="buy-row">
-      {% render 'quantity', value: variant.quantity_rule.min, variant: variant, name: 'quantity' %}
-      {% render 'buy-button', variant: variant, product: product, form_id: form_id %}
-    </div>
-    {% if settings.dynamic_checkout and variant.available and variant.requires_selling_plan == false and product.gift_card? == false %}
-      <div class="accelerated">{{ form | payment_button }}</div>
-    {% endif %}
-    {{ form.errors | default_errors }}
+    {% unless product.gift_card? %}{{ form.errors | default_errors }}{% endunless %}
   </div>
 {% endform %}
+{% unless native_gift %}{% render 'sticky-buy', product: product, variant: variant, action: action %}{% endunless %}

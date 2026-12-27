@@ -1,16 +1,41 @@
 {% doc %}
-  Collect the optional Shopify gift recipient properties inside a product form. No parameters.
+  Collect Shopify gift properties and restore any values returned with the form.
+  @param {object} entry - Submitted product form.
+  @param {string} form_id - Product form ID.
+  @param {boolean} native_gift - Use a dedicated native gift form.
 {% enddoc %}
-<gift-recipient>
-  <label class="recipient-toggle">
-    <input type="checkbox" name="properties[__shopify_send_gift_card_to_recipient]" value="true">
-    {{ 'gift.send' | t }}
-  </label>
+<gift-recipient role="group" aria-labelledby="{{ form_id }}-send" data-check="{{ 'gift.check' | t }}">
+  {% if native_gift %}
+    <strong id="{{ form_id }}-send">{{ 'gift.send' | t }}</strong>
+    <input type="hidden" name="properties[__shopify_send_gift_card_to_recipient]" value="true">
+  {% else %}
+    <label class="recipient-toggle" id="{{ form_id }}-send" for="{{ form_id }}-toggle">
+      <input id="{{ form_id }}-toggle" type="checkbox" name="properties[__shopify_send_gift_card_to_recipient]" value="true"{% if entry.errors or entry.email != blank %} checked{% endif %}>
+      {{ 'gift.send' | t }}
+    </label>
+  {% endif %}
   <div class="fields">
     <input type="hidden" name="properties[__shopify_offset]" disabled>
-    <label>{{ 'gift.email' | t }}<input type="email" name="properties[Recipient email]" autocomplete="off"></label>
-    <label>{{ 'gift.name' | t }}<input name="properties[Recipient name]" maxlength="255" autocomplete="off"></label>
-    <label>{{ 'forms.body' | t }}<textarea name="properties[Message]" maxlength="200" rows="3"></textarea></label>
-    <label>{{ 'gift.date' | t }}<input type="date" name="properties[Send on]"></label>
+    {% assign fields = 'email,name,message,send_on' | split: ',' %}
+    {% for field in fields %}
+      {% assign id = form_id | append: '-' | append: field %}
+      {% assign invalid = false %}
+      {% assign property = 'recipient_' | append: field %}
+      {% if entry.errors contains field or entry.errors contains property %}{% assign invalid = true %}{% endif %}
+      <label for="{{ id }}">
+        {% case field %}
+          {% when 'email' %}
+            {{ 'gift.email' | t }}<input id="{{ id }}" data-recipient="{{ field }}" aria-describedby="{{ id }}-error"{% if invalid %} aria-invalid="true"{% endif %} type="email" required name="properties[Recipient email]" value="{{ entry.email | escape }}" autocomplete="off">
+          {% when 'name' %}
+            {{ 'gift.name' | t }}<input id="{{ id }}" data-recipient="{{ field }}" aria-describedby="{{ id }}-error"{% if invalid %} aria-invalid="true"{% endif %} name="properties[Recipient name]" value="{{ entry.name | escape }}" maxlength="255" autocomplete="off">
+          {% when 'message' %}
+            {{ 'forms.body' | t }}<textarea id="{{ id }}" data-recipient="{{ field }}" aria-describedby="{{ id }}-error"{% if invalid %} aria-invalid="true"{% endif %} name="properties[Message]" maxlength="200" rows="3">{{ entry.message | escape }}</textarea>
+          {% when 'send_on' %}
+            {{ 'gift.date' | t }}<input id="{{ id }}" data-recipient="{{ field }}" aria-describedby="{{ id }}-error"{% if invalid %} aria-invalid="true"{% endif %} type="date" name="properties[Send on]" value="{{ entry.send_on | escape }}">
+        {% endcase %}
+        <small class="error" id="{{ id }}-error">{% if invalid %}{{ 'gift.check' | t }}{% endif %}</small>
+      </label>
+    {% endfor %}
+    {% if entry.errors contains 'form' %}{{ entry.errors | default_errors }}{% endif %}
   </div>
 </gift-recipient>

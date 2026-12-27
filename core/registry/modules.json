@@ -731,13 +731,15 @@
     },
     "components": [
       "quantity-breaks",
-      "_offer"
+      "_offer",
+      "quantity",
+      "cart-lines"
     ],
     "slotZh": "S3",
     "onByDefault": true,
     "fill": {
-      "en": "Shopify quantity price breaks",
-      "zh": "Shopify 数量阶梯价"
+      "en": "Variant rules and breaks, eligible one-time units in the cart",
+      "zh": "款式数量规则、阶梯价和购物车内符合条件的单买件数"
     }
   },
   "D04": {
@@ -898,8 +900,8 @@
     "slotZh": "S4 购买方式",
     "onByDefault": true,
     "fill": {
-      "en": "Selling plan allocations",
-      "zh": "可选订购计划"
+      "en": "Variant allocations, frequencies and provider renewal terms",
+      "zh": "款式可选计划、周期和服务商提供的续费条款"
     }
   },
   "E01": {
@@ -1374,8 +1376,8 @@
     "slotZh": "S5 或 H1",
     "onByDefault": true,
     "fill": {
-      "en": "Sellable product",
-      "zh": "可售商品"
+      "en": "Sellable variant with completed choices and any required personalisation",
+      "zh": "可售款式，完成选项和必填定制文字"
     }
   },
   "G02": {
@@ -1391,13 +1393,14 @@
       "zh": "选择完整才展示可用支付入口，主次分明。"
     },
     "components": [
-      "product-form"
+      "product-form",
+      "cart-summary"
     ],
     "slotZh": "S5 后或购物车",
     "onByDefault": true,
     "fill": {
-      "en": "Enable dynamic checkout for eligible product",
-      "zh": "为支持的商品开启快捷结账"
+      "en": "Express checkout enabled and Shopify controls available on the product, cart page or drawer",
+      "zh": "开启快捷结账，且 Shopify 在商品页、购物车页或抽屉提供可用按钮"
     }
   },
   "G03": {
@@ -1581,8 +1584,8 @@
     "slotZh": "购物车摘要",
     "onByDefault": true,
     "fill": {
-      "en": "Applied discounts",
-      "zh": "实际折扣"
+      "en": "Confirmed line prices, allocations and order total in the active currency",
+      "zh": "当前币种的商品行价格、减免和订单合计"
     }
   },
   "H01": {

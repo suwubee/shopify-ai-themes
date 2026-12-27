@@ -59,6 +59,8 @@ Shared Liquid, settings and native forms     Component registry + schemas
 
 Themes vary. Many already provide schemes and blocks. The difference here is the published [map by slot](docs/COMPONENT_MAP.md), [machine-readable catalogue](docs/component-map.json) and repeatable checks.
 
+**Buying** supports a drawer or cart page, Shopify express buttons and payment terms where eligible, variant limits, purchase frequencies, gift recipients and issued gift cards. Turn on vendor and SKU details if useful. Set a personalisation label for products marked `custom.requires_customization`. See [purchase data and checks](docs/MARKETING.md).
+
 **Marketing** includes coupons, real deadlines, promises, FAQs, step cards, comparisons, before-and-after sliders, shoppable scenes, testimonials, signup, video, rankings, measurements, review summaries and optional browsing history. The [status ledger](docs/COMPONENT_STATUS.md) covers 80 needs, including 39 built, 15 shared and 26 requiring future work, apps or other surfaces. It also records 12 declined designs and alternatives. See [marketing data](docs/MARKETING.md) before connecting claims.
 
 ## For theme makers

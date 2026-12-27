@@ -24,6 +24,10 @@ Write new copy in the shop’s primary language. Read existing merchant copy or 
 | Reviews, 评价 | review-summary or testimonial | Valid count and score or permitted quote and name. Include source if given. |
 | Bundle, buy more save more, 满件折扣 | _offer → quantity-breaks | Shopify tiers. A real bundle needs inventory integration. |
 | Popup, 弹窗 | Inline newsletter or coupon | Entry overlays block browsing. No popup today. Later prompts must follow interaction and remember dismissal. |
+| Cart destination, 购物车打开方式 | cart_mode in theme settings | drawer by default or page. Keep the cart URL and ordinary checkout. |
+| Express checkout, 快捷结账 | dynamic_checkout | Shopify supplies eligible buttons on products and both carts. Check plan, input and pending edits. |
+| Engraving, 刻字 | personalization_label, personalization_limit, personalization_required | Applies to products marked custom.requires_customization. Use the supplied public field name. Keep the label blank for an app-owned field. |
+| Vendor and SKU, 供应商和款号 | show_identifiers | Check a variant with a SKU and one without. |
 | Sticky add to cart, 悬浮加购 | sticky-buy | Already follows product-form when the primary action leaves view. |
 | Upsell, 加购推荐 | recommendations, add-ons | Available complementary items only, deliberate opt-in. |
 | FAQ, 常见问题 | faq + _question below purchase controls in product or product-details | Complete question and answer pairs. Ask for missing policy text. |
@@ -128,8 +132,8 @@ Use the file kind and ID below. A snippet is rendered by its caller. Check the h
 - `snippets/campaign` · Campaign window / 活动时段 · S3 H4 · D06 D07
 - `snippets/cart-body` · Cart content / 购物车内容 · bag
 - `sections/cart-drawer` · Cart drawer, Drawer apps / 购物车抽屉、抽屉应用 · bag
-- `snippets/cart-lines` · Cart products / 购物车商品 · bag · G10
-- `snippets/cart-summary` · Order total / 订单合计 · bag · G10
+- `snippets/cart-lines` · Cart products / 购物车商品 · bag · D03 G10
+- `snippets/cart-summary` · Order total / 订单合计 · bag · G02 G10
 - `sections/cart` · Cart, Cart apps / 购物车、购物车应用 · bag
 - `snippets/catalog` · Default shelf / 默认货架 · body
 - `snippets/choices` · Variant picker / 规格选项 · S4
@@ -161,6 +165,7 @@ Use the file kind and ID below. A snippet is rendered by its caller. Check the h
 - `blocks/lookbook` · Shop the look / 选购场景商品 · H6 S8 · B09
 - `snippets/mark` · Brand mark, logo detail / 品牌标记、品牌装饰 · header
 - `snippets/measurements` · Measurement rows / 测量数据行 · S4 S8
+- `snippets/message-fields` · Message fields / 留言字段 · body
 - `snippets/navigation` · Main menu / 主菜单 · header · A04 B05
 - `blocks/newsletter` · Newsletter / 邮件订阅 · footer H7 · A10
 - `snippets/no-results` · No matches / 无结果 · L6 · C10
@@ -173,13 +178,13 @@ Use the file kind and ID below. A snippet is rendered by its caller. Check the h
 - `sections/predictive-search` · Search suggestions / 搜索建议 · listing · C01
 - `snippets/price` · Price, sale price / 价格、促销价 · card · D02
 - `sections/product-details` · Product details / 商品详情 · S8
-- `snippets/product-form` · Purchase form / 购买表单 · S4 S5 · D10 G01 G02
+- `snippets/product-form` · Purchase form, Personalisation, Selling plans / 购买表单、定制文字、销售计划 · S4 S5 · D10 G01 G02
 - `snippets/product-row` · Numbered product / 带序号商品 · H5 H6 S8
 - `sections/product` · Product purchase / 商品购买 · S0 S1 S2 S3 S4 S5 S6 · F01
 - `blocks/promises` · Service promises / 服务承诺 · H7 S6 · G05
 - `snippets/prose` · Rich text / 富文本 · body
 - `snippets/quantity-breaks` · Volume pricing / 数量折扣 · S3 · D03
-- `snippets/quantity` · Quantity / 数量 · S1
+- `snippets/quantity` · Quantity / 数量 · S5 bag · D03
 - `snippets/quick-action` · Quick purchase / 快捷购买 · H1 card · C08 G01 B01
 - `blocks/ranking` · Top five / 销量前五 · H5 · B06
 - `snippets/rating` · Review score, review stars / 评分、评价星级 · S2 card · C07 E01

@@ -24,10 +24,21 @@
               {%- endfor -%}
             {%- endcapture %}
           {% endunless %}
-          <a class="pill" data-choice="{{ choice.id }}" href="{{ product.url }}?{% if choice.variant %}variant={{ choice.variant.id }}{% else %}option_values={{ combination }}{% endif %}"{% if choice.selected %} aria-current="true"{% endif %}>
+          {% assign linked = false %}
+          {% if choice.product_url != blank and choice.product_url != product.url %}
+            {% assign linked = true %}
+            {% assign destination = choice.product_url %}
+          {% elsif choice.variant %}
+            {% assign destination = product.url | append: '?variant=' | append: choice.variant.id %}
+          {% else %}
+            {% assign destination = product.url | append: '?option_values=' | append: combination %}
+          {% endif %}
+          <a class="pill" data-choice="{{ choice.id }}" href="{{ destination | escape }}"{% if linked %} data-linked{% endif %}{% if choice.selected %} aria-current="true"{% endif %}>
             {% render 'swatch', choice: choice %}
-            {{ choice.name | escape }}
-            {% unless choice.variant.available %}<small>{{ 'product.sold' | t }}</small>{% endunless %}
+            <span>{{ choice.name | escape }}</span>
+            {% if linked == false %}
+              {% if choice.variant == blank %}<small>{{ 'product.unavailable' | t }}</small>{% elsif choice.variant.available == false %}<small>{{ 'product.sold' | t }}</small>{% endif %}
+            {% endif %}
           </a>
         {% endfor %}
       {% endfor %}
@@ -40,7 +51,7 @@
           <summary class="pill">
             {% render 'swatch', choice: selected %}
             {{ option.selected_value | escape }}
-            {% unless selected.variant.available %}<small>{{ 'product.sold' | t }}</small>{% endunless %}
+            {% if selected.variant == blank %}<small>{{ 'product.unavailable' | t }}</small>{% elsif selected.variant.available == false %}<small>{{ 'product.sold' | t }}</small>{% endif %}
             {% render 'icon', name: 'chevron' %}
           </summary>
           <div class="choice-values">{{ links }}</div>

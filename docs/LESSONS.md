@@ -85,6 +85,8 @@ Use the last column as a regression case. These are project rules and suggested 
 
 | Symptom | Cause | Rule | How to check |
 | --- | --- | --- | --- |
+| Checkout drops the last edit. | Blur starts a write while the next field or checkout is already active. | Preserve newer drafts across redraws, check the confirmed value, and resume ordinary checkout only after all saves succeed. | Delay a quantity change, type a note and immediately check out. Clamp the quantity, then lose a response after commit. |
+| The first tap after typing does nothing. | Leaving a field shows the sticky action between pointer down and up. | Keep the sticky action hidden while the inline button has focus. | Fill required text and tap once near the lower edge. Verify one line. |
 | Changing one engraving changes another. | A variant ID can identify several lines. | Add by variant ID. Change or remove by the latest line key, which can change with properties or discounts. | Add two personalised lines of the same variant. Change one, trigger a discount and remove the other. |
 | A custom message disappears. | Sending `properties` replaces the whole properties object. | Preserve required properties and plans. Omit properties on quantity-only edits. | Edit quantity, then change one property on a line with two. |
 | Rapid taps produce stale totals. | Writes race and old keys survive redraws. | Serialise writes. Coalesce pending quantities and refresh keys and totals after each response. | Rapidly increase then decrease. Refocus a second tab and compare with the current cart. |

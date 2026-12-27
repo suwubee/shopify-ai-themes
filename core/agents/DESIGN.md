@@ -26,6 +26,8 @@ Use the heading and body fonts selected in the editor. Instrument Sans is the st
 
 Align sections to the same page grid. Use space between regions and gap within groups. Share boundaries of equal tones. Keep a 60 px phone header, a lead within half a screen, 44 px targets and a 56 px purchase action. Align prices across each row, cap one badge per card and put the name next to the price where both fit. Keep the image and decision column together. Use short disclosures for optional depth. Allow long copy to wrap.
 
+Keep named options, plans and line properties with the item. Align the final line amount with quantity controls and show the estimated total with currency before Checkout. Keep Shopify wallet buttons below the standard action. Give the gift card code quiet space for scanning and preserve a selectable text equivalent in print.
+
 For campaign pages, alternate broad imagery, short offers and evidence. Lead each screen with one action. The showcase presets keep a ticket, numbered cards, comparison columns, grouped quotations and an open signup recognisable at phone width. Use automatic presentation for embedded blocks. Under 600 px of available space or in product details it preserves the compact decision flow. Check both modes at 280 px and 1320 px, with and without scripts.
 
 Do show useful facts beside the choice they affect. Do leave source and scope with claims. Do preserve native controls, focus and reduced motion. Avoid decorative filler, competing calls to action, unsupported countdowns, ambiguous icons and text over busy photographs.

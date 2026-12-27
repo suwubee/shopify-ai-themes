@@ -1,0 +1,14 @@
+{
+  "extends": "normal",
+  "multi": true,
+  "missingPair": true,
+  "unit": true,
+  "identifiers": true,
+  "customize": true,
+  "settings": {
+    "show_identifiers": true,
+    "personalization_label": "Engraving",
+    "personalization_limit": 24,
+    "personalization_required": true
+  }
+}

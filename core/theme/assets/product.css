@@ -42,6 +42,7 @@
   .choices .swatch { inline-size: 22px; block-size: 22px; }
   .earned::before { content: '✓ '; }
   .purchase .select { display: grid; margin-block-start: 4px; }
+  gift-recipient .fields { max-inline-size: none; margin-block: 8px 0; gap: 12px; }
   .recipient-toggle { display: flex; gap: 10px; align-items: center; min-block-size: 44px; }
   .recipient-toggle input { min-inline-size: 20px; min-block-size: 20px; accent-color: var(--color-action); }
   .pickup p { display: flex; justify-content: space-between; gap: 12px; font-size: .94rem; }
@@ -181,4 +182,24 @@ main .product-details .prose > :first-child > :first-child { margin-block-start:
     media-gallery[data-thumbnails="below"] { display: block; }
     [data-thumbnails="below"] .thumbs { flex-direction: row; padding-block: 10px; }
   }
+}
+
+@layer components {
+  .personalization { display: grid; gap: 4px; font-weight: 600; }
+  .personalization :is(input, small) { font-weight: 400; }
+  .personalization small { color: var(--color-text-muted); }
+  product-view[data-loading] .purchase { cursor: progress; }
+  product-view:is([data-loading], [data-stale]) :is(shopify-payment-terms, .accelerated) { visibility: hidden; }
+  shopify-payment-terms:empty:not(:defined) { display: none; }
+}
+
+@layer components {
+  product-view:not(:defined) [data-amount] { display: none; }
+  .plan-terms { display: grid; gap: 8px; font-size: .9rem; }
+  .plan-terms:not(:has([data-terms]:not([hidden]))),
+  .purchase:has([name=selling_plan] option:checked:not([value=""])) :is(.accelerated, shopify-payment-terms) { display: none; }
+  .buy-row .quantity-rules { order: -1; }
+  .buy-row .quantity-rules:not([data-rules]):not(:has(span:not([hidden]))) { display: none; }
+  .buy-row .quantity-rules [data-next-tier] { display: block; margin-inline-start: 0; }
+  [data-cart-editing] .accelerated { display: none; }
 }

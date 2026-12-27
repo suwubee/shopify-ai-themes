@@ -42,7 +42,7 @@
       "missing or conflicting required shop value"
     ],
     "never": [
-      "prepopulate recipient details"
+      "invent recipient details or send them after opt-out"
     ]
   }
 }

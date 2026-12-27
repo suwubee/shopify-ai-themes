@@ -18,6 +18,14 @@ These are positions in a design. A single section can cover several. For a new i
 
 The cart page and drawer each accept `@app` between lines and totals in a nonempty cart. The page uses a JSON template. The drawer uses an `aside` [section group](https://shopify.dev/docs/storefronts/themes/architecture/section-groups). Both are dynamic. Shopify excludes statically rendered sections. Check the app's [template and group restrictions](https://shopify.dev/docs/apps/build/online-store/theme-app-extensions/configuration) for each placement. Keep app forms separate from checkout. Test opt-in, removal and reinitialisation after section refresh. An installed app supplies protection, gift wrap or points.
 
+### Purchase choices and checkout
+
+Set `cart_mode` to `drawer` (default) or `page`. The normal cart route works in either mode. `dynamic_checkout` controls eligible express buttons on products and both cart surfaces. Shopify supplies installment terms and payment methods. Leave checkout available when no method qualifies. Wait for note and quantity confirmation before handing off.
+
+Use `show_identifiers` for the vendor and selected SKU. For a product marked `custom.requires_customization`, set a public `personalization_label`, the `personalization_limit` (1–100, default 40) and optionally `personalization_required`. Leave the label blank when an app owns the field. Do not use a private key, brackets or a reserved gift property as a label. Test two messages on one variant. Enforce mandatory input on other sales channels and direct API requests separately.
+
+Count the variant across lines for order limits. Count one-time units for volume prices. The amount on Add to cart prices the additional units, while Shopify can also reprice existing units. Review the confirmed cart. Show the provider’s frequency, description and later price when supplied. Check renewal and cancellation terms in the subscription service before launch.
+
 ### Pick the first eligible message
 
 Filter out incomplete, expired, irrelevant and conflicting records **before** sorting. Check the selected variant, availability, customer eligibility, plan, market and currency again after any change. Remove all markup, spacing and dead links when no record survives.
