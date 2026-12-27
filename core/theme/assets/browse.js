@@ -1,52 +1,3 @@
-class StoreSearch extends HTMLElement {
-  connectedCallback() {
-    this.events?.abort()
-    this.events = new AbortController()
-    const { signal } = this.events
-    const input = this.querySelector('input')
-    const panel = this.querySelector('.suggest')
-    const close = () => {
-      clearTimeout(this.timer)
-      this.request?.abort()
-      panel.hidden = true
-    }
-    input.addEventListener('input', event => {
-      close()
-      const q = input.value.trim()
-      if (!q || event.isComposing) return
-      this.timer = setTimeout(async () => {
-        const controller = new AbortController()
-        this.request = controller
-        const url = new URL(this.dataset.suggest, location.origin)
-        url.search = new URLSearchParams({ q, section_id: 'predictive-search', 'resources[type]': 'product', 'resources[limit]': '5' })
-        try {
-          const response = await fetch(url, { signal: controller.signal })
-          if (!response.ok) return
-          const doc = new DOMParser().parseFromString(await response.text(), 'text/html')
-          const matches = doc.querySelector('[data-matches]')
-          if (controller.signal.aborted || !matches) return
-          panel.replaceChildren(matches)
-          panel.hidden = false
-        } catch { /* Keep native search available. */ }
-      }, 200)
-    }, { signal })
-    this.addEventListener('keydown', event => {
-      if (event.key === 'Escape') { close(); input.focus() }
-      if (event.key === 'ArrowDown' && !panel.hidden) {
-        event.preventDefault()
-        panel.querySelector('a')?.focus()
-      }
-    }, { signal })
-    document.addEventListener('pointerdown', e => { if (!this.contains(e.target)) close() }, { signal })
-    this.addEventListener('focusout', e => { if (!this.contains(e.relatedTarget)) close() }, { signal })
-  }
-  disconnectedCallback() {
-    this.events.abort()
-    clearTimeout(this.timer)
-    this.request?.abort()
-  }
-}
-
 class BrowseResults extends HTMLElement {
   connectedCallback() {
     this.events?.abort()
@@ -173,5 +124,4 @@ class BrowseResults extends HTMLElement {
   }
 }
 
-if (!customElements.get('store-search')) customElements.define('store-search', StoreSearch)
 if (!customElements.get('browse-results')) customElements.define('browse-results', BrowseResults)

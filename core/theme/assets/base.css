@@ -113,8 +113,7 @@
   main > .shopify-section:has(.region) { display: contents; }
   .storefront { inline-size: 100%; block-size: min(22svh, 190px); color: var(--color-link); }
   .hero .storefront { grid-row: 1; }
-  .grid.preview-cards { row-gap: var(--gap); color: var(--color-text-muted); }
-  .preview-cards svg { inline-size: 100%; }
+  .preview-cards { display: flex; align-items: center; grid-column: 1/-1; gap: 12px; padding: 16px; border: 1px dashed var(--color-control-border); border-radius: var(--radius); }
   :is(.hero, .grid, .stack) > * { min-inline-size: 0; }
   .intro h1:not(.page-heading) { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; padding-block: .04em; }
   .hero h1:lang(zh), .hero h1:lang(ja) { font-size: clamp(1.6rem, 3.5vw, 3.2rem); line-break: strict; }
@@ -194,7 +193,7 @@
     min-block-size: 140px;
     font-size: .8125rem;
   }
-  .no-photo svg { inline-size: 32px; block-size: 32px; stroke-width: 1.2; }
+  .no-photo svg, .line-name svg { inline-size: 32px; block-size: 32px; stroke-width: 1.2; }
   .card-compact:only-child {
     flex-direction: row;
     align-items: center;

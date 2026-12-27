@@ -68,7 +68,9 @@
     "warranty": "保修"
   },
   "editor": {
-    "empty": "请为此区块添加内容"
+    "empty": "请为此区块添加内容",
+    "shelf": "请选择商品更多的系列，或减少跳过的商品数。",
+    "card": "有商品可展示时，这里会显示商品卡片。"
   },
   "cart": {
     "empty": "购物车为空",
@@ -86,7 +88,8 @@
     "quantity": "数量",
     "more": "增加数量",
     "single": "购物车中有 1 件商品，合计 {{ total }}。",
-    "summary": "购物车中有 {{ count }} 件商品，合计 {{ total }}。"
+    "summary": "购物车中有 {{ count }} 件商品，合计 {{ total }}。",
+    "add_note": "添加订单备注"
   },
   "browse": {
     "collections": "商品系列",

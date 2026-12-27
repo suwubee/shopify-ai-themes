@@ -46,6 +46,10 @@
       </div>
     </div>
   </div>
+{% elsif request.design_mode %}
+  <div class="preview-cards" {{ block.shopify_attributes }}>
+    {% render 'placeholders', host: request.page_type %}
+  </div>
 {% endif %}
 
 {% schema %}

@@ -44,8 +44,6 @@
   .purchase .select { display: grid; margin-block-start: 4px; }
   .recipient-toggle { display: flex; gap: 10px; align-items: center; min-block-size: 44px; }
   .recipient-toggle input { min-inline-size: 20px; min-block-size: 20px; accent-color: var(--color-action); }
-  .accelerated { --shopify-accelerated-checkout-button-border-radius: var(--radius); }
-  .shopify-payment-button button:disabled { border: 1px solid var(--color-border); inline-size: 100%; background: var(--color-raised); color: var(--color-on-raised); border-radius: var(--radius); }
   .pickup p { display: flex; justify-content: space-between; gap: 12px; font-size: .94rem; }
   .pickup span { color: var(--color-text-muted); }
   .buy:disabled { background: var(--color-raised); color: var(--color-on-raised); border-color: var(--color-border); }
@@ -73,8 +71,11 @@
   .pill { padding: 6px 14px; border: 1px solid var(--color-control-border); border-radius: var(--radius); gap: 8px; color: inherit; text-decoration: none; }
   .pill[aria-current] { box-shadow: inset 0 0 0 1px var(--color-action); color: var(--color-link); }
   .purchase select { inline-size: 100%; }
+  .decision { --buy-height: 56px; }
   .buy-row, .buy { flex-wrap: wrap; }
-  .buy { flex: 1 1 128px; padding-inline: 10px; min-block-size: 56px; gap: 6px; }
+  .buy-row { align-items: stretch; }
+  .buy-row item-quantity { min-block-size: var(--buy-height); align-items: stretch; border-radius: var(--radius-pill); }
+  .buy { flex: 1 1 128px; padding-inline: 10px; min-block-size: var(--buy-height); border-radius: var(--radius-pill); gap: 6px; }
   .sticky-buy { position: fixed; inset: auto 0 0; z-index: 3; padding: 8px 16px max(8px, env(safe-area-inset-bottom)); border-block-start: 1px solid var(--color-border); background: var(--color-surface); }
   .sticky-buy img { inline-size: 52px; block-size: 52px; object-fit: contain; border-radius: var(--radius); }
   .decision .facts { border-block-start: 1px solid var(--color-border); padding-block-start: 14px; }
@@ -131,6 +132,42 @@
       & .product-details > .reading { inline-size: 100%; }
     }
   }
+}
+
+/* Shopify supplies unlayered styles. Only style the exposed, unbranded controls. */
+.accelerated shopify-accelerated-checkout {
+  --shopify-accelerated-checkout-button-border-radius: var(--radius-pill);
+  --shopify-accelerated-checkout-button-block-size: 55px;
+}
+.accelerated .shopify-payment-button__button--unbranded {
+  inline-size: 100%;
+  min-block-size: var(--buy-height);
+  background: var(--color-surface);
+  border: 1px solid currentColor;
+  border-radius: var(--radius-pill);
+  color: var(--color-link);
+  font: 600 1rem/1.2 var(--font-body);
+}
+.accelerated .shopify-payment-button__button--unbranded:hover:not([disabled]) {
+  background: var(--color-raised);
+  color: var(--color-on-raised);
+}
+.accelerated .shopify-payment-button__button--unbranded:disabled {
+  color: var(--color-text-muted);
+  border-color: var(--color-border);
+  cursor: not-allowed;
+}
+.accelerated .shopify-payment-button__more-options {
+  inline-size: 100%;
+  margin: 0;
+  min-block-size: 44px;
+  color: var(--color-link);
+  text-decoration: underline;
+  font-size: .9rem;
+}
+.accelerated :is(.shopify-payment-button__button--unbranded, .shopify-payment-button__more-options):focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
 }
 
 main .product-details .prose > :first-child > :first-child { margin-block-start: 6px; }

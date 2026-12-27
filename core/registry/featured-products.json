@@ -44,7 +44,7 @@
       "nonempty collection"
     ]
   },
-  "empty": "omit",
+  "empty": "omit, editor guidance only",
   "heightPx": {
     "market": 325,
     "joy": 325

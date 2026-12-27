@@ -3,28 +3,42 @@
     <h1 class="page-title">{{ 'general.search' | t }}{% if search.performed %} “{{ search.terms | escape }}”{% endif %}</h1>
     <div class="query">{% render 'search-field' %}</div>
     {% assign catalog_count = collections.all.products_count | default: 0 %}
+    {% assign rows = nil %}
+    {% assign pager = '' %}
+    {% assign loading = 'lazy' %}
     {% if search.performed %}
       {% render 'filters', results: search, destination: routes.search_url %}
       {% paginate search.results by 12 %}
-        {% if search.results.size > 0 %}
-          <div class="grid">
-            {% for item in search.results %}
-              {% if item.object_type == 'product' %}
-                {% assign loading = 'lazy' %}
-                {% if paginate.current_page == 1 %}{% assign loading = 'eager' %}{% endif %}
-                {% content_for 'block', type: '_product-card', id: 'card', closest.product: item, loading: loading %}
-              {% else %}
-                <a class="panel" href="{{ item.url }}">{{ item.title | escape }}</a>
-              {% endif %}
-            {% endfor %}
-          </div>
-          {% render 'pagination', pager: paginate %}
-        {% else %}
-          {% render 'no-results' %}
-        {% endif %}
+        {% assign rows = search.results | slice: 0, 12 %}
+        {% if paginate.current_page == 1 %}{% assign loading = 'eager' %}{% endif %}
+        {% capture pager %}{% render 'pagination', pager: paginate %}{% endcapture %}
+        {% if rows == blank %}{% render 'no-results' %}{% endif %}
       {% endpaginate %}
     {% elsif catalog_count == 0 %}
       <a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a>
+    {% endif %}
+    {% assign preview = false %}
+    {% if request.design_mode and rows == blank %}
+      {% assign preview = true %}
+      {% assign rows = (1..1) %}
+    {% endif %}
+    {% if rows != blank %}
+      <div class="grid">
+        {% assign card_rendered = false %}
+        {% for row in rows %}
+          {% assign item = row %}
+          {% if preview %}
+            {% assign item = nil %}
+          {% elsif item.object_type != 'product' %}
+            <a class="panel" href="{{ item.url }}">{{ item.title | escape }}</a>
+            {% unless request.design_mode and forloop.last and card_rendered == false %}{% continue %}{% endunless %}
+            {% assign item = nil %}
+          {% endif %}
+          {% content_for 'block', type: '_product-card', id: 'card', closest.product: item, loading: loading %}
+          {% assign card_rendered = true %}
+        {% endfor %}
+      </div>
+      {{ pager }}
     {% endif %}
   </browse-results>
 </div>

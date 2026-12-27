@@ -27,7 +27,10 @@
           {{ progress }}
           {% render 'cart-lines' %}
           {% if settings.cart_note %}
-            <label class="note">{{ 'cart.note' | t }}<textarea name="note" rows="2">{{ cart.note | escape }}</textarea></label>
+            <details class="note"{% if cart.note != blank %} open{% endif %}>
+              <summary>{{ 'cart.add_note' | t }} {% render 'icon', name: 'chevron' %}</summary>
+              <textarea aria-label="{{ 'cart.note' | t }}" name="note" rows="2">{{ cart.note | escape }}</textarea>
+            </details>
           {% endif %}
           <button class="update" name="update" type="submit">{{ 'cart.update' | t }}</button>
         </form>

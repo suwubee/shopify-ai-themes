@@ -93,7 +93,17 @@ export function renderer({ dir = core, fixture = 'normal', locale = 'en', settin
     },
     ...colorFilters, ...fontFilters,
     // Local stand-ins for Shopify-hosted controls and players.
-    payment_button: () => '<div class="shopify-payment-button"><button type="button" disabled>Express checkout</button></div>',
+    payment_button: () => {
+      // Illustrate the exposed unbranded controls only. No payment or order is created.
+      const [buy, more] = {
+        en: ['Buy it now', 'More payment options'], 'zh-CN': ['立即购买', '更多支付方式'],
+        fr: ['Acheter maintenant', 'Autres moyens de paiement'], de: ['Jetzt kaufen', 'Weitere Zahlungsmethoden'],
+        es: ['Comprar ahora', 'Más opciones de pago'], ja: ['今すぐ購入', 'その他のお支払い方法']
+      }[locale]
+      return '<div class="shopify-payment-button"><shopify-accelerated-checkout>' +
+        '<button type="button" class="shopify-payment-button__button shopify-payment-button__button--unbranded">' + buy + '</button>' +
+        '</shopify-accelerated-checkout><button type="button" class="shopify-payment-button__more-options">' + more + '</button></div>'
+    },
     payment_type_svg_tag: type => '<svg width="58" height="32" viewBox="0 0 58 32" role="img"><title>' +
       escape(type) + '</title><text x="3" y="21" font-size="13" fill="currentColor">' + escape(type) + '</text></svg>',
     unit_price_with_measurement: (value, m) => filters.money(value) + '/' + (m.reference_value === 1 ? '' : m.reference_value) + m.reference_unit,
@@ -227,7 +237,8 @@ export function renderer({ dir = core, fixture = 'normal', locale = 'en', settin
       }
     }
     const resource = { id, settings: values }
-    if (kind === 'block') resource.shopify_attributes = ''
+    if (kind === 'block') resource.shopify_attributes = globals.request.design_mode
+      ? attributes({ 'data-shopify-editor-block': JSON.stringify({ id, type: entry.type }) }) : ''
     const context = { ...parent, [kind]: resource, _entry: entry }
     const body = engine.renderSync(template, context).trim()
     return kind === 'section' ? `<div id="shopify-section-${escape(id)}" class="shopify-section">${body}</div>` : body
@@ -265,6 +276,11 @@ export function renderer({ dir = core, fixture = 'normal', locale = 'en', settin
     engine, globals, compose,
     document() {
       const doc = data('templates/' + page.template)
+      if (page.type === 'product' && store.data.productBlocks) {
+        const purchase = Object.values(doc.sections).find(section => section.type === 'product')
+        Object.assign(purchase.blocks, structuredClone(store.data.productBlocks))
+        purchase.block_order = [...(purchase.block_order ?? []), ...Object.keys(store.data.productBlocks)]
+      }
       if (page.type === 'product' && store.data.showcase) {
         const blocks = store.data.showcase
         doc.sections.showcase = { type: 'content', blocks, block_order: Object.keys(blocks) }

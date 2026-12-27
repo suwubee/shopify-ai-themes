@@ -126,7 +126,10 @@ async function mutate(action, data, origin) {
     if (action === 'update') {
       // Keep the live textarea and checkout button mounted through blur.
       for (const area of document.querySelectorAll('cart-view .lines > form textarea[name=note]')) {
-        if (area !== origin) area.value = result.note
+        if (area !== origin) {
+          area.value = result.note
+          area.closest('details').open = Boolean(result.note)
+        }
         area.defaultValue = result.note
       }
     } else if (targets.some(id => !result.sections?.[id])) {

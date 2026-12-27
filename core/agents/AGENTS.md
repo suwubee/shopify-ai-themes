@@ -19,14 +19,14 @@ Write new copy in the shop’s primary language. Read existing merchant copy or 
 | Urgency, countdown, 倒计时 | deadline | Label in benefit or terms and a genuine ends_at with offset. Ask for missing facts and stop. |
 | Only X left, 仅剩 | stock | Use tracked variant inventory under low_stock_threshold, no overselling. Never hardcode X. |
 | Coupon, 优惠码 | coupon section after first shelf or coupon block | code + terms suffice. An undated offer has no timer. |
-| Free shipping bar, 包邮 | _free-shipping in both carts | A stated threshold suffices. Use whole shop currency units. |
+| Free shipping bar, 包邮 | Theme settings → Commerce facts → Free shipping progress bar (购物车包邮进度条), free_shipping → _free-shipping in both carts | A stated threshold suffices. Use whole shop currency units. |
 | Trust badges, 保障 | promises + _promise or services | Document the commitments. No invented seals. |
 | Reviews, 评价 | review-summary or testimonial | Valid count and score or permitted quote and name. Include source if given. |
 | Bundle, buy more save more, 满件折扣 | _offer → quantity-breaks | Shopify tiers. A real bundle needs inventory integration. |
 | Popup, 弹窗 | Inline newsletter or coupon | Entry overlays block browsing. No popup today. Later prompts must follow interaction and remember dismissal. |
 | Sticky add to cart, 悬浮加购 | sticky-buy | Already follows product-form when the primary action leaves view. |
 | Upsell, 加购推荐 | recommendations, add-ons | Available complementary items only, deliberate opt-in. |
-| FAQ, 常见问题 | faq + _question under product-details | Complete question and answer pairs. Ask for missing policy text. |
+| FAQ, 常见问题 | faq + _question below purchase controls in product or product-details | Complete question and answer pairs. Ask for missing policy text. |
 | Size chart, 尺码 | size-guide | Page or measured table and exact option name. |
 | Before-after, 前后对比 | before-after | Two images, matching conditions and source. |
 | Video, 视频 | video | Permitted clip with poster. Play on request. |
@@ -49,7 +49,7 @@ For example, when asked to add WELCOME10 after the first home shelf, insert one 
 | Main colour, primary, 主色调 | palette.brand | All actions and links derive from one key. |
 | Fonts, 字体 | heading_font and body_font in the Shopify picker | Real available weights preserve layout. Recheck the first screen. |
 | Rounder or sharper, 圆角、直角 | Save only corner_style (sharp, soft or round) | Shared tokens also shape pills, tickets and quick add. Leave CSS alone. |
-| Denser or airier, 紧凑、宽松 | density compact or comfortable, then page_width if needed | Gaps change together without shrinking targets. |
+| Storewide spacing, 全店间距 | Theme settings → density, compact or comfortable | Gaps change across the store. For cards alone, explain the scope first. |
 | Section mood, 区块氛围 | Instance settings.tone | Every nested region resets the full colour set. |
 | Add marketing, 加营销模块 | Find a public block below, add it under content with its preset children, then supply evidence | The named preset provides the right structure and a safe empty state. |
 | Announcement, 顶部公告 | sections/header-group.json → header → blocks.notice.settings.message and optional link | This single static _announcement is shared by pages. |
@@ -110,7 +110,7 @@ Use the file kind and ID below. A snippet is rendered by its caller. Check the h
 - `blocks/_faq` · Question and answer / 常见问题 · S8 · F10
 - `blocks/_footer-menu` · Footer menu / 页脚菜单 · footer
 - `blocks/_footer-text` · Contact information / 联系信息 · footer · A09
-- `blocks/_free-shipping` · Free shipping progress, Free shipping bar / 包邮进度、包邮门槛 · bag · G06
+- `blocks/_free-shipping` · Free shipping progress bar, Free shipping progress, Free shipping bar / 购物车包邮进度条、包邮进度、包邮门槛 · bag · G06
 - `blocks/_offer` · Primary offer / 主要优惠 · S3 · D01 D03 D07
 - `blocks/_product-card` · Product card, product tile, Card measurements / 商品卡片、商品格、卡片规格 · card · C08 F01
 - `blocks/_promise` · Promise / 承诺 · H7 S6 · G05

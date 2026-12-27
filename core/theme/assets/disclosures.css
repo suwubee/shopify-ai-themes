@@ -35,8 +35,10 @@
   .module button:not(.button) { text-decoration: underline; text-underline-offset: .2em; color: var(--color-link); padding-inline: 8px; }
   .module .fold { border-block: 0; }
   .module .fold summary { padding-block: 6px; gap: 14px; line-height: 1.2; }
-  .module .fold :is(.prose, dl, p) { padding-block-end: 12px; }
-  .entries .fold, recent-list li + li, .module dl > div + div { border-block-start: 1px solid var(--color-border); }
+  .module .fold > :is(.prose, dl, p) { padding-block-end: 12px; }
+  .entries .fold + .fold, recent-list li + li, .module dl > div + div { border-block-start: 1px solid var(--color-border); }
+  .decision .questions .entries { padding-block: 0; }
+  .decision .m-faq[data-tone="page"] .fold:last-child .prose { padding-block-end: 0; }
   .module dl > div { display: grid; grid-template-columns: 2fr 3fr; padding-block: 8px; }
   .module dd { margin: 0; font-weight: bold; }
   .module dd small { font-weight: normal; }
@@ -51,3 +53,7 @@
   main:has(.m-delivery) .delivery-estimate,
   main:has(.m-delivery) [data-product-facts]:has(.delivery-estimate:only-child) { display: none; }
 }
+
+/* Match the unlayered rich text rules. The next disclosure supplies its own gap. */
+main .m-faq .prose > :first-child { margin-block-start: 0; }
+main .m-faq .prose > :last-child { margin-block-end: 0; }

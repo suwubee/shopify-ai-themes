@@ -68,7 +68,9 @@
     "warranty": "保証"
   },
   "editor": {
-    "empty": "コンテンツを追加"
+    "empty": "コンテンツを追加",
+    "shelf": "商品数が多いコレクションを選ぶか、スキップする商品数を減らしてください。",
+    "card": "表示できる商品があれば、ここに商品カードが表示されます。"
   },
   "cart": {
     "empty": "カートは空です",
@@ -86,7 +88,8 @@
     "quantity": "数量",
     "more": "数量を増やす",
     "single": "カートに1点、合計{{ total }}。",
-    "summary": "カートに{{ count }}点、合計{{ total }}。"
+    "summary": "カートに{{ count }}点、合計{{ total }}。",
+    "add_note": "備考を追加"
   },
   "browse": {
     "collections": "コレクション",

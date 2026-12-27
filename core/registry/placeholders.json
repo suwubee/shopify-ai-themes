@@ -1,7 +1,7 @@
 {
   "kind": "snippet",
   "id": "placeholders",
-  "purpose": "Illustrate layout in the editor",
+  "purpose": "Explain why a product card is empty in the editor",
   "aliases": {
     "en": [
       "Editor samples"
@@ -18,7 +18,7 @@
     "*"
   ],
   "parents": [
-    "featured-products"
+    "_product-card"
   ],
   "children": [],
   "sources": {
@@ -27,7 +27,7 @@
   "requires": {
     "all": []
   },
-  "empty": "omit",
+  "empty": "omit, editor guidance only",
   "heightPx": {
     "market": 0,
     "joy": 0

@@ -9,17 +9,22 @@
     {% render 'filters', results: collection, destination: collection.url %}
     {% if collection.products_count > 0 and collection.description != blank %}{% render 'prose', content: collection.description %}{% endif %}
     {% paginate collection.products by 12 %}
-      {% if collection.products.size > 0 %}
+      {% assign rows = collection.products %}
+      {% if rows == blank %}
+        {% render 'no-results' %}
+        {% if request.design_mode %}{% assign rows = (1..1) %}{% endif %}
+      {% endif %}
+      {% if rows != blank %}
         <div class="grid">
-          {% for item in collection.products %}
+          {% for row in rows %}
+            {% assign item = row %}
+            {% if collection.products == blank %}{% assign item = nil %}{% endif %}
             {% assign loading = 'lazy' %}
             {% if paginate.current_page == 1 %}{% assign loading = 'eager' %}{% endif %}
             {% content_for 'block', type: '_product-card', id: 'card', closest.product: item, loading: loading %}
           {% endfor %}
         </div>
         {% render 'pagination', pager: paginate %}
-      {% else %}
-        {% render 'no-results' %}
       {% endif %}
     {% endpaginate %}
   </browse-results>

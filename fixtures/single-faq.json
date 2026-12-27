@@ -1,0 +1,15 @@
+{
+  "extends": "one",
+  "cart": [{ "id": 101, "quantity": 1 }],
+  "settings": { "returns": "Within 30 days", "cart_note": true, "free_shipping": 80 },
+  "productBlocks": {
+    "questions": {
+      "type": "faq",
+      "blocks": {
+        "first": { "type": "_question", "settings": { "question": "How do I clean it?", "answer": "<p>Wash by hand.</p>" } },
+        "second": { "type": "_question", "settings": { "question": " ", "answer": "<p><br></p>" } }
+      },
+      "block_order": ["first", "second"]
+    }
+  }
+}

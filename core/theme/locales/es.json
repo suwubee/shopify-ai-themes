@@ -68,7 +68,9 @@
     "warranty": "Garantía"
   },
   "editor": {
-    "empty": "Añadir contenido"
+    "empty": "Añadir contenido",
+    "shelf": "Elige una colección con más productos u omite menos productos.",
+    "card": "Aquí aparecerá una ficha cuando haya productos que mostrar."
   },
   "cart": {
     "empty": "Tu carrito está vacío",
@@ -86,7 +88,8 @@
     "quantity": "Cantidad",
     "more": "Aumentar cantidad",
     "single": "1 artículo en tu carrito, total {{ total }}.",
-    "summary": "{{ count }} artículos en tu carrito, total {{ total }}."
+    "summary": "{{ count }} artículos en tu carrito, total {{ total }}.",
+    "add_note": "Añadir una nota"
   },
   "browse": {
     "collections": "Colecciones",

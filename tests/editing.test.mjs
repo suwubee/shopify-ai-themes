@@ -128,6 +128,7 @@ test('cart page and aside accept optional app forms and re-render both after qua
   t.after(() => native.close())
   await native.goto(site.url + '/cart')
   await native.locator('main [name=gift]').check()
+  await native.locator('main .note summary').click()
   await native.locator('main [name=note]').fill('Keep the note')
   const [request] = await Promise.all([
     native.waitForRequest(req => req.method() === 'POST'),

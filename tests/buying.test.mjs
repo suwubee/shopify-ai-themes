@@ -233,11 +233,13 @@ versions(({ serve }) => {
   test('drawer and cart agree on note, discounts and quantity, with keyboard focus restored', async t => {
     const { page, site } = await open(t, 'bag', '/cart', 375, 667)
     const note = page.locator('main textarea')
+    await page.locator('main .note summary').click()
     await note.fill('Gift & card')
     await Promise.all([page.waitForResponse('**/cart/update.js'), note.blur()])
     await page.locator('[data-open-cart]').click()
     await page.locator('dialog[open]').waitFor()
     assert.equal(site.state.note, 'Gift & card')
+    assert.ok(await page.locator('dialog textarea').isVisible())
     assert.equal(await page.locator('dialog textarea').inputValue(), 'Gift & card')
     assert.ok(await unobscured(page.locator('dialog [name=checkout]')))
     await page.locator('dialog [data-step="1"]').first().click()

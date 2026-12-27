@@ -68,7 +68,9 @@
     "warranty": "Garantie"
   },
   "editor": {
-    "empty": "Inhalt hinzufügen"
+    "empty": "Inhalt hinzufügen",
+    "shelf": "Wähle eine größere Kollektion oder überspringe weniger Produkte.",
+    "card": "Hier erscheint eine Produktkarte, sobald Produkte vorhanden sind."
   },
   "cart": {
     "empty": "Ihr Warenkorb ist leer",
@@ -86,7 +88,8 @@
     "quantity": "Menge",
     "more": "Menge erhöhen",
     "single": "1 Artikel im Warenkorb, insgesamt {{ total }}.",
-    "summary": "{{ count }} Artikel im Warenkorb, insgesamt {{ total }}."
+    "summary": "{{ count }} Artikel im Warenkorb, insgesamt {{ total }}.",
+    "add_note": "Notiz hinzufügen"
   },
   "browse": {
     "collections": "Kollektionen",

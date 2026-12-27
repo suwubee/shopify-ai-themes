@@ -1,7 +1,8 @@
 {% doc %}
   One complete question and answer. No parameters.
 {% enddoc %}
-{% if block.settings.question != blank and block.settings.answer != blank %}
+{% assign answer = block.settings.answer | strip_html | replace: '&nbsp;', ' ' | strip %}
+{% if block.settings.question != blank and answer != blank %}
   <details class="fold" {{ block.shopify_attributes }}>
     <summary>{{ block.settings.question | escape }}</summary>
     {% render 'prose', content: block.settings.answer %}

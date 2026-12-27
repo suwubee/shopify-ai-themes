@@ -52,11 +52,11 @@
 
 ### 购物车
 
-- **bag · 购物车与抽屉** — [包邮进度](#block-_free-shipping) · [关联商品](#snippet-add-ons) · [购物车内容](#snippet-cart-body) · [购物车抽屉](#section-cart-drawer) · [购物车商品](#snippet-cart-lines) · [订单合计](#snippet-cart-summary) · [购物车](#section-cart) · [交易信息](#snippet-commerce-facts) · [精选商品](#section-featured-products) · [单位价格](#snippet-unit-price)
+- **bag · 购物车与抽屉** — [购物车包邮进度条](#block-_free-shipping) · [关联商品](#snippet-add-ons) · [购物车内容](#snippet-cart-body) · [购物车抽屉](#section-cart-drawer) · [购物车商品](#snippet-cart-lines) · [订单合计](#snippet-cart-summary) · [购物车](#section-cart) · [交易信息](#snippet-commerce-facts) · [精选商品](#section-featured-products) · [单位价格](#snippet-unit-price)
 
 ### 模板限制
 
-- `*` — [公告](#block-_announcement) · [选礼选项](#block-_answer) · [主题区块](#section-_blocks) · [页脚菜单](#block-_footer-menu) · [联系信息](#block-_footer-text) · [包邮进度](#block-_free-shipping) · [商品卡片](#block-_product-card) · [承诺](#block-_promise) · [问题与答案](#block-_question) · [操作步骤](#block-_step) · [关联商品](#snippet-add-ons) · [商品标签](#snippet-badge) · [前后对照](#block-before-after) · [优惠码](#block-coupon) · [按钮](#block-button) · [加入购物车](#snippet-buy-button) · [活动时段](#snippet-campaign) · [购物车内容](#snippet-cart-body) · [购物车抽屉](#section-cart-drawer) · [购物车商品](#snippet-cart-lines) · [订单合计](#snippet-cart-summary) · [默认货架](#snippet-catalog) · [规格选项](#snippet-choices) · [系列预览](#snippet-collection-tile) · [交易信息](#snippet-commerce-facts) · [对比](#block-comparison) · [联系表单](#section-contact) · [自定义内容](#section-content) · [优惠码](#section-coupon) · [真实活动倒计时](#block-deadline) · [分隔线](#snippet-divider) · [常见问题](#block-faq) · [精选商品](#section-featured-products) · [筛选](#snippet-filters) · [店铺页脚](#section-footer) · [图库](#snippet-gallery) · [选礼助手](#section-gift-finder) · [组合](#block-group) · [搜索与分享](#snippet-head) · [店铺页头](#section-header) · [标题](#block-heading) · [图标](#snippet-icon) · [图片](#block-image) · [国家与语言](#snippet-localization) · [选购场景商品](#block-lookbook) · [品牌标记](#snippet-mark) · [测量数据行](#snippet-measurements) · [主菜单](#snippet-navigation) · [邮件订阅](#block-newsletter) · [无结果](#snippet-no-results) · [分页](#snippet-pagination) · [到店自提](#snippet-pickup) · [编辑器示意图](#snippet-placeholders) · [价格](#snippet-price) · [购买表单](#snippet-product-form) · [带序号商品](#snippet-product-row) · [服务承诺](#block-promises) · [富文本](#snippet-prose) · [数量折扣](#snippet-quantity-breaks) · [数量](#snippet-quantity) · [快捷购买](#snippet-quick-action) · [销量前五](#block-ranking) · [评分](#snippet-rating) · [最近浏览](#block-recently-viewed) · [礼品卡收件人](#snippet-recipient) · [搜索商品](#snippet-search-field) · [配送与退货](#section-services) · [系列快捷入口](#section-shortcuts) · [邮件注册](#snippet-signup) · [尺码指南](#block-size-guide) · [使用步骤](#block-steps) · [手机购买栏](#snippet-sticky-buy) · [店铺插画](#snippet-storefront) · [色样](#snippet-swatch) · [顾客心声](#block-testimonial) · [文字](#block-text) · [主题配色和尺寸](#snippet-theme-tokens) · [单位价格](#snippet-unit-price) · [视频演示](#block-video)
+- `*` — [公告](#block-_announcement) · [选礼选项](#block-_answer) · [主题区块](#section-_blocks) · [页脚菜单](#block-_footer-menu) · [联系信息](#block-_footer-text) · [购物车包邮进度条](#block-_free-shipping) · [商品卡片](#block-_product-card) · [承诺](#block-_promise) · [问题与答案](#block-_question) · [操作步骤](#block-_step) · [关联商品](#snippet-add-ons) · [商品标签](#snippet-badge) · [前后对照](#block-before-after) · [优惠码](#block-coupon) · [按钮](#block-button) · [加入购物车](#snippet-buy-button) · [活动时段](#snippet-campaign) · [购物车内容](#snippet-cart-body) · [购物车抽屉](#section-cart-drawer) · [购物车商品](#snippet-cart-lines) · [订单合计](#snippet-cart-summary) · [默认货架](#snippet-catalog) · [规格选项](#snippet-choices) · [系列预览](#snippet-collection-tile) · [交易信息](#snippet-commerce-facts) · [对比](#block-comparison) · [联系表单](#section-contact) · [自定义内容](#section-content) · [优惠码](#section-coupon) · [真实活动倒计时](#block-deadline) · [分隔线](#snippet-divider) · [常见问题](#block-faq) · [精选商品](#section-featured-products) · [筛选](#snippet-filters) · [店铺页脚](#section-footer) · [图库](#snippet-gallery) · [选礼助手](#section-gift-finder) · [组合](#block-group) · [搜索与分享](#snippet-head) · [店铺页头](#section-header) · [标题](#block-heading) · [图标](#snippet-icon) · [图片](#block-image) · [国家与语言](#snippet-localization) · [选购场景商品](#block-lookbook) · [品牌标记](#snippet-mark) · [测量数据行](#snippet-measurements) · [主菜单](#snippet-navigation) · [邮件订阅](#block-newsletter) · [无结果](#snippet-no-results) · [分页](#snippet-pagination) · [到店自提](#snippet-pickup) · [编辑器示意图](#snippet-placeholders) · [价格](#snippet-price) · [购买表单](#snippet-product-form) · [带序号商品](#snippet-product-row) · [服务承诺](#block-promises) · [富文本](#snippet-prose) · [数量折扣](#snippet-quantity-breaks) · [数量](#snippet-quantity) · [快捷购买](#snippet-quick-action) · [销量前五](#block-ranking) · [评分](#snippet-rating) · [最近浏览](#block-recently-viewed) · [礼品卡收件人](#snippet-recipient) · [搜索商品](#snippet-search-field) · [配送与退货](#section-services) · [系列快捷入口](#section-shortcuts) · [邮件注册](#snippet-signup) · [尺码指南](#block-size-guide) · [使用步骤](#block-steps) · [手机购买栏](#snippet-sticky-buy) · [店铺插画](#snippet-storefront) · [色样](#snippet-swatch) · [顾客心声](#block-testimonial) · [文字](#block-text) · [主题配色和尺寸](#snippet-theme-tokens) · [单位价格](#snippet-unit-price) · [视频演示](#block-video)
 - `404` — [页面未找到](#section-404)
 - `article` — [文章](#section-article)
 - `blog` — [博客](#section-blog)
@@ -72,8 +72,8 @@
 ## 按商家的说法查找
 
 - [按钮](#block-button) · `block/button` · Button · call to action
-- [包邮进度](#block-_free-shipping) · `block/_free-shipping` · Free shipping progress · Free shipping bar
-- [包邮门槛](#block-_free-shipping) · `block/_free-shipping` · Free shipping progress · Free shipping bar
+- [包邮进度](#block-_free-shipping) · `block/_free-shipping` · Free shipping progress bar · Free shipping progress · Free shipping bar
+- [包邮门槛](#block-_free-shipping) · `block/_free-shipping` · Free shipping progress bar · Free shipping progress · Free shipping bar
 - [包装清单](#block-box-contents) · `block/box-contents` · In the box
 - [编辑器示意图](#snippet-placeholders) · `snippet/placeholders` · Editor samples
 - [标题](#block-heading) · `block/heading` · Heading · section title
@@ -108,6 +108,7 @@
 - [公告条](#block-_announcement) · `block/_announcement` · Announcement · notice bar
 - [购买表单](#snippet-product-form) · `snippet/product-form` · Purchase form
 - [购物车](#section-cart) · `section/cart` · Cart · Cart apps
+- [购物车包邮进度条](#block-_free-shipping) · `block/_free-shipping` · Free shipping progress bar · Free shipping progress · Free shipping bar
 - [购物车抽屉](#section-cart-drawer) · `section/cart-drawer` · Cart drawer · Drawer apps
 - [购物车内容](#snippet-cart-body) · `snippet/cart-body` · Cart content
 - [购物车商品](#snippet-cart-lines) · `snippet/cart-lines` · Cart products
@@ -272,7 +273,7 @@
 | G03 | 吸底购买栏 | 已实现 | [手机购买栏](#snippet-sticky-buy) | 与原按钮共用表单，避开原按钮、键盘和页脚。 |
 | G04 | 预计送达 | 复用 | [交易信息](#snippet-commerce-facts) · [配送](#block-delivery) ·  | 采用商家说明的配送时效或链接配送政策。计算送达日期需物流服务提供数据。 |
 | G05 | 服务与退换 | 已实现 | [交易信息](#snippet-commerce-facts) · [服务承诺](#block-promises) · [配送与退货](#section-services) | 商品页和服务栏共用商家给出的退货和配送条款，服务栏最多显示四项。 |
-| G06 | 包邮进度 | 已实现 | [包邮进度](#block-_free-shipping) · [交易信息](#snippet-commerce-facts) | 按商家给出的金额设置 free_shipping。两处购物车均按店铺币种的当前合计计算。 |
+| G06 | 包邮进度 | 已实现 | [购物车包邮进度条](#block-_free-shipping) · [交易信息](#snippet-commerce-facts) | 按商家给出的金额设置 free_shipping。两处购物车均按店铺币种的当前合计计算。 |
 | G07 | 搭配加购 | 已实现 | [关联商品](#snippet-add-ons) · [商品推荐](#section-recommendations) | 只推车内没有、适配且有货的一两件，顾客主动加购。 |
 | G08 | 同类替代 | 已实现 | [关联商品](#snippet-add-ons) · [商品推荐](#section-recommendations) | 说明有货替代款的差异，购物车里不推替代。 |
 | G09 | 附加服务 | 应用 | 服务规格、商品行关联及移除规则 | 礼品包装或保障服务须写清价格和条件，顾客主动选择后才添加，可移除。 |
@@ -299,7 +300,7 @@
 - **页面与位置** — `404` · body
 - **父级** — `404`
 - **子级** — —
-- **设置** — 背景 `tone` (select)
+- **设置** — 分区或区块配色 `tone` (select)
 - **数据** — `section.settings.tone` · `routes.root_url`
 - **空状态** — 隐藏
 - **冲突** — —
@@ -317,7 +318,7 @@
 - **页面与位置** — `*` · announcement
 - **父级** — `header`
 - **子级** — —
-- **设置** — 背景 `tone` (select) · 公告内容 `message` (text) · 目标链接 `link` (url)
+- **设置** — 分区或区块配色 `tone` (select) · 导航上方公告 `message` (text) · 公告链接 `link` (url)
 - **数据** — `block.settings.tone` · `block.settings.message` · `block.settings.link`
 - **前提** — 消息
 - **紧凑布局参考** — 44 px
@@ -337,8 +338,8 @@
 - **页面与位置** — `*` · H4
 - **父级** — `gift-finder`
 - **子级** — —
-- **设置** — 按钮文字 `label` (text) · 主推系列 `collection` (collection)
-- **预设** — 选礼选项
+- **设置** — 选礼选项文字 `label` (text) · 选礼选项对应系列 `collection` (collection)
+- **预设** — 选礼助手选项
 - **数据** — `block.settings.label` · `block.settings.collection`
 - **前提** — 标签 · 非空系列
 - **空状态** — 隐藏
@@ -357,8 +358,8 @@
 - **页面与位置** — `*` · body
 - **父级** — `*`
 - **子级** — `@theme` · `@app`
-- **设置** — 背景 `tone` (select)
-- **预设** — 主题区块
+- **设置** — 分区或区块配色 `tone` (select)
+- **预设** — 主题区块组合
 - **数据** — `section.settings.tone`
 - **前提** — 启用的内容
 - **空状态** — 隐藏
@@ -377,8 +378,8 @@
 - **页面与位置** — `product` · S8
 - **父级** — `product-details`
 - **子级** — —
-- **设置** — 问题 `question` (text) · 答案 `answer` (richtext)
-- **预设** — 常见问题
+- **设置** — 常见问题标题 `question` (text) · 常见问题答案 `answer` (richtext)
+- **预设** — 商品详情单条问答
 - **数据** — `block.settings.question` · `block.settings.answer`
 - **前提** — 问题 · 答案
 - **空状态** — 隐藏
@@ -397,7 +398,7 @@
 - **页面与位置** — `*` · footer
 - **父级** — `footer`
 - **子级** — —
-- **设置** — 标题 `heading` (text) · 菜单 `menu` (link_list)
+- **设置** — 页脚菜单标题 `heading` (text) · 页脚链接 `menu` (link_list)
 - **数据** — `block.settings.heading` · `block.settings.menu`
 - **空状态** — 隐藏
 - **冲突** — —
@@ -415,7 +416,7 @@
 - **页面与位置** — `*` · footer
 - **父级** — `footer`
 - **子级** — —
-- **设置** — 标题 `heading` (text) · 文字 `text` (richtext)
+- **设置** — 展示标题 `heading` (text) · 页脚联系信息 `text` (richtext)
 - **数据** — `block.settings.heading` · `block.settings.text`
 - **空状态** — 隐藏
 - **冲突** — —
@@ -426,7 +427,7 @@
 
 <a id="block-_free-shipping"></a>
 
-### 包邮进度
+### 购物车包邮进度条
 
 [`blocks/_free-shipping.liquid`](../core/theme/blocks/_free-shipping.liquid) · 用购物车合计对照商家给出的门槛
 
@@ -434,7 +435,7 @@
 - **父级** — `cart` · `cart-drawer`
 - **子级** — —
 - **设置** — —
-- **数据** — `cart.total_price` · `commerce-facts`
+- **数据** — `cart.total_price` · `commerce-facts` · `settings.free_shipping`
 - **前提** — 非空购物车 · 店铺货币 · 门槛
 - **紧凑布局参考** — 44 px
 - **空状态** — 隐藏
@@ -453,7 +454,7 @@
 - **页面与位置** — `product` · S3
 - **父级** — `product`
 - **子级** — —
-- **设置** — 已确认优惠 `note` (text)
+- **设置** — 商品页优惠说明 `note` (text)
 - **数据** — `block.settings.note` · `closest.product` · `variant.quantity_price_breaks` · `block.settings.note` · `product.metafields.custom.campaign`
 - **前提** — 可售规格
 - **紧凑布局参考** — 44 px
@@ -477,7 +478,7 @@
 - **数据** — `closest.product` · `settings.show_ratings` · `settings.show_badges` · `settings.card_hover` · `settings.card_swatches` · `product.metafields.custom.requires_customization` · `closest.product.variants_count` · `settings.card_layout` · `closest.product.metafields.custom.key_spec` · `settings.spec_count`
 - **前提** — 商品
 - **紧凑布局参考** — 270 px
-- **空状态** — 隐藏
+- **空状态** — 隐藏，仅在编辑器提示
 - **冲突** — —
 - **模块与优先级** — C08 · F01
 - **AI 可做** — 调整间距或标签可见性
@@ -493,8 +494,8 @@
 - **页面与位置** — `*` · H7 · S6
 - **父级** — `promises`
 - **子级** — —
-- **设置** — 标题 `heading` (text) · 服务承诺 `promise` (text)
-- **预设** — 承诺
+- **设置** — 承诺标题 `heading` (text) · 服务承诺内容 `promise` (text)
+- **预设** — 单项服务承诺
 - **数据** — `block.settings.heading` · `block.settings.promise`
 - **紧凑布局参考** — 62 px
 - **空状态** — 隐藏，仅在编辑器提示
@@ -513,8 +514,8 @@
 - **页面与位置** — `*` · S8 · H7 · L7
 - **父级** — `faq`
 - **子级** — —
-- **设置** — 问题 `question` (text) · 答案 `answer` (richtext)
-- **预设** — 问题与答案
+- **设置** — 常见问题标题 `question` (text) · 常见问题答案 `answer` (richtext)
+- **预设** — 常见问题与答案
 - **数据** — `block.settings.question` · `block.settings.answer`
 - **紧凑布局参考** — 44 px
 - **空状态** — 隐藏，仅在编辑器提示
@@ -533,8 +534,8 @@
 - **页面与位置** — `*` · S8 · H4 · L7
 - **父级** — `steps`
 - **子级** — —
-- **设置** — 标题 `heading` (text) · 步骤说明 `instruction` (textarea) · 图片 `image` (image_picker)
-- **预设** — 操作步骤
+- **设置** — 展示标题 `heading` (text) · 步骤说明 `instruction` (textarea) · 展示图片 `image` (image_picker)
+- **预设** — 单个操作步骤
 - **数据** — `block.settings.heading` · `block.settings.instruction` · `block.settings.image`
 - **紧凑布局参考** — 47 px
 - **空状态** — 隐藏，仅在编辑器提示
@@ -571,7 +572,7 @@
 - **页面与位置** — `article` · body
 - **父级** — `article`
 - **子级** — —
-- **设置** — 背景 `tone` (select)
+- **设置** — 分区或区块配色 `tone` (select)
 - **数据** — `section.settings.tone` · `article.content`
 - **空状态** — 隐藏
 - **冲突** — —
@@ -609,8 +610,8 @@
 - **页面与位置** — `*` · S8 · H7
 - **父级** — `content` · `_blocks` · `group` · `product-details` · `product`
 - **子级** — —
-- **设置** — 背景 `tone` (select) · 使用前图片 `before` (image_picker) · 使用后图片 `after` (image_picker) · 条件和日期 `conditions` (text) · 来源链接 `source` (url) · 展示方式 `display` (select) · 标题 `heading` (text)
-- **预设** — 前后对照
+- **设置** — 分区或区块配色 `tone` (select) · 使用前图片 `before` (image_picker) · 使用后图片 `after` (image_picker) · 前后对照说明 `conditions` (text) · 来源链接 `source` (url) · 区块展示方式 `display` (select) · 展示标题 `heading` (text)
+- **预设** — 前后对照滑块
 - **数据** — `block.settings.before` · `block.settings.after` · `block.settings.conditions` · `block.settings.source` · `block.settings.tone` · `block.settings.display` · `block.settings.heading`
 - **紧凑布局参考** — 47 px
 - **空状态** — 隐藏，仅在编辑器提示
@@ -629,7 +630,7 @@
 - **页面与位置** — `*` · H4 · S3
 - **父级** — `content` · `_blocks` · `group` · `product-details` · `product`
 - **子级** — —
-- **设置** — 背景 `tone` (select) · 优惠或标题 `benefit` (text) · 活动编号 `campaign_id` (text) · 国家代码 `market` (text) · 开始时间 `starts_at` (text) · 结束时间 `ends_at` (text) · 活动时区 `time_zone` (text) · 适用条件 `terms` (text) · 折扣码 `code` (text) · 展示方式 `display` (select)
+- **设置** — 分区或区块配色 `tone` (select) · 优惠标题 `benefit` (text) · 活动编号 `campaign_id` (text) · 优惠适用国家 `market` (text) · 优惠开始时间 `starts_at` (text) · 优惠码截止时间 `ends_at` (text) · 截止时间旁的时区 `time_zone` (text) · 优惠适用条件 `terms` (text) · 可复制的优惠码 `code` (text) · 区块展示方式 `display` (select)
 - **预设** — 优惠码
 - **数据** — `block.settings.campaign_id` · `block.settings.market` · `block.settings.starts_at` · `block.settings.ends_at` · `block.settings.time_zone` · `block.settings.terms` · `block.settings.code` · `block.settings.tone` · `block.settings.display` · `block.settings.benefit`
 - **前提** — 优惠码和条款
@@ -650,7 +651,7 @@
 - **页面与位置** — `blog` · body
 - **父级** — `blog`
 - **子级** — —
-- **设置** — 背景 `tone` (select)
+- **设置** — 分区或区块配色 `tone` (select)
 - **数据** — `section.settings.tone` · `blog.articles`
 - **空状态** — 隐藏
 - **冲突** — —
@@ -668,8 +669,8 @@
 - **页面与位置** — `product` · S8
 - **父级** — `content` · `_blocks` · `group` · `product-details` · `product`
 - **子级** — —
-- **设置** — 背景 `tone` (select)
-- **预设** — 包装清单
+- **设置** — 分区或区块配色 `tone` (select)
+- **预设** — 商品包装清单
 - **数据** — `block.settings.tone` · `closest.product` · `custom.box_contents`
 - **紧凑布局参考** — 44 px
 - **空状态** — 隐藏，仅在编辑器提示
@@ -688,8 +689,8 @@
 - **页面与位置** — `*` · body
 - **父级** — `content` · `_blocks` · `group`
 - **子级** — —
-- **设置** — 按钮文字 `label` (text) · 目标链接 `link` (url)
-- **预设** — 按钮
+- **设置** — 按钮文字 `label` (text) · 按钮链接 `link` (url)
+- **预设** — 跳转按钮
 - **数据** — `block.settings.label` · `block.settings.link`
 - **前提** — 标签 · 链接
 - **紧凑布局参考** — 44 px
@@ -764,7 +765,7 @@
 - **页面与位置** — `*` · bag
 - **父级** — `aside-group`
 - **子级** — `_free-shipping` · `@app`
-- **设置** — 背景 `tone` (select)
+- **设置** — 分区或区块配色 `tone` (select)
 - **数据** — `section.settings.tone` · `cart.items`
 - **空状态** — 显示空购物车和继续购物链接，隐藏应用
 - **冲突** — —
@@ -818,7 +819,7 @@
 - **页面与位置** — `cart` · bag
 - **父级** — `cart`
 - **子级** — `_free-shipping` · `@app`
-- **设置** — 背景 `tone` (select)
+- **设置** — 分区或区块配色 `tone` (select)
 - **数据** — `section.settings.tone` · `cart.items`
 - **空状态** — 显示空购物车和继续购物链接，隐藏应用
 - **冲突** — —
@@ -891,7 +892,7 @@
 - **页面与位置** — `collection` · L3 · L4 · L5 · L6
 - **父级** — `collection`
 - **子级** — `_product-card`
-- **设置** — 背景 `tone` (select) · 系列横幅 `show_collection_image` (checkbox)
+- **设置** — 分区或区块配色 `tone` (select) · 系列标题图片 `show_collection_image` (checkbox)
 - **数据** — `section.settings.tone` · `collection.products` · `section.settings.show_collection_image`
 - **空状态** — 隐藏
 - **冲突** — —
@@ -927,8 +928,8 @@
 - **页面与位置** — `*` · S8 · H7
 - **父级** — `content` · `_blocks` · `group` · `product-details` · `product`
 - **子级** — —
-- **设置** — 背景 `tone` (select) · 比较对象一 `subject` (text) · 比较对象二 `other` (text) · 依据与单位 `basis` (text) · 对比日期 `as_of` (text) · 来源链接 `source` (url) · 表格行 `rows` (textarea) · 展示方式 `display` (select) · 标题 `heading` (text)
-- **预设** — 对比
+- **设置** — 分区或区块配色 `tone` (select) · 对比主商品 `subject` (text) · 对照商品 `other` (text) · 对比或排行依据 `basis` (text) · 对比日期 `as_of` (text) · 来源链接 `source` (url) · 表格内容 `rows` (textarea) · 区块展示方式 `display` (select) · 展示标题 `heading` (text)
+- **预设** — 商品对比表
 - **数据** — `block.settings.subject` · `block.settings.other` · `block.settings.basis` · `block.settings.as_of` · `block.settings.source` · `block.settings.rows` · `block.settings.tone` · `block.settings.display` · `block.settings.heading`
 - **前提** — 两个对象、同一口径、日期、来源及完整数据行
 - **紧凑布局参考** — 47 px
@@ -948,7 +949,7 @@
 - **页面与位置** — `*` · body
 - **父级** — `*`
 - **子级** — —
-- **设置** — 背景 `tone` (select)
+- **设置** — 分区或区块配色 `tone` (select)
 - **预设** — 联系表单
 - **数据** — `section.settings.tone`
 - **空状态** — 隐藏
@@ -967,8 +968,8 @@
 - **页面与位置** — `*` · body
 - **父级** — `*`
 - **子级** — `@theme` · `@app`
-- **设置** — 背景 `tone` (select)
-- **预设** — 自定义内容 · 真实活动倒计时 · 服务承诺 · 常见问题 · 使用步骤 · 对比 · 前后对照 · 选购场景商品 · 顾客心声 · 邮件订阅 · 视频演示 · 销量前五 · 规格参数 · 包装清单 · 评价概览 · 尺码指南 · 配送 · 库存提醒 · 产地证明 · 实时浏览 · 最近浏览
+- **设置** — 分区或区块配色 `tone` (select)
+- **预设** — 自定义内容分区 · 活动截止时间与倒计时 · 服务承诺栏 · 常见问题 · 使用步骤 · 商品对比表 · 前后对照滑块 · 场景图选购 · 顾客证言 · 邮件订阅表单 · 视频演示 · 销量前五榜单 · 商品规格参数表 · 商品包装清单 · 商品评价概览 · 商品尺码指南 · 商品配送说明 · 商品页低库存余量 · 商品产地与凭证 · 商品实时浏览人数 · 最近浏览的商品
 - **数据** — `section.settings.tone`
 - **前提** — 启用的内容
 - **空状态** — 隐藏
@@ -987,7 +988,7 @@
 - **页面与位置** — `*` · H4
 - **父级** — `*`
 - **子级** — —
-- **设置** — 背景 `tone` (select) · 优惠或标题 `benefit` (text) · 活动编号 `campaign_id` (text) · 国家代码 `market` (text) · 开始时间 `starts_at` (text) · 结束时间 `ends_at` (text) · 活动时区 `time_zone` (text) · 适用条件 `terms` (text) · 折扣码 `code` (text) · 展示方式 `display` (select)
+- **设置** — 分区或区块配色 `tone` (select) · 优惠标题 `benefit` (text) · 活动编号 `campaign_id` (text) · 优惠适用国家 `market` (text) · 优惠开始时间 `starts_at` (text) · 优惠码截止时间 `ends_at` (text) · 截止时间旁的时区 `time_zone` (text) · 优惠适用条件 `terms` (text) · 可复制的优惠码 `code` (text) · 区块展示方式 `display` (select)
 - **预设** — 优惠码
 - **数据** — `section.settings.tone` · `section.settings.campaign_id` · `section.settings.market` · `section.settings.starts_at` · `section.settings.ends_at` · `section.settings.time_zone` · `section.settings.terms` · `section.settings.code` · `section.settings.display` · `section.settings.benefit`
 - **前提** — 优惠码和条款
@@ -1008,8 +1009,8 @@
 - **页面与位置** — `*` · H4 · S3
 - **父级** — `content` · `_blocks` · `group` · `product-details` · `product`
 - **子级** — —
-- **设置** — 背景 `tone` (select) · 优惠或标题 `benefit` (text) · 活动编号 `campaign_id` (text) · 国家代码 `market` (text) · 开始时间 `starts_at` (text) · 结束时间 `ends_at` (text) · 活动时区 `time_zone` (text) · 适用条件 `terms` (text) · 显示倒计时 `clock` (checkbox) · 展示方式 `display` (select) · 活动链接 `destination` (url) · 链接文字 `action_text` (text)
-- **预设** — 真实活动倒计时
+- **设置** — 分区或区块配色 `tone` (select) · 倒计时标题 `benefit` (text) · 活动编号 `campaign_id` (text) · 优惠适用国家 `market` (text) · 优惠开始时间 `starts_at` (text) · 倒计时截止时间 `ends_at` (text) · 截止时间旁的时区 `time_zone` (text) · 优惠适用条件 `terms` (text) · 活动倒计时 `clock` (checkbox) · 区块展示方式 `display` (select) · 倒计时按钮链接 `destination` (url) · 倒计时按钮文字 `action_text` (text)
+- **预设** — 活动截止时间与倒计时
 - **数据** — `block.settings.campaign_id` · `block.settings.market` · `block.settings.starts_at` · `block.settings.ends_at` · `block.settings.time_zone` · `block.settings.terms` · `block.settings.clock` · `block.settings.tone` · `block.settings.display` · `block.settings.benefit` · `block.settings.destination` · `block.settings.action_text`
 - **紧凑布局参考** — 32 px
 - **空状态** — 隐藏，仅在编辑器提示
@@ -1028,8 +1029,8 @@
 - **页面与位置** — `product` · S6
 - **父级** — `content` · `_blocks` · `group` · `product-details` · `product`
 - **子级** — —
-- **设置** — 背景 `tone` (select)
-- **预设** — 配送
+- **设置** — 分区或区块配色 `tone` (select)
+- **预设** — 商品配送说明
 - **数据** — `block.settings.tone` · `closest.product` · `commerce-facts` · `shop.shipping_policy`
 - **紧凑布局参考** — 44 px
 - **空状态** — 隐藏，仅在编辑器提示
@@ -1066,7 +1067,7 @@
 - **页面与位置** — `*` · S8 · H7 · L7
 - **父级** — `content` · `_blocks` · `group` · `product-details` · `product`
 - **子级** — `_question`
-- **设置** — 背景 `tone` (select) · 标题 `heading` (text) · 展示方式 `display` (select)
+- **设置** — 分区或区块配色 `tone` (select) · 展示标题 `heading` (text) · 区块展示方式 `display` (select)
 - **预设** — 常见问题
 - **数据** — `block.settings.heading` · `block.settings.tone` · `block.settings.display`
 - **紧凑布局参考** — 44 px
@@ -1086,12 +1087,12 @@
 - **页面与位置** — `*` · H3 · H6 · L6 · bag
 - **父级** — `*`
 - **子级** — `_product-card`
-- **设置** — 背景 `tone` (select) · 标题 `heading` (text) · 主推系列 `collection` (collection) · 商品数量 `product_limit` (range) · 跳过商品 `start_after` (range) · 仅在空白状态显示 `empty_only` (checkbox) · 横向滑动货架 `rail` (checkbox) · 货架布局 `shelf_layout` (select)
-- **预设** — 精选商品
+- **设置** — 分区或区块配色 `tone` (select) · 展示标题 `heading` (text) · 货架商品系列 `collection` (collection) · 货架商品数 `product_limit` (range) · 货架跳过商品数 `start_after` (range) · 仅空购物车或无搜索结果时显示 `empty_only` (checkbox) · 横向滚动商品货架 `rail` (checkbox) · 商品货架布局 `shelf_layout` (select)
+- **预设** — 精选商品货架
 - **数据** — `section.settings.tone` · `section.settings.heading` · `section.settings.collection` · `section.settings.product_limit` · `collections.all` · `section.settings.start_after` · `section.settings.rail` · `section.settings.empty_only` · `section.settings.shelf_layout`
 - **前提** — 非空系列
 - **紧凑布局参考** — 325 px
-- **空状态** — 隐藏
+- **空状态** — 隐藏，仅在编辑器提示
 - **冲突** — —
 - **模块与优先级** — —
 - **AI 可做** — 调整商品数与标题
@@ -1125,7 +1126,7 @@
 - **页面与位置** — `*` · footer
 - **父级** — `footer-group`
 - **子级** — `_footer-menu` · `_footer-text` · `@app`
-- **设置** — 背景 `tone` (select) · 邮件订阅 `newsletter` (checkbox) · Instagram `instagram` (url) · Facebook `facebook` (url) · YouTube `youtube` (url) · 页脚布局 `footer_layout` (select)
+- **设置** — 分区或区块配色 `tone` (select) · 页脚邮件订阅 `newsletter` (checkbox) · 页脚 Instagram 链接 `instagram` (url) · 页脚 Facebook 链接 `facebook` (url) · 页脚 Youtube 链接 `youtube` (url) · 页脚布局 `footer_layout` (select)
 - **数据** — `section.settings.tone` · `section.settings.newsletter` · `section.settings.instagram` · `section.settings.facebook` · `section.settings.youtube` · `shop.name` · `shop.enabled_payment_types` · `shop.policies` · `section.settings.footer_layout`
 - **紧凑布局参考** — 260 px
 - **空状态** — 版权信息
@@ -1162,7 +1163,7 @@
 - **页面与位置** — `*` · H4
 - **父级** — `*`
 - **子级** — `_answer`
-- **设置** — 背景 `tone` (select) · 问题 `question` (text)
+- **设置** — 分区或区块配色 `tone` (select) · 选礼问题 `question` (text)
 - **预设** — 选礼助手
 - **数据** — `section.settings.tone` · `section.settings.question`
 - **前提** — 问题 · 1 至 3 个带标签的非空系列
@@ -1183,8 +1184,8 @@
 - **页面与位置** — `*` · body
 - **父级** — `content` · `_blocks` · `group`
 - **子级** — `@theme`
-- **设置** — 排列方式 `direction` (select)
-- **预设** — 组合
+- **设置** — 区块排列方向 `direction` (select)
+- **预设** — 区块组合
 - **数据** — `block.settings.direction`
 - **前提** — 启用的子级
 - **空状态** — 隐藏
@@ -1221,7 +1222,7 @@
 - **页面与位置** — `*` · header
 - **父级** — `header-group`
 - **子级** — `_announcement`
-- **设置** — 背景 `tone` (select) · 菜单 `menu` (link_list) · 店铺标志 `logo` (image_picker) · 桌面搜索 `search_style` (select) · 导航位置 `arrangement` (select) · 显示购物车文字 `cart_label` (checkbox)
+- **设置** — 分区或区块配色 `tone` (select) · 导航菜单 `menu` (link_list) · 页头标志 `logo` (image_picker) · 桌面页头搜索 `search_style` (select) · 桌面页头布局 `arrangement` (select) · 购物袋图标旁的文字 `cart_label` (checkbox)
 - **数据** — `section.settings.tone` · `section.settings.menu` · `section.settings.logo` · `collections.all` · `shop.name` · `cart.item_count` · `section.settings.search_style` · `shop.customer_accounts_enabled` · `localization.available_languages` · `localization.available_countries` · `shop.brand.logo` · `section.settings.arrangement` · `section.settings.cart_label`
 - **紧凑布局参考** — 60 px
 - **空状态** — 店名与导航
@@ -1240,8 +1241,8 @@
 - **页面与位置** — `*` · body
 - **父级** — `content` · `_blocks` · `group`
 - **子级** — —
-- **设置** — 标题内容 `title` (text)
-- **预设** — 标题
+- **设置** — 分区标题文字 `title` (text)
+- **预设** — 内容标题
 - **数据** — `block.settings.title`
 - **前提** — 标题
 - **紧凑布局参考** — 36 px
@@ -1261,7 +1262,7 @@
 - **页面与位置** — `index` · `page` · H1
 - **父级** — `index` · `page`
 - **子级** — —
-- **设置** — 背景 `tone` (select) · 标题 `heading` (text) · 图片 `image` (image_picker) · 主推系列 `collection` (collection) · 横幅重点 `lead_style` (select) · 主推商品 `lead_product` (product) · 第二行 `second_line` (text)
+- **设置** — 分区或区块配色 `tone` (select) · 展示标题 `heading` (text) · 横幅图片 `image` (image_picker) · 横幅商品系列 `collection` (collection) · 主横幅展示内容 `lead_style` (select) · 横幅主推商品 `lead_product` (product) · 横幅第二行标题 `second_line` (text)
 - **预设** — 主横幅
 - **数据** — `collections.all` · `section.settings.tone` · `section.settings.heading` · `section.settings.image` · `section.settings.collection` · `page.title` · `section.settings.lead_style` · `section.settings.lead_product` · `section.settings.second_line`
 - **紧凑布局参考** — 311 px
@@ -1300,8 +1301,8 @@
 - **页面与位置** — `*` · body
 - **父级** — `content` · `_blocks` · `group`
 - **子级** — —
-- **设置** — 图片 `image` (image_picker)
-- **预设** — 图片
+- **设置** — 展示图片 `image` (image_picker)
+- **预设** — 内容图片
 - **数据** — `block.settings.image`
 - **前提** — 图片
 - **空状态** — 隐藏
@@ -1320,7 +1321,7 @@
 - **页面与位置** — `list-collections` · body
 - **父级** — `list-collections`
 - **子级** — —
-- **设置** — 背景 `tone` (select)
+- **设置** — 分区或区块配色 `tone` (select)
 - **数据** — `section.settings.tone` · `collections`
 - **空状态** — 隐藏
 - **冲突** — —
@@ -1356,8 +1357,8 @@
 - **页面与位置** — `*` · H6 · S8
 - **父级** — `content` · `_blocks` · `group` · `product-details` · `product`
 - **子级** — —
-- **设置** — 背景 `tone` (select) · 场景图 `scene` (image_picker) · 商品 1 `item_1` (product) · 水平位置1 `x1` (range) · 垂直位置1 `y1` (range) · 商品 2 `item_2` (product) · 水平位置2 `x2` (range) · 垂直位置2 `y2` (range) · 商品 3 `item_3` (product) · 水平位置3 `x3` (range) · 垂直位置3 `y3` (range) · 商品 4 `item_4` (product) · 水平位置4 `x4` (range) · 垂直位置4 `y4` (range) · 商品 5 `item_5` (product) · 水平位置5 `x5` (range) · 垂直位置5 `y5` (range) · 展示方式 `display` (select) · 标题 `heading` (text)
-- **预设** — 选购场景商品
+- **设置** — 分区或区块配色 `tone` (select) · 场景选购图片 `scene` (image_picker) · 标记 1 的商品 `item_1` (product) · 标记 1 距左侧 `x1` (range) · 标记 1 距顶部 `y1` (range) · 标记 2 的商品 `item_2` (product) · 标记 2 距左侧 `x2` (range) · 标记 2 距顶部 `y2` (range) · 标记 3 的商品 `item_3` (product) · 标记 3 距左侧 `x3` (range) · 标记 3 距顶部 `y3` (range) · 标记 4 的商品 `item_4` (product) · 标记 4 距左侧 `x4` (range) · 标记 4 距顶部 `y4` (range) · 标记 5 的商品 `item_5` (product) · 标记 5 距左侧 `x5` (range) · 标记 5 距顶部 `y5` (range) · 区块展示方式 `display` (select) · 展示标题 `heading` (text)
+- **预设** — 场景图选购
 - **数据** — `block.settings.scene` · `block.settings.item_1` · `block.settings.x1` · `block.settings.y1` · `block.settings.item_2` · `block.settings.x2` · `block.settings.y2` · `block.settings.item_3` · `block.settings.x3` · `block.settings.y3` · `block.settings.item_4` · `block.settings.x4` · `block.settings.y4` · `block.settings.item_5` · `block.settings.x5` · `block.settings.y5` · `block.settings.tone` · `block.settings.display` · `block.settings.heading`
 - **前提** — 已获授权的场景 · 至少一个可售商品
 - **紧凑布局参考** — 142 px
@@ -1432,8 +1433,8 @@
 - **页面与位置** — `*` · footer · H7
 - **父级** — `content` · `_blocks` · `group` · `product-details` · `product`
 - **子级** — —
-- **设置** — 背景 `tone` (select) · 订阅标题 `signup` (text) · 展示方式 `display` (select)
-- **预设** — 邮件订阅
+- **设置** — 分区或区块配色 `tone` (select) · 订阅表单标题 `signup` (text) · 区块展示方式 `display` (select)
+- **预设** — 邮件订阅表单
 - **数据** — `block.settings.signup` · `block.settings.tone` · `block.settings.display`
 - **紧凑布局参考** — 44 px
 - **空状态** — 隐藏，仅在编辑器提示
@@ -1470,8 +1471,8 @@
 - **页面与位置** — `product` · S6 · S8
 - **父级** — `content` · `_blocks` · `group` · `product-details` · `product`
 - **子级** — —
-- **设置** — 背景 `tone` (select)
-- **预设** — 产地证明
+- **设置** — 分区或区块配色 `tone` (select)
+- **预设** — 商品产地与凭证
 - **数据** — `block.settings.tone` · `closest.product` · `custom.origin_proof`
 - **紧凑布局参考** — 29 px
 - **空状态** — 隐藏，仅在编辑器提示
@@ -1490,7 +1491,7 @@
 - **页面与位置** — `page` · body
 - **父级** — `page`
 - **子级** — `@theme` · `@app`
-- **设置** — 背景 `tone` (select)
+- **设置** — 分区或区块配色 `tone` (select)
 - **数据** — `section.settings.tone` · `page.content`
 - **空状态** — 隐藏
 - **冲突** — —
@@ -1526,7 +1527,7 @@
 - **页面与位置** — `password` · body
 - **父级** — `password`
 - **子级** — —
-- **设置** — 背景 `tone` (select)
+- **设置** — 分区或区块配色 `tone` (select)
 - **数据** — `section.settings.tone` · `shop.password_message`
 - **空状态** — 隐藏
 - **冲突** — —
@@ -1557,14 +1558,14 @@
 
 ### 编辑器示意图
 
-[`snippets/placeholders.liquid`](../core/theme/snippets/placeholders.liquid) · 在编辑器中示意布局
+[`snippets/placeholders.liquid`](../core/theme/snippets/placeholders.liquid) · 在编辑器内说明商品卡片为何为空
 
 - **页面与位置** — `*` · body
-- **父级** — `featured-products`
+- **父级** — `_product-card`
 - **子级** — —
 - **设置** — —
 - **数据** — `request.design_mode`
-- **空状态** — 隐藏
+- **空状态** — 隐藏，仅在编辑器提示
 - **冲突** — —
 - **模块与优先级** — —
 - **AI 可做** — 调整布局
@@ -1580,7 +1581,7 @@
 - **页面与位置** — `search` · listing
 - **父级** — `search`
 - **子级** — —
-- **设置** — 背景 `tone` (select)
+- **设置** — 分区或区块配色 `tone` (select)
 - **数据** — `section.settings.tone` · `predictive_search.resources.products`
 - **空状态** — 隐藏
 - **冲突** — —
@@ -1618,8 +1619,8 @@
 - **页面与位置** — `product` · S8
 - **父级** — `product`
 - **子级** — `_faq` · `@theme` · `@app`
-- **设置** — 背景 `tone` (select) · 默认展开 `expanded` (checkbox)
-- **预设** — 商品详情
+- **设置** — 分区或区块配色 `tone` (select) · 展开商品描述 `expanded` (checkbox)
+- **预设** — 商品详情与说明
 - **数据** — `section.settings.tone` · `section.settings.expanded` · `product.description`
 - **空状态** — 隐藏
 - **冲突** — —
@@ -1675,7 +1676,7 @@
 - **页面与位置** — `product` · S0 · S1 · S2 · S3 · S4 · S5 · S6
 - **父级** — `product`
 - **子级** — `_offer` · `@theme` · `@app`
-- **设置** — 背景 `tone` (select)
+- **设置** — 分区或区块配色 `tone` (select)
 - **数据** — `section.settings.tone` · `product.selected_or_first_available_variant` · `product.metafields.custom.key_spec.value` · `cart.taxes_included` · `cart.duties_included` · `shop.shipping_policy`
 - **前提** — 商品
 - **空状态** — 保留不可用规格
@@ -1694,8 +1695,8 @@
 - **页面与位置** — `*` · H7 · S6
 - **父级** — `content` · `_blocks` · `group` · `product-details` · `product`
 - **子级** — `_promise`
-- **设置** — 背景 `tone` (select) · 标题 `heading` (text) · 展示方式 `display` (select)
-- **预设** — 服务承诺
+- **设置** — 分区或区块配色 `tone` (select) · 展示标题 `heading` (text) · 区块展示方式 `display` (select)
+- **预设** — 服务承诺栏
 - **数据** — `block.settings.heading` · `block.settings.tone` · `block.settings.display`
 - **紧凑布局参考** — 62 px
 - **空状态** — 隐藏，仅在编辑器提示
@@ -1788,8 +1789,8 @@
 - **页面与位置** — `*` · H5
 - **父级** — `content` · `_blocks` · `group` · `product-details` · `product`
 - **子级** — —
-- **设置** — 背景 `tone` (select) · 已排序的系列 `ranked` (collection) · 国家代码 `market` (text) · 依据与单位 `basis` (text) · 统计周期 `period` (text) · 展示方式 `display` (select) · 标题 `heading` (text)
-- **预设** — 销量前五
+- **设置** — 分区或区块配色 `tone` (select) · 销量榜商品系列 `ranked` (collection) · 榜单适用国家 `market` (text) · 对比或排行依据 `basis` (text) · 排行统计周期 `period` (text) · 区块展示方式 `display` (select) · 展示标题 `heading` (text)
+- **预设** — 销量前五榜单
 - **数据** — `block.settings.ranked` · `block.settings.market` · `block.settings.basis` · `block.settings.period` · `block.settings.tone` · `block.settings.display` · `block.settings.heading`
 - **紧凑布局参考** — 130 px
 - **空状态** — 隐藏，仅在编辑器提示
@@ -1828,8 +1829,8 @@
 - **页面与位置** — `*` · L7 · H7
 - **父级** — `content` · `_blocks` · `group` · `product-details` · `product`
 - **子级** — —
-- **设置** — 背景 `tone` (select) · 展示方式 `display` (select) · 标题 `heading` (text)
-- **预设** — 最近浏览
+- **设置** — 分区或区块配色 `tone` (select) · 区块展示方式 `display` (select) · 展示标题 `heading` (text)
+- **预设** — 最近浏览的商品
 - **数据** — `block.settings.tone` · `settings.remember_products` · `block.settings.display` · `block.settings.heading` · `product.featured_image`
 - **前提** — 许可与本地浏览记录
 - **紧凑布局参考** — 46 px
@@ -1867,8 +1868,8 @@
 - **页面与位置** — `product` · S9 · S10
 - **父级** — `product`
 - **子级** — —
-- **设置** — 背景 `tone` (select) · 推荐方式 `intent` (select)
-- **预设** — 商品推荐
+- **设置** — 分区或区块配色 `tone` (select) · 推荐商品类型 `intent` (select)
+- **预设** — 商品页推荐商品
 - **数据** — `section.settings.tone` · `section.settings.intent`
 - **空状态** — 隐藏
 - **冲突** — —
@@ -1886,8 +1887,8 @@
 - **页面与位置** — `product` · S7
 - **父级** — `content` · `_blocks` · `group` · `product-details` · `product`
 - **子级** — —
-- **设置** — 背景 `tone` (select) · 展示方式 `display` (select) · 标题 `heading` (text)
-- **预设** — 评价概览
+- **设置** — 分区或区块配色 `tone` (select) · 区块展示方式 `display` (select) · 展示标题 `heading` (text)
+- **预设** — 商品评价概览
 - **数据** — `block.settings.tone` · `closest.product` · `reviews.rating` · `reviews.rating_count` · `custom.rating_histogram` · `block.settings.display` · `block.settings.heading`
 - **前提** — 同一对象的评分与正数评价量
 - **紧凑布局参考** — 98 px
@@ -1925,7 +1926,7 @@
 - **页面与位置** — `search` · L3 · L4 · L5 · L6
 - **父级** — `search`
 - **子级** — `_product-card`
-- **设置** — 背景 `tone` (select)
+- **设置** — 分区或区块配色 `tone` (select)
 - **数据** — `section.settings.tone` · `search.results`
 - **空状态** — 隐藏
 - **冲突** — —
@@ -1943,8 +1944,8 @@
 - **页面与位置** — `*` · H7
 - **父级** — `*`
 - **子级** — —
-- **设置** — 背景 `tone` (select) · 客服 `support` (text) · 保修 `warranty` (text)
-- **预设** — 配送与退货
+- **设置** — 分区或区块配色 `tone` (select) · 客服时间 `support` (text) · 保修说明 `warranty` (text)
+- **预设** — 配送与退货服务栏
 - **数据** — `section.settings.tone` · `section.settings.support` · `section.settings.warranty` · `commerce-facts`
 - **前提** — 商家提供至少一项条款
 - **空状态** — 隐藏
@@ -1963,7 +1964,7 @@
 - **页面与位置** — `*` · H2
 - **父级** — `*`
 - **子级** — —
-- **设置** — 背景 `tone` (select) · 仅在空白状态显示 `empty_only` (checkbox) · 分类链接 `link_style` (select) · 场合或预算菜单 `destinations` (link_list)
+- **设置** — 分区或区块配色 `tone` (select) · 仅未搜索或无结果时显示 `empty_only` (checkbox) · 快捷入口样式 `link_style` (select) · 快捷入口菜单 `destinations` (link_list)
 - **预设** — 系列快捷入口
 - **数据** — `section.settings.tone` · `collections` · `section.settings.empty_only` · `section.settings.link_style` · `section.settings.destinations`
 - **紧凑布局参考** — 44 px
@@ -2002,8 +2003,8 @@
 - **页面与位置** — `*` · S4 · S8
 - **父级** — `content` · `_blocks` · `group` · `product-details` · `product`
 - **子级** — —
-- **设置** — 背景 `tone` (select) · 尺码表页面 `guide` (page) · 选项名称 `option_name` (text) · 表格行 `rows` (textarea)
-- **预设** — 尺码指南
+- **设置** — 分区或区块配色 `tone` (select) · 尺码指南页面 `guide` (page) · 尺码指南关联选项 `option_name` (text) · 表格内容 `rows` (textarea)
+- **预设** — 商品尺码指南
 - **数据** — `block.settings.guide` · `block.settings.option_name` · `block.settings.rows` · `block.settings.tone`
 - **前提** — 页面或完整表格
 - **紧凑布局参考** — 44 px
@@ -2023,8 +2024,8 @@
 - **页面与位置** — `product` · S8
 - **父级** — `content` · `_blocks` · `group` · `product-details` · `product`
 - **子级** — —
-- **设置** — 背景 `tone` (select) · 默认展开 `expanded` (checkbox)
-- **预设** — 规格参数
+- **设置** — 分区或区块配色 `tone` (select) · 展开商品参数 `expanded` (checkbox)
+- **预设** — 商品规格参数表
 - **数据** — `block.settings.tone` · `closest.product` · `custom.specifications` · `block.settings.expanded`
 - **紧凑布局参考** — 44 px
 - **空状态** — 隐藏，仅在编辑器提示
@@ -2043,7 +2044,7 @@
 - **页面与位置** — `*` · S8 · H4 · L7
 - **父级** — `content` · `_blocks` · `group` · `product-details` · `product`
 - **子级** — `_step`
-- **设置** — 背景 `tone` (select) · 标题 `heading` (text) · 展示方式 `display` (select)
+- **设置** — 分区或区块配色 `tone` (select) · 展示标题 `heading` (text) · 区块展示方式 `display` (select)
 - **预设** — 使用步骤
 - **数据** — `block.settings.heading` · `block.settings.tone` · `block.settings.display`
 - **紧凑布局参考** — 47 px
@@ -2081,8 +2082,8 @@
 - **页面与位置** — `product` · S6
 - **父级** — `content` · `_blocks` · `group` · `product-details` · `product`
 - **子级** — —
-- **设置** — 背景 `tone` (select)
-- **预设** — 库存提醒
+- **设置** — 分区或区块配色 `tone` (select)
+- **预设** — 商品页低库存余量
 - **数据** — `block.settings.tone` · `closest.product` · `variant.inventory_quantity` · `variant.inventory_policy` · `variant.inventory_management` · `settings.low_stock_threshold`
 - **前提** — 跟踪库存、数量大于零且不超过设置的门槛、不超卖
 - **紧凑布局参考** — 48 px
@@ -2138,8 +2139,8 @@
 - **页面与位置** — `*` · S7 · H7
 - **父级** — `content` · `_blocks` · `group` · `product-details` · `product`
 - **子级** — —
-- **设置** — 背景 `tone` (select) · 获准使用的原话 `quote` (textarea) · 公开署名 `author` (text) · 来源链接 `source` (url) · 展示方式 `display` (select)
-- **预设** — 顾客心声
+- **设置** — 分区或区块配色 `tone` (select) · 顾客原话 `quote` (textarea) · 引文下方署名 `author` (text) · 顾客证言来源 `source` (url) · 区块展示方式 `display` (select)
+- **预设** — 顾客证言
 - **数据** — `block.settings.quote` · `block.settings.author` · `block.settings.source` · `block.settings.tone` · `block.settings.display`
 - **紧凑布局参考** — 47 px
 - **空状态** — 隐藏，仅在编辑器提示
@@ -2158,8 +2159,8 @@
 - **页面与位置** — `*` · body
 - **父级** — `content` · `_blocks` · `group`
 - **子级** — —
-- **设置** — 文字 `text` (richtext)
-- **预设** — 文字
+- **设置** — 正文内容 `text` (richtext)
+- **预设** — 正文段落
 - **数据** — `block.settings.text`
 - **前提** — 富文本
 - **紧凑布局参考** — 24 px
@@ -2215,7 +2216,7 @@
 - **页面与位置** — `*` · S8 · H6
 - **父级** — `content` · `_blocks` · `group` · `product-details` · `product`
 - **子级** — —
-- **设置** — 背景 `tone` (select) · 商品视频 `film` (video) · 标题 `heading` (text) · 展示方式 `display` (select)
+- **设置** — 分区或区块配色 `tone` (select) · 视频和封面 `film` (video) · 展示标题 `heading` (text) · 区块展示方式 `display` (select)
 - **预设** — 视频演示
 - **数据** — `block.settings.film` · `block.settings.heading` · `block.settings.tone` · `block.settings.display`
 - **紧凑布局参考** — 47 px
@@ -2235,8 +2236,8 @@
 - **页面与位置** — `product` · S6
 - **父级** — `content` · `_blocks` · `group` · `product-details` · `product`
 - **子级** — —
-- **设置** — 背景 `tone` (select)
-- **预设** — 实时浏览
+- **设置** — 分区或区块配色 `tone` (select)
+- **预设** — 商品实时浏览人数
 - **数据** — `block.settings.tone` · `closest.product` · `custom.live_viewers` · `custom.viewers_updated_at`
 - **前提** — 五分钟以内的正数去重会话读数
 - **紧凑布局参考** — 29 px

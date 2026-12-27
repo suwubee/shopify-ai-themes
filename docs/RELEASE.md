@@ -23,6 +23,17 @@ Run `shopify theme check --path dist/joy` and repeat for core and every other th
 
 Preview the new, one, normal, long and sale shops at 390 and 1440 in each preset. Check the first row, no overflow, prices, focus, forms and no-script purchase. Also inspect the announcement, two options, shipping and cart errors in full. Use an authorised unpublished Shopify theme to verify upload, real filters, translations, app placements, consent and checkout handoff. Document any missing verification. A local preview cannot certify the store.
 
+## Real-store checklist
+
+On 2026-12-27 Shopify accepted an unpublished Joy 0.1.0 draft in a development store. [Sidekick in the theme editor](../prompts/sidekick-phrases.md#tried-with-the-real-sidekick) changed colour, corners, returns and FAQs, and declined two false claims. Shipping needed a hint and spacing needed clarification. The home editor stalled on that draft. Repeat the checks below with the candidate. Canvas, live shops, payments and third-party apps were outside that trial.
+
+- [ ] Upload a fresh unpublished copy. Open every editable template, wait for the sidebar and preview, select a block, save and reopen. Include alternate product and campaign templates.
+- [ ] On home try zero products, one product and an offset past the last product. Select each empty shelf in the editor and verify it disappears for visitors. If loading stalls, compare the same catalog on a draft with only the missing-collection fix and one with editor placeholders too. Record failed requests and console errors privately.
+- [ ] Scan the full HTML of every page type for `Liquid error`, `Liquid syntax error` and missing translations. Include a missing home collection, empty cart, 404, empty search, no matches and positive results. Verify the lone product appears in the hero and recovery shelves.
+- [ ] Check quantity, Add to cart, unbranded Buy it now, More payment options and available branded wallets at phone and desktop widths. Switch variants, tab through actions and verify disabled states. Record any unavailable payment methods.
+- [ ] With a real storewide threshold, check the cart page and drawer below, at and above it. Confirm the amount matches checkout and disappears in a different currency. Try a product without a picture and save a note.
+- [ ] Try the [Sidekick phrases](../prompts/sidekick-phrases.md) on a duplicate. Include spacing, shipping progress, returns and one FAQ. Check saved settings, storefront placement, refusals and any follow-up needed. Record which browsers and integrations remain untested.
+
 ## Distribute
 
 Only a maintainer approving a public release should push a tag matching the package version, such as `v0.1.0`. The release workflow runs checks and browser tests, requires matching versioned archives, verifies the checksums and publishes those ZIPs and SHA256SUMS on GitHub Releases. It uses the workflow token with repository contents write permission. Check the published assets against the candidate. Upload the chosen ZIP to an unpublished theme first. Keep the live theme available for rollback.

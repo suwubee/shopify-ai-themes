@@ -68,7 +68,9 @@
     "warranty": "Warranty"
   },
   "editor": {
-    "empty": "Add content to this block"
+    "empty": "Add content to this block",
+    "shelf": "Choose a collection with more products or skip fewer products.",
+    "card": "A product card appears here when there are products to show."
   },
   "cart": {
     "empty": "Your cart is empty",
@@ -86,7 +88,8 @@
     "quantity": "Quantity",
     "more": "Increase quantity",
     "single": "1 item in your cart, total {{ total }}.",
-    "summary": "{{ count }} items in your cart, total {{ total }}."
+    "summary": "{{ count }} items in your cart, total {{ total }}.",
+    "add_note": "Add a note"
   },
   "browse": {
     "collections": "Collections",

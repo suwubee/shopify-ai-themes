@@ -4,10 +4,12 @@
   "purpose": "Compare the cart total to the stated threshold",
   "aliases": {
     "en": [
+      "Free shipping progress bar",
       "Free shipping progress",
       "Free shipping bar"
     ],
     "zh": [
+      "购物车包邮进度条",
       "包邮进度",
       "包邮门槛"
     ]
@@ -28,7 +30,8 @@
   "children": [],
   "sources": {
     "cart_total_price": "cart.total_price",
-    "facts": "commerce-facts"
+    "facts": "commerce-facts",
+    "threshold": "settings.free_shipping"
   },
   "requires": {
     "all": [

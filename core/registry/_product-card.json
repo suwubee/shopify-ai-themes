@@ -47,7 +47,7 @@
       "product"
     ]
   },
-  "empty": "omit",
+  "empty": "omit, editor guidance only",
   "heightPx": {
     "market": 270,
     "joy": 270

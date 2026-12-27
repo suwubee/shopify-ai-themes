@@ -39,6 +39,7 @@ versions(({ name, serve, renderer }) => {
     await page.keyboard.press('Escape')
     await page.goto(site.url + '/cart')
     const note = page.locator('main [name="note"]')
+    await page.locator('main .note summary').click()
     await note.fill('Please wrap')
     await Promise.all([page.waitForResponse('**/fr/cart/update.js'), note.blur()])
     assert.equal(site.state.note, 'Please wrap')

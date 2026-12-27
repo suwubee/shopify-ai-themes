@@ -84,7 +84,7 @@ Read [repository instructions](AGENTS.md) when developing. In a built theme read
 
 ### Local editing trials
 
-Each request ran once with a fresh agent in a built theme folder. The first trial used all 14 cases available then. The two follow-ups used selected requests, including sharp corners, stated shipping terms and returns. The last trial used all 15 present cases. These single runs do not estimate a general pass rate or test Sidekick.
+Each request ran once with a fresh agent in a built theme folder. The first trial used all 14 cases available then. The two follow-ups used selected requests, including sharp corners, stated shipping terms and returns. The last trial used all 15 cases at that commit. These single runs do not estimate a general pass rate or test Sidekick.
 
 | Date | Agent | Commit | Theme | Passed / total |
 | --- | --- | --- | --- | --- |
@@ -95,6 +95,8 @@ Each request ran once with a fresh agent in a built theme folder. The first tria
 
 ## Verification and licence
 
-Automated tests use a LiquidJS simulation and Chromium. Actual Shopify uploads, Sidekick, Canvas, editor preset switching, third-party apps, international pricing, payment providers and checkout still require store testing. Other browsers need manual review. This independent project makes no Theme Store certification claim.
+On 2026-12-27 an unpublished Joy 0.1.0 draft was uploaded to a Shopify development store. [Theme editor trials with Sidekick](prompts/sidekick-phrases.md#tried-with-the-real-sidekick) verified colour, corners, returns, FAQs and two refusals. Free shipping took a follow-up and spacing needed clarification. The home editor stalled on the original draft. The fixes still need a repeat upload.
+
+Automated tests use LiquidJS and Chromium. Canvas, live shops, preset switching in the admin, third-party apps, international pricing, payments and checkout remain untested on Shopify. Other browsers need manual review. This independent project makes no Theme Store certification claim.
 
 [Changelog](CHANGELOG.md) · [MIT](LICENSE) · [Third-party notices](NOTICE) · [Contributing](CONTRIBUTING.md)
