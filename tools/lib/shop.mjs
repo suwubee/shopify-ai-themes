@@ -142,7 +142,6 @@ export function loadShop(name = 'normal', params = new URLSearchParams()) {
       if (list.length) links.push({ title: data.menu ? title + ' and everyday accessories' : title, url, links: [] })
     }
   }
-  collections.frontpage = null
   if (data.menu) links.push({ title: 'The journal', url: '/blogs/journal',
     links: [{ title: 'A quieter morning', url: '/blogs/journal/morning', links: [] }] })
   if (data.navigation) {
@@ -238,8 +237,12 @@ export function pageContext(store, url, state) {
     excerpt_or_content: sample.story, comments: [{ author: 'Alex', content: '<p>A lovely way to start the day.</p>' }] }
   const blog = { title: 'Journal', url: '/blogs/journal', 'comments_enabled?': true,
     articles: products.length ? [article, { ...article, title: 'Setting the table', image: null }] : [] }
-  const page = handle === 'contact' ? { title: 'Contact', content: '<p>Send us a question about your order.</p>' }
-    : { title: 'Our studio', content: '<h1>Our studio</h1>' + sample.story + sample.wide }
+  const pages = {
+    contact: { title: 'Contact', content: '<p>Send us a question about your order.</p>' },
+    about: { title: 'Our studio', content: '<h1>Our studio</h1>' + sample.story + sample.wide },
+    sizing: { title: 'Sizing', content: '<p>Measure across the rim.</p>' }
+  }
+  const page = { ...(Object.hasOwn(pages, handle) ? pages[handle] : pages.about) }
   const terms = params.get('q') ?? ''
   const matches = products.filter(p => p.title.toLowerCase().includes(terms.toLowerCase()))
   const limit = Math.min(10, Math.max(1, Number(params.get('limit')) || 4))
@@ -269,5 +272,5 @@ export function pageContext(store, url, state) {
     globals.page_title = page.title
   }
   if (type === 'page' && handle === 'contact') template = 'page.contact'
-  return { globals, template, type }
+  return { globals, template, type, pages }
 }

@@ -1,16 +1,29 @@
-{% capture fallback_handle %}{% render 'catalog' %}{% endcapture %}
-{% assign shelf = section.settings.collection | default: collections[fallback_handle] %}
-{% assign visible = true %}
-{% if section.settings.empty_only and request.page_type == 'search' and search.performed and search.results_count > 0 %}
-  {% assign visible = false %}
-{% endif %}
-{% if visible and shelf.products_count > section.settings.start_after %}
+{% liquid
+  assign shelf = section.settings.collection
+  if shelf == blank
+    capture choice
+      render 'catalog'
+    endcapture
+    # A handle cannot contain spaces. Never use a captured diagnostic as a key.
+    if choice == blank or choice contains ' '
+      assign choice = 'all'
+    endif
+    assign shelf = collections[choice]
+  endif
+  assign count = shelf.products_count | default: 0
+  assign start_after = section.settings.start_after | default: 0
+  assign visible = true
+  if section.settings.empty_only and request.page_type == 'search' and search.performed and search.results_count > 0
+    assign visible = false
+  endif
+%}
+{% if visible and count > start_after %}
   <section class="region{% if section.settings.empty_only and request.page_type == 'cart' %} empty-shelf{% endif %}{% if section.settings.rail %} shelf-rail{% endif %}" data-tone="{{ section.settings.tone }}">
     <div class="wrap shelf" data-shelf="{{ section.settings.shelf_layout }}">
       <div class="shelf-head">
-        {% if shelf.products_count == 1 %}
+        {% if count == 1 %}
           {% assign title = 'shelf.single' | t %}
-        {% elsif section.settings.start_after > 0 %}
+        {% elsif start_after > 0 %}
           {% assign title = 'shelf.more' | t %}
         {% else %}
           {% assign title = 'shelf.title' | t %}
@@ -22,20 +35,20 @@
             <button type="button" aria-label="{{ 'shelf.next' | t }}">{% render 'icon', name: 'arrow' %}</button>
           </shelf-controls>
         {% endif %}
-        {% assign last_shown = section.settings.start_after | plus: section.settings.product_limit %}
-        {% if shelf.products_count > last_shown and section.settings.shelf_layout != 'pair' %}
+        {% assign last_shown = start_after | plus: section.settings.product_limit %}
+        {% if count > last_shown and section.settings.shelf_layout != 'pair' %}
           <a href="{{ shelf.url }}">{{ 'shelf.all' | t }} {% render 'icon', name: 'arrow' %}</a>
         {% endif %}
       </div>
       <div class="grid">
         {% assign limit = section.settings.product_limit %}
         {% if section.settings.shelf_layout == 'pair' %}{% assign limit = 2 %}{% endif %}
-        {% for item in shelf.products offset: section.settings.start_after limit: limit %}
+        {% for item in shelf.products offset: start_after limit: limit %}
           {% assign loading = 'lazy' %}
-          {% if section.settings.start_after == 0 and forloop.index <= 8 %}{% assign loading = 'eager' %}{% endif %}
+          {% if start_after == 0 and forloop.index <= 8 %}{% assign loading = 'eager' %}{% endif %}
           {% content_for 'block', type: '_product-card', id: 'card', closest.product: item, loading: loading %}
         {% endfor %}
-        {% if section.settings.shelf_layout == 'pair' and shelf.products_count > 2 %}
+        {% if section.settings.shelf_layout == 'pair' and count > 2 %}
           <a class="closing" data-tone="tint_5" href="{{ shelf.url }}">
             {% render 'mark' %}<span>{{ 'shelf.all' | t }} {% render 'icon', name: 'arrow' %}</span>
           </a>
@@ -43,7 +56,7 @@
       </div>
     </div>
   </section>
-{% elsif visible and request.design_mode and section.settings.start_after == 0 %}
+{% elsif visible and request.design_mode and start_after == 0 %}
   <div class="region" data-tone="{{ section.settings.tone }}">{% render 'placeholders' %}</div>
 {% endif %}
 

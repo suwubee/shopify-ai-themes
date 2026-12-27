@@ -2,12 +2,19 @@
   Return a collection handle for unconfigured shelves and banners. No parameters.
 {% enddoc %}
 {%- liquid
-  assign chosen = collections['frontpage']
-  if chosen.products_count < 4 or chosen == blank
-    assign chosen = collections | sort: 'products_count' | last | default: collections.all
-    if chosen.products_count < 8 or chosen == blank
-      assign chosen = collections.all
-    endif
+  assign selected_handle = 'all'
+  assign home_count = collections['frontpage'].products_count | default: 0
+  if home_count >= 4
+    assign selected_handle = 'frontpage'
+  else
+    assign largest = 0
+    for candidate in collections limit: 50
+      assign count = candidate.products_count | default: 0
+      if count >= 8 and count > largest
+        assign largest = count
+        assign selected_handle = candidate.handle
+      endif
+    endfor
   endif
-  echo chosen.handle
+  echo selected_handle
 -%}

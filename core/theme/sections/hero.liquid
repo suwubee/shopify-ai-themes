@@ -1,8 +1,17 @@
-{% capture fallback_handle %}{% render 'catalog' %}{% endcapture %}
 {% liquid
-  assign shelf = section.settings.collection | default: collections[fallback_handle]
-  assign photo = section.settings.image | default: shelf.image
+  assign shelf = section.settings.collection
+  if shelf == blank
+    capture choice
+      render 'catalog'
+    endcapture
+    # A handle cannot contain spaces. Never use a captured diagnostic as a key.
+    if choice == blank or choice contains ' '
+      assign choice = 'all'
+    endif
+    assign shelf = collections[choice]
+  endif
   assign count = shelf.products_count | default: 0
+  assign photo = section.settings.image | default: shelf.image
   assign fallback = false
   if photo == blank and count > 0
     assign fallback = true

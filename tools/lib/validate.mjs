@@ -1,3 +1,4 @@
+import { checkLookups } from './lookup-check.mjs'
 import { validDeclined, validEntry } from './status.mjs'
 import { checkScript } from './scripts.mjs'
 import { join } from 'node:path'
@@ -111,6 +112,7 @@ function inspect(dir, records, fail, warn, archiveSize) {
       }
       const source = text.replace(/{%-?\s*(schema|doc|comment)\s*-?%}[\s\S]*?{%-?\s*end\1\s*-?%}/g, '')
       sources.set(file, source)
+      checkLookups(file, source, configs.get(file)?.settings, fail)
       for (const [, script] of source.matchAll(/{%-?\s*javascript\s*-?%}([^]*?){%-?\s*endjavascript\s*-?%}/g)) {
         checkScript(file, script, fail)
       }

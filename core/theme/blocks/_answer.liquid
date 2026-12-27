@@ -1,7 +1,8 @@
 {% doc %}
   One labelled link to a populated collection. No parameters.
 {% enddoc %}
-{% if block.settings.collection.products_count > 0 and block.settings.label != blank %}
+{% assign count = block.settings.collection.products_count | default: 0 %}
+{% if count > 0 and block.settings.label != blank %}
   <a href="{{ block.settings.collection.url }}" {{ block.shopify_attributes }}>{{ block.settings.label | escape }}</a>
 {% elsif request.design_mode %}
   <span {{ block.shopify_attributes }}>{{ 'editor.empty' | t }}</span>

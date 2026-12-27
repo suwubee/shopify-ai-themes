@@ -5,7 +5,8 @@
 {% capture panel %}
   {% if closest.product %}
     {% assign chosen = closest.product.selected_or_first_available_variant %}
-    {% if chosen.available and chosen.inventory_management != blank and chosen.inventory_policy == 'deny' and chosen.inventory_quantity > 0 and chosen.inventory_quantity <= settings.low_stock_threshold %}
+    {% assign low_stock_limit = settings.low_stock_threshold | default: 0 %}
+    {% if chosen.available and chosen.inventory_management != blank and chosen.inventory_policy == 'deny' and chosen.inventory_quantity > 0 and chosen.inventory_quantity <= low_stock_limit %}
       <div class="fact">{% render 'icon', name: 'box' %}{{ 'marketing.left' | t: count: chosen.inventory_quantity }}</div>
     {% endif %}
   {% endif %}

@@ -5,9 +5,11 @@
 {% liquid
   assign reviews = product.metafields.reviews
   assign score = reviews.rating.value
-  assign count = reviews.rating_count.value
+  assign count = reviews.rating_count.value | default: 0
+  assign rating = score.rating | default: 0
+  assign scale = score.scale_max | default: 0
 %}
-{% if count > 0 and score.rating > 0 and score.scale_max >= score.rating %}
+{% if count > 0 and rating > 0 and scale >= rating %}
   <span class="rating">
     <span class="visually-hidden">{{ 'product.score' | t: rating: score.rating, scale: score.scale_max, count: count }}</span>
     <span aria-hidden="true">{% render 'icon', name: 'star' %} {{ score.rating }}<span{% if score.scale_max == 5 %} class="rating-scale"{% endif %}>/{{ score.scale_max }}</span><span class="rating-count"> ({{ count }})</span></span>

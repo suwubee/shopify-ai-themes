@@ -2,7 +2,7 @@
   Show a headed footer menu without repeating automatic policy links. No parameters.
 {% enddoc %}
 {% assign menu = block.settings.menu %}
-{% if menu.links.size > 0 %}
+{% if menu.links != blank %}
   <nav class="foot-links" {{ block.shopify_attributes }}>
     <h2>{{ block.settings.heading | default: menu.title | escape }}</h2>
     {% assign policies = shop.policies | map: 'url' %}

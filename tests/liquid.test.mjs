@@ -89,3 +89,35 @@ test('card measurements accept plain text and lists, with one product fact', () 
     assert.doesNotMatch(facts, /210 g|Extra/)
   }
 })
+
+test('missing resource handles are blank, iterable and distinct from nil', () => {
+  const { engine } = renderer()
+  for (const path of ["collections['missing']", 'pages.missing', 'blogs.missing', 'linklists.missing',
+    'all_products.missing', 'articles.missing', 'metaobjects.guide.missing', 'shop.metaobjects.guide.missing']) {
+    const source = `{% assign missing = ${path} %}{% if missing == blank %}blank{% endif %}` +
+      '{% if missing == nil %}nil{% endif %}{{ missing }}{{ missing.title }}{{ missing.products_count }}' +
+      '{% for item in missing %}unexpected{% endfor %}{% for item in missing.links %}unexpected{% endfor %}' +
+      '{{ missing.products_count | default: 0 }}'
+    assert.equal(engine.parseAndRenderSync(source), 'blank0', path)
+  }
+  assert.equal(engine.parseAndRenderSync('{{ collections.all.products_count }}|{{ linklists.main-menu.title }}'), '24|Shop')
+  assert.equal(engine.parseAndRenderSync('{{ pages.contact.title }}|{{ pages.about.title }}'), 'Contact|Our studio')
+})
+
+test('ordered comparisons print Shopify errors at the failing tag, even inside a capture', () => {
+  const { engine } = renderer()
+  for (const op of ['<', '>', '<=', '>=']) {
+    const input = `{% capture message %}\n{% if collections.missing.products_count ${op} 6 %}wrong{% endif %}{% endcapture %}before{{ message }}after`
+    assert.equal(engine.renderSync(engine.parse(input, 'sections/test')),
+      'before\nLiquid error (sections/test line 2): comparison of String with 6 failedafter')
+  }
+  assert.equal(engine.parseAndRenderSync("{% if false and '' > 1 %}wrong{% else %}safe{% endif %}"), 'safe')
+  assert.equal(engine.parseAndRenderSync("{% if true or '' > 1 %}safe{% endif %}"), 'safe')
+  assert.equal(engine.parseAndRenderSync("{% if true or '' > 0 and true %}safe{% endif %}"), 'safe')
+  assert.equal(engine.parseAndRenderSync("{% if false and '' >= 1 and true %}wrong{% else %}safe{% endif %}"), 'safe')
+  assert.match(engine.parseAndRenderSync("{% if true and '' > 1 or true %}wrong{% endif %}"), /Liquid error/)
+  const input = "{% liquid\n  unless '5' > 0\n    echo 'wrong'\n  endunless\n%}"
+  assert.equal(engine.renderSync(engine.parse(input, 'snippets/test')), 'Liquid error (snippets/test line 2): comparison of String with 0 failed')
+  assert.match(engine.parseAndRenderSync("{% if 0 < '' %}wrong{% endif %}"), /Liquid error .*comparison of Integer with "" failed/)
+  assert.equal(engine.parseAndRenderSync("{% if '2026-01-01' <= '2026-01-02' %}yes{% endif %}"), 'yes')
+})

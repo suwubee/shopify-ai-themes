@@ -8,7 +8,8 @@
 {% elsif product.price_varies == false and product.compare_at_price_varies == false and product.compare_at_price > product.price %}
   <span class="badge sale">{{ 'product.sale' | t }}</span>
 {% elsif product.has_only_default_variant and variant.inventory_management != blank and variant.inventory_policy == 'deny' %}
-  {% if variant.inventory_quantity > 0 and variant.inventory_quantity <= settings.low_stock_threshold %}
+  {% assign low_stock_limit = settings.low_stock_threshold | default: 0 %}
+  {% if variant.inventory_quantity > 0 and variant.inventory_quantity <= low_stock_limit %}
     <span class="badge">{{ 'product.low' | t }}</span>
   {% endif %}
 {% endif %}

@@ -6,8 +6,8 @@
   @param {string} [warranty] - Verified warranty scope.
 {% enddoc %}
 {% if mode == 'shipping' %}
-  {% if settings.free_shipping > 0 and cart.currency.iso_code == shop.currency and cart.item_count > 0 %}
-    {% assign threshold = settings.free_shipping | times: 100 %}
+  {% assign threshold = settings.free_shipping | default: 0 | times: 100 %}
+  {% if threshold > 0 and cart.currency.iso_code == shop.currency and cart.item_count > 0 %}
     {% assign remaining = threshold | minus: cart.total_price | money %}
     <div class="shipping">
       {% if threshold > cart.total_price %}

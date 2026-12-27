@@ -15,8 +15,9 @@
   {% if cart.item_count == 0 %}
     <div class="empty">
       {% render 'icon', name: 'bag' %}
+      {% assign catalog_count = collections.all.products_count | default: 0 %}
       <p>{{ 'cart.empty' | t }}</p>
-      <a class="button" href="{% if collections.all.products_count > 0 %}{{ routes.all_products_collection_url }}{% else %}{{ routes.root_url }}{% endif %}">{{ 'cart.continue' | t }}</a>
+      <a class="button" href="{% if catalog_count > 0 %}{{ routes.all_products_collection_url }}{% else %}{{ routes.root_url }}{% endif %}">{{ 'cart.continue' | t }}</a>
     </div>
   {% else %}
     {% assign form_id = 'CartForm-' | append: section_id %}

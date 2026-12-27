@@ -3,7 +3,8 @@
   @param {object} results - Collection or search drop.
   @param {string} destination - URL without filters.
 {% enddoc %}
-{% if collections.all.products_count > 0 %}
+{% assign catalog_count = collections.all.products_count | default: 0 %}
+{% if catalog_count > 0 %}
   <form action="{{ destination | escape }}" class="facets">
     {% if request.page_type == 'search' %}<input name="q" type="hidden" value="{{ search.terms | escape }}">{% endif %}
     {% if results.filters.size > 0 %}

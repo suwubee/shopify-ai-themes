@@ -1,14 +1,11 @@
 import { test, before, after } from 'node:test'
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright-core'
+import { pagePaths as paths } from './paths.mjs'
 import { fontFilters } from '../tools/lib/fonts.mjs'
 import { shelfSize, versions } from './versions.mjs'
 
 versions(({ settings, shelves, shortcuts, serve, renderer }) => {
-  const paths = ['/', '/products/mug1', '/products/mug1?view=launch', '/products/mug1?view=bundle',
-    '/collections/all', '/search?q=a', '/search?q=nothingfound', '/search', '/collections', '/cart',
-    '/pages/campaign', '/pages/about', '/pages/contact', '/blogs/journal', '/blogs/journal/morning', '/password', '/404',
-    '/gift_card', '/policies/shipping-policy']
   const widths = [320, 390, 768, 1024, 1440, 1920]
   let browser
   before(async () => { browser = await chromium.launch({ args: ['--no-sandbox'] }) })

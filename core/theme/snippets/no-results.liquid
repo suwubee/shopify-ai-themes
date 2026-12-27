@@ -1,7 +1,8 @@
 {% doc %}
   Offer a route out of empty results. No parameters.
 {% enddoc %}
+{% assign catalog_count = collections.all.products_count | default: 0 %}
 <div class="empty">
   <p>{{ 'browse.empty' | t }}</p>
-  <a class="button" href="{% if collections.all.products_count > 0 %}{{ routes.all_products_collection_url }}{% else %}{{ routes.root_url }}{% endif %}">{{ 'cart.continue' | t }}</a>
+  <a class="button" href="{% if catalog_count > 0 %}{{ routes.all_products_collection_url }}{% else %}{{ routes.root_url }}{% endif %}">{{ 'cart.continue' | t }}</a>
 </div>

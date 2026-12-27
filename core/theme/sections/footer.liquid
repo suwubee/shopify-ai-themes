@@ -11,7 +11,8 @@
       </div>
       {% capture first_menu %}{% content_for 'block', type: '_footer-menu', id: 'primary' %}{% endcapture %}
       {% assign first_menu = first_menu | strip %}
-      {% if section.settings.footer_layout == 'columns' and first_menu == blank and collections.all.products_count > 0 %}
+      {% assign catalog_count = collections.all.products_count | default: 0 %}
+      {% if section.settings.footer_layout == 'columns' and first_menu == blank and catalog_count > 0 %}
         {% if collections.size > 0 %}
         <nav class="foot-links">
           <h2>{{ 'browse.collections' | t }}</h2>

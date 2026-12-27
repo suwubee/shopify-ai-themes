@@ -4,7 +4,7 @@
 {% capture panel %}
   {% if closest.product %}
     {% assign data = closest.product.metafields.custom %}
-    {% assign count = data.live_viewers.value %}
+    {% assign count = data.live_viewers.value | default: 0 %}
     {% assign observed = data.viewers_updated_at.value | date: '%s' | plus: 0 %}
     {% assign age = 'now' | date: '%s' | minus: observed %}
     {% if count > 0 and observed > 0 and age >= 0 and age < 300 %}

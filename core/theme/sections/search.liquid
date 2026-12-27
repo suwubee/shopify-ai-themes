@@ -2,6 +2,7 @@
   <browse-results class="wrap" data-section="{{ section.id }}">
     <h1 class="page-title">{{ 'general.search' | t }}{% if search.performed %} “{{ search.terms | escape }}”{% endif %}</h1>
     <div class="query">{% render 'search-field' %}</div>
+    {% assign catalog_count = collections.all.products_count | default: 0 %}
     {% if search.performed %}
       {% render 'filters', results: search, destination: routes.search_url %}
       {% paginate search.results by 12 %}
@@ -22,7 +23,7 @@
           {% render 'no-results' %}
         {% endif %}
       {% endpaginate %}
-    {% elsif collections.all.products_count == 0 %}
+    {% elsif catalog_count == 0 %}
       <a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a>
     {% endif %}
   </browse-results>

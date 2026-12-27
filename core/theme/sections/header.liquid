@@ -11,6 +11,7 @@
     {% liquid
       assign menu = section.settings.menu
       assign count = collections.all.products_count | default: 0
+      assign link_count = menu.links.size | default: 0
       assign menu_width = 0
       assign show_catalog = true
       if count == 0
@@ -23,8 +24,8 @@
         endif
       endfor
     %}
-    {% if count > 0 or menu.links.size > 0 or localization.available_countries.size > 1 or localization.available_languages.size > 1 or shop.customer_accounts_enabled %}
-      <store-menu class="mobile-menu{% if menu.links.size > 6 or menu_width > 62 %} more-links{% endif %}">
+    {% if count > 0 or link_count > 0 or localization.available_countries.size > 1 or localization.available_languages.size > 1 or shop.customer_accounts_enabled %}
+      <store-menu class="mobile-menu{% if link_count > 6 or menu_width > 62 %} more-links{% endif %}">
         <details>
           <summary aria-label="{{ 'general.menu' | t }}">{% render 'icon', name: 'menu' %}</summary>
           <nav class="flyout" aria-label="{{ 'general.menu' | t }}">
@@ -43,7 +44,7 @@
         <span class="{% if shop.name.size > 28 %}long{% elsif shop.name.size > 12 %}medium{% endif %}">{{ shop.name | escape }}</span>
       {% endif %}
     </a>
-    {% if count > 0 or menu.links.size > 0 %}
+    {% if count > 0 or link_count > 0 %}
       <store-menu class="desktop-menu">
         <nav class="links" aria-label="{{ 'general.menu' | t }}">
           {% render 'navigation', menu: menu, catalog: show_catalog %}

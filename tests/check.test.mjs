@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { join, dirname } from 'node:path'
 import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync, unlinkSync } from 'node:fs'
 import { tmpdir } from 'node:os'
+import { checkLookups } from '../tools/lib/lookup-check.mjs'
 import { check, packageLimits } from '../tools/check.mjs'
 import { spawnSync } from 'node:child_process'
 import { core, registry, read, json, pretty, schema } from '../tools/lib/files.mjs'
@@ -19,6 +20,14 @@ const blocks = n => instances(n, () => ({ type: 'heading' }))
 const parent = (children, type = 'content') => ({ type, blocks: children, block_order: Object.keys(children) })
 const page = sections => ({ sections, order: Object.keys(sections) })
 const cases = [
+  ['lookup-number', f => f.replace('snippets/catalog.liquid', ' | default: 0', '')],
+  ['lookup-number', f => f.append(hero, "{% assign shelf = section.settings.collection | default: collections[key] %}{% if shelf.products_count > 0 %}{% endif %}")],
+  ['lookup-number', f => f.append(hero, "{% if collections['gone'].products_count > 0 %}{% endif %}")],
+  ['lookup-number', f => f.append(hero, "{% unless 1 <= collections[key].all_products_count %}{% endunless %}")],
+  ['lookup-number', f => f.append(hero, "{% liquid\n assign chosen = blogs['gone']\n if chosen.comments_count >= 1\n endif\n%}")],
+  ['lookup-number', f => f.append(hero, "{% if linklists.missing.links.size < 6 %}{% endif %}")],
+  ['lookup-number', f => f.append(hero, "{% if section.settings.collection.products_count > offset %}{% endif %}")],
+  ['lookup-number', f => f.append(hero, "{% if true %}{% elsif pages[handle].content.size > 100 %}{% endif %}")],
   ['corner-radius', f => f.append('assets/skin.css', '.buy {border-radius: 100px}')],
   ['corner-radius', f => f.append('assets/skin.css', ':root { --radius-pill: 100px; }')],
   ['corner-radius', f => f.append('assets/product.css', '.pill {border-start-end-radius: 999px}')],
@@ -125,6 +134,17 @@ const cases = [
   ...[index, config, 'sections/footer-group.json', 'config/settings_data.json', store, hero].map(file =>
     ['file-size', f => f.append(file, ' '.repeat(1536 * 1024))])
 ]
+
+test('lookup checks allow real page objects, iteration, literals and numeric defaults', () => {
+  checkLookups(hero, `
+    {% assign count = collections[handle].products_count | default: 0 %}
+    {% if count > 0 and collection.products_count > 0 %}{% endif %}
+    {% if collections.size > 0 and 'linklists.foo.links.size > 0' != blank %}{% endif %}
+    {% for group in collections %}{% if group.products_count > 0 %}{% endif %}{% endfor %}
+    {% if cart.item_count > 0 and shop.policies.size > 0 %}{% endif %}
+    {% raw %}{% if pages.gone.content.size > 0 %}{% endif %}{% endraw %}
+  `, [], assert.fail)
+})
 
 test('aggregate upload limits including inclusive boundaries', () => {
   const valid = { count: 100000, codeBytes: 250 * 1024 ** 2, zipBytes: 50 * 1024 ** 2 }

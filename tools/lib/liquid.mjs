@@ -1,11 +1,16 @@
 import { loadShop, pageContext } from './shop.mjs'
 export { loadShop } from './shop.mjs'
 import { font, fontFilters } from './fonts.mjs'
+import { handles, installConditions, lookup, operators } from './drops.mjs'
 import { Liquid } from 'liquidjs'
 import { join } from 'node:path'
 import { colorFilters } from './color.mjs'
 import { core, read, json, defaults, schema, safeName } from './files.mjs'
 
+const resourceIndex = {
+  page: 'pages', product: 'all_products', link_list: 'linklists', collection: 'collections',
+  article: 'articles', blog: 'blogs', metaobject: 'metaobjects'
+}
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('"', '&quot;')
   .replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 const attributes = options => Object.entries(options).map(([k, v]) => `${k}="${escape(v)}"`).join(' ')
@@ -36,13 +41,20 @@ export function renderer({ dir = core, fixture = 'normal', locale = 'en', settin
   const config = defaults(data('config/settings_schema').flatMap(group => group.settings ?? []))
   const { current, presets } = data('config/settings_data')
   const saved = typeof current === 'string' ? presets[current] : current
+  const { blog, article } = page.globals
+  const menus = store.data.missingMenu ? {} : { 'main-menu': store.menu, shop: store.menu }
+  const metaobjects = handles({})
   const globals = {
     localization: {
       available_countries: store.countries, available_languages: store.languages,
       country: store.countries.find(c => c.iso_code === state?.country) ?? store.countries[0],
       language: store.languages.find(l => l.iso_code === locale) ?? store.languages[0]
     },
-    shop: store.shop, content_for_header: '', collections: store.collections, ...page.globals,
+    shop: { ...store.shop, metaobjects }, content_for_header: '', collections: handles(store.collections), ...page.globals,
+    linklists: handles(menus), blogs: handles({ journal: blog }), articles: handles({ 'journal/morning': article }),
+    pages: handles(page.pages),
+    all_products: handles(Object.fromEntries(store.products.map(item => [item.handle, item]))),
+    metaobjects,
     request: { origin: url.origin, page_type: page.type, locale: { iso_code: locale }, design_mode: designMode ?? store.data.editor ?? false },
     settings: { ...config, ...saved, ...store.data.settings, ...settings },
     routes: {
@@ -56,8 +68,9 @@ export function renderer({ dir = core, fixture = 'normal', locale = 'en', settin
   for (const field of ['heading_font', 'body_font']) globals.settings[field] = font(globals.settings[field])
   const engine = new Liquid({
     globals, root: join(dir, 'snippets'), extname: '.liquid', cache: true,
-    strictVariables: true, strictFilters: true
+    strictVariables: true, strictFilters: true, operators
   })
+  installConditions(engine)
   for (const key of Object.keys(engine.filters)) {
     if (!'replace_first prepend where slice upcase round newline_to_br downcase strip_html divided_by remove_first truncatewords at_most escape escape_once sort replace strip_newlines default append split times strip date plus minus first last size map join json'.split(' ').includes(key)) {
       delete engine.filters[key]
@@ -201,23 +214,16 @@ export function renderer({ dir = core, fixture = 'normal', locale = 'en', settin
     if (entry.type === 'shortcuts') values.destinations = { links: entry.settings?.link_style === 'pills' ? store.data.occasions ?? [] : [] }
     if (entry.type === '_announcement') values.message = store.data.announcement ?? null
     if (entry.type === 'hero') values.image = store.image
-    if (entry.type === 'header') values.menu = store.menu
     if (entry.type === 'collection' && store.data.navigation) values.show_collection_image = true
     Object.assign(values, entry.settings)
     for (const field of fields) {
-      if (field.type === 'page' && typeof values[field.id] === 'string') {
-        values[field.id] = values[field.id] === 'sizing' ? { content: '<p>Measure across the rim.</p>' } : null
+      const index = resourceIndex[field.type]
+      if (index && typeof values[field.id] === 'string') {
+        values[field.id] = lookup(globals[index], values[field.id])
       }
       if (typeof values[field.id] === 'string' && ['image_picker', 'video'].includes(field.type)) {
         const image = values[field.id] === 'studio' ? store.image : store.products.find(item => item.handle === values[field.id])?.featured_image
         values[field.id] = image && field.type === 'video' ? { preview_image: image, alt: image.alt } : image ?? null
-      }
-      if (field.type === 'product' && typeof values[field.id] === 'string') {
-        values[field.id] = store.products.find(item => item.handle === values[field.id]) ?? null
-      }
-      if (field.type === 'link_list' && typeof values[field.id] === 'string') values[field.id] = store.menu
-      if (field.type === 'collection' && typeof values[field.id] === 'string') {
-        values[field.id] = store.collections[values[field.id]] ?? null
       }
     }
     const resource = { id, settings: values }
