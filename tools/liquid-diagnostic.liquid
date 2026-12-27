@@ -1,0 +1,29 @@
+{% capture choice %}{% render 'catalog' %}{% endcapture %}
+{% liquid
+  capture inline
+    render 'catalog'
+  endcapture
+  assign stripped = choice | strip
+  assign missing = collections['nope-x']
+  assign products = collections.all.products
+  assign cut = products | slice: 0, 2
+  assign tail = products | slice: 6, 2
+  assign match = products | where: 'available', true | where: 'variants_count', 1 | first
+  assign single = (1..1)
+  assign links = linklists['nope'].links
+%}
+<pre>
+capture / liquid / strip = {{ choice | json | escape }} / {{ inline | json | escape }} / {{ stripped | json | escape }}
+counts all / raw / stripped / frontpage / missing = "{{ collections.all.products_count }}" / "{{ collections[choice].products_count }}" / "{{ collections[stripped].products_count }}" / "{{ collections.frontpage.products_count }}" / "{{ missing.products_count }}"
+missing blank / nil / default = {% if missing == blank %}yes{% else %}no{% endif %} / {% if missing == nil %}yes{% else %}no{% endif %} / {{ missing.products_count | default: 0 }}
+collections.size = {{ collections.size }}
+slice 0,2 size / first nil / loop = {{ cut | size }} / {% assign head = cut | first %}{% if head == nil %}yes{% else %}no{% endif %} / {% for row in cut %}{% if row.title == blank %}untitled{% else %}titled{% endif %} {% endfor %}
+slice 6,2 size / blank = {{ tail | size }} / {% if tail == blank %}yes{% else %}no{% endif %}
+products blank / where match / limited loop = {% if products == blank %}yes{% else %}no{% endif %} / {% if match %}yes{% else %}no{% endif %} / {% for row in products offset: 0 limit: 2 %}item {% endfor %}
+range blank / loop = {% if single == blank %}yes{% else %}no{% endif %} / {% for n in single %}{{ n }}{% endfor %}
+missing links size / blank = {{ links.size }} / {% if links == blank %}yes{% else %}no{% endif %}
+empty string equals zero = {% if '' == 0 %}yes{% else %}no{% endif %}
+</pre>
+{% schema %}
+{ "name": "Liquid diagnostic", "settings": [] }
+{% endschema %}

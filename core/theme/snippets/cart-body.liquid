@@ -34,6 +34,7 @@
           {% endif %}
           <button class="update" name="update" type="submit">{{ 'cart.update' | t }}</button>
         </form>
+        {% assign apps = apps | strip %}
         {% if apps != blank %}<div class="cart-apps">{{ apps }}</div>{% endif %}
         {% unless drawer %}{% render 'add-ons', section_id: section_id, intent: 'complementary' %}{% endunless %}
       </div>

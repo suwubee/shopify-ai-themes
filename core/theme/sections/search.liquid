@@ -9,7 +9,7 @@
     {% if search.performed %}
       {% render 'filters', results: search, destination: routes.search_url %}
       {% paginate search.results by 12 %}
-        {% assign rows = search.results | slice: 0, 12 %}
+        {% assign rows = search.results %}
         {% if paginate.current_page == 1 %}{% assign loading = 'eager' %}{% endif %}
         {% capture pager %}{% render 'pagination', pager: paginate %}{% endcapture %}
         {% if rows == blank %}{% render 'no-results' %}{% endif %}
@@ -25,7 +25,7 @@
     {% if rows != blank %}
       <div class="grid">
         {% assign card_rendered = false %}
-        {% for row in rows %}
+        {% for row in rows limit: 12 %}
           {% assign item = row %}
           {% if preview %}
             {% assign item = nil %}

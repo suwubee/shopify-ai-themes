@@ -95,7 +95,7 @@ npm run preview -- --dir dist/joy --fixture showroom
 
 ## 验证范围和许可
 
-2026-12-27，Joy 0.1.0 上传到 Shopify 开发店铺，作为未发布草稿[在主题编辑器中试用 Sidekick](prompts/sidekick-phrases.zh-CN.md)。主色、直角、退货、常见问题和两次拒绝均符合预期。包邮进度需要再次提示，全店间距需要澄清范围。原草稿的首页编辑器加载停滞，本轮修复仍待重新上传验证。
+2026-12-27，Joy 0.1.0 上传到 Shopify 开发店铺，作为未发布草稿[在主题编辑器中试用 Sidekick](prompts/sidekick-phrases.zh-CN.md)。主色、直角、退货、常见问题和两次拒绝均符合预期。包邮进度需要再次提示，全店间距需要澄清范围。本轮修复仍待重新上传验证。
 
 自动测试基于 LiquidJS 和 Chromium。尚未实测 Canvas、营业中的店铺、后台切换预设、第三方应用、跨市场定价、支付和结账。其他浏览器需人工复核。本项目独立开发，未经过 Shopify 主题商店认证。
 

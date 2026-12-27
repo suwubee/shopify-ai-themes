@@ -9,8 +9,7 @@
     {% capture links %}
       {% for batch in (0..last_batch) %}
         {% assign start = batch | times: 50 %}
-        {% assign values = option.values | slice: start, 50 %}
-        {% for choice in values %}
+        {% for choice in option.values offset: start limit: 50 %}
           {% unless choice.variant %}
             {% capture combination -%}
               {%- for group in product.options_with_values -%}

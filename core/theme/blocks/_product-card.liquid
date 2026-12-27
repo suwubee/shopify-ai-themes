@@ -26,7 +26,7 @@
         {% if settings.card_layout != 'standard' and spec.value != blank %}
           {% assign measurements = spec.value %}
           {% if spec.list? %}
-            {% assign measurements = spec.value | slice: 0, settings.spec_count | join: ' · ' %}
+            {% capture measurements %}{% for value in spec.value limit: settings.spec_count %}{% unless forloop.first %} · {% endunless %}{{ value }}{% endfor %}{% endcapture %}
           {% endif %}
           <small class="card-spec">{{ measurements | escape }}</small>
         {% endif %}

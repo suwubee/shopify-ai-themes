@@ -95,7 +95,7 @@ Each request ran once with a fresh agent in a built theme folder. The first tria
 
 ## Verification and licence
 
-On 2026-12-27 an unpublished Joy 0.1.0 draft was uploaded to a Shopify development store. [Theme editor trials with Sidekick](prompts/sidekick-phrases.md#tried-with-the-real-sidekick) verified colour, corners, returns, FAQs and two refusals. Free shipping took a follow-up and spacing needed clarification. The home editor stalled on the original draft. The fixes still need a repeat upload.
+On 2026-12-27 an unpublished Joy 0.1.0 draft was uploaded to a Shopify development store. [Theme editor trials with Sidekick](prompts/sidekick-phrases.md#tried-with-the-real-sidekick) verified colour, corners, returns, FAQs and two refusals. Free shipping took a follow-up and spacing needed clarification. The fixes still need a repeat upload.
 
 Automated tests use LiquidJS and Chromium. Canvas, live shops, preset switching in the admin, third-party apps, international pricing, payments and checkout remain untested on Shopify. Other browsers need manual review. This independent project makes no Theme Store certification claim.
 

@@ -13,10 +13,14 @@
       {% assign first_menu = first_menu | strip %}
       {% assign catalog_count = collections.all.products_count | default: 0 %}
       {% if section.settings.footer_layout == 'columns' and first_menu == blank and catalog_count > 0 %}
-        {% if collections.size > 0 %}
+        {% capture group_links %}
+          {% for group in collections limit: 4 %}{% if group.products_count > 0 %}<a href="{{ group.url }}">{{ group.title | escape }}</a>{% endif %}{% endfor %}
+        {% endcapture %}
+        {% assign group_links = group_links | strip %}
+        {% if group_links != blank %}
         <nav class="foot-links">
           <h2>{{ 'browse.collections' | t }}</h2>
-          {% for group in collections limit: 4 %}{% if group.products_count > 0 %}<a href="{{ group.url }}">{{ group.title | escape }}</a>{% endif %}{% endfor %}
+          {{ group_links }}
         </nav>
         {% endif %}
         <nav class="foot-links">

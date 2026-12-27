@@ -2,10 +2,51 @@ import { loadShop, pageContext } from './shop.mjs'
 export { loadShop } from './shop.mjs'
 import { font, fontFilters } from './fonts.mjs'
 import { handles, installConditions, lookup, operators } from './drops.mjs'
-import { Liquid } from 'liquidjs'
+import { Context, Liquid, LookupType, Parser, TokenKind } from 'liquidjs'
 import { join } from 'node:path'
 import { colorFilters } from './color.mjs'
 import { core, read, json, defaults, schema, safeName } from './files.mjs'
+
+// Shopify's left trim stops at the first character of all-whitespace text.
+// Respect an earlier -%} that already consumed the text from the other end.
+class ThemeParser extends Parser {
+  parseTokens(tokens) {
+    for (const token of tokens) {
+      if (token.kind === TokenKind.HTML && !token.trimLeft && token.trimRight === token.end - token.begin) {
+        token.trimRight--
+      }
+    }
+    return super.parseTokens(tokens)
+  }
+}
+
+// Keep JS arrays for pagination, iteration and filters such as where. Mark
+// only the original drop, including paginated views. Its spelling is illustrative.
+const dropText = new WeakMap()
+class ThemeContext extends Context {
+  // Rendered snippets inherit the current render options and limiters.
+  spawn(scope) { return new ThemeContext(scope, this.opts, this, this) }
+  readProperty(object, key) {
+    if (typeof object === 'string' && (key === 'first' || key === 'title')) return null
+    const value = super.readProperty(object, key)
+    if (Array.isArray(value)) {
+      if (key === 'products' && object !== this.globals.recommendations && object.products_count !== undefined) dropText.set(value, 'CollectionProductsDrop')
+      if (key === 'results' && object.results_count !== undefined) dropText.set(value, 'SearchResultsDrop')
+    }
+    return value
+  }
+}
+
+class ThemeLiquid extends Liquid {
+  _render(template, scope, options) {
+    const ctx = scope instanceof Context ? scope : new ThemeContext(scope, this.options, options, { liquid: this })
+    return super._render(template, ctx, options)
+  }
+  parse(code, file) { return new ThemeParser(this).parse(code, file) }
+  _parsePartialFile(file, sync, current) {
+    return new ThemeParser(this).parseFile(file, sync, LookupType.Partials, current)
+  }
+}
 
 const resourceIndex = {
   page: 'pages', product: 'all_products', link_list: 'linklists', collection: 'collections',
@@ -66,7 +107,7 @@ export function renderer({ dir = core, fixture = 'normal', locale = 'en', settin
   for (const key of Object.keys(globals.routes)) globals.routes[key] = localized(globals.routes[key])
   globals.routes.root_url = prefix || '/'
   for (const field of ['heading_font', 'body_font']) globals.settings[field] = font(globals.settings[field])
-  const engine = new Liquid({
+  const engine = new ThemeLiquid({
     globals, root: join(dir, 'snippets'), extname: '.liquid', cache: true,
     strictVariables: true, strictFilters: true, operators
   })
@@ -78,8 +119,11 @@ export function renderer({ dir = core, fixture = 'normal', locale = 'en', settin
   }
   delete engine.tags.layout
   delete engine.tags.block
+  const { slice, first } = engine.filters
   const rawDate = engine.filters.date
   const filters = {
+    slice(value, ...args) { return slice.call(this, dropText.get(value) ?? value, ...args) },
+    first(value) { return typeof value === 'string' ? null : first.call(this, value) },
     date(value, format, ...args) {
       // A bare calendar date belongs to the shop day. JS otherwise parses it as UTC.
       if (/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(value)) value += 'T00:00:00'

@@ -7,6 +7,7 @@
 - Tests discover themes and read layout settings from each build. New scaffolds include three presets. Scrolling shortcuts have navigation controls and desktop shelf widths account for fractional gaps.
 - Fixed the hero and recovery shelves when a collection or menu is missing. The preview and checker now catch unsafe numeric comparisons on resource lookups.
 - Clarified storewide settings after a Sidekick trial. Added selectable editor hints for empty shelves, matched purchase controls, removed empty FAQ spacing and folded order notes in both carts.
+- Fixed the one-product hero, shelves and paginated search by stripping captured handles and looping over results. Added simulator coverage, checks and a separate draft diagnostic archive command.
 - Shared browsing, product and cart flows, six storefront languages, campaign blocks and a bilingual component catalogue.
 - Preserved product colours on tinted tiles, aligned campaign and shelf content, localised dates and limited live countdowns to the last 14 days.
 - Unified corner settings across skins, added optional cart app placements and clarified how agents apply stated shop terms.
