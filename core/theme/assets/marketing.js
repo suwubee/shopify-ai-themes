@@ -16,7 +16,7 @@ class SizeChart extends HTMLElement {
   }
   link = () => {
     this.button?.remove()
-    const group = [...document.querySelectorAll('product-view .choices')].find(
+    const group = [...document.querySelectorAll('.product-main product-view .choices')].find(
       item => item.getAttribute('aria-label') === this.dataset.option)
     if (!group) return
     this.button = document.createElement('button')
@@ -72,9 +72,16 @@ document.addEventListener('click', event => {
 
 document.addEventListener('toggle', event => {
   if (!event.target.matches('.film')) return
-  const video = event.target.querySelector('video')
-  if (event.target.open) video.play().catch(() => { /* Player controls remain available. */ })
-  else video.pause()
+  const film = event.target
+  const video = film.querySelector('video')
+  if (!film.open) {
+    video?.pause()
+    film.querySelector('iframe')?.remove()
+    return
+  }
+  for (const other of document.querySelectorAll('.film[open]')) if (other !== film) other.open = false
+  if (video) video.play().catch(() => { /* Player controls remain available. */ })
+  else film.querySelector('summary').after(film.querySelector('template').content.cloneNode(true))
 }, true)
 
 // Keep the consented list local. Only thumbnail images load from the storefront or its CDN.

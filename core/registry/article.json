@@ -23,7 +23,10 @@
   "children": [],
   "sources": {
     "tone": "section.settings.tone",
-    "article_content": "article.content"
+    "article_content": "article.content",
+    "show_author": "section.settings.show_author",
+    "moderation": "blog.moderated?",
+    "publication": "article.published_at"
   },
   "requires": {
     "all": []

@@ -20,7 +20,8 @@
     "*"
   ],
   "parents": [
-    "_offer"
+    "_offer",
+    "purchase-offer"
   ],
   "children": [],
   "sources": {

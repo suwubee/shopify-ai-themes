@@ -233,9 +233,9 @@ export function pageContext(store, url, state) {
   const params = url.searchParams
   const product = path === 'products' ? products.find(p => p.handle === (within || handle)) ?? null : null
   const collection = route === 'collections' && handle ? collections[handle] : null
-  const article = { title: 'A quieter morning', url: '/blogs/journal/morning', image, content: sample.story,
+  const article = { author: 'Editorial team', published_at: '2025-06-12', created_at: '2025-05-10', title: 'A quieter morning', url: '/blogs/journal/morning', image, content: sample.story,
     excerpt_or_content: sample.story, comments: [{ author: 'Alex', content: '<p>A lovely way to start the day.</p>' }] }
-  const blog = { title: 'Journal', url: '/blogs/journal', 'comments_enabled?': true,
+  const blog = { title: 'Journal', url: '/blogs/journal', 'comments_enabled?': true, 'moderated?': false,
     articles: products.length ? [article, { ...article, title: 'Setting the table', image: null }] : [] }
   const pages = {
     contact: { title: 'Contact', content: '<p>Send us a question about your order.</p>' },

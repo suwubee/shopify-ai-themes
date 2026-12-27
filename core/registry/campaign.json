@@ -24,7 +24,8 @@
   "parents": [
     "coupon",
     "deadline",
-    "_offer"
+    "_offer",
+    "purchase-offer"
   ],
   "children": [],
   "sources": {

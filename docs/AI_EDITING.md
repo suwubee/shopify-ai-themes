@@ -22,6 +22,8 @@ Shopify documents [AGENTS.md](https://shopify.dev/docs/storefronts/themes/agenti
 
 Shopify's [colour palette setting](https://shopify.dev/docs/storefronts/themes/architecture/settings/input-settings#color_palette) lives in the global schema. Saved changes in settings_data.json take precedence. **Our conventions** are the eleven names, semantic tones, component slots, evidence rules, one-offer order and one-line log. A guide alone does not change the storefront.
 
+Use the [section presets](METHOD.md#arrange-content-in-the-editor) before requesting code. Choose a specific collection order, blog, product or film. Retest hidden items after a move. Shopify’s [Liquid setting](https://shopify.dev/docs/storefronts/themes/architecture/settings/input-settings#liquid) supports a restricted language. Keep reviewed code inside the Custom Liquid section or block. Never include private data. Test missing resources, keyboard access and headings. The preview supports HTML and simple title expressions such as `{{ product.title | escape }}`. Other expressions require an unpublished Shopify draft.
+
 ## Example review
 
 Ask “Use forest green #21553b for our primary actions and keep the rest.” Expect an edit to the active palette's brand key. Check the action, focus, text and hover on light and dark regions. Ask what changed and record `date | request | files and keys | previous value | check`. For author-supplied promotions, show the real terms. An expiry needs an absolute time. A theme cannot create a discount. Write new shared copy in the primary shop language, preserving supplied wording.

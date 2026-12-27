@@ -17,7 +17,11 @@
     "account": "Account",
     "instagram": "Instagram",
     "facebook": "Facebook",
-    "youtube": "YouTube"
+    "youtube": "YouTube",
+    "slides": "Promotions",
+    "watch": "Watch on the original site",
+    "previous_slide": "Previous promotion",
+    "next_slide": "Next promotion"
   },
   "hero": {
     "title": "Everyday by design",
@@ -70,7 +74,12 @@
   "editor": {
     "empty": "Add content to this block",
     "shelf": "Choose a collection with more products or skip fewer products.",
-    "card": "A product card appears here when there are products to show."
+    "card": "A product card appears here when there are products to show.",
+    "posts": "Choose a blog with published posts.",
+    "slide": "Add a picture, a heading or a labelled link.",
+    "feature": "Choose a product to show its pictures and purchase options.",
+    "code": "Add trusted Liquid and check the rendered result.",
+    "shipping": "Set Free shipping progress bar in theme settings and add a product to the cart."
   },
   "cart": {
     "empty": "Your cart is empty",
@@ -117,7 +126,8 @@
     "subscribe": "Subscribe",
     "subscribed": "Thanks for signing up.",
     "consent": "By subscribing, you agree to receive marketing emails. Unsubscribe at any time.",
-    "signoff": "Thanks for stopping by."
+    "signoff": "Thanks for stopping by.",
+    "pending": "Thank you. Your comment is waiting for approval."
   },
   "gift": {
     "title": "Gift card",
@@ -177,7 +187,7 @@
     "lookbook": "Choose a scene, then place up to five products.",
     "testimonial": "Add a permitted quote and public name. A source link is optional.",
     "newsletter": "Describe what subscribers will receive.",
-    "video": "Choose a captioned demonstration video.",
+    "video": "Choose an uploaded film or add a YouTube or Vimeo link with a title and poster. Include captions.",
     "ranking": "Select a collection ordered by verified net sales. Give country, basis and period.",
     "specs": "Connect measured specification rows with units and methods.",
     "box-contents": "List shipped items, counts and exclusions on the product.",

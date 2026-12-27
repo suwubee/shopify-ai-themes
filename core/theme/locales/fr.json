@@ -17,7 +17,11 @@
     "account": "Compte",
     "instagram": "Instagram",
     "facebook": "Facebook",
-    "youtube": "YouTube"
+    "youtube": "YouTube",
+    "slides": "Promotions",
+    "watch": "Voir sur le site d’origine",
+    "previous_slide": "Promotion précédente",
+    "next_slide": "Promotion suivante"
   },
   "hero": {
     "title": "Au quotidien",
@@ -70,7 +74,12 @@
   "editor": {
     "empty": "Ajouter du contenu",
     "shelf": "Choisissez une collection plus fournie ou ignorez moins de produits.",
-    "card": "Une fiche apparaît ici dès qu’un produit est disponible."
+    "card": "Une fiche apparaît ici dès qu’un produit est disponible.",
+    "posts": "Choisissez un blog avec des articles publiés.",
+    "slide": "Ajoutez une image, un titre ou un lien avec libellé.",
+    "feature": "Choisissez un produit pour afficher ses photos et options.",
+    "code": "Ajoutez du Liquid fiable et vérifiez le résultat.",
+    "shipping": "Fixez le seuil de livraison gratuite et ajoutez un produit au panier."
   },
   "cart": {
     "empty": "Votre panier est vide",
@@ -117,7 +126,8 @@
     "subscribe": "S’inscrire",
     "subscribed": "Merci pour votre inscription.",
     "consent": "En vous inscrivant, vous acceptez de recevoir nos e-mails marketing. Désinscription à tout moment.",
-    "signoff": "Merci de votre visite."
+    "signoff": "Merci de votre visite.",
+    "pending": "Merci. Votre commentaire est en attente de validation."
   },
   "gift": {
     "title": "Carte-cadeau",
@@ -177,7 +187,7 @@
     "lookbook": "Acheter la sélection · Ajoutez des informations vérifiées.",
     "testimonial": "Ajoutez une citation autorisée et un nom. Lien facultatif.",
     "newsletter": "Infolettre · Ajoutez des informations vérifiées.",
-    "video": "Vidéo · Ajoutez des informations vérifiées.",
+    "video": "Choisissez une vidéo ou un lien YouTube ou Vimeo avec un titre et une affiche. Ajoutez des sous-titres.",
     "ranking": "Top cinq · Ajoutez des informations vérifiées.",
     "specs": "Caractéristiques · Ajoutez des informations vérifiées.",
     "box-contents": "Contenu du colis · Ajoutez des informations vérifiées.",

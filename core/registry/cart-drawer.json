@@ -24,7 +24,8 @@
   ],
   "children": [
     "_free-shipping",
-    "@app"
+    "@app",
+    "custom-liquid"
   ],
   "sources": {
     "tone": "section.settings.tone",

@@ -38,6 +38,14 @@ On a product page, lead with the category and the difference that matters. Write
 
 Try 8 px between related items and 12 px between groups. Hide the borders. Can you still tell which amount belongs to which product? Shrink the screenshot. Can you still point to the next action?
 
+### Arrange content in the editor
+
+Start with Picture beside text, Equal columns or Rich text in Add section. For a sequence, alternate the picture side and set the first item on phones independently. Keep only complete links. Use two to four columns for comparable subjects and reading width for longer copy. Room above and below follow the store rhythm by default. Start or centre applies locally. Preserve the existing lead and first shelf when adding editorial content.
+
+Collection tiles follow a hand-picked list or up to six populated collections from the first 50. Each uses its own picture, then its first product’s picture, then a box symbol. Product grid spacing on search and collection pages is independent of storewide density. Latest articles follows the chosen blog’s publication order. Dates use the store language. Authors are optional on each surface. Comment pages follow the blog’s moderation policy.
+
+Promotional slides move by hand. Check the first image, phone crop, last link and reduced motion. Video demonstration accepts an upload or an external link with title and poster. Featured product keeps the gallery, terms and purchasing together. Custom Liquid is for reviewed integrations. Select a hidden slide, question, card or drawer in the editor, move the section and verify its state after deselection.
+
 ## Spend the first screen in CSS pixels
 
 Measure at scroll position zero after fonts and images settle. Check loading separately. Record the visible viewport and subtract any covered area, including bottom bars and safe areas, once. Record the bottom edge of the actual button and test that a tap reaches it. Count a product picture only if it loaded and its entire frame is in view. Exclude banner art, placeholders, duplicates and fragments of the next row. Count complete cards with names and prices separately.

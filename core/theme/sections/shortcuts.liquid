@@ -19,7 +19,7 @@
 {% assign visible = true %}
 {% if section.settings.empty_only and search.performed and search.results_count > 0 %}{% assign visible = false %}{% endif %}
 {% if shown > 0 and visible %}
-  <div class="region" data-tone="{{ section.settings.tone }}">
+  <div class="region" data-tone="{{ section.settings.tone }}"{% render 'section-layout', above: section.settings.space_above, below: section.settings.space_below, width: section.settings.section_width, alignment: section.settings.alignment, reading: false %}>
     <div class="shortcut-row wrap">
       <nav class="shortcuts" data-links="{{ section.settings.link_style }}" aria-label="{{ 'browse.collections' | t }}">{{ links }}</nav>
       <shelf-controls hidden>
@@ -120,6 +120,94 @@
       "id": "destinations",
       "label": "t:fields.destinations",
       "info": "t:help.destinations"
+    },
+    {
+      "type": "select",
+      "id": "space_above",
+      "label": "t:fields.space_above",
+      "info": "t:help.space_above",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:choices.arrange_none"
+        },
+        {
+          "value": "small",
+          "label": "t:choices.arrange_small"
+        },
+        {
+          "value": "standard",
+          "label": "t:choices.arrange_standard"
+        },
+        {
+          "value": "large",
+          "label": "t:choices.arrange_large"
+        }
+      ],
+      "default": "standard"
+    },
+    {
+      "type": "select",
+      "id": "space_below",
+      "label": "t:fields.space_below",
+      "info": "t:help.space_below",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:choices.arrange_none"
+        },
+        {
+          "value": "small",
+          "label": "t:choices.arrange_small"
+        },
+        {
+          "value": "standard",
+          "label": "t:choices.arrange_standard"
+        },
+        {
+          "value": "large",
+          "label": "t:choices.arrange_large"
+        }
+      ],
+      "default": "standard"
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "t:fields.section_width",
+      "info": "t:help.section_width",
+      "options": [
+        {
+          "value": "reading",
+          "label": "t:choices.arrange_reading"
+        },
+        {
+          "value": "page",
+          "label": "t:choices.arrange_page"
+        },
+        {
+          "value": "full",
+          "label": "t:choices.arrange_full"
+        }
+      ],
+      "default": "page"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "t:fields.alignment",
+      "info": "t:help.alignment",
+      "options": [
+        {
+          "value": "start",
+          "label": "t:choices.arrange_start"
+        },
+        {
+          "value": "center",
+          "label": "t:choices.arrange_center"
+        }
+      ],
+      "default": "start"
     }
   ],
   "enabled_on": {

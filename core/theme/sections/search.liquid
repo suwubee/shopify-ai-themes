@@ -1,5 +1,5 @@
 <div class="region" data-tone="{{ section.settings.tone }}">
-  <browse-results class="wrap" data-section="{{ section.id }}">
+  <browse-results class="wrap" data-spacing="{{ section.settings.listing_space }}" data-section="{{ section.id }}">
     <h1 class="page-title">{{ 'general.search' | t }}{% if search.performed %} “{{ search.terms | escape }}”{% endif %}</h1>
     <div class="query">{% render 'search-field' %}</div>
     {% assign catalog_count = collections.all.products_count | default: 0 %}
@@ -99,6 +99,23 @@
       ],
       "info": "t:help.tone",
       "default": "page"
+    },
+    {
+      "type": "select",
+      "id": "listing_space",
+      "label": "t:fields.listing_space",
+      "info": "t:help.listing_space",
+      "options": [
+        {
+          "value": "compact",
+          "label": "t:choices.arrange_compact"
+        },
+        {
+          "value": "roomy",
+          "label": "t:choices.arrange_roomy"
+        }
+      ],
+      "default": "compact"
     }
   ],
   "enabled_on": {

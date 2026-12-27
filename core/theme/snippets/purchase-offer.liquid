@@ -1,0 +1,29 @@
+{% doc %}
+  Resolve tiers, campaign or merchant copy in priority order.
+  @param {product} item - Displayed item.
+  @param {string} [note] - Merchant offer.
+  @param {string} [attributes] - Editor block attributes.
+{% enddoc %}
+{% assign variant = item.selected_or_first_available_variant %}
+{% if item.metafields.custom.campaign.value %}<!--campaign-->{% endif %}
+{% if variant.available %}
+  {% assign record = item.metafields.custom.campaign.value %}
+  {% assign tiers = variant.quantity_price_breaks.size | default: 0 %}
+  {% if tiers > 0 and item.requires_selling_plan == false %}
+    <div class="offer" {{ attributes }}>{% render 'quantity-breaks', variant: variant %}</div>
+  {% else %}
+    {% capture deal %}
+      {% if record and variant.selling_plan_allocations.size == 0 %}
+        {% assign start = record.starts_at.value | date: '%Y-%m-%dT%H:%M:%S%:z' %}
+        {% assign finish = record.ends_at.value | date: '%Y-%m-%dT%H:%M:%S%:z' %}
+        {% render 'campaign', benefit: record.benefit.value, destination: '', action_text: '', deadline: false, clock: false, campaign_id: record.campaign_id.value, market: record.market.value, starts_at: start, ends_at: finish, time_zone: record.time_zone.value, terms: record.terms.value, code: record.code.value %}
+      {% endif %}
+    {% endcapture %}
+    {% assign deal = deal | strip %}
+    {% if deal != blank %}
+      <div class="module" data-fact {{ attributes }}>{{ deal }}</div>
+    {% elsif note != blank %}
+      <p class="offer" {{ attributes }}>{{ note | escape }}</p>
+    {% endif %}
+  {% endif %}
+{% endif %}

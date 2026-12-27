@@ -4,6 +4,7 @@ class MediaGallery extends HTMLElement {
     this.events = new AbortController()
     const { signal } = this.events
     const track = this.querySelector('.media-track')
+    const direction = this.matches(':dir(rtl)') ? -1 : 1
     const slides = [...track.children]
     const thumbs = [...this.querySelectorAll('[data-photo]')]
     const position = this.querySelector('[data-position]')
@@ -11,7 +12,7 @@ class MediaGallery extends HTMLElement {
     let index = slides.findIndex(slide => slide.classList.contains('specimen'))
     const reveal = i => {
       if (!slides[i]) return
-      track.scrollLeft = i * track.clientWidth
+      track.scrollLeft = direction * i * track.clientWidth
       mark(i)
     }
     const mark = i => {
@@ -48,7 +49,7 @@ class MediaGallery extends HTMLElement {
     reveal(Math.max(0, index))
     this.resize = new ResizeObserver(() => reveal(index))
     this.resize.observe(track)
-    track.addEventListener('scroll', () => mark(Math.round(track.scrollLeft / track.clientWidth)), { signal })
+    track.addEventListener('scroll', () => mark(Math.round(direction * track.scrollLeft / track.clientWidth)), { signal })
     this.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
       const thumb = event.target.closest('[data-photo]')
@@ -66,7 +67,7 @@ class MediaGallery extends HTMLElement {
       if (event.target.closest('video, model-viewer')) return
       if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
         event.preventDefault()
-        reveal(index + (event.key === 'ArrowRight' ? 1 : -1))
+        reveal(index + direction * (event.key === 'ArrowRight' ? 1 : -1))
         track.focus({ preventScroll: true })
       }
     }, { signal })
@@ -102,11 +103,12 @@ class MediaGallery extends HTMLElement {
     this.append(modal)
     modal.showModal()
     let current = photos.indexOf(photo)
-    rail.scrollLeft = current * rail.clientWidth
+    const direction = this.matches(':dir(rtl)') ? -1 : 1
+    rail.scrollLeft = direction * current * rail.clientWidth
     // Escape can arrive before a pending scroll event. Read the visible frame
     // before the dialog closes and the rail loses its layout.
     const remember = () => {
-      if (rail.clientWidth) current = Math.round(rail.scrollLeft / rail.clientWidth)
+      if (rail.clientWidth) current = Math.round(direction * rail.scrollLeft / rail.clientWidth)
     }
     modal.oncancel = remember
     close.onclick = () => {
@@ -196,15 +198,16 @@ class ProductView extends HTMLElement {
     const request = new AbortController()
     this.pending = request
     const url = new URL(choice.href)
+    const featured = this.hasAttribute('data-featured')
     const view = new URL(location.href).searchParams.get('view')
-    if (view) url.searchParams.set('view', view)
+    if (view && !featured) url.searchParams.set('view', view)
     const previous = this.querySelector('form.purchase')
     const count = previous.elements.quantity.value
     const plan = previous.elements.selling_plan?.value
     this.busy(true)
     this.querySelector('[data-buy-error]').textContent = ''
     try {
-      url.searchParams.set('section_id', this.dataset.section)
+      url.searchParams.set('section_id', featured ? 'featured-product' : this.dataset.section)
       const response = await fetch(url, { signal: request.signal })
       if (!response.ok) throw Error()
       const doc = new DOMParser().parseFromString(await response.text(), 'text/html')
@@ -212,12 +215,13 @@ class ProductView extends HTMLElement {
       const next = doc.querySelector('product-view')
       const selectors = ['[data-product-media]', '[data-product-controls]', '[data-product-facts]']
       if (!next?.querySelector('.purchase') || selectors.some(s => !next.querySelector(s))) throw Error()
-      const facts = await variantFacts(this, next, url, request.signal)
+      const facts = featured ? [] : await variantFacts(this, next, url, request.signal)
       if (request.signal.aborted) return
       const restore = choice === document.activeElement
       // Preserve merchant and app additions to the form, including file inputs.
       const oldFields = previous.querySelector('[data-variant-fields]')
       const newForm = next.querySelector('form.purchase')
+      if (featured) newForm.querySelector('.buy').setAttribute('form', previous.getAttribute('id'))
       oldFields.replaceWith(newForm.querySelector('[data-variant-fields]'))
       newForm.replaceWith(previous)
       for (const selector of selectors) this.querySelector(selector).replaceWith(next.querySelector(selector))
@@ -230,11 +234,13 @@ class ProductView extends HTMLElement {
       quantity.value = count
       if (!quantity.validity.valid) quantity.value = quantity.min
       if (plans?.querySelector('option[value="' + plan + '"]')) plans.value = plan
-      const address = new URL(location.href)
-      for (const key of ['variant', 'option_values']) address.searchParams.delete(key)
-      if (id.value) address.searchParams.set('variant', id.value)
-      else address.searchParams.set('option_values', url.searchParams.get('option_values'))
-      history.replaceState(history.state, '', address)
+      if (!featured) {
+        const address = new URL(location.href)
+        for (const key of ['variant', 'option_values']) address.searchParams.delete(key)
+        if (id.value) address.searchParams.set('variant', id.value)
+        else address.searchParams.set('option_values', url.searchParams.get('option_values'))
+        history.replaceState(history.state, '', address)
+      }
       if (restore) {
         const selected = this.querySelector('[data-choice="' + choice.dataset.choice + '"]')
         const target = selected?.closest('details')?.querySelector('summary') ?? selected
@@ -317,6 +323,7 @@ async function variantFacts(view, next, url, signal) {
   const changes = []
   const jobs = []
   for (const section of document.querySelectorAll('main > .shopify-section')) {
+    if (section.querySelector('[data-featured-product]')) continue
     const current = factRanges(section)
     if (!current.size) continue
     const compare = source => {

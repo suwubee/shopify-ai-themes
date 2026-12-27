@@ -18,6 +18,10 @@ These are positions in a design. A single section can cover several. For a new i
 
 The cart page and drawer each accept `@app` between lines and totals in a nonempty cart. The page uses a JSON template. The drawer uses an `aside` [section group](https://shopify.dev/docs/storefronts/themes/architecture/section-groups). Both are dynamic. Shopify excludes statically rendered sections. Check the app's [template and group restrictions](https://shopify.dev/docs/apps/build/online-store/theme-app-extensions/configuration) for each placement. Keep app forms separate from checkout. Test opt-in, removal and reinitialisation after section refresh. An installed app supplies protection, gift wrap or points.
 
+Use Collection tiles for ordered categories and Picture beside text, Equal columns or Latest articles for a buying guide. Use manual Promotional slides for distinct destinations. Keep one action per slide. The Video demonstration preset accepts an authorised, captioned upload or a YouTube or Vimeo link with a title and poster. No provider frame loads before the shopper opens it.
+
+Featured product reuses the purchase flow and automatic offers. Gift cards and products with `custom.requires_customization` set to true link to the product page. Set this flag for mandatory app input. Apps and reviewed Custom Liquid can sit below the controls. Never use custom code to bypass purchase terms or evidence requirements.
+
 ### Pick the first eligible message
 
 Filter out incomplete, expired, irrelevant and conflicting records **before** sorting. Check the selected variant, availability, customer eligibility, plan, market and currency again after any change. Remove all markup, spacing and dead links when no record survives.

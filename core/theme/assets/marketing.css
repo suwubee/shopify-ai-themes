@@ -39,6 +39,8 @@
   .module .mini img, .film summary img { inline-size: 44px; block-size: 44px; aspect-ratio: 1; object-fit: contain; border-radius: var(--radius); }
   .module .mini .price, .film summary span:last-child { margin-inline-start: auto; flex-shrink: 0; max-inline-size: 34%; }
   .film summary span:last-child { color: var(--color-link); }
+  .film iframe { display: block; inline-size: 100%; aspect-ratio: 16 / 9; border: 0; }
+  .film > a { display: inline-flex; align-items: center; }
   .film video { display: block; inline-size: 100%; max-block-size: 65svh; margin-block-start: 8px; }
   .scene > div, .pair figure { position: relative; }
   .scene > div { max-inline-size: 540px; margin-inline: auto; }

@@ -17,7 +17,11 @@
     "account": "Cuenta",
     "instagram": "Instagram",
     "facebook": "Facebook",
-    "youtube": "YouTube"
+    "youtube": "YouTube",
+    "slides": "Promociones",
+    "watch": "Ver en el sitio original",
+    "previous_slide": "Promoción anterior",
+    "next_slide": "Promoción siguiente"
   },
   "hero": {
     "title": "Para cada día",
@@ -70,7 +74,12 @@
   "editor": {
     "empty": "Añadir contenido",
     "shelf": "Elige una colección con más productos u omite menos productos.",
-    "card": "Aquí aparecerá una ficha cuando haya productos que mostrar."
+    "card": "Aquí aparecerá una ficha cuando haya productos que mostrar.",
+    "posts": "Elige un blog con artículos publicados.",
+    "slide": "Añade una foto, un título o un enlace con texto.",
+    "feature": "Elige un producto para mostrar sus fotos y opciones.",
+    "code": "Añade Liquid de confianza y revisa el resultado.",
+    "shipping": "Define el umbral de envío gratis y añade un producto al carrito."
   },
   "cart": {
     "empty": "Tu carrito está vacío",
@@ -117,7 +126,8 @@
     "subscribe": "Suscribirme",
     "subscribed": "Gracias por suscribirte.",
     "consent": "Al suscribirte, aceptas recibir correos promocionales. Puedes darte de baja cuando quieras.",
-    "signoff": "Gracias por tu visita."
+    "signoff": "Gracias por tu visita.",
+    "pending": "Gracias. Tu comentario está pendiente de aprobación."
   },
   "gift": {
     "title": "Tarjeta regalo",
@@ -177,7 +187,7 @@
     "lookbook": "Comprar el conjunto · Añade información verificada.",
     "testimonial": "Añade una cita autorizada y un nombre. Enlace opcional.",
     "newsletter": "Boletín · Añade información verificada.",
-    "video": "Vídeo · Añade información verificada.",
+    "video": "Elige un vídeo o añade un enlace de YouTube o Vimeo con título y portada. Incluye subtítulos.",
     "ranking": "Los cinco primeros · Añade información verificada.",
     "specs": "Especificaciones · Añade información verificada.",
     "box-contents": "Contenido de la caja · Añade información verificada.",

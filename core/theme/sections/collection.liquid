@@ -1,5 +1,5 @@
 <div class="region" data-tone="{{ section.settings.tone }}">
-  <browse-results class="wrap" data-section="{{ section.id }}">
+  <browse-results class="wrap" data-spacing="{{ section.settings.listing_space }}" data-section="{{ section.id }}">
     <h1 class="page-title">
       {% if section.settings.show_collection_image and collection.image %}
         {{ collection.image | image_url: width: 160 | image_tag: alt: '', loading: 'eager' }}
@@ -93,6 +93,23 @@
       "label": "t:fields.show_collection_image",
       "info": "t:help.show_collection_image",
       "default": false
+    },
+    {
+      "type": "select",
+      "id": "listing_space",
+      "label": "t:fields.listing_space",
+      "info": "t:help.listing_space",
+      "options": [
+        {
+          "value": "compact",
+          "label": "t:choices.arrange_compact"
+        },
+        {
+          "value": "roomy",
+          "label": "t:choices.arrange_roomy"
+        }
+      ],
+      "default": "compact"
     }
   ],
   "enabled_on": {

@@ -61,3 +61,7 @@ browse-results .page-title img { inline-size: clamp(34px, 5vw, 64px); aspect-rat
 @media (min-width: 900px) {
   main browse-results > .prose { margin-block-start: -12px; }
 }
+
+@layer components {
+  browse-results[data-spacing="roomy"] .grid { row-gap: calc(2 * var(--space)); column-gap: var(--space); }
+}

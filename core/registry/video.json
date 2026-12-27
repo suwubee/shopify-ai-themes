@@ -32,7 +32,9 @@
     "film": "block.settings.film",
     "heading": "block.settings.heading",
     "tone": "block.settings.tone",
-    "display": "block.settings.display"
+    "display": "block.settings.display",
+    "poster": "block.settings.poster",
+    "external_film": "block.settings.external_film"
   },
   "requires": {
     "all": [

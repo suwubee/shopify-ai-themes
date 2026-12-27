@@ -1,0 +1,53 @@
+{
+  "kind": "snippet",
+  "id": "purchase-view",
+  "purpose": "Keep the gallery and buying controls together for each product",
+  "aliases": {
+    "en": [
+      "Product and purchase controls"
+    ],
+    "zh": [
+      "商品和购买控件"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "S0",
+    "S5"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "product",
+    "featured-product"
+  ],
+  "children": [],
+  "sources": {
+    "variant": "product.selected_or_first_available_variant",
+    "specification": "product.metafields.custom.key_spec.value"
+  },
+  "requires": {
+    "all": [
+      "enabled content"
+    ]
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout"
+    ],
+    "ask": [
+      "missing or conflicting required shop value"
+    ],
+    "never": [
+      "invent claims"
+    ]
+  }
+}

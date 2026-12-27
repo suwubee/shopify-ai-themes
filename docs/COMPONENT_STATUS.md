@@ -17,12 +17,12 @@ Generated from the registry. Defaults describe core placements. Data requirement
 | A10 | Newsletter signup | newsletter, signup | Footer | Yes | Enable footer signup or supply signup title |
 | B01 | Shoppable lead | hero, quick-action | H1 | Yes | Catalog or a selected product |
 | B02 | Split scene | hero | H1 / feature | Yes | Lead picture and collection |
-| B03 | Category shortcuts | shortcuts | H2 / directory | Yes | Available collections |
+| B03 | Category shortcuts | shortcuts, collection-tiles | H2 / directory | Yes | Available collections |
 | B04 | Shop by task | gift-finder | H2 | No | Task and collection links |
 | B05 | Shop by budget | navigation, shortcuts | H2 | No | Menu links to actual price filters |
 | B06 | Top five | ranking | H5 | No | Sales-ordered collection, country, period and basis |
 | B07 | Guided question | gift-finder | H4 | No | Question and answers with destinations |
-| B08 | Buying guide | content | After H4 / L7 | No | Reviewed guide content |
+| B08 | Buying guide | content, picture-text, columns, article-row | After H4 / L7 | No | Reviewed guide content |
 | B09 | Shop the scene | lookbook | Feature / after S8 | No | Scene and available tagged items |
 | C01 | Search suggestions | predictive-search | Header search | Yes | Search query and results |
 | C03 | Category filters | filters | L3 | Yes | Storefront filters |
@@ -43,7 +43,7 @@ Generated from the registry. Defaults describe core placements. Data requirement
 | E08 | Current viewers | viewers | S6 | No | Fresh deduplicated viewer count and time |
 | E09 | Origin and certification | origin | S6 / S8 | No | Origin, subject, review date and proof link |
 | E10 | Brand comparison | comparison | Late home / S8 | No | Subjects, comparable rows, method, date and source |
-| F01 | Key specification | product, _product-card | S2 / card | Yes | custom.key_spec as text or an ordered list. Set spec_count for cards. |
+| F01 | Key specification | product, _product-card, featured-product | S2 / card | Yes | custom.key_spec as text or an ordered list. Set spec_count for cards. |
 | F02 | Scale reference | gallery | S0 | Yes | Product media showing scale |
 | F03 | Swatches | swatch | S4 / card | Yes | Option value swatches |
 | F05 | Before and after | before-after | S8 | No | Two images, matching conditions and source |

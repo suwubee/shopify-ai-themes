@@ -1,0 +1,55 @@
+{% doc %}
+  Share media and the complete decision order between a feature and the product page.
+  @param {product} product - Selected product.
+  @param {string} host - Unique section ID.
+  @param {boolean} featured - Preserve the surrounding page.
+  @param {boolean} direct - Eligible for purchase here.
+  @param {string} offer - One resolved offer.
+  @param {string} extensions - Blocks below the controls.
+{% enddoc %}
+{% liquid
+  assign chosen = product.selected_or_first_available_variant
+  assign form_id = 'Buy-' | append: host
+  assign spec = product.metafields.custom.key_spec.value
+  if product.metafields.custom.key_spec.list?
+    assign spec = spec | first | default: ''
+  endif
+%}
+{% if direct %}<product-view class="wrap product" data-section="{{ host }}"{% if featured %} data-featured{% endif %} data-error="{{ 'general.retry' | t }}">{% else %}<div class="wrap product">{% endif %}
+  <div data-product-media>{% render 'gallery', product: product, variant: chosen %}</div>
+  <div class="decision">
+    <div data-product-controls>
+      <div class="identity{% if product.title.size > 30 %} wide{% endif %}{% if product.title.size > 75 %} lengthy{% endif %}">
+        {% if featured %}
+          <h2><a href="{{ product.url | escape }}">{{ product.title | escape }}</a></h2>
+        {% else %}
+          <h1>{{ product.title | escape }}</h1>
+        {% endif %}
+        {% render 'price', purchase: false, product: product, variant: chosen %}
+      </div>
+      {% if cart.taxes_included or cart.duties_included or shop.shipping_policy != blank %}
+        <div class="price-note">
+          {% if cart.taxes_included %}<span>{{ 'product.tax' | t }}</span>{% endif %}
+          {% if cart.duties_included %}<span>{{ 'product.duty' | t }}</span>{% endif %}
+          {% if shop.shipping_policy != blank and chosen.requires_shipping %}
+            <a href="{{ shop.shipping_policy.url | escape }}">{{ shop.shipping_policy.title | escape }}</a>
+          {% endif %}
+        </div>
+      {% endif %}
+      {% capture evidence %}{%- render 'rating', product: product -%}{% if spec != blank %}<span>{{ spec | escape }}</span>{% endif %}{% endcapture %}
+      {% assign evidence = evidence | strip %}
+      {% if evidence != blank %}<div class="evidence">{{ evidence }}</div>{% endif %}
+      {% if direct %}
+        {{ offer }}
+        {% render 'product-form', product: product, variant: chosen, form_id: form_id %}
+        {% render 'pickup', variant: chosen %}
+        {% unless featured %}{% render 'sticky-buy', product: product, variant: chosen, form_id: form_id %}{% endunless %}
+      {% else %}
+        <a class="button" href="{{ product.url | escape }}">{{ 'hero.item' | t }}</a>
+      {% endif %}
+    </div>
+    <p role="alert" class="error" data-buy-error></p>
+    <div data-product-facts>{% render 'commerce-facts', mode: 'product', shippable: chosen.requires_shipping %}</div>
+    {{ extensions }}
+  </div>
+{% if direct %}</product-view>{% else %}</div>{% endif %}

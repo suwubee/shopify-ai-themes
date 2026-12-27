@@ -1,0 +1,62 @@
+{
+  "kind": "section",
+  "id": "featured-product",
+  "purpose": "Sell one product here with its gallery and buying options, with apps below",
+  "aliases": {
+    "en": [
+      "Featured product"
+    ],
+    "zh": [
+      "推荐单品"
+    ]
+  },
+  "modules": [
+    "F01"
+  ],
+  "slots": [
+    "body",
+    "S0",
+    "S5"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "*"
+  ],
+  "children": [
+    "@app",
+    "custom-liquid"
+  ],
+  "sources": {
+    "tone": "section.settings.tone",
+    "featured_item": "section.settings.featured_item",
+    "space_above": "section.settings.space_above",
+    "space_below": "section.settings.space_below",
+    "section_width": "section.settings.section_width",
+    "alignment": "section.settings.alignment"
+  },
+  "requires": {
+    "all": [
+      "product"
+    ]
+  },
+  "empty": "omit, editor guidance only",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout"
+    ],
+    "ask": [
+      "missing or conflicting required shop value"
+    ],
+    "never": [
+      "remove purchase controls"
+    ]
+  }
+}

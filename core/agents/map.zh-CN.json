@@ -342,5 +342,22 @@
   "Read store terms from one shared setting per fact": "每项店铺条款只读取一个全局设置",
   "Repeat the stated store terms": "复用商家说明的店铺条款",
   "one or more stated terms": "商家提供至少一项条款",
-  "tracked positive stock within the configured threshold, no oversell": "跟踪库存、数量大于零且不超过设置的门槛、不超卖"
+  "tracked positive stock within the configured threshold, no oversell": "跟踪库存、数量大于零且不超过设置的门槛、不超卖",
+  "Apply local spacing, width and alignment only when changed": "仅在修改后应用局部间距、宽度和对齐",
+  "Show supplied copy and complete links": "显示商家文案及完整链接",
+  "Pair a picture with a short story and an optional button": "在页面上并排展示图片、简短介绍和可选按钮",
+  "Add a picture, heading, copy or link in one column": "在一栏中添加图片、标题、文字或链接",
+  "Arrange two to four stories in equal columns that stack on phones": "并排展示两至四栏内容，手机上纵向排列",
+  "Link to populated collections in the chosen order or show up to six automatically": "按所选顺序展示有商品的系列，或自动展示最多六个",
+  "Show when the article was published and optionally who wrote it": "显示文章发布日期和可选作者",
+  "Link to a published post with its date and excerpt": "以日期和摘要链接到已发布文章",
+  "Show recent posts from one blog and link to the full blog": "在这里展示选定博客的最新文章并链接到博客首页",
+  "Show one picture and a heading with an optional action in the slideshow": "在轮播内显示一张图片、标题和可选按钮",
+  "Show up to six promotions one at a time with buttons and swipe, without autoplay": "展示最多六张推广图，顾客用按钮或滑动切换，不自动播放",
+  "Show one eligible offer before product options": "在选项前显示一项符合条件的优惠",
+  "Keep the gallery and buying controls together for each product": "将每件商品的相册与购买控件放在一起",
+  "Sell one product here with its gallery and buying options, with apps below": "在此展示一件商品的相册和购买选项，下方可以添加应用",
+  "Place trusted code in a separate section on this page": "在本页独立区段中显示可信代码",
+  "Place trusted Liquid alongside app blocks in this area": "在此区域与应用区块并列显示可信的 Liquid",
+  "insert unreviewed code or personal data": "插入未经审核的代码或个人信息"
 }

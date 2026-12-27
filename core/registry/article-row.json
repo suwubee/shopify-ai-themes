@@ -1,0 +1,59 @@
+{
+  "kind": "section",
+  "id": "article-row",
+  "purpose": "Show recent posts from one blog and link to the full blog",
+  "aliases": {
+    "en": [
+      "Latest articles"
+    ],
+    "zh": [
+      "最新文章"
+    ]
+  },
+  "modules": [
+    "B08"
+  ],
+  "slots": [
+    "body"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "*"
+  ],
+  "children": [],
+  "sources": {
+    "tone": "section.settings.tone",
+    "journal": "section.settings.journal",
+    "post_limit": "section.settings.post_limit",
+    "show_author": "section.settings.show_author",
+    "space_above": "section.settings.space_above",
+    "space_below": "section.settings.space_below",
+    "section_width": "section.settings.section_width",
+    "alignment": "section.settings.alignment"
+  },
+  "requires": {
+    "all": [
+      "enabled content"
+    ]
+  },
+  "empty": "omit, editor guidance only",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout"
+    ],
+    "ask": [
+      "missing or conflicting required shop value"
+    ],
+    "never": [
+      "invent claims"
+    ]
+  }
+}

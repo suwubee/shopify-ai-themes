@@ -17,12 +17,12 @@
 | A10 | 邮件订阅 | newsletter, signup | 页脚 | 是 | 开启页脚订阅或填写订阅标题 |
 | B01 | 可购主推 | hero, quick-action | H1 | 是 | 商品目录或指定商品 |
 | B02 | 场景图文 | hero | H1 或专题 | 是 | 主图与系列 |
-| B03 | 分类捷径 | shortcuts | H2 或系列总览 | 是 | 有商品的系列 |
+| B03 | 分类捷径 | shortcuts, collection-tiles | H2 或系列总览 | 是 | 有商品的系列 |
 | B04 | 按用途选购 | gift-finder | H2 | 否 | 需求及对应系列链接 |
 | B05 | 按预算选购 | navigation, shortcuts | H2 | 否 | 菜单链接到真实价格筛选 |
 | B06 | 热卖前五 | ranking | H5 | 否 | 按销量排序的系列、国家、时段和口径 |
 | B07 | 选购问答 | gift-finder | H4 | 否 | 问题和带链接的答案 |
-| B08 | 选购指南 | content | H4 后或 L7 | 否 | 审核过的指南内容 |
+| B08 | 选购指南 | content, picture-text, columns, article-row | H4 后或 L7 | 否 | 审核过的指南内容 |
 | B09 | 按场景搭配购 | lookbook | 专题或 S8 后 | 否 | 场景图与标注的在售商品 |
 | C01 | 搜索建议 | predictive-search | 搜索框下 | 是 | 搜索词和结果 |
 | C03 | 分类筛选 | filters | L3 | 是 | 店铺筛选项 |
@@ -43,7 +43,7 @@
 | E08 | 实时浏览 | viewers | S6 | 否 | 去重活跃人数及时间 |
 | E09 | 产地与认证 | origin | S6 或 S8 | 否 | 产地、对象、核实日期及凭证链接 |
 | E10 | 品牌比较 | comparison | 首页后段或 S8 | 否 | 对象、可比行、方法、日期及来源 |
-| F01 | 关键规格 | product, _product-card | S2 或卡片 | 是 | custom.key_spec 单行文本或有序列表，卡片数量由 spec_count 控制。 |
+| F01 | 关键规格 | product, _product-card, featured-product | S2 或卡片 | 是 | custom.key_spec 单行文本或有序列表，卡片数量由 spec_count 控制。 |
 | F02 | 实物尺度图 | gallery | S0 | 是 | 体现比例的商品媒体 |
 | F03 | 色卡与试色 | swatch | S4 或卡片 | 是 | 选项色样 |
 | F05 | 前后效果对照 | before-after | S8 | 否 | 两图、同条件说明及来源 |

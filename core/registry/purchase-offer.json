@@ -1,0 +1,52 @@
+{
+  "kind": "snippet",
+  "id": "purchase-offer",
+  "purpose": "Show one eligible offer before product options",
+  "aliases": {
+    "en": [
+      "Purchase offer"
+    ],
+    "zh": [
+      "购买优惠"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "S3"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "_offer",
+    "featured-product"
+  ],
+  "children": [],
+  "sources": {
+    "tiers": "variant.quantity_price_breaks",
+    "campaign": "item.metafields.custom.campaign.value"
+  },
+  "requires": {
+    "all": [
+      "enabled content"
+    ]
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout"
+    ],
+    "ask": [
+      "missing or conflicting required shop value"
+    ],
+    "never": [
+      "invent claims"
+    ]
+  }
+}

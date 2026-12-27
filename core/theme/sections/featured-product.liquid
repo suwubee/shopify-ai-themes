@@ -1,0 +1,202 @@
+{% liquid
+  assign item = section.settings.featured_item
+  # A request by section file name uses the product URL's selected variant.
+  if section.id == 'featured-product' and request.page_type == 'product'
+    assign item = product
+  endif
+%}
+{% if item != blank %}
+  {% assign direct = true %}
+  {% if item.gift_card? or item.metafields.custom.requires_customization.value == true %}
+    {% assign direct = false %}
+  {% endif %}
+  {% capture offer %}{% render 'purchase-offer', item: item, note: '', attributes: '' %}{% endcapture %}
+  {% capture extensions %}{% content_for 'blocks', closest.product: item %}{% endcapture %}
+  <div class="region" data-tone="{{ section.settings.tone }}"{% render 'section-layout', above: section.settings.space_above, below: section.settings.space_below, width: section.settings.section_width, alignment: section.settings.alignment, reading: false %} data-featured-product>
+    {% render 'purchase-view', product: item, host: section.id, featured: true, direct: direct, offer: offer, extensions: extensions %}
+  </div>
+{% elsif request.design_mode %}
+  <div class="wrap preview-cards">{{ 'editor.feature' | t }}</div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "t:components.featured-product",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:setup.featured-product"
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "t:fields.tone",
+      "options": [
+        {
+          "value": "page",
+          "label": "t:choices.tone_page"
+        },
+        {
+          "value": "soft",
+          "label": "t:choices.tone_soft"
+        },
+        {
+          "value": "ink",
+          "label": "t:choices.tone_ink"
+        },
+        {
+          "value": "brand",
+          "label": "t:choices.tone_brand"
+        },
+        {
+          "value": "accent",
+          "label": "t:choices.tone_accent"
+        },
+        {
+          "value": "tint_1",
+          "label": "t:choices.tone_tint_1"
+        },
+        {
+          "value": "tint_2",
+          "label": "t:choices.tone_tint_2"
+        },
+        {
+          "value": "tint_3",
+          "label": "t:choices.tone_tint_3"
+        },
+        {
+          "value": "tint_4",
+          "label": "t:choices.tone_tint_4"
+        },
+        {
+          "value": "tint_5",
+          "label": "t:choices.tone_tint_5"
+        },
+        {
+          "value": "tint_6",
+          "label": "t:choices.tone_tint_6"
+        }
+      ],
+      "info": "t:help.tone",
+      "default": "page"
+    },
+    {
+      "type": "product",
+      "id": "featured_item",
+      "label": "t:fields.featured_item",
+      "info": "t:help.featured_item"
+    },
+    {
+      "type": "select",
+      "id": "space_above",
+      "label": "t:fields.space_above",
+      "info": "t:help.space_above",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:choices.arrange_none"
+        },
+        {
+          "value": "small",
+          "label": "t:choices.arrange_small"
+        },
+        {
+          "value": "standard",
+          "label": "t:choices.arrange_standard"
+        },
+        {
+          "value": "large",
+          "label": "t:choices.arrange_large"
+        }
+      ],
+      "default": "standard"
+    },
+    {
+      "type": "select",
+      "id": "space_below",
+      "label": "t:fields.space_below",
+      "info": "t:help.space_below",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:choices.arrange_none"
+        },
+        {
+          "value": "small",
+          "label": "t:choices.arrange_small"
+        },
+        {
+          "value": "standard",
+          "label": "t:choices.arrange_standard"
+        },
+        {
+          "value": "large",
+          "label": "t:choices.arrange_large"
+        }
+      ],
+      "default": "standard"
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "t:fields.section_width",
+      "info": "t:help.section_width",
+      "options": [
+        {
+          "value": "reading",
+          "label": "t:choices.arrange_reading"
+        },
+        {
+          "value": "page",
+          "label": "t:choices.arrange_page"
+        },
+        {
+          "value": "full",
+          "label": "t:choices.arrange_full"
+        }
+      ],
+      "default": "page"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "t:fields.alignment",
+      "info": "t:help.alignment",
+      "options": [
+        {
+          "value": "start",
+          "label": "t:choices.arrange_start"
+        },
+        {
+          "value": "center",
+          "label": "t:choices.arrange_center"
+        }
+      ],
+      "default": "start"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    },
+    {
+      "type": "custom-liquid"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:components.featured-product"
+    }
+  ],
+  "disabled_on": {
+    "templates": [
+      "password"
+    ],
+    "groups": [
+      "header",
+      "footer",
+      "aside"
+    ]
+  }
+}
+{% endschema %}

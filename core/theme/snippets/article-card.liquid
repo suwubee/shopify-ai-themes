@@ -1,0 +1,21 @@
+{% doc %}
+  Link to a published article with an image and excerpt.
+  @param {article} post - Article in this blog.
+  @param {boolean} author - Include the author.
+  @param {boolean} nested - Under a blog heading.
+{% enddoc %}
+{% assign published = post.published_at | date: '%s' | plus: 0 %}
+{% assign now = 'now' | date: '%s' | plus: 0 %}
+{% if published > 0 and published <= now %}
+  <a class="tile" href="{{ post.url | escape }}">
+    {% if post.image != blank %}
+      {{ post.image | image_url: width: 920 | image_tag: loading: 'lazy', alt: '' }}
+    {% else %}
+      {% render 'storefront' %}
+    {% endif %}
+    {% render 'byline', post: post, author: author %}
+    {% if nested %}<h3>{{ post.title | escape }}</h3>{% else %}<h2>{{ post.title | escape }}</h2>{% endif %}
+    {% assign excerpt = post.excerpt_or_content | replace: '</p>', ' ' | replace: '</h2>', ' ' | strip_html | strip %}
+    {% if excerpt != blank %}<p>{{ excerpt | truncatewords: 22 | escape_once }}</p>{% endif %}
+  </a>
+{% endif %}

@@ -23,7 +23,8 @@
     "*"
   ],
   "parents": [
-    "product"
+    "product",
+    "purchase-view"
   ],
   "children": [],
   "sources": {

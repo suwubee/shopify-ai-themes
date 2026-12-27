@@ -2,6 +2,8 @@
 
 ## 0.1.0 (unreleased)
 
+- Added page layout presets and local spacing controls, collection tiles, article rows, publication details and moderated comment feedback. Added manual slides, external video on request, independent featured products, Custom Liquid and editor selection handling.
+
 - Initial MIT release candidate with Core, Joy, Market and Trail. Each builds a versioned upload archive with theme metadata and editing guides.
 - Added Trail’s hiking catalogue, three palettes and a fictional outdoor preview. Compare and Summary cards can show up to three measurements from a single value or list.
 - Tests discover themes and read layout settings from each build. New scaffolds include three presets. Scrolling shortcuts have navigation controls and desktop shelf widths account for fractional gaps.

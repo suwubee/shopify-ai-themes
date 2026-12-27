@@ -1,0 +1,54 @@
+{
+  "kind": "block",
+  "id": "_slide",
+  "purpose": "Show one picture and a heading with an optional action in the slideshow",
+  "aliases": {
+    "en": [
+      "Promotion slide"
+    ],
+    "zh": [
+      "推广幻灯片"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "body"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "slideshow"
+  ],
+  "children": [],
+  "sources": {
+    "image": "block.settings.image",
+    "phone_image": "block.settings.phone_image",
+    "title": "block.settings.title",
+    "label": "block.settings.label",
+    "link": "block.settings.link"
+  },
+  "requires": {
+    "all": [
+      "enabled content"
+    ]
+  },
+  "empty": "omit, editor guidance only",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout"
+    ],
+    "ask": [
+      "missing or conflicting required shop value"
+    ],
+    "never": [
+      "invent claims"
+    ]
+  }
+}

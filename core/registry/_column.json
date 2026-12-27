@@ -1,0 +1,54 @@
+{
+  "kind": "block",
+  "id": "_column",
+  "purpose": "Add a picture, heading, copy or link in one column",
+  "aliases": {
+    "en": [
+      "Column"
+    ],
+    "zh": [
+      "图文栏"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "body"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "columns"
+  ],
+  "children": [],
+  "sources": {
+    "image": "block.settings.image",
+    "title": "block.settings.title",
+    "text": "block.settings.text",
+    "label": "block.settings.label",
+    "link": "block.settings.link"
+  },
+  "requires": {
+    "all": [
+      "enabled content"
+    ]
+  },
+  "empty": "omit, editor guidance only",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout"
+    ],
+    "ask": [
+      "missing or conflicting required shop value"
+    ],
+    "never": [
+      "invent claims"
+    ]
+  }
+}

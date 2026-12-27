@@ -283,7 +283,8 @@
       "zh": "只列有商品的系列，留一个浏览其余分类的入口。"
     },
     "components": [
-      "shortcuts"
+      "shortcuts",
+      "collection-tiles"
     ],
     "slotZh": "H2 或系列总览",
     "onByDefault": true,
@@ -395,7 +396,10 @@
       "zh": "用审核过的选购建议，保留商品直达链接。"
     },
     "components": [
-      "content"
+      "content",
+      "picture-text",
+      "columns",
+      "article-row"
     ],
     "slotZh": "H4 后或 L7",
     "onByDefault": false,
@@ -1146,7 +1150,8 @@
     },
     "components": [
       "product",
-      "_product-card"
+      "_product-card",
+      "featured-product"
     ],
     "slotZh": "S2 或卡片",
     "onByDefault": true,

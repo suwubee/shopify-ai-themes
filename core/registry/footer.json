@@ -25,7 +25,8 @@
   "children": [
     "_footer-menu",
     "_footer-text",
-    "@app"
+    "@app",
+    "custom-liquid"
   ],
   "sources": {
     "tone": "section.settings.tone",

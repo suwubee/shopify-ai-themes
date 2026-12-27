@@ -1,0 +1,52 @@
+{
+  "kind": "snippet",
+  "id": "article-card",
+  "purpose": "Link to a published post with its date and excerpt",
+  "aliases": {
+    "en": [
+      "Article preview"
+    ],
+    "zh": [
+      "文章预览"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "body"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "blog",
+    "article-row"
+  ],
+  "children": [],
+  "sources": {
+    "picture": "post.image",
+    "excerpt": "post.excerpt_or_content"
+  },
+  "requires": {
+    "all": [
+      "enabled content"
+    ]
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout"
+    ],
+    "ask": [
+      "missing or conflicting required shop value"
+    ],
+    "never": [
+      "invent claims"
+    ]
+  }
+}

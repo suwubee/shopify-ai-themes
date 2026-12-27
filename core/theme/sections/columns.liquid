@@ -1,0 +1,201 @@
+{% capture items %}{% content_for 'blocks' %}{% endcapture %}
+{% assign items = items | strip %}
+{% if items != blank %}
+  <div class="region" data-tone="{{ section.settings.tone }}"{% render 'section-layout', above: section.settings.space_above, below: section.settings.space_below, width: section.settings.section_width, alignment: section.settings.alignment, reading: false %} data-editorial>
+    <div class="wrap story-grid">{{ items }}</div>
+  </div>
+{% elsif request.design_mode %}
+  <div class="wrap preview-cards">{{ 'editor.empty' | t }}</div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "t:components.columns",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:setup.columns"
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "t:fields.tone",
+      "options": [
+        {
+          "value": "page",
+          "label": "t:choices.tone_page"
+        },
+        {
+          "value": "soft",
+          "label": "t:choices.tone_soft"
+        },
+        {
+          "value": "ink",
+          "label": "t:choices.tone_ink"
+        },
+        {
+          "value": "brand",
+          "label": "t:choices.tone_brand"
+        },
+        {
+          "value": "accent",
+          "label": "t:choices.tone_accent"
+        },
+        {
+          "value": "tint_1",
+          "label": "t:choices.tone_tint_1"
+        },
+        {
+          "value": "tint_2",
+          "label": "t:choices.tone_tint_2"
+        },
+        {
+          "value": "tint_3",
+          "label": "t:choices.tone_tint_3"
+        },
+        {
+          "value": "tint_4",
+          "label": "t:choices.tone_tint_4"
+        },
+        {
+          "value": "tint_5",
+          "label": "t:choices.tone_tint_5"
+        },
+        {
+          "value": "tint_6",
+          "label": "t:choices.tone_tint_6"
+        }
+      ],
+      "info": "t:help.tone",
+      "default": "page"
+    },
+    {
+      "type": "select",
+      "id": "space_above",
+      "label": "t:fields.space_above",
+      "info": "t:help.space_above",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:choices.arrange_none"
+        },
+        {
+          "value": "small",
+          "label": "t:choices.arrange_small"
+        },
+        {
+          "value": "standard",
+          "label": "t:choices.arrange_standard"
+        },
+        {
+          "value": "large",
+          "label": "t:choices.arrange_large"
+        }
+      ],
+      "default": "standard"
+    },
+    {
+      "type": "select",
+      "id": "space_below",
+      "label": "t:fields.space_below",
+      "info": "t:help.space_below",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:choices.arrange_none"
+        },
+        {
+          "value": "small",
+          "label": "t:choices.arrange_small"
+        },
+        {
+          "value": "standard",
+          "label": "t:choices.arrange_standard"
+        },
+        {
+          "value": "large",
+          "label": "t:choices.arrange_large"
+        }
+      ],
+      "default": "standard"
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "t:fields.section_width",
+      "info": "t:help.section_width",
+      "options": [
+        {
+          "value": "reading",
+          "label": "t:choices.arrange_reading"
+        },
+        {
+          "value": "page",
+          "label": "t:choices.arrange_page"
+        },
+        {
+          "value": "full",
+          "label": "t:choices.arrange_full"
+        }
+      ],
+      "default": "page"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "t:fields.alignment",
+      "info": "t:help.alignment",
+      "options": [
+        {
+          "value": "start",
+          "label": "t:choices.arrange_start"
+        },
+        {
+          "value": "center",
+          "label": "t:choices.arrange_center"
+        }
+      ],
+      "default": "start"
+    }
+  ],
+  "enabled_on": {
+    "templates": [
+      "*"
+    ]
+  },
+  "max_blocks": 4,
+  "blocks": [
+    {
+      "type": "_column"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:components.columns",
+      "blocks": [
+        {
+          "type": "_column",
+          "settings": {
+            "title": "t:setup.column_idea",
+            "text": "t:setup.column_idea_text"
+          }
+        },
+        {
+          "type": "_column",
+          "settings": {
+            "title": "t:setup.column_details",
+            "text": "t:setup.column_details_text"
+          }
+        },
+        {
+          "type": "_column",
+          "settings": {
+            "title": "t:setup.column_step",
+            "text": "t:setup.column_step_text"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

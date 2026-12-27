@@ -1,0 +1,64 @@
+{
+  "kind": "section",
+  "id": "picture-text",
+  "purpose": "Pair a picture with a short story and an optional button",
+  "aliases": {
+    "en": [
+      "Picture beside text"
+    ],
+    "zh": [
+      "图文并排"
+    ]
+  },
+  "modules": [
+    "B08"
+  ],
+  "slots": [
+    "body"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "*"
+  ],
+  "children": [],
+  "sources": {
+    "tone": "section.settings.tone",
+    "image": "section.settings.image",
+    "picture_side": "section.settings.picture_side",
+    "phone_first": "section.settings.phone_first",
+    "framing": "section.settings.framing",
+    "title": "section.settings.title",
+    "text": "section.settings.text",
+    "label": "section.settings.label",
+    "link": "section.settings.link",
+    "space_above": "section.settings.space_above",
+    "space_below": "section.settings.space_below",
+    "section_width": "section.settings.section_width",
+    "alignment": "section.settings.alignment"
+  },
+  "requires": {
+    "all": [
+      "enabled content"
+    ]
+  },
+  "empty": "omit, editor guidance only",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout"
+    ],
+    "ask": [
+      "missing or conflicting required shop value"
+    ],
+    "never": [
+      "invent claims"
+    ]
+  }
+}

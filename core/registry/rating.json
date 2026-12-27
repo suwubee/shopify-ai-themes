@@ -26,7 +26,8 @@
   "parents": [
     "_product-card",
     "product",
-    "review-summary"
+    "review-summary",
+    "purchase-view"
   ],
   "children": [],
   "sources": {

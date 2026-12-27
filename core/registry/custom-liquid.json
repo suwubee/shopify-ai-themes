@@ -1,0 +1,55 @@
+{
+  "kind": "section",
+  "id": "custom-liquid",
+  "purpose": "Place trusted code in a separate section on this page",
+  "aliases": {
+    "en": [
+      "Custom Liquid"
+    ],
+    "zh": [
+      "自定义 Liquid"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "body"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "*"
+  ],
+  "children": [],
+  "sources": {
+    "tone": "section.settings.tone",
+    "custom_liquid": "section.settings.custom_liquid",
+    "space_above": "section.settings.space_above",
+    "space_below": "section.settings.space_below",
+    "section_width": "section.settings.section_width",
+    "alignment": "section.settings.alignment"
+  },
+  "requires": {
+    "all": [
+      "enabled content"
+    ]
+  },
+  "empty": "omit, editor guidance only",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout"
+    ],
+    "ask": [
+      "missing or conflicting required shop value"
+    ],
+    "never": [
+      "insert unreviewed code or personal data"
+    ]
+  }
+}

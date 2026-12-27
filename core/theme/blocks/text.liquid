@@ -1,9 +1,11 @@
 {% doc %}
   Publish merchant rich text. No parameters.
 {% enddoc %}
-{% if block.settings.text != blank or request.design_mode %}
+{% assign plain = block.settings.text | strip_html | replace: '&nbsp;', ' ' | strip %}
+{% if plain != blank or request.design_mode %}
   {% assign hint = 'editor.empty' | t %}
-  {% assign content = block.settings.text | default: hint %}
+  {% assign content = block.settings.text %}
+  {% if plain == blank %}{% assign content = hint %}{% endif %}
   <div {{ block.shopify_attributes }}>{% render 'prose', content: content %}</div>
 {% endif %}
 

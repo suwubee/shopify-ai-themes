@@ -1,0 +1,210 @@
+{% assign journal = section.settings.journal %}
+{% capture cards %}
+  {% assign shown = 0 %}
+  {% if journal != blank %}
+    {% for post in journal.articles %}
+      {% capture card %}{% render 'article-card', post: post, nested: true, author: section.settings.show_author %}{% endcapture %}
+      {% assign card = card | strip %}
+      {% if card == blank %}{% continue %}{% endif %}
+      {{ card }}
+      {% assign shown = shown | plus: 1 %}
+      {% if shown == section.settings.post_limit %}{% break %}{% endif %}
+    {% endfor %}
+  {% endif %}
+{% endcapture %}
+{% if shown > 0 %}
+  <div class="region" data-tone="{{ section.settings.tone }}"{% render 'section-layout', above: section.settings.space_above, below: section.settings.space_below, width: section.settings.section_width, alignment: section.settings.alignment, reading: false %} data-editorial>
+    <div class="wrap">
+      <h2><a class="journal-link" href="{{ journal.url | escape }}">{{ journal.title | escape }} {% render 'icon', name: 'arrow' %}</a></h2>
+      <div class="tiles stories journal-row">{{ cards }}</div>
+    </div>
+  </div>
+{% elsif request.design_mode %}
+  <div class="wrap preview-cards">{{ 'editor.posts' | t }}</div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "t:components.article-row",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:setup.article-row"
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "t:fields.tone",
+      "options": [
+        {
+          "value": "page",
+          "label": "t:choices.tone_page"
+        },
+        {
+          "value": "soft",
+          "label": "t:choices.tone_soft"
+        },
+        {
+          "value": "ink",
+          "label": "t:choices.tone_ink"
+        },
+        {
+          "value": "brand",
+          "label": "t:choices.tone_brand"
+        },
+        {
+          "value": "accent",
+          "label": "t:choices.tone_accent"
+        },
+        {
+          "value": "tint_1",
+          "label": "t:choices.tone_tint_1"
+        },
+        {
+          "value": "tint_2",
+          "label": "t:choices.tone_tint_2"
+        },
+        {
+          "value": "tint_3",
+          "label": "t:choices.tone_tint_3"
+        },
+        {
+          "value": "tint_4",
+          "label": "t:choices.tone_tint_4"
+        },
+        {
+          "value": "tint_5",
+          "label": "t:choices.tone_tint_5"
+        },
+        {
+          "value": "tint_6",
+          "label": "t:choices.tone_tint_6"
+        }
+      ],
+      "info": "t:help.tone",
+      "default": "page"
+    },
+    {
+      "type": "blog",
+      "id": "journal",
+      "label": "t:fields.journal",
+      "info": "t:help.journal"
+    },
+    {
+      "type": "range",
+      "id": "post_limit",
+      "label": "t:fields.post_limit",
+      "info": "t:help.post_limit",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "checkbox",
+      "id": "show_author",
+      "label": "t:fields.show_author",
+      "info": "t:help.show_author",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "space_above",
+      "label": "t:fields.space_above",
+      "info": "t:help.space_above",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:choices.arrange_none"
+        },
+        {
+          "value": "small",
+          "label": "t:choices.arrange_small"
+        },
+        {
+          "value": "standard",
+          "label": "t:choices.arrange_standard"
+        },
+        {
+          "value": "large",
+          "label": "t:choices.arrange_large"
+        }
+      ],
+      "default": "standard"
+    },
+    {
+      "type": "select",
+      "id": "space_below",
+      "label": "t:fields.space_below",
+      "info": "t:help.space_below",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:choices.arrange_none"
+        },
+        {
+          "value": "small",
+          "label": "t:choices.arrange_small"
+        },
+        {
+          "value": "standard",
+          "label": "t:choices.arrange_standard"
+        },
+        {
+          "value": "large",
+          "label": "t:choices.arrange_large"
+        }
+      ],
+      "default": "standard"
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "t:fields.section_width",
+      "info": "t:help.section_width",
+      "options": [
+        {
+          "value": "reading",
+          "label": "t:choices.arrange_reading"
+        },
+        {
+          "value": "page",
+          "label": "t:choices.arrange_page"
+        },
+        {
+          "value": "full",
+          "label": "t:choices.arrange_full"
+        }
+      ],
+      "default": "page"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "t:fields.alignment",
+      "info": "t:help.alignment",
+      "options": [
+        {
+          "value": "start",
+          "label": "t:choices.arrange_start"
+        },
+        {
+          "value": "center",
+          "label": "t:choices.arrange_center"
+        }
+      ],
+      "default": "start"
+    }
+  ],
+  "enabled_on": {
+    "templates": [
+      "*"
+    ]
+  },
+  "presets": [
+    {
+      "name": "t:components.article-row"
+    }
+  ]
+}
+{% endschema %}

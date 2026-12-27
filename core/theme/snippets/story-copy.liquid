@@ -1,0 +1,11 @@
+{% doc %}
+  Present a heading, rich text and a labelled destination.
+  @param {string} title - Heading.
+  @param {string} text - Merchant rich text.
+  @param {string} label - Link text.
+  @param {string} link - Link destination.
+{% enddoc %}
+{% assign plain = text | strip_html | replace: '&nbsp;', ' ' | strip %}
+{% if title != blank %}<h2>{{ title | escape }}</h2>{% endif %}
+{% if plain != blank %}{% render 'prose', content: text %}{% endif %}
+{% if label != blank and link != blank %}<a class="button" href="{{ link | escape }}">{{ label | escape }}</a>{% endif %}

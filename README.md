@@ -35,7 +35,7 @@ Screenshots use the fictional showroom, trail and marketing fixtures. Demo inven
 3. Try “Use forest green for primary actions and keep the rest of my colours.” Ask Sidekick in a supported editing surface or change the Brand setting in the palette. The [editing guide](docs/AI_EDITING.md) explains classic editor and Canvas differences. Review changes before publishing.
 4. Test a real variant, a sold-out item, shipping, language, cart and checkout handoff on a phone. An offer shown in the theme still needs an active discount in Shopify.
 
-[38 phrases](prompts/sidekick-phrases.md) · [Recolour](prompts/recolor.md) · [Seasonal changes](prompts/season.md) · [Add a component](prompts/add-component.md)
+[47 phrases](prompts/sidekick-phrases.md) · [Recolour](prompts/recolor.md) · [Seasonal changes](prompts/season.md) · [Add a component](prompts/add-component.md)
 
 ## How it fits together
 
@@ -58,6 +58,8 @@ Shared Liquid, settings and native forms     Component registry + schemas
 | Preserve edits on upgrade | Differences from the installed version | Three-way merge into a fresh draft, with a conflict report |
 
 Themes vary. Many already provide schemes and blocks. The difference here is the published [map by slot](docs/COMPONENT_MAP.md), [machine-readable catalogue](docs/component-map.json) and repeatable checks.
+
+**Page layouts** include Picture beside text, Equal columns, Rich text, Collection tiles, Latest articles, manual Promotional slides, Video demonstration, Featured product and Custom Liquid. Add only the sections you need. Shared controls change spacing, width and alignment locally.
 
 **Marketing** includes coupons, real deadlines, promises, FAQs, step cards, comparisons, before-and-after sliders, shoppable scenes, testimonials, signup, video, rankings, measurements, review summaries and optional browsing history. The [status ledger](docs/COMPONENT_STATUS.md) covers 80 needs, including 39 built, 15 shared and 26 requiring future work, apps or other surfaces. It also records 12 declined designs and alternatives. See [marketing data](docs/MARKETING.md) before connecting claims.
 

@@ -19,7 +19,8 @@
   ],
   "parents": [
     "list-collections",
-    "search"
+    "search",
+    "collection-tiles"
   ],
   "children": [],
   "sources": {

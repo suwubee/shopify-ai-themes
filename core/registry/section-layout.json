@@ -1,0 +1,67 @@
+{
+  "kind": "snippet",
+  "id": "section-layout",
+  "purpose": "Apply local spacing, width and alignment only when changed",
+  "aliases": {
+    "en": [
+      "Section spacing and width"
+    ],
+    "zh": [
+      "区段间距和宽度"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "body"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "_blocks",
+    "article-row",
+    "article",
+    "blog",
+    "collection-tiles",
+    "columns",
+    "contact",
+    "content",
+    "coupon",
+    "custom-liquid",
+    "featured-product",
+    "featured-products",
+    "gift-finder",
+    "hero",
+    "page",
+    "picture-text",
+    "product-details",
+    "services",
+    "shortcuts",
+    "slideshow"
+  ],
+  "children": [],
+  "sources": {},
+  "requires": {
+    "all": [
+      "enabled content"
+    ]
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout"
+    ],
+    "ask": [
+      "missing or conflicting required shop value"
+    ],
+    "never": [
+      "invent claims"
+    ]
+  }
+}

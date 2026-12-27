@@ -3,15 +3,31 @@
 {% enddoc %}
 {% capture panel %}
   {% assign film = block.settings.film %}
-  {% if film != blank and film.preview_image %}
-    <details class="film">
-      <summary>
-        {{ film.preview_image | image_url: width: 1440 | image_tag: loading: 'lazy', alt: '' }}
-        <span>{{ block.settings.heading | default: film.alt | escape }}</span>
-        <span class="play">{% render 'icon', name: 'play' %}<span>{{ 'marketing.play' | t }}</span></span>
-      </summary>
-      {{ film | video_tag: controls: true, playsinline: true, preload: 'none' }}
-    </details>
+  {% assign remote = block.settings.external_film %}
+  {% assign title = block.settings.heading %}
+  {% assign poster = block.settings.poster %}
+  {% if film != blank %}
+    {% assign poster = poster | default: film.preview_image %}
+    {% assign title = title | default: film.alt %}
+  {% endif %}
+  {% if poster != blank %}
+    {% if film != blank or remote != blank and title != blank %}
+      <details class="film">
+        <summary>
+          {{ poster | image_url: width: 1440 | image_tag: loading: 'lazy', alt: '' }}
+          <span>{{ title | escape }}</span>
+          <span class="play">{% render 'icon', name: 'play' %}<span>{{ 'marketing.play' | t }}</span></span>
+        </summary>
+        {% if film != blank %}
+          {{ film | video_tag: controls: true, playsinline: true, preload: 'none' }}
+        {% else %}
+          <template>
+            <iframe title="{{ title | escape }}" allowfullscreen src="{% if remote.type == 'youtube' %}https://www.youtube-nocookie.com/embed/{{ remote.id | escape }}{% else %}https://player.vimeo.com/video/{{ remote.id | escape }}?dnt=1{% endif %}"></iframe>
+          </template>
+          <a href="{{ remote | escape }}">{{ 'general.watch' | t }}</a>
+        {% endif %}
+      </details>
+    {% endif %}
   {% endif %}
 {% endcapture %}
 {% assign panel = panel | strip %}
@@ -91,10 +107,26 @@
       "info": "t:help.film"
     },
     {
+      "type": "video_url",
+      "id": "external_film",
+      "label": "t:fields.external_film",
+      "info": "t:help.external_film",
+      "accept": [
+        "youtube",
+        "vimeo"
+      ]
+    },
+    {
+      "type": "image_picker",
+      "id": "poster",
+      "label": "t:fields.poster",
+      "info": "t:help.poster"
+    },
+    {
       "type": "text",
       "id": "heading",
-      "label": "t:fields.heading",
-      "info": "t:help.heading"
+      "label": "t:fields.movie_title",
+      "info": "t:help.movie_title"
     },
     {
       "type": "select",

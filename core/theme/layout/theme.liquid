@@ -11,7 +11,7 @@
       {{ 'shortcuts.css' | asset_url | stylesheet_tag }}
     {% endif %}
     {{ 'cart.css' | asset_url | stylesheet_tag }}
-    {% if request.page_type == 'product' %}{{ 'product.css' | asset_url | stylesheet_tag }}{% endif %}
+    {% if request.page_type == 'product' or request.design_mode or content_for_layout contains 'data-featured-product' %}{{ 'product.css' | asset_url | stylesheet_tag }}{% endif %}
     {% if request.page_type == 'collection' or request.page_type == 'search' %}{{ 'browse.css' | asset_url | stylesheet_tag }}{% endif %}
     {% liquid
       assign showcase = false
@@ -34,13 +34,20 @@
     {% if showcase or settings.remember_products %}
       <script type="module" src="{{ 'marketing.js' | asset_url }}"></script>
     {% endif %}
+    {% if request.design_mode or content_for_layout contains 'data-editorial' or content_for_layout contains 'data-layout=' %}
+      {{ 'editorial.css' | asset_url | stylesheet_tag }}
+    {% endif %}
+    {% if request.design_mode or content_for_layout contains '<promo-slides' %}
+      <script type="module" src="{{ 'slides.js' | asset_url }}"></script>
+    {% endif %}
+    {% if request.design_mode %}<script type="module" src="{{ 'editor.js' | asset_url }}"></script>{% endif %}
     {{ 'skin.css' | asset_url | stylesheet_tag }}
     <script type="module" src="{{ 'theme.js' | asset_url }}"></script>
     <script type="module" src="{{ 'cart.js' | asset_url }}"></script>
     {% if request.page_type == 'collection' or request.page_type == 'search' %}
       <script type="module" src="{{ 'browse.js' | asset_url }}"></script>
     {% endif %}
-    {% if request.page_type == 'product' %}<script type="module" src="{{ 'product.js' | asset_url }}"></script>{% endif %}
+    {% if request.page_type == 'product' or request.design_mode or content_for_layout contains 'data-featured-product' %}<script type="module" src="{{ 'product.js' | asset_url }}"></script>{% endif %}
   </head>
   <body data-money="{{ 123456789 | money | strip_html | escape }}">
     {% if settings.remember_products %}

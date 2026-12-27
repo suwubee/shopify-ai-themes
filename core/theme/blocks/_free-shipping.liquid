@@ -3,7 +3,10 @@
 {% enddoc %}
 {% capture message %}{% render 'commerce-facts', mode: 'shipping' %}{% endcapture %}
 {% assign message = message | strip %}
-{% if message != blank %}<div {{ block.shopify_attributes }}>{{ message }}</div>{% endif %}
+{% if message != blank %}<div {{ block.shopify_attributes }}>{{ message }}</div>
+{% elsif request.design_mode %}
+  <div class="preview-cards shipping-hint" {{ block.shopify_attributes }}>{{ 'editor.shipping' | t }}</div>
+{% endif %}
 
 {% schema %}
 {

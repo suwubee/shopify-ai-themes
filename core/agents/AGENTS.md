@@ -29,7 +29,15 @@ Write new copy in the shop’s primary language. Read existing merchant copy or 
 | FAQ, 常见问题 | faq + _question below purchase controls in product or product-details | Complete question and answer pairs. Ask for missing policy text. |
 | Size chart, 尺码 | size-guide | Page or measured table and exact option name. |
 | Before-after, 前后对比 | before-after | Two images, matching conditions and source. |
-| Video, 视频 | video | Permitted clip with poster. Play on request. |
+| Picture beside text, 图文并排 | picture-text | picture_side and phone_first are independent. Supply the image and copy. |
+| Equal columns, 等宽分栏 | columns + _column | Two to four separate stories. Omit incomplete links. |
+| Rich text, 富文本 | content with heading, text and button | Use section_width, alignment, space_above and space_below locally. |
+| Collection tiles, 系列图块 | collection-tiles | selection in order, empty for automatic. Only populated collections. |
+| Latest articles, 最新文章 | article-row | journal, post_limit and optional show_author. Use published posts. |
+| Slides, 手动轮播 | slideshow + _slide | Up to six, optional phone_image, no automatic movement. |
+| Video, 视频 | video in content | Captioned upload or YouTube/Vimeo link with poster and title. Play on request. |
+| Featured product, 推荐单品 | featured-product | Set featured_item. Mark mandatory extra input with custom.requires_customization. Keep variant changes local. |
+| Custom Liquid, 自定义代码 | custom-liquid section or block | Use supplied, reviewed Liquid only. Protect privacy, keyboard access and form boundaries. |
 | Best sellers, 热卖榜 | ranking | Net sales order, market, period and basis. |
 | Newsletter, 订阅 | newsletter | Signup title, consent and unsubscribe route. |
 | Recently viewed, 最近浏览 | recently-viewed | remember_products and preference consent. |
@@ -107,6 +115,7 @@ Use the file kind and ID below. A snippet is rendered by its caller. Check the h
 - `blocks/_announcement` · Announcement, notice bar / 公告、公告条 · announcement · A01
 - `blocks/_answer` · Gift choice / 选礼选项 · H4
 - `sections/_blocks` · Theme blocks, generated section / 主题区块、生成的区块 · body
+- `blocks/_column` · Column / 图文栏 · body
 - `blocks/_faq` · Question and answer / 常见问题 · S8 · F10
 - `blocks/_footer-menu` · Footer menu / 页脚菜单 · footer
 - `blocks/_footer-text` · Contact information / 联系信息 · footer · A09
@@ -115,16 +124,21 @@ Use the file kind and ID below. A snippet is rendered by its caller. Check the h
 - `blocks/_product-card` · Product card, product tile, Card measurements / 商品卡片、商品格、卡片规格 · card · C08 F01
 - `blocks/_promise` · Promise / 承诺 · H7 S6 · G05
 - `blocks/_question` · Question and answer / 问题与答案 · S8 H7 L7 · F10
+- `blocks/_slide` · Promotion slide / 推广幻灯片 · body
 - `blocks/_step` · Instruction step / 操作步骤 · S8 H4 L7 · F06
 - `snippets/add-ons` · Related items / 关联商品 · bag S9 S10 · G07 G08
+- `snippets/article-card` · Article preview / 文章预览 · body
+- `sections/article-row` · Latest articles / 最新文章 · body · B08
 - `sections/article` · Article / 文章 · body
 - `snippets/badge` · Product label, sale label / 商品标签、促销角标 · card · C05
 - `blocks/before-after` · Before and after / 前后对照 · S8 H7 · F05
 - `blocks/coupon` · Coupon / 优惠码 · H4 S3 · A05 D07
+- `blocks/custom-liquid` · Custom Liquid block / 自定义 Liquid 区块 · body
 - `sections/blog` · Blog / 博客 · body
 - `blocks/box-contents` · In the box / 包装清单 · S8 · F08
 - `blocks/button` · Button, call to action / 按钮、行动按钮 · body
 - `snippets/buy-button` · Add to cart / 加入购物车 · S5
+- `snippets/byline` · Publication date / 发布日期 · body
 - `snippets/campaign` · Campaign window / 活动时段 · S3 H4 · D06 D07
 - `snippets/cart-body` · Cart content / 购物车内容 · bag
 - `sections/cart-drawer` · Cart drawer, Drawer apps / 购物车抽屉、抽屉应用 · bag
@@ -134,16 +148,20 @@ Use the file kind and ID below. A snippet is rendered by its caller. Check the h
 - `snippets/catalog` · Default shelf / 默认货架 · body
 - `snippets/choices` · Variant picker / 规格选项 · S4
 - `snippets/collection-tile` · Collection preview / 系列预览 · body
+- `sections/collection-tiles` · Collection tiles / 系列图块 · H2 body · B03
 - `sections/collection` · Collection / 商品系列 · L3 L4 L5 L6
+- `sections/columns` · Equal columns / 等宽分栏 · body · B08
 - `snippets/commerce-facts` · Store terms, Returns / 交易信息、退货 · H7 S6 bag · A02 G04 G05 G06
 - `blocks/comparison` · Compare / 对比 · S8 H7 · E10
 - `sections/contact` · Contact form / 联系表单 · body · A09
 - `sections/content` · Custom content, page builder / 自定义内容、自定义排版 · body · B08
 - `sections/coupon` · Coupon code / 优惠码 · H4 · A05 D07
+- `sections/custom-liquid` · Custom Liquid / 自定义 Liquid · body
 - `blocks/deadline` · Countdown to a real date / 真实活动倒计时 · H4 S3 · D06
 - `blocks/delivery` · Delivery / 配送 · S6 · G04
 - `snippets/divider` · Divider, section separator / 分隔线、分隔线 · footer
 - `blocks/faq` · FAQs, Frequently asked questions / 常见问题 · S8 H7 L7 · F10
+- `sections/featured-product` · Featured product / 推荐单品 · body S0 S5 · F01
 - `sections/featured-products` · Featured products, product shelf / 精选商品、商品货架 · H3 H6 L6 bag
 - `snippets/filters` · Filters / 筛选 · L3 · C03 C04
 - `sections/footer` · Store footer, bottom links / 店铺页脚、底部链接 · footer
@@ -169,6 +187,7 @@ Use the file kind and ID below. A snippet is rendered by its caller. Check the h
 - `snippets/pagination` · Pagination / 分页 · L5
 - `sections/password` · Password / 密码 · body
 - `snippets/pickup` · Local pickup / 到店自提 · S6
+- `sections/picture-text` · Picture beside text / 图文并排 · body · B08
 - `snippets/placeholders` · Editor samples / 编辑器示意图 · body
 - `sections/predictive-search` · Search suggestions / 搜索建议 · listing · C01
 - `snippets/price` · Price, sale price / 价格、促销价 · card · D02
@@ -178,6 +197,8 @@ Use the file kind and ID below. A snippet is rendered by its caller. Check the h
 - `sections/product` · Product purchase / 商品购买 · S0 S1 S2 S3 S4 S5 S6 · F01
 - `blocks/promises` · Service promises / 服务承诺 · H7 S6 · G05
 - `snippets/prose` · Rich text / 富文本 · body
+- `snippets/purchase-offer` · Purchase offer / 购买优惠 · S3
+- `snippets/purchase-view` · Product and purchase controls / 商品和购买控件 · S0 S5
 - `snippets/quantity-breaks` · Volume pricing / 数量折扣 · S3 · D03
 - `snippets/quantity` · Quantity / 数量 · S1
 - `snippets/quick-action` · Quick purchase / 快捷购买 · H1 card · C08 G01 B01
@@ -189,15 +210,18 @@ Use the file kind and ID below. A snippet is rendered by its caller. Check the h
 - `blocks/review-summary` · Review summary / 评价概览 · S7 · E01 E02
 - `snippets/search-field` · Find products / 搜索商品 · header
 - `sections/search` · Search results / 搜索结果 · L3 L4 L5 L6
+- `snippets/section-layout` · Section spacing and width / 区段间距和宽度 · body
 - `sections/services` · Delivery and returns / 配送与退货 · H7 · G05
 - `sections/shortcuts` · Collection links / 系列快捷入口 · H2 · A04 B03 B05
 - `snippets/signup` · Email signup / 邮件注册 · footer H7 · A10
 - `blocks/size-guide` · Size guide / 尺码指南 · S4 S8
+- `sections/slideshow` · Promotional slides / 手动轮播 · body H1
 - `blocks/specs` · Specifications / 规格参数 · S8 · F09
 - `blocks/steps` · How it works / 使用步骤 · S8 H4 L7 · F06
 - `snippets/sticky-buy` · Mobile purchase / 手机购买栏 · S5 · G03
 - `blocks/stock` · Low stock / 库存提醒 · S6 · C05
 - `snippets/storefront` · Shop illustration / 店铺插画 · H1
+- `snippets/story-copy` · Story and action / 图文和按钮 · body
 - `snippets/swatch` · Option sample / 色样 · S4 card · F03
 - `blocks/testimonial` · Customer voices / 顾客心声 · S7 H7 · E03
 - `blocks/text` · Text, description / 文字、说明文案 · body

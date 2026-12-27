@@ -27,7 +27,8 @@
     "buy-button",
     "predictive-search",
     "product",
-    "product-row"
+    "product-row",
+    "purchase-view"
   ],
   "children": [],
   "sources": {

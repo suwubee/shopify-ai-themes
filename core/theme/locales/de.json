@@ -17,7 +17,11 @@
     "account": "Konto",
     "instagram": "Instagram",
     "facebook": "Facebook",
-    "youtube": "YouTube"
+    "youtube": "YouTube",
+    "slides": "Aktionen",
+    "watch": "Auf der Originalseite ansehen",
+    "previous_slide": "Vorherige Aktion",
+    "next_slide": "Nächste Aktion"
   },
   "hero": {
     "title": "Für jeden Tag",
@@ -70,7 +74,12 @@
   "editor": {
     "empty": "Inhalt hinzufügen",
     "shelf": "Wähle eine größere Kollektion oder überspringe weniger Produkte.",
-    "card": "Hier erscheint eine Produktkarte, sobald Produkte vorhanden sind."
+    "card": "Hier erscheint eine Produktkarte, sobald Produkte vorhanden sind.",
+    "posts": "Wähle einen Blog mit veröffentlichten Beiträgen.",
+    "slide": "Füge ein Bild, eine Überschrift oder einen benannten Link hinzu.",
+    "feature": "Wähle ein Produkt mit Bildern und Kaufoptionen.",
+    "code": "Vertrauenswürdiges Liquid einfügen und Ergebnis prüfen.",
+    "shipping": "Lege die Versandfreigrenze fest und lege ein Produkt in den Warenkorb."
   },
   "cart": {
     "empty": "Ihr Warenkorb ist leer",
@@ -117,7 +126,8 @@
     "subscribe": "Abonnieren",
     "subscribed": "Danke für die Anmeldung.",
     "consent": "Mit der Anmeldung stimmen Sie dem Erhalt von Werbe-E-Mails zu. Sie können sich jederzeit abmelden.",
-    "signoff": "Danke für deinen Besuch."
+    "signoff": "Danke für deinen Besuch.",
+    "pending": "Danke. Dein Kommentar wartet auf Freigabe."
   },
   "gift": {
     "title": "Geschenkgutschein",
@@ -177,7 +187,7 @@
     "lookbook": "Den Look kaufen · Bitte geprüfte Angaben ergänzen.",
     "testimonial": "Freigegebenes Zitat und Namen eingeben. Link optional.",
     "newsletter": "Newsletter · Bitte geprüfte Angaben ergänzen.",
-    "video": "Video · Bitte geprüfte Angaben ergänzen.",
+    "video": "Film hochladen oder YouTube- oder Vimeo-Link mit Titel und Titelbild hinzufügen. Untertitel vorsehen.",
     "ranking": "Top fünf · Bitte geprüfte Angaben ergänzen.",
     "specs": "Technische Daten · Bitte geprüfte Angaben ergänzen.",
     "box-contents": "Lieferumfang · Bitte geprüfte Angaben ergänzen.",

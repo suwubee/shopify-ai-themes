@@ -42,6 +42,15 @@ Supply the page, primary language, real facts and any text in brackets. Paste on
 | Put [message and link] above navigation. | Shared announcement |
 | Use the existing newsletter below the FAQ. | Newsletter placement with consent |
 | In the theme settings, remember viewed products with consent and add Recently viewed below the product details. | Preference consent and history block |
+| Add Picture beside text below the first shelf with [picture], [heading] and [copy]. Put the picture on the right and the text first on phones. | A responsive split with phone reading order |
+| Use Equal columns for [three subjects], each with its own picture and labelled link. | Three columns that stack on phones |
+| Add Rich text with [copy], centre it at reading width and leave a small space above. | Local spacing, measure and alignment |
+| Add Collection tiles for [collections] in this order. | Populated collections in the supplied order |
+| Show the latest three articles from [blog] with authors. | Latest articles with publication dates |
+| Add Promotional slides with [pictures, phone pictures, headings and links]. | Manual slides with optional phone art |
+| Show [captioned film link] with [poster and title] after the story. | Video demonstration, loaded on request |
+| Add Featured product for [product] below the story and keep its purchase options. | Independent gallery and form, or the product link for extra input |
+| Use this reviewed [Liquid] in a Custom Liquid section below the article. | Advanced placement, verify output in a draft |
 
 Check the changed instance on phone and desktop. Compare untouched pages, test the action and verify every claim before publishing.
 

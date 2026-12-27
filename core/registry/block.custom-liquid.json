@@ -1,0 +1,59 @@
+{
+  "kind": "block",
+  "id": "custom-liquid",
+  "purpose": "Place trusted Liquid alongside app blocks in this area",
+  "aliases": {
+    "en": [
+      "Custom Liquid block"
+    ],
+    "zh": [
+      "自定义 Liquid 区块"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "body"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "content",
+    "_blocks",
+    "page",
+    "product",
+    "featured-product",
+    "product-details",
+    "cart",
+    "cart-drawer",
+    "footer",
+    "group"
+  ],
+  "children": [],
+  "sources": {
+    "custom_liquid": "block.settings.custom_liquid"
+  },
+  "requires": {
+    "all": [
+      "enabled content"
+    ]
+  },
+  "empty": "omit, editor guidance only",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout"
+    ],
+    "ask": [
+      "missing or conflicting required shop value"
+    ],
+    "never": [
+      "insert unreviewed code or personal data"
+    ]
+  }
+}

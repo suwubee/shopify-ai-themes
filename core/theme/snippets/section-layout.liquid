@@ -1,0 +1,11 @@
+{% doc %}
+  Preserve theme spacing until a local choice overrides it.
+  @param {string} above - Space above.
+  @param {string} below - Space below.
+  @param {string} width - Content measure.
+  @param {boolean} [reading] - A reading column is the normal width here.
+  @param {string} alignment - Text alignment.
+{% enddoc %}
+{%- assign normal = 'page' -%}
+{%- if reading == true %}{% assign normal = 'reading' %}{% endif -%}
+{%- unless above == 'standard' and below == 'standard' and width == normal and alignment == 'start' %} data-layout="{{ width }}" data-above="{{ above }}" data-below="{{ below }}" data-align="{{ alignment }}"{% endunless -%}

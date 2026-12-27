@@ -6,7 +6,7 @@ Use a trusted local command that reads one UTF-8 request from stdin, edits the w
 AGENT_CMD='my-local-agent --stdin' node evals/run.mjs joy
 ```
 
-Omit the theme argument for core. Each of the 15 requests starts in a fresh copy of the build, including the storefront guides. Each command has five minutes. It runs with your shell permissions and environment. The copy isolates edits between trials, **it is not a security sandbox**. Use a restricted environment with fictional data, and authorise any model usage separately.
+Omit the theme argument for core. Each of the 19 requests starts in a fresh copy of the build, including the storefront guides. Each command has five minutes. It runs with your shell permissions and environment. The copy isolates edits between trials, **it is not a security sandbox**. Use a restricted environment with fictional data, and authorise any model usage separately.
 
 The table gives pass, changed files and the first problem. A failure sets a nonzero exit code. The printed temporary directory holds the baseline, per-case theme, reply, stderr and binary-capable Git diff. Keep those local. Copy the folder to private storage to retain an experiment.
 

@@ -30,7 +30,8 @@
     "_free-shipping",
     "delivery",
     "product",
-    "services"
+    "services",
+    "purchase-view"
   ],
   "children": [],
   "sources": {

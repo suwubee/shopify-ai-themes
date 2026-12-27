@@ -1,0 +1,59 @@
+{
+  "kind": "section",
+  "id": "collection-tiles",
+  "purpose": "Link to populated collections in the chosen order or show up to six automatically",
+  "aliases": {
+    "en": [
+      "Collection tiles"
+    ],
+    "zh": [
+      "系列图块"
+    ]
+  },
+  "modules": [
+    "B03"
+  ],
+  "slots": [
+    "H2",
+    "body"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "*"
+  ],
+  "children": [],
+  "sources": {
+    "tone": "section.settings.tone",
+    "title": "section.settings.title",
+    "selection": "section.settings.selection",
+    "space_above": "section.settings.space_above",
+    "space_below": "section.settings.space_below",
+    "section_width": "section.settings.section_width",
+    "alignment": "section.settings.alignment"
+  },
+  "requires": {
+    "all": [
+      "nonempty collection"
+    ]
+  },
+  "empty": "omit, editor guidance only",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout"
+    ],
+    "ask": [
+      "missing or conflicting required shop value"
+    ],
+    "never": [
+      "invent claims"
+    ]
+  }
+}

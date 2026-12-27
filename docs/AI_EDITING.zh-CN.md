@@ -22,6 +22,8 @@ Shopify 说明 Canvas 的 Sidekick 会读取主题根目录的 [AGENTS.md](https
 
 Shopify 的[调色板设置](https://shopify.dev/docs/storefronts/themes/architecture/settings/input-settings#color_palette)在全局设置定义里，settings_data.json 的已保存值优先。本项目约定了十一种颜色键、区域色调、组件位置、证据要求、单一优惠顺序和单行日志。单改指南不会改变页面。
 
+先找[区段预设](METHOD.zh-CN.md#在编辑器中安排内容)。说明系列顺序、博客、商品或视频。移动后复查隐藏内容。Shopify 的 [Liquid 设置](https://shopify.dev/docs/storefronts/themes/architecture/settings/input-settings#liquid) 仅支持部分语法。将已审核代码放入自定义 Liquid 区段或区块，切勿包含隐私数据。检查资源缺失、键盘操作和标题层次。预览支持 HTML 和 `{{ product.title | escape }}` 等简单标题表达式，其他表达式请在未发布的 Shopify 草稿中验证。
+
 ## 审核示例
 
 可以说“主要按钮改成森林绿 #21553b，其余保持”。核对生效调色板的 brand 键，再检查深浅背景的文字、悬停和焦点。记录一行 `日期 | 请求 | 文件和键 | 原值 | 验证`。商家给出的优惠码和条款即可展示。到期时间必须含时区偏移。主题不能创建折扣。共享文案按店铺主语言撰写，商家提供的原话照录。

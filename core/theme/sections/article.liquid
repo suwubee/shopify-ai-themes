@@ -1,7 +1,8 @@
-<div class="region" data-tone="{{ section.settings.tone }}">
+<div class="region" data-editorial data-tone="{{ section.settings.tone }}"{% render 'section-layout', above: section.settings.space_above, below: section.settings.space_below, width: section.settings.section_width, alignment: section.settings.alignment, reading: true %}>
   <article class="wrap reading">
     <a href="{{ blog.url }}">{{ blog.title | escape }}</a>
     <h1>{{ article.title | escape }}</h1>
+    {% render 'byline', post: article, author: section.settings.show_author %}
     {% if article.image %}{{ article.image | image_url: width: 1520 | image_tag }}{% endif %}
     {% render 'prose', content: article.content %}
     {% if blog.comments_enabled? %}
@@ -13,8 +14,11 @@
         {% render 'pagination', pager: paginate %}
       {% endpaginate %}
       {% form 'new_comment', article, class: 'fields' %}
-        {% if form.posted_successfully? %}<p role="status">{{ 'forms.thanks' | t }}</p>{% endif %}
-        {{ form.errors | default_errors }}
+        {% if form.posted_successfully? %}
+          <p role="status">{% if blog.moderated? %}{{ 'forms.pending' | t }}{% else %}{{ 'forms.thanks' | t }}{% endif %}</p>
+        {% elsif form.errors %}
+          <div role="alert" tabindex="-1" autofocus>{{ form.errors | default_errors }}</div>
+        {% endif %}
         <label>{{ 'forms.name' | t }}<input name="comment[author]" autocomplete="name" value="{{ form.author | escape }}" required></label>
         <label>{{ 'forms.email' | t }}<input name="comment[email]" autocomplete="email" type="email" value="{{ form.email | escape }}" required></label>
         <label>{{ 'forms.body' | t }}<textarea name="comment[body]" required>{{ form.body | escape }}</textarea></label>
@@ -80,6 +84,101 @@
       ],
       "info": "t:help.tone",
       "default": "page"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_author",
+      "label": "t:fields.show_author",
+      "info": "t:help.show_author",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "space_above",
+      "label": "t:fields.space_above",
+      "info": "t:help.space_above",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:choices.arrange_none"
+        },
+        {
+          "value": "small",
+          "label": "t:choices.arrange_small"
+        },
+        {
+          "value": "standard",
+          "label": "t:choices.arrange_standard"
+        },
+        {
+          "value": "large",
+          "label": "t:choices.arrange_large"
+        }
+      ],
+      "default": "standard"
+    },
+    {
+      "type": "select",
+      "id": "space_below",
+      "label": "t:fields.space_below",
+      "info": "t:help.space_below",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:choices.arrange_none"
+        },
+        {
+          "value": "small",
+          "label": "t:choices.arrange_small"
+        },
+        {
+          "value": "standard",
+          "label": "t:choices.arrange_standard"
+        },
+        {
+          "value": "large",
+          "label": "t:choices.arrange_large"
+        }
+      ],
+      "default": "standard"
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "t:fields.section_width",
+      "info": "t:help.section_width",
+      "options": [
+        {
+          "value": "reading",
+          "label": "t:choices.arrange_reading"
+        },
+        {
+          "value": "page",
+          "label": "t:choices.arrange_page"
+        },
+        {
+          "value": "full",
+          "label": "t:choices.arrange_full"
+        }
+      ],
+      "default": "reading"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "t:fields.alignment",
+      "info": "t:help.alignment",
+      "options": [
+        {
+          "value": "start",
+          "label": "t:choices.arrange_start"
+        },
+        {
+          "value": "center",
+          "label": "t:choices.arrange_center"
+        }
+      ],
+      "default": "start"
     }
   ],
   "enabled_on": {

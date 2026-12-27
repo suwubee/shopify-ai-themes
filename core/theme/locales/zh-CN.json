@@ -17,7 +17,11 @@
     "account": "账户",
     "instagram": "Instagram",
     "facebook": "Facebook",
-    "youtube": "YouTube"
+    "youtube": "YouTube",
+    "slides": "推广内容",
+    "watch": "在原网站观看",
+    "previous_slide": "上一张推广图",
+    "next_slide": "下一张推广图"
   },
   "hero": {
     "title": "为日常而选",
@@ -70,7 +74,12 @@
   "editor": {
     "empty": "请为此区块添加内容",
     "shelf": "请选择商品更多的系列，或减少跳过的商品数。",
-    "card": "有商品可展示时，这里会显示商品卡片。"
+    "card": "有商品可展示时，这里会显示商品卡片。",
+    "posts": "请选择有已发布文章的博客。",
+    "slide": "请添加图片、标题或带文字的链接。",
+    "feature": "选择商品以显示图片和购买选项。",
+    "code": "请添加可信的 Liquid 并检查显示效果。",
+    "shipping": "在主题设置中填写购物车包邮进度条门槛，并将商品加入购物车。"
   },
   "cart": {
     "empty": "购物车为空",
@@ -117,7 +126,8 @@
     "subscribe": "订阅",
     "subscribed": "感谢订阅。",
     "consent": "订阅即表示您同意接收营销邮件。可随时取消订阅。",
-    "signoff": "谢谢你来逛逛。"
+    "signoff": "谢谢你来逛逛。",
+    "pending": "谢谢，您的评论正在等待审核。"
   },
   "gift": {
     "title": "礼品卡",
@@ -177,7 +187,7 @@
     "lookbook": "选择场景图并放置最多五件商品。",
     "testimonial": "填写获授权的引语与公开署名，来源链接可选。",
     "newsletter": "说明订阅者将收到的内容。",
-    "video": "选择带字幕的演示视频。",
+    "video": "选择上传的视频，或添加带标题与封面的 YouTube 或 Vimeo 链接。请提供字幕。",
     "ranking": "选择按核实净销量排序的系列，注明国家、口径和周期。",
     "specs": "关联有单位和测量方法的规格数据。",
     "box-contents": "在商品中填写发货清单、数量和例外。",

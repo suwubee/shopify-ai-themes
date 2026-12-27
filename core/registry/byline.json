@@ -1,0 +1,52 @@
+{
+  "kind": "snippet",
+  "id": "byline",
+  "purpose": "Show when the article was published and optionally who wrote it",
+  "aliases": {
+    "en": [
+      "Publication date"
+    ],
+    "zh": [
+      "发布日期"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "body"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "article",
+    "article-card"
+  ],
+  "children": [],
+  "sources": {
+    "publication": "post.published_at",
+    "author": "post.author"
+  },
+  "requires": {
+    "all": [
+      "enabled content"
+    ]
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout"
+    ],
+    "ask": [
+      "missing or conflicting required shop value"
+    ],
+    "never": [
+      "invent claims"
+    ]
+  }
+}

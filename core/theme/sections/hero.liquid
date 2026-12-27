@@ -39,7 +39,7 @@
   endif
 %}
 <div class="wrap lead" data-lead="{{ section.settings.lead_style }}">
-  <div class="hero{% if photo == blank and count > 0 %} hero-simple{% endif %}" data-tone="{{ section.settings.tone }}">
+  <div class="hero{% if photo == blank and count > 0 %} hero-simple{% endif %}" data-tone="{{ section.settings.tone }}"{% render 'section-layout', above: section.settings.space_above, below: section.settings.space_below, width: section.settings.section_width, alignment: section.settings.alignment, reading: false %}>
     <div class="intro">
       {% if section.settings.lead_style == 'catalog' and count > 1 %}<small>{{ 'hero.count' | t: count: count }}</small>{% endif %}
       <h1{% if request.page_type == 'page' %} class="page-heading"{% endif %}>{{ section.settings.heading | default: title | escape }}{% if section.settings.second_line != blank %}<em>{{ section.settings.second_line | escape }}</em>{% elsif feature and count > 1 and section.settings.heading == blank %}<em>{{ 'hero.line' | t }}</em>{% endif %}</h1>
@@ -180,6 +180,94 @@
       "id": "second_line",
       "label": "t:fields.second_line",
       "info": "t:help.second_line"
+    },
+    {
+      "type": "select",
+      "id": "space_above",
+      "label": "t:fields.space_above",
+      "info": "t:help.space_above",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:choices.arrange_none"
+        },
+        {
+          "value": "small",
+          "label": "t:choices.arrange_small"
+        },
+        {
+          "value": "standard",
+          "label": "t:choices.arrange_standard"
+        },
+        {
+          "value": "large",
+          "label": "t:choices.arrange_large"
+        }
+      ],
+      "default": "standard"
+    },
+    {
+      "type": "select",
+      "id": "space_below",
+      "label": "t:fields.space_below",
+      "info": "t:help.space_below",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:choices.arrange_none"
+        },
+        {
+          "value": "small",
+          "label": "t:choices.arrange_small"
+        },
+        {
+          "value": "standard",
+          "label": "t:choices.arrange_standard"
+        },
+        {
+          "value": "large",
+          "label": "t:choices.arrange_large"
+        }
+      ],
+      "default": "standard"
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "t:fields.section_width",
+      "info": "t:help.section_width",
+      "options": [
+        {
+          "value": "reading",
+          "label": "t:choices.arrange_reading"
+        },
+        {
+          "value": "page",
+          "label": "t:choices.arrange_page"
+        },
+        {
+          "value": "full",
+          "label": "t:choices.arrange_full"
+        }
+      ],
+      "default": "page"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "t:fields.alignment",
+      "info": "t:help.alignment",
+      "options": [
+        {
+          "value": "start",
+          "label": "t:choices.arrange_start"
+        },
+        {
+          "value": "center",
+          "label": "t:choices.arrange_center"
+        }
+      ],
+      "default": "start"
     }
   ],
   "enabled_on": {

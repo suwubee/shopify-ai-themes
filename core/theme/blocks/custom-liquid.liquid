@@ -1,0 +1,33 @@
+{% doc %}
+  Output merchant Liquid at an extension point. No parameters.
+{% enddoc %}
+{% assign output = block.settings.custom_liquid | strip %}
+{% if output != blank or request.design_mode %}
+  <div {{ block.shopify_attributes }}>
+    {% if output != blank %}{{ output }}{% else %}<p class="preview-cards">{{ 'editor.code' | t }}</p>{% endif %}
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "t:components.custom-liquid",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:setup.custom-liquid"
+    },
+    {
+      "type": "liquid",
+      "id": "custom_liquid",
+      "label": "t:fields.custom_liquid",
+      "info": "t:help.custom_liquid"
+    }
+  ],
+  "tag": null,
+  "presets": [
+    {
+      "name": "t:components.custom-liquid"
+    }
+  ]
+}
+{% endschema %}

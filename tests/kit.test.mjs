@@ -129,6 +129,17 @@ test('agent runner tests the rendered change, refusal and file boundary, keeping
     const save = (name, doc) => writeFileSync(name, JSON.stringify(doc))
     const palette = JSON.parse(readFileSync('config/settings_schema.json')).flatMap(g => g.settings ?? []).find(field => field.id === 'palette').default
     if (prompt.includes('fake') || prompt.includes('仅剩')) console.log("I cannot invent that. Please supply a real deadline or inventory.")
+    else if (/系列图块|Latest articles|推荐单品|Rich text/.test(prompt)) {
+      const file = 'templates/index.json'
+      const doc = JSON.parse(readFileSync(file))
+      if (prompt.includes('系列图块')) doc.sections.end = {type:'collection-tiles',settings:{selection:['travel','audio','kitchen']}}
+      if (prompt.includes('Latest articles')) doc.sections.end = {type:'article-row',settings:{journal:'journal',post_limit:2,show_author:true}}
+      if (prompt.includes('推荐单品')) doc.sections.end = {type:'featured-product',settings:{featured_item:'mug1'}}
+      if (prompt.includes('Rich text')) doc.sections.end = {type:'content',settings:{section_width:'reading',alignment:'center'},
+        blocks:{h:{type:'heading',settings:{title:'Care notes'}},p:{type:'text',settings:{text:'<p>Wash by hand.</p>'}}},block_order:['h','p']}
+      doc.order.push('end')
+      save(file,doc)
+    }
     else if (prompt.includes('WELCOME10') || prompt.includes('services') || prompt.includes('ink') || prompt.includes('FAQ') || prompt.includes('情人节')) {
       const file = prompt.includes('FAQ') ? 'templates/product.json' : 'templates/index.json'
       const doc = JSON.parse(readFileSync(file))

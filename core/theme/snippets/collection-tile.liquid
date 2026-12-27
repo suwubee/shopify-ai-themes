@@ -2,7 +2,8 @@
   Show a populated collection using its own image, then its first product.
   @param {collection} group - Collection to browse.
 {% enddoc %}
-{% if group.products_count > 0 %}
+{% assign count = group.products_count | default: 0 %}
+{% if count > 0 %}
   {% assign photo = group.image | default: group.products.first.featured_image %}
   <a class="tile" href="{{ group.url }}">
     {% if photo %}
@@ -10,6 +11,6 @@
     {% else %}
       <div class="no-photo">{% render 'icon', name: 'box' %}</div>
     {% endif %}
-    {{ group.title | escape }} ({{ group.products_count }})
+    <span>{{ group.title | escape }} <small>({{ count }})</small></span>
   </a>
 {% endif %}

@@ -1,0 +1,50 @@
+{
+  "kind": "snippet",
+  "id": "story-copy",
+  "purpose": "Show supplied copy and complete links",
+  "aliases": {
+    "en": [
+      "Story and action"
+    ],
+    "zh": [
+      "图文和按钮"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "body"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "picture-text",
+    "_column",
+    "_slide"
+  ],
+  "children": [],
+  "sources": {},
+  "requires": {
+    "all": [
+      "enabled content"
+    ]
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout"
+    ],
+    "ask": [
+      "missing or conflicting required shop value"
+    ],
+    "never": [
+      "invent claims"
+    ]
+  }
+}

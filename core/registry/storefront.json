@@ -20,7 +20,8 @@
   "parents": [
     "blog",
     "hero",
-    "password"
+    "password",
+    "picture-text"
   ],
   "children": [],
   "sources": {},

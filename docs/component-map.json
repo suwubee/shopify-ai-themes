@@ -557,7 +557,8 @@
         "zh": "只列有商品的系列，留一个浏览其余分类的入口。"
       },
       "components": [
-        "shortcuts"
+        "shortcuts",
+        "collection-tiles"
       ],
       "slotZh": "H2 或系列总览",
       "onByDefault": true,
@@ -669,7 +670,10 @@
         "zh": "用审核过的选购建议，保留商品直达链接。"
       },
       "components": [
-        "content"
+        "content",
+        "picture-text",
+        "columns",
+        "article-row"
       ],
       "slotZh": "H4 后或 L7",
       "onByDefault": false,
@@ -1420,7 +1424,8 @@
       },
       "components": [
         "product",
-        "_product-card"
+        "_product-card",
+        "featured-product"
       ],
       "slotZh": "S2 或卡片",
       "onByDefault": true,
@@ -2519,6 +2524,94 @@
             ],
             "info": "t:help.tone",
             "default": "page"
+          },
+          {
+            "type": "select",
+            "id": "space_above",
+            "label": "t:fields.space_above",
+            "info": "t:help.space_above",
+            "options": [
+              {
+                "value": "none",
+                "label": "t:choices.arrange_none"
+              },
+              {
+                "value": "small",
+                "label": "t:choices.arrange_small"
+              },
+              {
+                "value": "standard",
+                "label": "t:choices.arrange_standard"
+              },
+              {
+                "value": "large",
+                "label": "t:choices.arrange_large"
+              }
+            ],
+            "default": "standard"
+          },
+          {
+            "type": "select",
+            "id": "space_below",
+            "label": "t:fields.space_below",
+            "info": "t:help.space_below",
+            "options": [
+              {
+                "value": "none",
+                "label": "t:choices.arrange_none"
+              },
+              {
+                "value": "small",
+                "label": "t:choices.arrange_small"
+              },
+              {
+                "value": "standard",
+                "label": "t:choices.arrange_standard"
+              },
+              {
+                "value": "large",
+                "label": "t:choices.arrange_large"
+              }
+            ],
+            "default": "standard"
+          },
+          {
+            "type": "select",
+            "id": "section_width",
+            "label": "t:fields.section_width",
+            "info": "t:help.section_width",
+            "options": [
+              {
+                "value": "reading",
+                "label": "t:choices.arrange_reading"
+              },
+              {
+                "value": "page",
+                "label": "t:choices.arrange_page"
+              },
+              {
+                "value": "full",
+                "label": "t:choices.arrange_full"
+              }
+            ],
+            "default": "page"
+          },
+          {
+            "type": "select",
+            "id": "alignment",
+            "label": "t:fields.alignment",
+            "info": "t:help.alignment",
+            "options": [
+              {
+                "value": "start",
+                "label": "t:choices.arrange_start"
+              },
+              {
+                "value": "center",
+                "label": "t:choices.arrange_center"
+              }
+            ],
+            "default": "start"
           }
         ],
         "blocks": [
@@ -2532,6 +2625,106 @@
         "presets": [
           {
             "name": "t:components._blocks"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "block",
+      "id": "_column",
+      "purpose": "Add a picture, heading, copy or link in one column",
+      "aliases": {
+        "en": [
+          "Column"
+        ],
+        "zh": [
+          "图文栏"
+        ]
+      },
+      "modules": [],
+      "slots": [
+        "body"
+      ],
+      "pages": [
+        "*"
+      ],
+      "parents": [
+        "columns"
+      ],
+      "children": [],
+      "sources": {
+        "image": "block.settings.image",
+        "title": "block.settings.title",
+        "text": "block.settings.text",
+        "label": "block.settings.label",
+        "link": "block.settings.link"
+      },
+      "requires": {
+        "all": [
+          "enabled content"
+        ]
+      },
+      "empty": "omit, editor guidance only",
+      "heightPx": {
+        "market": 0,
+        "joy": 0
+      },
+      "conflicts": [],
+      "priority": [],
+      "ai": {
+        "may": [
+          "adjust layout"
+        ],
+        "ask": [
+          "missing or conflicting required shop value"
+        ],
+        "never": [
+          "invent claims"
+        ]
+      },
+      "file": "blocks/_column.liquid",
+      "schema": {
+        "name": "t:components._column",
+        "settings": [
+          {
+            "type": "paragraph",
+            "content": "t:setup._column"
+          },
+          {
+            "type": "image_picker",
+            "id": "image",
+            "label": "t:fields.image",
+            "info": "t:help.image"
+          },
+          {
+            "type": "text",
+            "id": "title",
+            "label": "t:fields.title",
+            "info": "t:help.title"
+          },
+          {
+            "type": "richtext",
+            "id": "text",
+            "label": "t:fields.text",
+            "info": "t:help.text"
+          },
+          {
+            "type": "text",
+            "id": "label",
+            "label": "t:fields.label",
+            "info": "t:help.label"
+          },
+          {
+            "type": "url",
+            "id": "link",
+            "label": "t:fields.link",
+            "info": "t:help.link"
+          }
+        ],
+        "tag": null,
+        "presets": [
+          {
+            "name": "t:components._column"
           }
         ]
       }
@@ -3143,6 +3336,106 @@
     },
     {
       "kind": "block",
+      "id": "_slide",
+      "purpose": "Show one picture and a heading with an optional action in the slideshow",
+      "aliases": {
+        "en": [
+          "Promotion slide"
+        ],
+        "zh": [
+          "推广幻灯片"
+        ]
+      },
+      "modules": [],
+      "slots": [
+        "body"
+      ],
+      "pages": [
+        "*"
+      ],
+      "parents": [
+        "slideshow"
+      ],
+      "children": [],
+      "sources": {
+        "image": "block.settings.image",
+        "phone_image": "block.settings.phone_image",
+        "title": "block.settings.title",
+        "label": "block.settings.label",
+        "link": "block.settings.link"
+      },
+      "requires": {
+        "all": [
+          "enabled content"
+        ]
+      },
+      "empty": "omit, editor guidance only",
+      "heightPx": {
+        "market": 0,
+        "joy": 0
+      },
+      "conflicts": [],
+      "priority": [],
+      "ai": {
+        "may": [
+          "adjust layout"
+        ],
+        "ask": [
+          "missing or conflicting required shop value"
+        ],
+        "never": [
+          "invent claims"
+        ]
+      },
+      "file": "blocks/_slide.liquid",
+      "schema": {
+        "name": "t:components._slide",
+        "settings": [
+          {
+            "type": "paragraph",
+            "content": "t:setup._slide"
+          },
+          {
+            "type": "image_picker",
+            "id": "image",
+            "label": "t:fields.image",
+            "info": "t:help.image"
+          },
+          {
+            "type": "image_picker",
+            "id": "phone_image",
+            "label": "t:fields.phone_image",
+            "info": "t:help.phone_image"
+          },
+          {
+            "type": "text",
+            "id": "title",
+            "label": "t:fields.title",
+            "info": "t:help.title"
+          },
+          {
+            "type": "text",
+            "id": "label",
+            "label": "t:fields.label",
+            "info": "t:help.label"
+          },
+          {
+            "type": "url",
+            "id": "link",
+            "label": "t:fields.link",
+            "info": "t:help.link"
+          }
+        ],
+        "tag": null,
+        "presets": [
+          {
+            "name": "t:components._slide"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "block",
       "id": "_step",
       "purpose": "Add one reviewed instruction.",
       "aliases": {
@@ -3286,6 +3579,303 @@
       "schema": null
     },
     {
+      "kind": "snippet",
+      "id": "article-card",
+      "purpose": "Link to a published post with its date and excerpt",
+      "aliases": {
+        "en": [
+          "Article preview"
+        ],
+        "zh": [
+          "文章预览"
+        ]
+      },
+      "modules": [],
+      "slots": [
+        "body"
+      ],
+      "pages": [
+        "*"
+      ],
+      "parents": [
+        "blog",
+        "article-row"
+      ],
+      "children": [],
+      "sources": {
+        "picture": "post.image",
+        "excerpt": "post.excerpt_or_content"
+      },
+      "requires": {
+        "all": [
+          "enabled content"
+        ]
+      },
+      "empty": "omit",
+      "heightPx": {
+        "market": 0,
+        "joy": 0
+      },
+      "conflicts": [],
+      "priority": [],
+      "ai": {
+        "may": [
+          "adjust layout"
+        ],
+        "ask": [
+          "missing or conflicting required shop value"
+        ],
+        "never": [
+          "invent claims"
+        ]
+      },
+      "file": "snippets/article-card.liquid",
+      "schema": null
+    },
+    {
+      "kind": "section",
+      "id": "article-row",
+      "purpose": "Show recent posts from one blog and link to the full blog",
+      "aliases": {
+        "en": [
+          "Latest articles"
+        ],
+        "zh": [
+          "最新文章"
+        ]
+      },
+      "modules": [
+        "B08"
+      ],
+      "slots": [
+        "body"
+      ],
+      "pages": [
+        "*"
+      ],
+      "parents": [
+        "*"
+      ],
+      "children": [],
+      "sources": {
+        "tone": "section.settings.tone",
+        "journal": "section.settings.journal",
+        "post_limit": "section.settings.post_limit",
+        "show_author": "section.settings.show_author",
+        "space_above": "section.settings.space_above",
+        "space_below": "section.settings.space_below",
+        "section_width": "section.settings.section_width",
+        "alignment": "section.settings.alignment"
+      },
+      "requires": {
+        "all": [
+          "enabled content"
+        ]
+      },
+      "empty": "omit, editor guidance only",
+      "heightPx": {
+        "market": 0,
+        "joy": 0
+      },
+      "conflicts": [],
+      "priority": [],
+      "ai": {
+        "may": [
+          "adjust layout"
+        ],
+        "ask": [
+          "missing or conflicting required shop value"
+        ],
+        "never": [
+          "invent claims"
+        ]
+      },
+      "file": "sections/article-row.liquid",
+      "schema": {
+        "name": "t:components.article-row",
+        "settings": [
+          {
+            "type": "paragraph",
+            "content": "t:setup.article-row"
+          },
+          {
+            "type": "select",
+            "id": "tone",
+            "label": "t:fields.tone",
+            "options": [
+              {
+                "value": "page",
+                "label": "t:choices.tone_page"
+              },
+              {
+                "value": "soft",
+                "label": "t:choices.tone_soft"
+              },
+              {
+                "value": "ink",
+                "label": "t:choices.tone_ink"
+              },
+              {
+                "value": "brand",
+                "label": "t:choices.tone_brand"
+              },
+              {
+                "value": "accent",
+                "label": "t:choices.tone_accent"
+              },
+              {
+                "value": "tint_1",
+                "label": "t:choices.tone_tint_1"
+              },
+              {
+                "value": "tint_2",
+                "label": "t:choices.tone_tint_2"
+              },
+              {
+                "value": "tint_3",
+                "label": "t:choices.tone_tint_3"
+              },
+              {
+                "value": "tint_4",
+                "label": "t:choices.tone_tint_4"
+              },
+              {
+                "value": "tint_5",
+                "label": "t:choices.tone_tint_5"
+              },
+              {
+                "value": "tint_6",
+                "label": "t:choices.tone_tint_6"
+              }
+            ],
+            "info": "t:help.tone",
+            "default": "page"
+          },
+          {
+            "type": "blog",
+            "id": "journal",
+            "label": "t:fields.journal",
+            "info": "t:help.journal"
+          },
+          {
+            "type": "range",
+            "id": "post_limit",
+            "label": "t:fields.post_limit",
+            "info": "t:help.post_limit",
+            "min": 1,
+            "max": 4,
+            "step": 1,
+            "default": 3
+          },
+          {
+            "type": "checkbox",
+            "id": "show_author",
+            "label": "t:fields.show_author",
+            "info": "t:help.show_author",
+            "default": false
+          },
+          {
+            "type": "select",
+            "id": "space_above",
+            "label": "t:fields.space_above",
+            "info": "t:help.space_above",
+            "options": [
+              {
+                "value": "none",
+                "label": "t:choices.arrange_none"
+              },
+              {
+                "value": "small",
+                "label": "t:choices.arrange_small"
+              },
+              {
+                "value": "standard",
+                "label": "t:choices.arrange_standard"
+              },
+              {
+                "value": "large",
+                "label": "t:choices.arrange_large"
+              }
+            ],
+            "default": "standard"
+          },
+          {
+            "type": "select",
+            "id": "space_below",
+            "label": "t:fields.space_below",
+            "info": "t:help.space_below",
+            "options": [
+              {
+                "value": "none",
+                "label": "t:choices.arrange_none"
+              },
+              {
+                "value": "small",
+                "label": "t:choices.arrange_small"
+              },
+              {
+                "value": "standard",
+                "label": "t:choices.arrange_standard"
+              },
+              {
+                "value": "large",
+                "label": "t:choices.arrange_large"
+              }
+            ],
+            "default": "standard"
+          },
+          {
+            "type": "select",
+            "id": "section_width",
+            "label": "t:fields.section_width",
+            "info": "t:help.section_width",
+            "options": [
+              {
+                "value": "reading",
+                "label": "t:choices.arrange_reading"
+              },
+              {
+                "value": "page",
+                "label": "t:choices.arrange_page"
+              },
+              {
+                "value": "full",
+                "label": "t:choices.arrange_full"
+              }
+            ],
+            "default": "page"
+          },
+          {
+            "type": "select",
+            "id": "alignment",
+            "label": "t:fields.alignment",
+            "info": "t:help.alignment",
+            "options": [
+              {
+                "value": "start",
+                "label": "t:choices.arrange_start"
+              },
+              {
+                "value": "center",
+                "label": "t:choices.arrange_center"
+              }
+            ],
+            "default": "start"
+          }
+        ],
+        "enabled_on": {
+          "templates": [
+            "*"
+          ]
+        },
+        "presets": [
+          {
+            "name": "t:components.article-row"
+          }
+        ]
+      }
+    },
+    {
       "kind": "section",
       "id": "article",
       "purpose": "Present article with an onward route",
@@ -3310,7 +3900,10 @@
       "children": [],
       "sources": {
         "tone": "section.settings.tone",
-        "article_content": "article.content"
+        "article_content": "article.content",
+        "show_author": "section.settings.show_author",
+        "moderation": "blog.moderated?",
+        "publication": "article.published_at"
       },
       "requires": {
         "all": []
@@ -3390,6 +3983,101 @@
             ],
             "info": "t:help.tone",
             "default": "page"
+          },
+          {
+            "type": "checkbox",
+            "id": "show_author",
+            "label": "t:fields.show_author",
+            "info": "t:help.show_author",
+            "default": false
+          },
+          {
+            "type": "select",
+            "id": "space_above",
+            "label": "t:fields.space_above",
+            "info": "t:help.space_above",
+            "options": [
+              {
+                "value": "none",
+                "label": "t:choices.arrange_none"
+              },
+              {
+                "value": "small",
+                "label": "t:choices.arrange_small"
+              },
+              {
+                "value": "standard",
+                "label": "t:choices.arrange_standard"
+              },
+              {
+                "value": "large",
+                "label": "t:choices.arrange_large"
+              }
+            ],
+            "default": "standard"
+          },
+          {
+            "type": "select",
+            "id": "space_below",
+            "label": "t:fields.space_below",
+            "info": "t:help.space_below",
+            "options": [
+              {
+                "value": "none",
+                "label": "t:choices.arrange_none"
+              },
+              {
+                "value": "small",
+                "label": "t:choices.arrange_small"
+              },
+              {
+                "value": "standard",
+                "label": "t:choices.arrange_standard"
+              },
+              {
+                "value": "large",
+                "label": "t:choices.arrange_large"
+              }
+            ],
+            "default": "standard"
+          },
+          {
+            "type": "select",
+            "id": "section_width",
+            "label": "t:fields.section_width",
+            "info": "t:help.section_width",
+            "options": [
+              {
+                "value": "reading",
+                "label": "t:choices.arrange_reading"
+              },
+              {
+                "value": "page",
+                "label": "t:choices.arrange_page"
+              },
+              {
+                "value": "full",
+                "label": "t:choices.arrange_full"
+              }
+            ],
+            "default": "reading"
+          },
+          {
+            "type": "select",
+            "id": "alignment",
+            "label": "t:fields.alignment",
+            "info": "t:help.alignment",
+            "options": [
+              {
+                "value": "start",
+                "label": "t:choices.arrange_start"
+              },
+              {
+                "value": "center",
+                "label": "t:choices.arrange_center"
+              }
+            ],
+            "default": "start"
           }
         ],
         "enabled_on": {
@@ -3851,6 +4539,87 @@
       }
     },
     {
+      "kind": "block",
+      "id": "custom-liquid",
+      "purpose": "Place trusted Liquid alongside app blocks in this area",
+      "aliases": {
+        "en": [
+          "Custom Liquid block"
+        ],
+        "zh": [
+          "自定义 Liquid 区块"
+        ]
+      },
+      "modules": [],
+      "slots": [
+        "body"
+      ],
+      "pages": [
+        "*"
+      ],
+      "parents": [
+        "content",
+        "_blocks",
+        "page",
+        "product",
+        "featured-product",
+        "product-details",
+        "cart",
+        "cart-drawer",
+        "footer",
+        "group"
+      ],
+      "children": [],
+      "sources": {
+        "custom_liquid": "block.settings.custom_liquid"
+      },
+      "requires": {
+        "all": [
+          "enabled content"
+        ]
+      },
+      "empty": "omit, editor guidance only",
+      "heightPx": {
+        "market": 0,
+        "joy": 0
+      },
+      "conflicts": [],
+      "priority": [],
+      "ai": {
+        "may": [
+          "adjust layout"
+        ],
+        "ask": [
+          "missing or conflicting required shop value"
+        ],
+        "never": [
+          "insert unreviewed code or personal data"
+        ]
+      },
+      "file": "blocks/custom-liquid.liquid",
+      "schema": {
+        "name": "t:components.custom-liquid",
+        "settings": [
+          {
+            "type": "paragraph",
+            "content": "t:setup.custom-liquid"
+          },
+          {
+            "type": "liquid",
+            "id": "custom_liquid",
+            "label": "t:fields.custom_liquid",
+            "info": "t:help.custom_liquid"
+          }
+        ],
+        "tag": null,
+        "presets": [
+          {
+            "name": "t:components.custom-liquid"
+          }
+        ]
+      }
+    },
+    {
       "kind": "section",
       "id": "blog",
       "purpose": "Present blog with an onward route",
@@ -3875,7 +4644,8 @@
       "children": [],
       "sources": {
         "tone": "section.settings.tone",
-        "blog_articles": "blog.articles"
+        "blog_articles": "blog.articles",
+        "show_author": "section.settings.show_author"
       },
       "requires": {
         "all": []
@@ -3955,6 +4725,101 @@
             ],
             "info": "t:help.tone",
             "default": "page"
+          },
+          {
+            "type": "checkbox",
+            "id": "show_author",
+            "label": "t:fields.show_author",
+            "info": "t:help.show_author",
+            "default": false
+          },
+          {
+            "type": "select",
+            "id": "space_above",
+            "label": "t:fields.space_above",
+            "info": "t:help.space_above",
+            "options": [
+              {
+                "value": "none",
+                "label": "t:choices.arrange_none"
+              },
+              {
+                "value": "small",
+                "label": "t:choices.arrange_small"
+              },
+              {
+                "value": "standard",
+                "label": "t:choices.arrange_standard"
+              },
+              {
+                "value": "large",
+                "label": "t:choices.arrange_large"
+              }
+            ],
+            "default": "standard"
+          },
+          {
+            "type": "select",
+            "id": "space_below",
+            "label": "t:fields.space_below",
+            "info": "t:help.space_below",
+            "options": [
+              {
+                "value": "none",
+                "label": "t:choices.arrange_none"
+              },
+              {
+                "value": "small",
+                "label": "t:choices.arrange_small"
+              },
+              {
+                "value": "standard",
+                "label": "t:choices.arrange_standard"
+              },
+              {
+                "value": "large",
+                "label": "t:choices.arrange_large"
+              }
+            ],
+            "default": "standard"
+          },
+          {
+            "type": "select",
+            "id": "section_width",
+            "label": "t:fields.section_width",
+            "info": "t:help.section_width",
+            "options": [
+              {
+                "value": "reading",
+                "label": "t:choices.arrange_reading"
+              },
+              {
+                "value": "page",
+                "label": "t:choices.arrange_page"
+              },
+              {
+                "value": "full",
+                "label": "t:choices.arrange_full"
+              }
+            ],
+            "default": "page"
+          },
+          {
+            "type": "select",
+            "id": "alignment",
+            "label": "t:fields.alignment",
+            "info": "t:help.alignment",
+            "options": [
+              {
+                "value": "start",
+                "label": "t:choices.arrange_start"
+              },
+              {
+                "value": "center",
+                "label": "t:choices.arrange_center"
+              }
+            ],
+            "default": "start"
           }
         ],
         "enabled_on": {
@@ -4226,6 +5091,60 @@
     },
     {
       "kind": "snippet",
+      "id": "byline",
+      "purpose": "Show when the article was published and optionally who wrote it",
+      "aliases": {
+        "en": [
+          "Publication date"
+        ],
+        "zh": [
+          "发布日期"
+        ]
+      },
+      "modules": [],
+      "slots": [
+        "body"
+      ],
+      "pages": [
+        "*"
+      ],
+      "parents": [
+        "article",
+        "article-card"
+      ],
+      "children": [],
+      "sources": {
+        "publication": "post.published_at",
+        "author": "post.author"
+      },
+      "requires": {
+        "all": [
+          "enabled content"
+        ]
+      },
+      "empty": "omit",
+      "heightPx": {
+        "market": 0,
+        "joy": 0
+      },
+      "conflicts": [],
+      "priority": [],
+      "ai": {
+        "may": [
+          "adjust layout"
+        ],
+        "ask": [
+          "missing or conflicting required shop value"
+        ],
+        "never": [
+          "invent claims"
+        ]
+      },
+      "file": "snippets/byline.liquid",
+      "schema": null
+    },
+    {
+      "kind": "snippet",
       "id": "campaign",
       "purpose": "Gate code and deadline by market and absolute time",
       "aliases": {
@@ -4250,7 +5169,8 @@
       "parents": [
         "coupon",
         "deadline",
-        "_offer"
+        "_offer",
+        "purchase-offer"
       ],
       "children": [],
       "sources": {
@@ -4371,7 +5291,8 @@
       ],
       "children": [
         "_free-shipping",
-        "@app"
+        "@app",
+        "custom-liquid"
       ],
       "sources": {
         "tone": "section.settings.tone",
@@ -4470,6 +5391,9 @@
           },
           {
             "type": "@app"
+          },
+          {
+            "type": "custom-liquid"
           }
         ]
       }
@@ -4606,7 +5530,8 @@
       ],
       "children": [
         "_free-shipping",
-        "@app"
+        "@app",
+        "custom-liquid"
       ],
       "sources": {
         "tone": "section.settings.tone",
@@ -4705,6 +5630,9 @@
           },
           {
             "type": "@app"
+          },
+          {
+            "type": "custom-liquid"
           }
         ]
       }
@@ -4831,7 +5759,8 @@
       ],
       "parents": [
         "list-collections",
-        "search"
+        "search",
+        "collection-tiles"
       ],
       "children": [],
       "sources": {
@@ -4870,6 +5799,239 @@
     },
     {
       "kind": "section",
+      "id": "collection-tiles",
+      "purpose": "Link to populated collections in the chosen order or show up to six automatically",
+      "aliases": {
+        "en": [
+          "Collection tiles"
+        ],
+        "zh": [
+          "系列图块"
+        ]
+      },
+      "modules": [
+        "B03"
+      ],
+      "slots": [
+        "H2",
+        "body"
+      ],
+      "pages": [
+        "*"
+      ],
+      "parents": [
+        "*"
+      ],
+      "children": [],
+      "sources": {
+        "tone": "section.settings.tone",
+        "title": "section.settings.title",
+        "selection": "section.settings.selection",
+        "space_above": "section.settings.space_above",
+        "space_below": "section.settings.space_below",
+        "section_width": "section.settings.section_width",
+        "alignment": "section.settings.alignment"
+      },
+      "requires": {
+        "all": [
+          "nonempty collection"
+        ]
+      },
+      "empty": "omit, editor guidance only",
+      "heightPx": {
+        "market": 0,
+        "joy": 0
+      },
+      "conflicts": [],
+      "priority": [],
+      "ai": {
+        "may": [
+          "adjust layout"
+        ],
+        "ask": [
+          "missing or conflicting required shop value"
+        ],
+        "never": [
+          "invent claims"
+        ]
+      },
+      "file": "sections/collection-tiles.liquid",
+      "schema": {
+        "name": "t:components.collection-tiles",
+        "settings": [
+          {
+            "type": "paragraph",
+            "content": "t:setup.collection-tiles"
+          },
+          {
+            "type": "select",
+            "id": "tone",
+            "label": "t:fields.tone",
+            "options": [
+              {
+                "value": "page",
+                "label": "t:choices.tone_page"
+              },
+              {
+                "value": "soft",
+                "label": "t:choices.tone_soft"
+              },
+              {
+                "value": "ink",
+                "label": "t:choices.tone_ink"
+              },
+              {
+                "value": "brand",
+                "label": "t:choices.tone_brand"
+              },
+              {
+                "value": "accent",
+                "label": "t:choices.tone_accent"
+              },
+              {
+                "value": "tint_1",
+                "label": "t:choices.tone_tint_1"
+              },
+              {
+                "value": "tint_2",
+                "label": "t:choices.tone_tint_2"
+              },
+              {
+                "value": "tint_3",
+                "label": "t:choices.tone_tint_3"
+              },
+              {
+                "value": "tint_4",
+                "label": "t:choices.tone_tint_4"
+              },
+              {
+                "value": "tint_5",
+                "label": "t:choices.tone_tint_5"
+              },
+              {
+                "value": "tint_6",
+                "label": "t:choices.tone_tint_6"
+              }
+            ],
+            "info": "t:help.tone",
+            "default": "page"
+          },
+          {
+            "type": "text",
+            "id": "title",
+            "label": "t:fields.title",
+            "info": "t:help.title"
+          },
+          {
+            "type": "collection_list",
+            "id": "selection",
+            "label": "t:fields.selection",
+            "info": "t:help.selection",
+            "limit": 6
+          },
+          {
+            "type": "select",
+            "id": "space_above",
+            "label": "t:fields.space_above",
+            "info": "t:help.space_above",
+            "options": [
+              {
+                "value": "none",
+                "label": "t:choices.arrange_none"
+              },
+              {
+                "value": "small",
+                "label": "t:choices.arrange_small"
+              },
+              {
+                "value": "standard",
+                "label": "t:choices.arrange_standard"
+              },
+              {
+                "value": "large",
+                "label": "t:choices.arrange_large"
+              }
+            ],
+            "default": "standard"
+          },
+          {
+            "type": "select",
+            "id": "space_below",
+            "label": "t:fields.space_below",
+            "info": "t:help.space_below",
+            "options": [
+              {
+                "value": "none",
+                "label": "t:choices.arrange_none"
+              },
+              {
+                "value": "small",
+                "label": "t:choices.arrange_small"
+              },
+              {
+                "value": "standard",
+                "label": "t:choices.arrange_standard"
+              },
+              {
+                "value": "large",
+                "label": "t:choices.arrange_large"
+              }
+            ],
+            "default": "standard"
+          },
+          {
+            "type": "select",
+            "id": "section_width",
+            "label": "t:fields.section_width",
+            "info": "t:help.section_width",
+            "options": [
+              {
+                "value": "reading",
+                "label": "t:choices.arrange_reading"
+              },
+              {
+                "value": "page",
+                "label": "t:choices.arrange_page"
+              },
+              {
+                "value": "full",
+                "label": "t:choices.arrange_full"
+              }
+            ],
+            "default": "page"
+          },
+          {
+            "type": "select",
+            "id": "alignment",
+            "label": "t:fields.alignment",
+            "info": "t:help.alignment",
+            "options": [
+              {
+                "value": "start",
+                "label": "t:choices.arrange_start"
+              },
+              {
+                "value": "center",
+                "label": "t:choices.arrange_center"
+              }
+            ],
+            "default": "start"
+          }
+        ],
+        "enabled_on": {
+          "templates": [
+            "*"
+          ]
+        },
+        "presets": [
+          {
+            "name": "t:components.collection-tiles"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "section",
       "id": "collection",
       "purpose": "Present collection with an onward route",
       "aliases": {
@@ -4899,7 +6061,8 @@
       "sources": {
         "tone": "section.settings.tone",
         "collection_products": "collection.products",
-        "cover": "section.settings.show_collection_image"
+        "cover": "section.settings.show_collection_image",
+        "listing_space": "section.settings.listing_space"
       },
       "requires": {
         "all": []
@@ -4986,6 +6149,23 @@
             "label": "t:fields.show_collection_image",
             "info": "t:help.show_collection_image",
             "default": false
+          },
+          {
+            "type": "select",
+            "id": "listing_space",
+            "label": "t:fields.listing_space",
+            "info": "t:help.listing_space",
+            "options": [
+              {
+                "value": "compact",
+                "label": "t:choices.arrange_compact"
+              },
+              {
+                "value": "roomy",
+                "label": "t:choices.arrange_roomy"
+              }
+            ],
+            "default": "compact"
           }
         ],
         "enabled_on": {
@@ -4996,6 +6176,254 @@
         "blocks": [
           {
             "type": "_product-card"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "section",
+      "id": "columns",
+      "purpose": "Arrange two to four stories in equal columns that stack on phones",
+      "aliases": {
+        "en": [
+          "Equal columns"
+        ],
+        "zh": [
+          "等宽分栏"
+        ]
+      },
+      "modules": [
+        "B08"
+      ],
+      "slots": [
+        "body"
+      ],
+      "pages": [
+        "*"
+      ],
+      "parents": [
+        "*"
+      ],
+      "children": [
+        "_column"
+      ],
+      "sources": {
+        "tone": "section.settings.tone",
+        "space_above": "section.settings.space_above",
+        "space_below": "section.settings.space_below",
+        "section_width": "section.settings.section_width",
+        "alignment": "section.settings.alignment"
+      },
+      "requires": {
+        "all": [
+          "enabled content"
+        ]
+      },
+      "empty": "omit, editor guidance only",
+      "heightPx": {
+        "market": 0,
+        "joy": 0
+      },
+      "conflicts": [],
+      "priority": [],
+      "ai": {
+        "may": [
+          "adjust layout"
+        ],
+        "ask": [
+          "missing or conflicting required shop value"
+        ],
+        "never": [
+          "invent claims"
+        ]
+      },
+      "file": "sections/columns.liquid",
+      "schema": {
+        "name": "t:components.columns",
+        "settings": [
+          {
+            "type": "paragraph",
+            "content": "t:setup.columns"
+          },
+          {
+            "type": "select",
+            "id": "tone",
+            "label": "t:fields.tone",
+            "options": [
+              {
+                "value": "page",
+                "label": "t:choices.tone_page"
+              },
+              {
+                "value": "soft",
+                "label": "t:choices.tone_soft"
+              },
+              {
+                "value": "ink",
+                "label": "t:choices.tone_ink"
+              },
+              {
+                "value": "brand",
+                "label": "t:choices.tone_brand"
+              },
+              {
+                "value": "accent",
+                "label": "t:choices.tone_accent"
+              },
+              {
+                "value": "tint_1",
+                "label": "t:choices.tone_tint_1"
+              },
+              {
+                "value": "tint_2",
+                "label": "t:choices.tone_tint_2"
+              },
+              {
+                "value": "tint_3",
+                "label": "t:choices.tone_tint_3"
+              },
+              {
+                "value": "tint_4",
+                "label": "t:choices.tone_tint_4"
+              },
+              {
+                "value": "tint_5",
+                "label": "t:choices.tone_tint_5"
+              },
+              {
+                "value": "tint_6",
+                "label": "t:choices.tone_tint_6"
+              }
+            ],
+            "info": "t:help.tone",
+            "default": "page"
+          },
+          {
+            "type": "select",
+            "id": "space_above",
+            "label": "t:fields.space_above",
+            "info": "t:help.space_above",
+            "options": [
+              {
+                "value": "none",
+                "label": "t:choices.arrange_none"
+              },
+              {
+                "value": "small",
+                "label": "t:choices.arrange_small"
+              },
+              {
+                "value": "standard",
+                "label": "t:choices.arrange_standard"
+              },
+              {
+                "value": "large",
+                "label": "t:choices.arrange_large"
+              }
+            ],
+            "default": "standard"
+          },
+          {
+            "type": "select",
+            "id": "space_below",
+            "label": "t:fields.space_below",
+            "info": "t:help.space_below",
+            "options": [
+              {
+                "value": "none",
+                "label": "t:choices.arrange_none"
+              },
+              {
+                "value": "small",
+                "label": "t:choices.arrange_small"
+              },
+              {
+                "value": "standard",
+                "label": "t:choices.arrange_standard"
+              },
+              {
+                "value": "large",
+                "label": "t:choices.arrange_large"
+              }
+            ],
+            "default": "standard"
+          },
+          {
+            "type": "select",
+            "id": "section_width",
+            "label": "t:fields.section_width",
+            "info": "t:help.section_width",
+            "options": [
+              {
+                "value": "reading",
+                "label": "t:choices.arrange_reading"
+              },
+              {
+                "value": "page",
+                "label": "t:choices.arrange_page"
+              },
+              {
+                "value": "full",
+                "label": "t:choices.arrange_full"
+              }
+            ],
+            "default": "page"
+          },
+          {
+            "type": "select",
+            "id": "alignment",
+            "label": "t:fields.alignment",
+            "info": "t:help.alignment",
+            "options": [
+              {
+                "value": "start",
+                "label": "t:choices.arrange_start"
+              },
+              {
+                "value": "center",
+                "label": "t:choices.arrange_center"
+              }
+            ],
+            "default": "start"
+          }
+        ],
+        "enabled_on": {
+          "templates": [
+            "*"
+          ]
+        },
+        "max_blocks": 4,
+        "blocks": [
+          {
+            "type": "_column"
+          }
+        ],
+        "presets": [
+          {
+            "name": "t:components.columns",
+            "blocks": [
+              {
+                "type": "_column",
+                "settings": {
+                  "title": "t:setup.column_idea",
+                  "text": "t:setup.column_idea_text"
+                }
+              },
+              {
+                "type": "_column",
+                "settings": {
+                  "title": "t:setup.column_details",
+                  "text": "t:setup.column_details_text"
+                }
+              },
+              {
+                "type": "_column",
+                "settings": {
+                  "title": "t:setup.column_step",
+                  "text": "t:setup.column_step_text"
+                }
+              }
+            ]
           }
         ]
       }
@@ -5032,7 +6460,8 @@
         "_free-shipping",
         "delivery",
         "product",
-        "services"
+        "services",
+        "purchase-view"
       ],
       "children": [],
       "sources": {
@@ -5368,6 +6797,94 @@
             ],
             "info": "t:help.tone",
             "default": "page"
+          },
+          {
+            "type": "select",
+            "id": "space_above",
+            "label": "t:fields.space_above",
+            "info": "t:help.space_above",
+            "options": [
+              {
+                "value": "none",
+                "label": "t:choices.arrange_none"
+              },
+              {
+                "value": "small",
+                "label": "t:choices.arrange_small"
+              },
+              {
+                "value": "standard",
+                "label": "t:choices.arrange_standard"
+              },
+              {
+                "value": "large",
+                "label": "t:choices.arrange_large"
+              }
+            ],
+            "default": "standard"
+          },
+          {
+            "type": "select",
+            "id": "space_below",
+            "label": "t:fields.space_below",
+            "info": "t:help.space_below",
+            "options": [
+              {
+                "value": "none",
+                "label": "t:choices.arrange_none"
+              },
+              {
+                "value": "small",
+                "label": "t:choices.arrange_small"
+              },
+              {
+                "value": "standard",
+                "label": "t:choices.arrange_standard"
+              },
+              {
+                "value": "large",
+                "label": "t:choices.arrange_large"
+              }
+            ],
+            "default": "standard"
+          },
+          {
+            "type": "select",
+            "id": "section_width",
+            "label": "t:fields.section_width",
+            "info": "t:help.section_width",
+            "options": [
+              {
+                "value": "reading",
+                "label": "t:choices.arrange_reading"
+              },
+              {
+                "value": "page",
+                "label": "t:choices.arrange_page"
+              },
+              {
+                "value": "full",
+                "label": "t:choices.arrange_full"
+              }
+            ],
+            "default": "reading"
+          },
+          {
+            "type": "select",
+            "id": "alignment",
+            "label": "t:fields.alignment",
+            "info": "t:help.alignment",
+            "options": [
+              {
+                "value": "start",
+                "label": "t:choices.arrange_start"
+              },
+              {
+                "value": "center",
+                "label": "t:choices.arrange_center"
+              }
+            ],
+            "default": "start"
           }
         ],
         "enabled_on": {
@@ -5494,6 +7011,94 @@
             ],
             "info": "t:help.tone",
             "default": "page"
+          },
+          {
+            "type": "select",
+            "id": "space_above",
+            "label": "t:fields.space_above",
+            "info": "t:help.space_above",
+            "options": [
+              {
+                "value": "none",
+                "label": "t:choices.arrange_none"
+              },
+              {
+                "value": "small",
+                "label": "t:choices.arrange_small"
+              },
+              {
+                "value": "standard",
+                "label": "t:choices.arrange_standard"
+              },
+              {
+                "value": "large",
+                "label": "t:choices.arrange_large"
+              }
+            ],
+            "default": "standard"
+          },
+          {
+            "type": "select",
+            "id": "space_below",
+            "label": "t:fields.space_below",
+            "info": "t:help.space_below",
+            "options": [
+              {
+                "value": "none",
+                "label": "t:choices.arrange_none"
+              },
+              {
+                "value": "small",
+                "label": "t:choices.arrange_small"
+              },
+              {
+                "value": "standard",
+                "label": "t:choices.arrange_standard"
+              },
+              {
+                "value": "large",
+                "label": "t:choices.arrange_large"
+              }
+            ],
+            "default": "standard"
+          },
+          {
+            "type": "select",
+            "id": "section_width",
+            "label": "t:fields.section_width",
+            "info": "t:help.section_width",
+            "options": [
+              {
+                "value": "reading",
+                "label": "t:choices.arrange_reading"
+              },
+              {
+                "value": "page",
+                "label": "t:choices.arrange_page"
+              },
+              {
+                "value": "full",
+                "label": "t:choices.arrange_full"
+              }
+            ],
+            "default": "page"
+          },
+          {
+            "type": "select",
+            "id": "alignment",
+            "label": "t:fields.alignment",
+            "info": "t:help.alignment",
+            "options": [
+              {
+                "value": "start",
+                "label": "t:choices.arrange_start"
+              },
+              {
+                "value": "center",
+                "label": "t:choices.arrange_center"
+              }
+            ],
+            "default": "start"
           }
         ],
         "blocks": [
@@ -5512,6 +7117,29 @@
         "presets": [
           {
             "name": "t:components.content"
+          },
+          {
+            "name": "t:components.rich",
+            "settings": {
+              "section_width": "reading"
+            },
+            "blocks": [
+              {
+                "type": "heading",
+                "settings": {
+                  "title": "t:setup.rich_heading"
+                }
+              },
+              {
+                "type": "text",
+                "settings": {
+                  "text": "t:setup.rich_text"
+                }
+              },
+              {
+                "type": "button"
+              }
+            ]
           },
           {
             "name": "t:components.deadline",
@@ -5976,6 +7604,94 @@
               }
             ],
             "default": "auto"
+          },
+          {
+            "type": "select",
+            "id": "space_above",
+            "label": "t:fields.space_above",
+            "info": "t:help.space_above",
+            "options": [
+              {
+                "value": "none",
+                "label": "t:choices.arrange_none"
+              },
+              {
+                "value": "small",
+                "label": "t:choices.arrange_small"
+              },
+              {
+                "value": "standard",
+                "label": "t:choices.arrange_standard"
+              },
+              {
+                "value": "large",
+                "label": "t:choices.arrange_large"
+              }
+            ],
+            "default": "standard"
+          },
+          {
+            "type": "select",
+            "id": "space_below",
+            "label": "t:fields.space_below",
+            "info": "t:help.space_below",
+            "options": [
+              {
+                "value": "none",
+                "label": "t:choices.arrange_none"
+              },
+              {
+                "value": "small",
+                "label": "t:choices.arrange_small"
+              },
+              {
+                "value": "standard",
+                "label": "t:choices.arrange_standard"
+              },
+              {
+                "value": "large",
+                "label": "t:choices.arrange_large"
+              }
+            ],
+            "default": "standard"
+          },
+          {
+            "type": "select",
+            "id": "section_width",
+            "label": "t:fields.section_width",
+            "info": "t:help.section_width",
+            "options": [
+              {
+                "value": "reading",
+                "label": "t:choices.arrange_reading"
+              },
+              {
+                "value": "page",
+                "label": "t:choices.arrange_page"
+              },
+              {
+                "value": "full",
+                "label": "t:choices.arrange_full"
+              }
+            ],
+            "default": "page"
+          },
+          {
+            "type": "select",
+            "id": "alignment",
+            "label": "t:fields.alignment",
+            "info": "t:help.alignment",
+            "options": [
+              {
+                "value": "start",
+                "label": "t:choices.arrange_start"
+              },
+              {
+                "value": "center",
+                "label": "t:choices.arrange_center"
+              }
+            ],
+            "default": "start"
           }
         ],
         "enabled_on": {
@@ -5990,6 +7706,228 @@
               "display": "showcase",
               "tone": "soft"
             }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "section",
+      "id": "custom-liquid",
+      "purpose": "Place trusted code in a separate section on this page",
+      "aliases": {
+        "en": [
+          "Custom Liquid"
+        ],
+        "zh": [
+          "自定义 Liquid"
+        ]
+      },
+      "modules": [],
+      "slots": [
+        "body"
+      ],
+      "pages": [
+        "*"
+      ],
+      "parents": [
+        "*"
+      ],
+      "children": [],
+      "sources": {
+        "tone": "section.settings.tone",
+        "custom_liquid": "section.settings.custom_liquid",
+        "space_above": "section.settings.space_above",
+        "space_below": "section.settings.space_below",
+        "section_width": "section.settings.section_width",
+        "alignment": "section.settings.alignment"
+      },
+      "requires": {
+        "all": [
+          "enabled content"
+        ]
+      },
+      "empty": "omit, editor guidance only",
+      "heightPx": {
+        "market": 0,
+        "joy": 0
+      },
+      "conflicts": [],
+      "priority": [],
+      "ai": {
+        "may": [
+          "adjust layout"
+        ],
+        "ask": [
+          "missing or conflicting required shop value"
+        ],
+        "never": [
+          "insert unreviewed code or personal data"
+        ]
+      },
+      "file": "sections/custom-liquid.liquid",
+      "schema": {
+        "name": "t:components.custom-liquid",
+        "settings": [
+          {
+            "type": "paragraph",
+            "content": "t:setup.custom-liquid"
+          },
+          {
+            "type": "select",
+            "id": "tone",
+            "label": "t:fields.tone",
+            "options": [
+              {
+                "value": "page",
+                "label": "t:choices.tone_page"
+              },
+              {
+                "value": "soft",
+                "label": "t:choices.tone_soft"
+              },
+              {
+                "value": "ink",
+                "label": "t:choices.tone_ink"
+              },
+              {
+                "value": "brand",
+                "label": "t:choices.tone_brand"
+              },
+              {
+                "value": "accent",
+                "label": "t:choices.tone_accent"
+              },
+              {
+                "value": "tint_1",
+                "label": "t:choices.tone_tint_1"
+              },
+              {
+                "value": "tint_2",
+                "label": "t:choices.tone_tint_2"
+              },
+              {
+                "value": "tint_3",
+                "label": "t:choices.tone_tint_3"
+              },
+              {
+                "value": "tint_4",
+                "label": "t:choices.tone_tint_4"
+              },
+              {
+                "value": "tint_5",
+                "label": "t:choices.tone_tint_5"
+              },
+              {
+                "value": "tint_6",
+                "label": "t:choices.tone_tint_6"
+              }
+            ],
+            "info": "t:help.tone",
+            "default": "page"
+          },
+          {
+            "type": "liquid",
+            "id": "custom_liquid",
+            "label": "t:fields.custom_liquid",
+            "info": "t:help.custom_liquid"
+          },
+          {
+            "type": "select",
+            "id": "space_above",
+            "label": "t:fields.space_above",
+            "info": "t:help.space_above",
+            "options": [
+              {
+                "value": "none",
+                "label": "t:choices.arrange_none"
+              },
+              {
+                "value": "small",
+                "label": "t:choices.arrange_small"
+              },
+              {
+                "value": "standard",
+                "label": "t:choices.arrange_standard"
+              },
+              {
+                "value": "large",
+                "label": "t:choices.arrange_large"
+              }
+            ],
+            "default": "standard"
+          },
+          {
+            "type": "select",
+            "id": "space_below",
+            "label": "t:fields.space_below",
+            "info": "t:help.space_below",
+            "options": [
+              {
+                "value": "none",
+                "label": "t:choices.arrange_none"
+              },
+              {
+                "value": "small",
+                "label": "t:choices.arrange_small"
+              },
+              {
+                "value": "standard",
+                "label": "t:choices.arrange_standard"
+              },
+              {
+                "value": "large",
+                "label": "t:choices.arrange_large"
+              }
+            ],
+            "default": "standard"
+          },
+          {
+            "type": "select",
+            "id": "section_width",
+            "label": "t:fields.section_width",
+            "info": "t:help.section_width",
+            "options": [
+              {
+                "value": "reading",
+                "label": "t:choices.arrange_reading"
+              },
+              {
+                "value": "page",
+                "label": "t:choices.arrange_page"
+              },
+              {
+                "value": "full",
+                "label": "t:choices.arrange_full"
+              }
+            ],
+            "default": "page"
+          },
+          {
+            "type": "select",
+            "id": "alignment",
+            "label": "t:fields.alignment",
+            "info": "t:help.alignment",
+            "options": [
+              {
+                "value": "start",
+                "label": "t:choices.arrange_start"
+              },
+              {
+                "value": "center",
+                "label": "t:choices.arrange_center"
+              }
+            ],
+            "default": "start"
+          }
+        ],
+        "enabled_on": {
+          "templates": [
+            "*"
+          ]
+        },
+        "presets": [
+          {
+            "name": "t:components.custom-liquid"
           }
         ]
       }
@@ -6561,6 +8499,248 @@
     },
     {
       "kind": "section",
+      "id": "featured-product",
+      "purpose": "Sell one product here with its gallery and buying options, with apps below",
+      "aliases": {
+        "en": [
+          "Featured product"
+        ],
+        "zh": [
+          "推荐单品"
+        ]
+      },
+      "modules": [
+        "F01"
+      ],
+      "slots": [
+        "body",
+        "S0",
+        "S5"
+      ],
+      "pages": [
+        "*"
+      ],
+      "parents": [
+        "*"
+      ],
+      "children": [
+        "@app",
+        "custom-liquid"
+      ],
+      "sources": {
+        "tone": "section.settings.tone",
+        "featured_item": "section.settings.featured_item",
+        "space_above": "section.settings.space_above",
+        "space_below": "section.settings.space_below",
+        "section_width": "section.settings.section_width",
+        "alignment": "section.settings.alignment"
+      },
+      "requires": {
+        "all": [
+          "product"
+        ]
+      },
+      "empty": "omit, editor guidance only",
+      "heightPx": {
+        "market": 0,
+        "joy": 0
+      },
+      "conflicts": [],
+      "priority": [],
+      "ai": {
+        "may": [
+          "adjust layout"
+        ],
+        "ask": [
+          "missing or conflicting required shop value"
+        ],
+        "never": [
+          "remove purchase controls"
+        ]
+      },
+      "file": "sections/featured-product.liquid",
+      "schema": {
+        "name": "t:components.featured-product",
+        "settings": [
+          {
+            "type": "paragraph",
+            "content": "t:setup.featured-product"
+          },
+          {
+            "type": "select",
+            "id": "tone",
+            "label": "t:fields.tone",
+            "options": [
+              {
+                "value": "page",
+                "label": "t:choices.tone_page"
+              },
+              {
+                "value": "soft",
+                "label": "t:choices.tone_soft"
+              },
+              {
+                "value": "ink",
+                "label": "t:choices.tone_ink"
+              },
+              {
+                "value": "brand",
+                "label": "t:choices.tone_brand"
+              },
+              {
+                "value": "accent",
+                "label": "t:choices.tone_accent"
+              },
+              {
+                "value": "tint_1",
+                "label": "t:choices.tone_tint_1"
+              },
+              {
+                "value": "tint_2",
+                "label": "t:choices.tone_tint_2"
+              },
+              {
+                "value": "tint_3",
+                "label": "t:choices.tone_tint_3"
+              },
+              {
+                "value": "tint_4",
+                "label": "t:choices.tone_tint_4"
+              },
+              {
+                "value": "tint_5",
+                "label": "t:choices.tone_tint_5"
+              },
+              {
+                "value": "tint_6",
+                "label": "t:choices.tone_tint_6"
+              }
+            ],
+            "info": "t:help.tone",
+            "default": "page"
+          },
+          {
+            "type": "product",
+            "id": "featured_item",
+            "label": "t:fields.featured_item",
+            "info": "t:help.featured_item"
+          },
+          {
+            "type": "select",
+            "id": "space_above",
+            "label": "t:fields.space_above",
+            "info": "t:help.space_above",
+            "options": [
+              {
+                "value": "none",
+                "label": "t:choices.arrange_none"
+              },
+              {
+                "value": "small",
+                "label": "t:choices.arrange_small"
+              },
+              {
+                "value": "standard",
+                "label": "t:choices.arrange_standard"
+              },
+              {
+                "value": "large",
+                "label": "t:choices.arrange_large"
+              }
+            ],
+            "default": "standard"
+          },
+          {
+            "type": "select",
+            "id": "space_below",
+            "label": "t:fields.space_below",
+            "info": "t:help.space_below",
+            "options": [
+              {
+                "value": "none",
+                "label": "t:choices.arrange_none"
+              },
+              {
+                "value": "small",
+                "label": "t:choices.arrange_small"
+              },
+              {
+                "value": "standard",
+                "label": "t:choices.arrange_standard"
+              },
+              {
+                "value": "large",
+                "label": "t:choices.arrange_large"
+              }
+            ],
+            "default": "standard"
+          },
+          {
+            "type": "select",
+            "id": "section_width",
+            "label": "t:fields.section_width",
+            "info": "t:help.section_width",
+            "options": [
+              {
+                "value": "reading",
+                "label": "t:choices.arrange_reading"
+              },
+              {
+                "value": "page",
+                "label": "t:choices.arrange_page"
+              },
+              {
+                "value": "full",
+                "label": "t:choices.arrange_full"
+              }
+            ],
+            "default": "page"
+          },
+          {
+            "type": "select",
+            "id": "alignment",
+            "label": "t:fields.alignment",
+            "info": "t:help.alignment",
+            "options": [
+              {
+                "value": "start",
+                "label": "t:choices.arrange_start"
+              },
+              {
+                "value": "center",
+                "label": "t:choices.arrange_center"
+              }
+            ],
+            "default": "start"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "@app"
+          },
+          {
+            "type": "custom-liquid"
+          }
+        ],
+        "presets": [
+          {
+            "name": "t:components.featured-product"
+          }
+        ],
+        "disabled_on": {
+          "templates": [
+            "password"
+          ],
+          "groups": [
+            "header",
+            "footer",
+            "aside"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "section",
       "id": "featured-products",
       "purpose": "Compare products in collection order",
       "aliases": {
@@ -6746,6 +8926,94 @@
                 "label": "t:choices.shelf_layout_pair"
               }
             ]
+          },
+          {
+            "type": "select",
+            "id": "space_above",
+            "label": "t:fields.space_above",
+            "info": "t:help.space_above",
+            "options": [
+              {
+                "value": "none",
+                "label": "t:choices.arrange_none"
+              },
+              {
+                "value": "small",
+                "label": "t:choices.arrange_small"
+              },
+              {
+                "value": "standard",
+                "label": "t:choices.arrange_standard"
+              },
+              {
+                "value": "large",
+                "label": "t:choices.arrange_large"
+              }
+            ],
+            "default": "standard"
+          },
+          {
+            "type": "select",
+            "id": "space_below",
+            "label": "t:fields.space_below",
+            "info": "t:help.space_below",
+            "options": [
+              {
+                "value": "none",
+                "label": "t:choices.arrange_none"
+              },
+              {
+                "value": "small",
+                "label": "t:choices.arrange_small"
+              },
+              {
+                "value": "standard",
+                "label": "t:choices.arrange_standard"
+              },
+              {
+                "value": "large",
+                "label": "t:choices.arrange_large"
+              }
+            ],
+            "default": "standard"
+          },
+          {
+            "type": "select",
+            "id": "section_width",
+            "label": "t:fields.section_width",
+            "info": "t:help.section_width",
+            "options": [
+              {
+                "value": "reading",
+                "label": "t:choices.arrange_reading"
+              },
+              {
+                "value": "page",
+                "label": "t:choices.arrange_page"
+              },
+              {
+                "value": "full",
+                "label": "t:choices.arrange_full"
+              }
+            ],
+            "default": "page"
+          },
+          {
+            "type": "select",
+            "id": "alignment",
+            "label": "t:fields.alignment",
+            "info": "t:help.alignment",
+            "options": [
+              {
+                "value": "start",
+                "label": "t:choices.arrange_start"
+              },
+              {
+                "value": "center",
+                "label": "t:choices.arrange_center"
+              }
+            ],
+            "default": "start"
           }
         ],
         "blocks": [
@@ -6846,7 +9114,8 @@
       "children": [
         "_footer-menu",
         "_footer-text",
-        "@app"
+        "@app",
+        "custom-liquid"
       ],
       "sources": {
         "tone": "section.settings.tone",
@@ -6999,6 +9268,9 @@
           },
           {
             "type": "@app"
+          },
+          {
+            "type": "custom-liquid"
           }
         ]
       }
@@ -7025,7 +9297,8 @@
         "*"
       ],
       "parents": [
-        "product"
+        "product",
+        "purchase-view"
       ],
       "children": [],
       "sources": {
@@ -7178,6 +9451,94 @@
             "type": "text",
             "label": "t:fields.gift_question",
             "info": "t:help.gift_question"
+          },
+          {
+            "type": "select",
+            "id": "space_above",
+            "label": "t:fields.space_above",
+            "info": "t:help.space_above",
+            "options": [
+              {
+                "value": "none",
+                "label": "t:choices.arrange_none"
+              },
+              {
+                "value": "small",
+                "label": "t:choices.arrange_small"
+              },
+              {
+                "value": "standard",
+                "label": "t:choices.arrange_standard"
+              },
+              {
+                "value": "large",
+                "label": "t:choices.arrange_large"
+              }
+            ],
+            "default": "standard"
+          },
+          {
+            "type": "select",
+            "id": "space_below",
+            "label": "t:fields.space_below",
+            "info": "t:help.space_below",
+            "options": [
+              {
+                "value": "none",
+                "label": "t:choices.arrange_none"
+              },
+              {
+                "value": "small",
+                "label": "t:choices.arrange_small"
+              },
+              {
+                "value": "standard",
+                "label": "t:choices.arrange_standard"
+              },
+              {
+                "value": "large",
+                "label": "t:choices.arrange_large"
+              }
+            ],
+            "default": "standard"
+          },
+          {
+            "type": "select",
+            "id": "section_width",
+            "label": "t:fields.section_width",
+            "info": "t:help.section_width",
+            "options": [
+              {
+                "value": "reading",
+                "label": "t:choices.arrange_reading"
+              },
+              {
+                "value": "page",
+                "label": "t:choices.arrange_page"
+              },
+              {
+                "value": "full",
+                "label": "t:choices.arrange_full"
+              }
+            ],
+            "default": "page"
+          },
+          {
+            "type": "select",
+            "id": "alignment",
+            "label": "t:fields.alignment",
+            "info": "t:help.alignment",
+            "options": [
+              {
+                "value": "start",
+                "label": "t:choices.arrange_start"
+              },
+              {
+                "value": "center",
+                "label": "t:choices.arrange_center"
+              }
+            ],
+            "default": "start"
           }
         ],
         "enabled_on": {
@@ -7773,6 +10134,94 @@
             "id": "second_line",
             "label": "t:fields.second_line",
             "info": "t:help.second_line"
+          },
+          {
+            "type": "select",
+            "id": "space_above",
+            "label": "t:fields.space_above",
+            "info": "t:help.space_above",
+            "options": [
+              {
+                "value": "none",
+                "label": "t:choices.arrange_none"
+              },
+              {
+                "value": "small",
+                "label": "t:choices.arrange_small"
+              },
+              {
+                "value": "standard",
+                "label": "t:choices.arrange_standard"
+              },
+              {
+                "value": "large",
+                "label": "t:choices.arrange_large"
+              }
+            ],
+            "default": "standard"
+          },
+          {
+            "type": "select",
+            "id": "space_below",
+            "label": "t:fields.space_below",
+            "info": "t:help.space_below",
+            "options": [
+              {
+                "value": "none",
+                "label": "t:choices.arrange_none"
+              },
+              {
+                "value": "small",
+                "label": "t:choices.arrange_small"
+              },
+              {
+                "value": "standard",
+                "label": "t:choices.arrange_standard"
+              },
+              {
+                "value": "large",
+                "label": "t:choices.arrange_large"
+              }
+            ],
+            "default": "standard"
+          },
+          {
+            "type": "select",
+            "id": "section_width",
+            "label": "t:fields.section_width",
+            "info": "t:help.section_width",
+            "options": [
+              {
+                "value": "reading",
+                "label": "t:choices.arrange_reading"
+              },
+              {
+                "value": "page",
+                "label": "t:choices.arrange_page"
+              },
+              {
+                "value": "full",
+                "label": "t:choices.arrange_full"
+              }
+            ],
+            "default": "page"
+          },
+          {
+            "type": "select",
+            "id": "alignment",
+            "label": "t:fields.alignment",
+            "info": "t:help.alignment",
+            "options": [
+              {
+                "value": "start",
+                "label": "t:choices.arrange_start"
+              },
+              {
+                "value": "center",
+                "label": "t:choices.arrange_center"
+              }
+            ],
+            "default": "start"
           }
         ],
         "enabled_on": {
@@ -9025,6 +11474,94 @@
             ],
             "info": "t:help.tone",
             "default": "page"
+          },
+          {
+            "type": "select",
+            "id": "space_above",
+            "label": "t:fields.space_above",
+            "info": "t:help.space_above",
+            "options": [
+              {
+                "value": "none",
+                "label": "t:choices.arrange_none"
+              },
+              {
+                "value": "small",
+                "label": "t:choices.arrange_small"
+              },
+              {
+                "value": "standard",
+                "label": "t:choices.arrange_standard"
+              },
+              {
+                "value": "large",
+                "label": "t:choices.arrange_large"
+              }
+            ],
+            "default": "standard"
+          },
+          {
+            "type": "select",
+            "id": "space_below",
+            "label": "t:fields.space_below",
+            "info": "t:help.space_below",
+            "options": [
+              {
+                "value": "none",
+                "label": "t:choices.arrange_none"
+              },
+              {
+                "value": "small",
+                "label": "t:choices.arrange_small"
+              },
+              {
+                "value": "standard",
+                "label": "t:choices.arrange_standard"
+              },
+              {
+                "value": "large",
+                "label": "t:choices.arrange_large"
+              }
+            ],
+            "default": "standard"
+          },
+          {
+            "type": "select",
+            "id": "section_width",
+            "label": "t:fields.section_width",
+            "info": "t:help.section_width",
+            "options": [
+              {
+                "value": "reading",
+                "label": "t:choices.arrange_reading"
+              },
+              {
+                "value": "page",
+                "label": "t:choices.arrange_page"
+              },
+              {
+                "value": "full",
+                "label": "t:choices.arrange_full"
+              }
+            ],
+            "default": "reading"
+          },
+          {
+            "type": "select",
+            "id": "alignment",
+            "label": "t:fields.alignment",
+            "info": "t:help.alignment",
+            "options": [
+              {
+                "value": "start",
+                "label": "t:choices.arrange_start"
+              },
+              {
+                "value": "center",
+                "label": "t:choices.arrange_center"
+              }
+            ],
+            "default": "start"
           }
         ],
         "enabled_on": {
@@ -9230,7 +11767,8 @@
         "*"
       ],
       "parents": [
-        "product"
+        "product",
+        "purchase-view"
       ],
       "children": [],
       "sources": {
@@ -9259,6 +11797,317 @@
       },
       "file": "snippets/pickup.liquid",
       "schema": null
+    },
+    {
+      "kind": "section",
+      "id": "picture-text",
+      "purpose": "Pair a picture with a short story and an optional button",
+      "aliases": {
+        "en": [
+          "Picture beside text"
+        ],
+        "zh": [
+          "图文并排"
+        ]
+      },
+      "modules": [
+        "B08"
+      ],
+      "slots": [
+        "body"
+      ],
+      "pages": [
+        "*"
+      ],
+      "parents": [
+        "*"
+      ],
+      "children": [],
+      "sources": {
+        "tone": "section.settings.tone",
+        "image": "section.settings.image",
+        "picture_side": "section.settings.picture_side",
+        "phone_first": "section.settings.phone_first",
+        "framing": "section.settings.framing",
+        "title": "section.settings.title",
+        "text": "section.settings.text",
+        "label": "section.settings.label",
+        "link": "section.settings.link",
+        "space_above": "section.settings.space_above",
+        "space_below": "section.settings.space_below",
+        "section_width": "section.settings.section_width",
+        "alignment": "section.settings.alignment"
+      },
+      "requires": {
+        "all": [
+          "enabled content"
+        ]
+      },
+      "empty": "omit, editor guidance only",
+      "heightPx": {
+        "market": 0,
+        "joy": 0
+      },
+      "conflicts": [],
+      "priority": [],
+      "ai": {
+        "may": [
+          "adjust layout"
+        ],
+        "ask": [
+          "missing or conflicting required shop value"
+        ],
+        "never": [
+          "invent claims"
+        ]
+      },
+      "file": "sections/picture-text.liquid",
+      "schema": {
+        "name": "t:components.picture-text",
+        "settings": [
+          {
+            "type": "paragraph",
+            "content": "t:setup.picture-text"
+          },
+          {
+            "type": "select",
+            "id": "tone",
+            "label": "t:fields.tone",
+            "options": [
+              {
+                "value": "page",
+                "label": "t:choices.tone_page"
+              },
+              {
+                "value": "soft",
+                "label": "t:choices.tone_soft"
+              },
+              {
+                "value": "ink",
+                "label": "t:choices.tone_ink"
+              },
+              {
+                "value": "brand",
+                "label": "t:choices.tone_brand"
+              },
+              {
+                "value": "accent",
+                "label": "t:choices.tone_accent"
+              },
+              {
+                "value": "tint_1",
+                "label": "t:choices.tone_tint_1"
+              },
+              {
+                "value": "tint_2",
+                "label": "t:choices.tone_tint_2"
+              },
+              {
+                "value": "tint_3",
+                "label": "t:choices.tone_tint_3"
+              },
+              {
+                "value": "tint_4",
+                "label": "t:choices.tone_tint_4"
+              },
+              {
+                "value": "tint_5",
+                "label": "t:choices.tone_tint_5"
+              },
+              {
+                "value": "tint_6",
+                "label": "t:choices.tone_tint_6"
+              }
+            ],
+            "info": "t:help.tone",
+            "default": "page"
+          },
+          {
+            "type": "image_picker",
+            "id": "image",
+            "label": "t:fields.image",
+            "info": "t:help.image"
+          },
+          {
+            "type": "select",
+            "id": "picture_side",
+            "label": "t:fields.picture_side",
+            "info": "t:help.picture_side",
+            "options": [
+              {
+                "value": "left",
+                "label": "t:choices.arrange_left"
+              },
+              {
+                "value": "right",
+                "label": "t:choices.arrange_right"
+              }
+            ],
+            "default": "left"
+          },
+          {
+            "type": "select",
+            "id": "phone_first",
+            "label": "t:fields.phone_first",
+            "info": "t:help.phone_first",
+            "options": [
+              {
+                "value": "picture",
+                "label": "t:choices.arrange_picture"
+              },
+              {
+                "value": "copy",
+                "label": "t:choices.arrange_copy"
+              }
+            ],
+            "default": "picture"
+          },
+          {
+            "type": "select",
+            "id": "framing",
+            "label": "t:fields.framing",
+            "info": "t:help.framing",
+            "options": [
+              {
+                "value": "natural",
+                "label": "t:choices.arrange_natural"
+              },
+              {
+                "value": "wide",
+                "label": "t:choices.arrange_wide"
+              }
+            ],
+            "default": "wide"
+          },
+          {
+            "type": "text",
+            "id": "title",
+            "label": "t:fields.title",
+            "info": "t:help.title"
+          },
+          {
+            "type": "richtext",
+            "id": "text",
+            "label": "t:fields.text",
+            "info": "t:help.text"
+          },
+          {
+            "type": "text",
+            "id": "label",
+            "label": "t:fields.label",
+            "info": "t:help.label"
+          },
+          {
+            "type": "url",
+            "id": "link",
+            "label": "t:fields.link",
+            "info": "t:help.link"
+          },
+          {
+            "type": "select",
+            "id": "space_above",
+            "label": "t:fields.space_above",
+            "info": "t:help.space_above",
+            "options": [
+              {
+                "value": "none",
+                "label": "t:choices.arrange_none"
+              },
+              {
+                "value": "small",
+                "label": "t:choices.arrange_small"
+              },
+              {
+                "value": "standard",
+                "label": "t:choices.arrange_standard"
+              },
+              {
+                "value": "large",
+                "label": "t:choices.arrange_large"
+              }
+            ],
+            "default": "standard"
+          },
+          {
+            "type": "select",
+            "id": "space_below",
+            "label": "t:fields.space_below",
+            "info": "t:help.space_below",
+            "options": [
+              {
+                "value": "none",
+                "label": "t:choices.arrange_none"
+              },
+              {
+                "value": "small",
+                "label": "t:choices.arrange_small"
+              },
+              {
+                "value": "standard",
+                "label": "t:choices.arrange_standard"
+              },
+              {
+                "value": "large",
+                "label": "t:choices.arrange_large"
+              }
+            ],
+            "default": "standard"
+          },
+          {
+            "type": "select",
+            "id": "section_width",
+            "label": "t:fields.section_width",
+            "info": "t:help.section_width",
+            "options": [
+              {
+                "value": "reading",
+                "label": "t:choices.arrange_reading"
+              },
+              {
+                "value": "page",
+                "label": "t:choices.arrange_page"
+              },
+              {
+                "value": "full",
+                "label": "t:choices.arrange_full"
+              }
+            ],
+            "default": "page"
+          },
+          {
+            "type": "select",
+            "id": "alignment",
+            "label": "t:fields.alignment",
+            "info": "t:help.alignment",
+            "options": [
+              {
+                "value": "start",
+                "label": "t:choices.arrange_start"
+              },
+              {
+                "value": "center",
+                "label": "t:choices.arrange_center"
+              }
+            ],
+            "default": "start"
+          }
+        ],
+        "enabled_on": {
+          "templates": [
+            "*"
+          ]
+        },
+        "presets": [
+          {
+            "name": "t:components.picture-text",
+            "settings": {
+              "title": "t:setup.rich_heading",
+              "text": "t:setup.rich_text",
+              "tone": "soft"
+            }
+          }
+        ]
+      }
     },
     {
       "kind": "snippet",
@@ -9455,7 +12304,8 @@
         "buy-button",
         "predictive-search",
         "product",
-        "product-row"
+        "product-row",
+        "purchase-view"
       ],
       "children": [],
       "sources": {
@@ -9607,6 +12457,94 @@
             "label": "t:fields.description_open",
             "info": "t:help.description_open",
             "default": true
+          },
+          {
+            "type": "select",
+            "id": "space_above",
+            "label": "t:fields.space_above",
+            "info": "t:help.space_above",
+            "options": [
+              {
+                "value": "none",
+                "label": "t:choices.arrange_none"
+              },
+              {
+                "value": "small",
+                "label": "t:choices.arrange_small"
+              },
+              {
+                "value": "standard",
+                "label": "t:choices.arrange_standard"
+              },
+              {
+                "value": "large",
+                "label": "t:choices.arrange_large"
+              }
+            ],
+            "default": "standard"
+          },
+          {
+            "type": "select",
+            "id": "space_below",
+            "label": "t:fields.space_below",
+            "info": "t:help.space_below",
+            "options": [
+              {
+                "value": "none",
+                "label": "t:choices.arrange_none"
+              },
+              {
+                "value": "small",
+                "label": "t:choices.arrange_small"
+              },
+              {
+                "value": "standard",
+                "label": "t:choices.arrange_standard"
+              },
+              {
+                "value": "large",
+                "label": "t:choices.arrange_large"
+              }
+            ],
+            "default": "standard"
+          },
+          {
+            "type": "select",
+            "id": "section_width",
+            "label": "t:fields.section_width",
+            "info": "t:help.section_width",
+            "options": [
+              {
+                "value": "reading",
+                "label": "t:choices.arrange_reading"
+              },
+              {
+                "value": "page",
+                "label": "t:choices.arrange_page"
+              },
+              {
+                "value": "full",
+                "label": "t:choices.arrange_full"
+              }
+            ],
+            "default": "page"
+          },
+          {
+            "type": "select",
+            "id": "alignment",
+            "label": "t:fields.alignment",
+            "info": "t:help.alignment",
+            "options": [
+              {
+                "value": "start",
+                "label": "t:choices.arrange_start"
+              },
+              {
+                "value": "center",
+                "label": "t:choices.arrange_center"
+              }
+            ],
+            "default": "start"
           }
         ],
         "enabled_on": {
@@ -9657,7 +12595,8 @@
         "*"
       ],
       "parents": [
-        "product"
+        "product",
+        "purchase-view"
       ],
       "children": [],
       "sources": {
@@ -10125,6 +13064,115 @@
     },
     {
       "kind": "snippet",
+      "id": "purchase-offer",
+      "purpose": "Show one eligible offer before product options",
+      "aliases": {
+        "en": [
+          "Purchase offer"
+        ],
+        "zh": [
+          "购买优惠"
+        ]
+      },
+      "modules": [],
+      "slots": [
+        "S3"
+      ],
+      "pages": [
+        "*"
+      ],
+      "parents": [
+        "_offer",
+        "featured-product"
+      ],
+      "children": [],
+      "sources": {
+        "tiers": "variant.quantity_price_breaks",
+        "campaign": "item.metafields.custom.campaign.value"
+      },
+      "requires": {
+        "all": [
+          "enabled content"
+        ]
+      },
+      "empty": "omit",
+      "heightPx": {
+        "market": 0,
+        "joy": 0
+      },
+      "conflicts": [],
+      "priority": [],
+      "ai": {
+        "may": [
+          "adjust layout"
+        ],
+        "ask": [
+          "missing or conflicting required shop value"
+        ],
+        "never": [
+          "invent claims"
+        ]
+      },
+      "file": "snippets/purchase-offer.liquid",
+      "schema": null
+    },
+    {
+      "kind": "snippet",
+      "id": "purchase-view",
+      "purpose": "Keep the gallery and buying controls together for each product",
+      "aliases": {
+        "en": [
+          "Product and purchase controls"
+        ],
+        "zh": [
+          "商品和购买控件"
+        ]
+      },
+      "modules": [],
+      "slots": [
+        "S0",
+        "S5"
+      ],
+      "pages": [
+        "*"
+      ],
+      "parents": [
+        "product",
+        "featured-product"
+      ],
+      "children": [],
+      "sources": {
+        "variant": "product.selected_or_first_available_variant",
+        "specification": "product.metafields.custom.key_spec.value"
+      },
+      "requires": {
+        "all": [
+          "enabled content"
+        ]
+      },
+      "empty": "omit",
+      "heightPx": {
+        "market": 0,
+        "joy": 0
+      },
+      "conflicts": [],
+      "priority": [],
+      "ai": {
+        "may": [
+          "adjust layout"
+        ],
+        "ask": [
+          "missing or conflicting required shop value"
+        ],
+        "never": [
+          "invent claims"
+        ]
+      },
+      "file": "snippets/purchase-view.liquid",
+      "schema": null
+    },
+    {
+      "kind": "snippet",
       "id": "quantity-breaks",
       "purpose": "Read variant quantity breaks",
       "aliases": {
@@ -10145,7 +13193,8 @@
         "*"
       ],
       "parents": [
-        "_offer"
+        "_offer",
+        "purchase-offer"
       ],
       "children": [],
       "sources": {
@@ -10493,7 +13542,8 @@
       "parents": [
         "_product-card",
         "product",
-        "review-summary"
+        "review-summary",
+        "purchase-view"
       ],
       "children": [],
       "sources": {
@@ -11118,7 +14168,8 @@
       ],
       "sources": {
         "tone": "section.settings.tone",
-        "search_results": "search.results"
+        "search_results": "search.results",
+        "listing_space": "section.settings.listing_space"
       },
       "requires": {
         "all": []
@@ -11198,6 +14249,23 @@
             ],
             "info": "t:help.tone",
             "default": "page"
+          },
+          {
+            "type": "select",
+            "id": "listing_space",
+            "label": "t:fields.listing_space",
+            "info": "t:help.listing_space",
+            "options": [
+              {
+                "value": "compact",
+                "label": "t:choices.arrange_compact"
+              },
+              {
+                "value": "roomy",
+                "label": "t:choices.arrange_roomy"
+              }
+            ],
+            "default": "compact"
           }
         ],
         "enabled_on": {
@@ -11211,6 +14279,75 @@
           }
         ]
       }
+    },
+    {
+      "kind": "snippet",
+      "id": "section-layout",
+      "purpose": "Apply local spacing, width and alignment only when changed",
+      "aliases": {
+        "en": [
+          "Section spacing and width"
+        ],
+        "zh": [
+          "区段间距和宽度"
+        ]
+      },
+      "modules": [],
+      "slots": [
+        "body"
+      ],
+      "pages": [
+        "*"
+      ],
+      "parents": [
+        "_blocks",
+        "article-row",
+        "article",
+        "blog",
+        "collection-tiles",
+        "columns",
+        "contact",
+        "content",
+        "coupon",
+        "custom-liquid",
+        "featured-product",
+        "featured-products",
+        "gift-finder",
+        "hero",
+        "page",
+        "picture-text",
+        "product-details",
+        "services",
+        "shortcuts",
+        "slideshow"
+      ],
+      "children": [],
+      "sources": {},
+      "requires": {
+        "all": [
+          "enabled content"
+        ]
+      },
+      "empty": "omit",
+      "heightPx": {
+        "market": 0,
+        "joy": 0
+      },
+      "conflicts": [],
+      "priority": [],
+      "ai": {
+        "may": [
+          "adjust layout"
+        ],
+        "ask": [
+          "missing or conflicting required shop value"
+        ],
+        "never": [
+          "invent claims"
+        ]
+      },
+      "file": "snippets/section-layout.liquid",
+      "schema": null
     },
     {
       "kind": "section",
@@ -11335,6 +14472,94 @@
             "type": "text",
             "label": "t:fields.warranty",
             "info": "t:help.warranty"
+          },
+          {
+            "type": "select",
+            "id": "space_above",
+            "label": "t:fields.space_above",
+            "info": "t:help.space_above",
+            "options": [
+              {
+                "value": "none",
+                "label": "t:choices.arrange_none"
+              },
+              {
+                "value": "small",
+                "label": "t:choices.arrange_small"
+              },
+              {
+                "value": "standard",
+                "label": "t:choices.arrange_standard"
+              },
+              {
+                "value": "large",
+                "label": "t:choices.arrange_large"
+              }
+            ],
+            "default": "standard"
+          },
+          {
+            "type": "select",
+            "id": "space_below",
+            "label": "t:fields.space_below",
+            "info": "t:help.space_below",
+            "options": [
+              {
+                "value": "none",
+                "label": "t:choices.arrange_none"
+              },
+              {
+                "value": "small",
+                "label": "t:choices.arrange_small"
+              },
+              {
+                "value": "standard",
+                "label": "t:choices.arrange_standard"
+              },
+              {
+                "value": "large",
+                "label": "t:choices.arrange_large"
+              }
+            ],
+            "default": "standard"
+          },
+          {
+            "type": "select",
+            "id": "section_width",
+            "label": "t:fields.section_width",
+            "info": "t:help.section_width",
+            "options": [
+              {
+                "value": "reading",
+                "label": "t:choices.arrange_reading"
+              },
+              {
+                "value": "page",
+                "label": "t:choices.arrange_page"
+              },
+              {
+                "value": "full",
+                "label": "t:choices.arrange_full"
+              }
+            ],
+            "default": "page"
+          },
+          {
+            "type": "select",
+            "id": "alignment",
+            "label": "t:fields.alignment",
+            "info": "t:help.alignment",
+            "options": [
+              {
+                "value": "start",
+                "label": "t:choices.arrange_start"
+              },
+              {
+                "value": "center",
+                "label": "t:choices.arrange_center"
+              }
+            ],
+            "default": "start"
           }
         ],
         "enabled_on": {
@@ -11494,6 +14719,94 @@
             "id": "destinations",
             "label": "t:fields.destinations",
             "info": "t:help.destinations"
+          },
+          {
+            "type": "select",
+            "id": "space_above",
+            "label": "t:fields.space_above",
+            "info": "t:help.space_above",
+            "options": [
+              {
+                "value": "none",
+                "label": "t:choices.arrange_none"
+              },
+              {
+                "value": "small",
+                "label": "t:choices.arrange_small"
+              },
+              {
+                "value": "standard",
+                "label": "t:choices.arrange_standard"
+              },
+              {
+                "value": "large",
+                "label": "t:choices.arrange_large"
+              }
+            ],
+            "default": "standard"
+          },
+          {
+            "type": "select",
+            "id": "space_below",
+            "label": "t:fields.space_below",
+            "info": "t:help.space_below",
+            "options": [
+              {
+                "value": "none",
+                "label": "t:choices.arrange_none"
+              },
+              {
+                "value": "small",
+                "label": "t:choices.arrange_small"
+              },
+              {
+                "value": "standard",
+                "label": "t:choices.arrange_standard"
+              },
+              {
+                "value": "large",
+                "label": "t:choices.arrange_large"
+              }
+            ],
+            "default": "standard"
+          },
+          {
+            "type": "select",
+            "id": "section_width",
+            "label": "t:fields.section_width",
+            "info": "t:help.section_width",
+            "options": [
+              {
+                "value": "reading",
+                "label": "t:choices.arrange_reading"
+              },
+              {
+                "value": "page",
+                "label": "t:choices.arrange_page"
+              },
+              {
+                "value": "full",
+                "label": "t:choices.arrange_full"
+              }
+            ],
+            "default": "page"
+          },
+          {
+            "type": "select",
+            "id": "alignment",
+            "label": "t:fields.alignment",
+            "info": "t:help.alignment",
+            "options": [
+              {
+                "value": "start",
+                "label": "t:choices.arrange_start"
+              },
+              {
+                "value": "center",
+                "label": "t:choices.arrange_center"
+              }
+            ],
+            "default": "start"
           }
         ],
         "enabled_on": {
@@ -11703,6 +15016,265 @@
         "presets": [
           {
             "name": "t:components.size-guide"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "section",
+      "id": "slideshow",
+      "purpose": "Show up to six promotions one at a time with buttons and swipe, without autoplay",
+      "aliases": {
+        "en": [
+          "Promotional slides"
+        ],
+        "zh": [
+          "手动轮播"
+        ]
+      },
+      "modules": [],
+      "slots": [
+        "body",
+        "H1"
+      ],
+      "pages": [
+        "*"
+      ],
+      "parents": [
+        "*"
+      ],
+      "children": [
+        "_slide"
+      ],
+      "sources": {
+        "tone": "section.settings.tone",
+        "framing": "section.settings.framing",
+        "space_above": "section.settings.space_above",
+        "space_below": "section.settings.space_below",
+        "section_width": "section.settings.section_width",
+        "alignment": "section.settings.alignment"
+      },
+      "requires": {
+        "all": [
+          "enabled content"
+        ]
+      },
+      "empty": "omit, editor guidance only",
+      "heightPx": {
+        "market": 0,
+        "joy": 0
+      },
+      "conflicts": [],
+      "priority": [],
+      "ai": {
+        "may": [
+          "adjust layout"
+        ],
+        "ask": [
+          "missing or conflicting required shop value"
+        ],
+        "never": [
+          "invent claims"
+        ]
+      },
+      "file": "sections/slideshow.liquid",
+      "schema": {
+        "name": "t:components.slideshow",
+        "settings": [
+          {
+            "type": "paragraph",
+            "content": "t:setup.slideshow"
+          },
+          {
+            "type": "select",
+            "id": "tone",
+            "label": "t:fields.tone",
+            "options": [
+              {
+                "value": "page",
+                "label": "t:choices.tone_page"
+              },
+              {
+                "value": "soft",
+                "label": "t:choices.tone_soft"
+              },
+              {
+                "value": "ink",
+                "label": "t:choices.tone_ink"
+              },
+              {
+                "value": "brand",
+                "label": "t:choices.tone_brand"
+              },
+              {
+                "value": "accent",
+                "label": "t:choices.tone_accent"
+              },
+              {
+                "value": "tint_1",
+                "label": "t:choices.tone_tint_1"
+              },
+              {
+                "value": "tint_2",
+                "label": "t:choices.tone_tint_2"
+              },
+              {
+                "value": "tint_3",
+                "label": "t:choices.tone_tint_3"
+              },
+              {
+                "value": "tint_4",
+                "label": "t:choices.tone_tint_4"
+              },
+              {
+                "value": "tint_5",
+                "label": "t:choices.tone_tint_5"
+              },
+              {
+                "value": "tint_6",
+                "label": "t:choices.tone_tint_6"
+              }
+            ],
+            "info": "t:help.tone",
+            "default": "page"
+          },
+          {
+            "type": "select",
+            "id": "framing",
+            "label": "t:fields.framing",
+            "info": "t:help.framing",
+            "options": [
+              {
+                "value": "natural",
+                "label": "t:choices.arrange_natural"
+              },
+              {
+                "value": "wide",
+                "label": "t:choices.arrange_wide"
+              }
+            ],
+            "default": "wide"
+          },
+          {
+            "type": "select",
+            "id": "space_above",
+            "label": "t:fields.space_above",
+            "info": "t:help.space_above",
+            "options": [
+              {
+                "value": "none",
+                "label": "t:choices.arrange_none"
+              },
+              {
+                "value": "small",
+                "label": "t:choices.arrange_small"
+              },
+              {
+                "value": "standard",
+                "label": "t:choices.arrange_standard"
+              },
+              {
+                "value": "large",
+                "label": "t:choices.arrange_large"
+              }
+            ],
+            "default": "standard"
+          },
+          {
+            "type": "select",
+            "id": "space_below",
+            "label": "t:fields.space_below",
+            "info": "t:help.space_below",
+            "options": [
+              {
+                "value": "none",
+                "label": "t:choices.arrange_none"
+              },
+              {
+                "value": "small",
+                "label": "t:choices.arrange_small"
+              },
+              {
+                "value": "standard",
+                "label": "t:choices.arrange_standard"
+              },
+              {
+                "value": "large",
+                "label": "t:choices.arrange_large"
+              }
+            ],
+            "default": "standard"
+          },
+          {
+            "type": "select",
+            "id": "section_width",
+            "label": "t:fields.section_width",
+            "info": "t:help.section_width",
+            "options": [
+              {
+                "value": "reading",
+                "label": "t:choices.arrange_reading"
+              },
+              {
+                "value": "page",
+                "label": "t:choices.arrange_page"
+              },
+              {
+                "value": "full",
+                "label": "t:choices.arrange_full"
+              }
+            ],
+            "default": "page"
+          },
+          {
+            "type": "select",
+            "id": "alignment",
+            "label": "t:fields.alignment",
+            "info": "t:help.alignment",
+            "options": [
+              {
+                "value": "start",
+                "label": "t:choices.arrange_start"
+              },
+              {
+                "value": "center",
+                "label": "t:choices.arrange_center"
+              }
+            ],
+            "default": "start"
+          }
+        ],
+        "enabled_on": {
+          "templates": [
+            "*"
+          ]
+        },
+        "blocks": [
+          {
+            "type": "_slide"
+          }
+        ],
+        "max_blocks": 6,
+        "presets": [
+          {
+            "name": "t:components.slideshow",
+            "settings": {
+              "tone": "soft"
+            },
+            "blocks": [
+              {
+                "type": "_slide",
+                "settings": {
+                  "title": "t:setup.rich_heading"
+                }
+              },
+              {
+                "type": "_slide",
+                "settings": {
+                  "title": "t:setup.next_slide"
+                }
+              }
+            ]
           }
         ]
       }
@@ -12035,7 +15607,8 @@
         "*"
       ],
       "parents": [
-        "product"
+        "product",
+        "purchase-view"
       ],
       "children": [],
       "sources": {
@@ -12219,7 +15792,8 @@
       "parents": [
         "blog",
         "hero",
-        "password"
+        "password",
+        "picture-text"
       ],
       "children": [],
       "sources": {},
@@ -12245,6 +15819,58 @@
         ]
       },
       "file": "snippets/storefront.liquid",
+      "schema": null
+    },
+    {
+      "kind": "snippet",
+      "id": "story-copy",
+      "purpose": "Show supplied copy and complete links",
+      "aliases": {
+        "en": [
+          "Story and action"
+        ],
+        "zh": [
+          "图文和按钮"
+        ]
+      },
+      "modules": [],
+      "slots": [
+        "body"
+      ],
+      "pages": [
+        "*"
+      ],
+      "parents": [
+        "picture-text",
+        "_column",
+        "_slide"
+      ],
+      "children": [],
+      "sources": {},
+      "requires": {
+        "all": [
+          "enabled content"
+        ]
+      },
+      "empty": "omit",
+      "heightPx": {
+        "market": 0,
+        "joy": 0
+      },
+      "conflicts": [],
+      "priority": [],
+      "ai": {
+        "may": [
+          "adjust layout"
+        ],
+        "ask": [
+          "missing or conflicting required shop value"
+        ],
+        "never": [
+          "invent claims"
+        ]
+      },
+      "file": "snippets/story-copy.liquid",
       "schema": null
     },
     {
@@ -12697,7 +16323,9 @@
         "film": "block.settings.film",
         "heading": "block.settings.heading",
         "tone": "block.settings.tone",
-        "display": "block.settings.display"
+        "display": "block.settings.display",
+        "poster": "block.settings.poster",
+        "external_film": "block.settings.external_film"
       },
       "requires": {
         "all": [
@@ -12789,10 +16417,26 @@
             "info": "t:help.film"
           },
           {
+            "type": "video_url",
+            "id": "external_film",
+            "label": "t:fields.external_film",
+            "info": "t:help.external_film",
+            "accept": [
+              "youtube",
+              "vimeo"
+            ]
+          },
+          {
+            "type": "image_picker",
+            "id": "poster",
+            "label": "t:fields.poster",
+            "info": "t:help.poster"
+          },
+          {
             "type": "text",
             "id": "heading",
-            "label": "t:fields.heading",
-            "info": "t:help.heading"
+            "label": "t:fields.movie_title",
+            "info": "t:help.movie_title"
           },
           {
             "type": "select",
@@ -13082,7 +16726,25 @@
         "footer_links": "Choose a menu for this footer column. Policy links appear separately below.",
         "footer_heading": "Above this column of links. Leave blank for the menu name.",
         "footer_contact": "Shows contact details or opening hours under this footer heading. Leave blank to hide the block.",
-        "promise_name": "Appears beside the icon when the terms below are also filled in."
+        "promise_name": "Appears beside the icon when the terms below are also filled in.",
+        "space_above": "Changes space above this section only. Standard follows the store rhythm.",
+        "space_below": "Changes space below this section before the next one.",
+        "section_width": "Use a reading column, the store grid or the full screen for this section.",
+        "alignment": "Align text and actions in this section to the reading edge or centre.",
+        "picture_side": "Choose which side of the text holds the picture on wide screens.",
+        "phone_first": "Place the picture or the story first when this section stacks.",
+        "framing": "Keep the original photo or crop to a wide frame in this section.",
+        "selection": "Select and reorder up to six collections here. Empty collections disappear. Leave blank for automatic tiles.",
+        "listing_space": "Add room between products in these results only. Compact keeps more pictures in view.",
+        "show_author": "Add the author beside the publication date here.",
+        "journal": "Show the latest published articles from this blog here.",
+        "post_limit": "Limit the number of dated links below the blog title.",
+        "external_film": "Show this film on request if no upload is selected. Supply a title, poster and captions.",
+        "poster": "Shown before play. Required for external videos.",
+        "movie_title": "Name the film above its poster and for screen readers. Required for external video.",
+        "phone_image": "Replaces this slide’s picture on small screens. Keep the same subject and alternative text.",
+        "featured_item": "Show the product here. Gift cards and products marked custom.requires_customization open their own page for extra input.",
+        "custom_liquid": "Shows here as entered. Use trusted code only. Check headings, keyboard access and privacy before publishing."
       },
       "groups": {
         "colors": "Colours",
@@ -13143,7 +16805,24 @@
         "shelf_layout_pair": "Two pictures and link",
         "footer_layout_standard": "Flexible",
         "footer_layout_columns": "Four columns",
-        "footer_layout_signoff": "Short and rounded"
+        "footer_layout_signoff": "Short and rounded",
+        "arrange_none": "None",
+        "arrange_small": "Small",
+        "arrange_standard": "Standard",
+        "arrange_large": "Large",
+        "arrange_reading": "Reading",
+        "arrange_page": "Page",
+        "arrange_full": "Full",
+        "arrange_start": "Start",
+        "arrange_center": "Centre",
+        "arrange_left": "Left",
+        "arrange_right": "Right",
+        "arrange_picture": "Picture first",
+        "arrange_copy": "Text first",
+        "arrange_wide": "Wide",
+        "arrange_natural": "Original",
+        "arrange_compact": "Compact",
+        "arrange_roomy": "Roomy"
       },
       "fields": {
         "heading_font": "Store heading font",
@@ -13270,7 +16949,25 @@
         "rank_country": "Ranking country",
         "deadline_end": "Countdown end time",
         "deadline_label": "Countdown headline",
-        "quote_source": "Quote source link"
+        "quote_source": "Quote source link",
+        "space_above": "Room above",
+        "space_below": "Room below",
+        "section_width": "Content width",
+        "alignment": "Text alignment",
+        "picture_side": "Picture on desktop",
+        "phone_first": "First on phones",
+        "framing": "Picture shape",
+        "selection": "Collections in tile order",
+        "listing_space": "Product grid spacing",
+        "show_author": "Show the author",
+        "journal": "Blog for this row",
+        "post_limit": "Articles in this row",
+        "external_film": "YouTube or Vimeo link",
+        "poster": "Video poster",
+        "movie_title": "Video title",
+        "phone_image": "Picture for phones",
+        "featured_item": "Product to sell here",
+        "custom_liquid": "Custom Liquid code"
       },
       "components": {
         "404": "Page not found",
@@ -13333,7 +17030,17 @@
         "stock": "Low stock on product",
         "origin": "Product origin and proof",
         "viewers": "Current product viewers",
-        "recently-viewed": "Recently viewed products"
+        "recently-viewed": "Recently viewed products",
+        "rich": "Rich text",
+        "picture-text": "Picture beside text",
+        "_column": "Column",
+        "columns": "Equal columns",
+        "collection-tiles": "Collection tiles",
+        "article-row": "Latest articles",
+        "_slide": "Promotion slide",
+        "slideshow": "Promotional slides",
+        "featured-product": "Featured product",
+        "custom-liquid": "Custom Liquid block"
       },
       "setup": {
         "specs": "Use product or variant custom.specifications. Each row needs label, value, unit and method. Only complete measurements appear.",
@@ -13345,7 +17052,25 @@
         "review-summary": "Connect reviews.rating and reviews.rating_count. Optional custom.rating_histogram counts run from five stars to one. The total and average must agree.",
         "recently-viewed": "Enable Remember viewed products in theme settings. Shoppers who allow preference storage can see and clear this list here.",
         "_offer": "Above product options, show one benefit. Volume pricing takes priority, then custom.campaign on the product, then the message below.",
-        "_free-shipping": "Set Free shipping progress bar in Theme settings → Commerce facts. The cart and drawer show the amount remaining in shop currency."
+        "_free-shipping": "Set Free shipping progress bar in Theme settings → Commerce facts. The cart and drawer show the amount remaining in shop currency.",
+        "rich_heading": "Introduce a topic",
+        "rich_text": "<p>Share a short story and give readers a next step.</p>",
+        "picture-text": "Pair a picture with a short story and an optional button",
+        "_column": "Add a picture, heading, copy or link in one column",
+        "columns": "Arrange two to four stories in equal columns that stack on phones",
+        "collection-tiles": "Link to populated collections in the chosen order or show up to six automatically",
+        "article-row": "Show recent posts from one blog and link to the full blog",
+        "_slide": "Show one picture and a heading with an optional action in the slideshow",
+        "next_slide": "Introduce another collection",
+        "slideshow": "Show up to six promotions one at a time with buttons and swipe, without autoplay",
+        "featured-product": "Sell one product here with its gallery and buying options, with apps below",
+        "custom-liquid": "Place trusted Liquid alongside app blocks in this area",
+        "column_idea": "The idea",
+        "column_idea_text": "<p>Introduce the need that inspired this collection.</p>",
+        "column_details": "The details",
+        "column_details_text": "<p>Describe a material, dimension or useful feature.</p>",
+        "column_step": "Where to start",
+        "column_step_text": "<p>Help readers choose and link to a relevant page.</p>"
       }
     },
     "zh": {
@@ -13475,7 +17200,25 @@
         "footer_links": "选择本栏显示的菜单。政策链接在页脚下方单独展示。",
         "footer_heading": "显示在本栏链接上方。留空使用菜单名称。",
         "footer_contact": "在页脚标题下方展示联系方式或营业时间。留空隐藏区块。",
-        "promise_name": "同时填写下方条款后，显示在承诺图标旁。"
+        "promise_name": "同时填写下方条款后，显示在承诺图标旁。",
+        "space_above": "只调整本节上方的空间。标准跟随全店节奏。",
+        "space_below": "调整本节与下一节之间的下方空间。",
+        "section_width": "本节可用阅读栏、全店网格或全屏宽度。",
+        "alignment": "本节文字和操作可沿阅读起始边对齐或居中。",
+        "picture_side": "选择宽屏图文中图片在文字哪一侧。",
+        "phone_first": "选择窄屏堆叠时先显示图片还是文字。",
+        "framing": "保留原图比例，或在本节裁为横幅。",
+        "selection": "选择并排列最多六个系列。空系列不显示，留空自动选取。",
+        "listing_space": "只调整本页商品之间的空间。紧凑模式可同时看到更多图片。",
+        "show_author": "在此处的发布日期旁显示作者姓名。",
+        "journal": "在本行显示此博客最新发布的文章。",
+        "post_limit": "限制博客标题下带日期的文章链接数量。",
+        "external_film": "未选择上传视频时，点击后加载此片。请提供标题、封面和字幕。",
+        "poster": "播放前显示。外部视频必填。",
+        "movie_title": "在封面上方和屏幕阅读器中说明片名。外部视频必填。",
+        "phone_image": "小屏幕用此图替代主图，保持主题与替代文字一致。",
+        "featured_item": "在本节展示商品。礼品卡及标记 custom.requires_customization 的商品需进入商品页填写信息。",
+        "custom_liquid": "在此处显示代码输出。仅使用可信代码。发布前检查标题、键盘操作与隐私。"
       },
       "groups": {
         "colors": "颜色",
@@ -13536,7 +17279,24 @@
         "shelf_layout_pair": "双图与链接",
         "footer_layout_standard": "灵活",
         "footer_layout_columns": "四栏",
-        "footer_layout_signoff": "圆角简版"
+        "footer_layout_signoff": "圆角简版",
+        "arrange_none": "无",
+        "arrange_small": "少量",
+        "arrange_standard": "标准",
+        "arrange_large": "较多",
+        "arrange_reading": "阅读栏",
+        "arrange_page": "页面",
+        "arrange_full": "全宽",
+        "arrange_start": "起始边",
+        "arrange_center": "居中",
+        "arrange_left": "左侧",
+        "arrange_right": "右侧",
+        "arrange_picture": "图片在前",
+        "arrange_copy": "文字在前",
+        "arrange_wide": "横幅",
+        "arrange_natural": "原比例",
+        "arrange_compact": "紧凑",
+        "arrange_roomy": "宽松"
       },
       "fields": {
         "heading_font": "全店标题字体",
@@ -13663,7 +17423,25 @@
         "rank_country": "榜单适用国家",
         "deadline_end": "倒计时截止时间",
         "deadline_label": "倒计时标题",
-        "quote_source": "顾客证言来源"
+        "quote_source": "顾客证言来源",
+        "space_above": "上方留白",
+        "space_below": "下方留白",
+        "section_width": "内容宽度",
+        "alignment": "文字对齐",
+        "picture_side": "桌面图片位置",
+        "phone_first": "手机首项",
+        "framing": "图片比例",
+        "selection": "按图块顺序选择系列",
+        "listing_space": "商品网格间距",
+        "show_author": "显示作者",
+        "journal": "本行博客",
+        "post_limit": "本行文章数",
+        "external_film": "YouTube 或 Vimeo 链接",
+        "poster": "视频封面",
+        "movie_title": "视频标题",
+        "phone_image": "手机图片",
+        "featured_item": "要展示的商品",
+        "custom_liquid": "自定义 Liquid 代码"
       },
       "components": {
         "404": "找不到页面",
@@ -13726,7 +17504,17 @@
         "stock": "商品页低库存余量",
         "origin": "商品产地与凭证",
         "viewers": "商品实时浏览人数",
-        "recently-viewed": "最近浏览的商品"
+        "recently-viewed": "最近浏览的商品",
+        "rich": "富文本",
+        "picture-text": "图文并排",
+        "_column": "图文栏",
+        "columns": "等宽分栏",
+        "collection-tiles": "系列图块",
+        "article-row": "最新文章",
+        "_slide": "推广幻灯片",
+        "slideshow": "手动轮播",
+        "featured-product": "推荐单品",
+        "custom-liquid": "自定义 Liquid 区块"
       },
       "setup": {
         "specs": "读取商品或规格的 custom.specifications。每行需填写 label、value、unit 和 method，仅展示完整测量值。",
@@ -13738,7 +17526,25 @@
         "review-summary": "关联 reviews.rating 和 reviews.rating_count。可在 custom.rating_histogram 按五星到一星填写各档数量，总数及平均分必须吻合。",
         "recently-viewed": "在主题设置中开启记录最近浏览的商品。允许偏好存储的顾客可在这里查看和清除记录。",
         "_offer": "商品选项上方只显示一项优惠。优先显示阶梯价，其次为商品 custom.campaign 中的有效优惠码，最后使用下方说明。",
-        "_free-shipping": "请在主题设置 → 交易信息中填写购物车包邮进度条的门槛。购物车页和抽屉会显示还差多少钱包邮，仅适用于店铺币种。"
+        "_free-shipping": "请在主题设置 → 交易信息中填写购物车包邮进度条的门槛。购物车页和抽屉会显示还差多少钱包邮，仅适用于店铺币种。",
+        "rich_heading": "介绍主题",
+        "rich_text": "<p>分享一段故事，告诉读者下一步可以做什么。</p>",
+        "picture-text": "在页面上并排展示图片、简短介绍和可选按钮",
+        "_column": "在一栏中添加图片、标题、文字或链接",
+        "columns": "并排展示两至四栏内容，手机上纵向排列",
+        "collection-tiles": "按所选顺序展示有商品的系列，或自动展示最多六个",
+        "article-row": "在这里展示选定博客的最新文章并链接到博客首页",
+        "_slide": "在轮播内显示一张图片、标题和可选按钮",
+        "next_slide": "介绍另一个系列",
+        "slideshow": "展示最多六张推广图，顾客用按钮或滑动切换，不自动播放",
+        "featured-product": "在此展示一件商品的相册和购买选项，下方可以添加应用",
+        "custom-liquid": "在此区域与应用区块并列显示可信的 Liquid",
+        "column_idea": "设计初衷",
+        "column_idea_text": "<p>介绍这个系列为哪种需求而设计。</p>",
+        "column_details": "细节",
+        "column_details_text": "<p>介绍材料、尺寸或实用功能。</p>",
+        "column_step": "如何选择",
+        "column_step_text": "<p>帮助读者做选择，并链接到相关页面。</p>"
       }
     }
   },

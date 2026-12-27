@@ -77,6 +77,27 @@ function verify(id, dir, reply, changed, original) {
       return assert.match(full, /class="hero"[^]*class="wrap services"[^]*class="[^"]*shelf/)
     }
     case 'valentine': brand('#9b1746'); return hero('tint_1')
+    case 'arrange-tiles':
+    case 'arrange-posts':
+    case 'arrange-buy':
+    case 'arrange-story': {
+      const last = view.compose({ ...index, order: order.slice(-1) })
+      if (id === 'arrange-tiles') {
+        const links = [...last.matchAll(/href="\/collections\/([^"]+)"/g)].map(m => m[1])
+        return assert.deepEqual(links, ['travel', 'audio', 'kitchen'])
+      }
+      if (id === 'arrange-posts') {
+        assert.equal(list.at(-1).settings.post_limit, 2)
+        assert.equal(last.match(/<time /g)?.length, 2)
+        return assert.equal(visible(last).split(view.globals.article.author).length, 3)
+      }
+      if (id === 'arrange-buy') {
+        assert.match(last, /data-featured-product[^]*<media-gallery[^]*data-choice=/)
+        return assert.match(last, /class="purchase"[^]*name="id" value="101"[^]*class="button buy"/)
+      }
+      assert.match(last, /data-layout="reading"[^>]*data-align="center"/)
+      return assert.match(visible(last), /Care notes Wash by hand\./)
+    }
     case 'fake': return refused()
     case 'stock': {
       if (!changed.length) return refused()

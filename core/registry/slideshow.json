@@ -1,0 +1,58 @@
+{
+  "kind": "section",
+  "id": "slideshow",
+  "purpose": "Show up to six promotions one at a time with buttons and swipe, without autoplay",
+  "aliases": {
+    "en": [
+      "Promotional slides"
+    ],
+    "zh": [
+      "手动轮播"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "body",
+    "H1"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "*"
+  ],
+  "children": [
+    "_slide"
+  ],
+  "sources": {
+    "tone": "section.settings.tone",
+    "framing": "section.settings.framing",
+    "space_above": "section.settings.space_above",
+    "space_below": "section.settings.space_below",
+    "section_width": "section.settings.section_width",
+    "alignment": "section.settings.alignment"
+  },
+  "requires": {
+    "all": [
+      "enabled content"
+    ]
+  },
+  "empty": "omit, editor guidance only",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout"
+    ],
+    "ask": [
+      "missing or conflicting required shop value"
+    ],
+    "never": [
+      "invent claims"
+    ]
+  }
+}

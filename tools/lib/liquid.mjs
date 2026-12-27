@@ -179,7 +179,8 @@ export function renderer({ dir = core, fixture = 'normal', locale = 'en', settin
           emitter.write('<input type="hidden" name="form_type" value="' + type + '">')
           const newsletter = type === 'customer'
           const errors = newsletter && url.searchParams.has('signup_error') ? 'Check your email address' : null
-          ctx.push({ form: { errors, name: '', body: '', email: '', author: '', 'posted_successfully?': url.searchParams.has(newsletter ? 'subscribed' : 'posted') } })
+          ctx.push({ form: { errors, name: '', body: '', email: '', author: '', 'posted_successfully?': url.searchParams.has(newsletter ? 'subscribed' : 'posted'),
+            ...(type === 'new_comment' ? state?.comment : null) } })
         } else {
           const [, key, prop, limit] = this.args.match(/^(\w+)(?:\.(\w+))? by (\d+)$/) ?? []
           if (!key) throw Error('Unsupported pagination ' + this.args)
@@ -212,7 +213,7 @@ export function renderer({ dir = core, fixture = 'normal', locale = 'en', settin
     }
     return cache.get(path)
   }
-  function component(kind, id, entry, parent = {}) {
+  function component(kind, id, entry, parent = {}, index = null) {
     if (entry.disabled) return ''
     if (kind === 'block' && entry.type.startsWith('shopify://apps/')) {
       const renderApp = appBlocks[entry.type]
@@ -227,6 +228,31 @@ export function renderer({ dir = core, fixture = 'normal', locale = 'en', settin
     if (entry.type === 'collection' && store.data.navigation) values.show_collection_image = true
     Object.assign(values, entry.settings)
     for (const field of fields) {
+      if (typeof values[field.id] === 'string' && values[field.id].startsWith('t:setup.')) {
+        const language = locale === 'zh-CN' ? 'zh-CN' : 'en.default'
+        values[field.id] = data('locales/' + language + '.schema').setup[values[field.id].slice(8)]
+      }
+      // Support simple title expressions without running arbitrary input as a theme template.
+      if (field.type === 'liquid' && values[field.id]) {
+        const output = values[field.id].replace(/{{\s*(page|article|collection|blog|product)\.title\s*(\|\s*escape)?\s*}}/g,
+          (_, key, escaped) => {
+            const title = key === page.type || (key === 'blog' && page.type === 'article') ? globals[key]?.title ?? '' : ''
+            return escaped ? escape(title) : title
+          })
+        if (/{[{%]/.test(output)) throw Error('Unsupported custom Liquid in preview')
+        values[field.id] = output
+      }
+      if (field.type === 'video_url' && typeof values[field.id] === 'string') {
+        const url = new URL(values[field.id])
+        const host = url.hostname.replace(/^(www|player)\./, '')
+        if (!['vimeo.com', 'youtube.com', 'youtu.be'].includes(host)) throw Error('Unsupported video host')
+        const type = host === 'vimeo.com' ? 'vimeo' : 'youtube'
+        const id = url.searchParams.get('v') ?? url.pathname.split('/').pop()
+        values[field.id] = { type, id, toString: () => url.href }
+      }
+      if (field.type === 'collection_list' && Array.isArray(values[field.id])) {
+        values[field.id] = values[field.id].map(handle => lookup(globals.collections, handle))
+      }
       const index = resourceIndex[field.type]
       if (index && typeof values[field.id] === 'string') {
         values[field.id] = lookup(globals[index], values[field.id])
@@ -236,7 +262,7 @@ export function renderer({ dir = core, fixture = 'normal', locale = 'en', settin
         values[field.id] = image && field.type === 'video' ? { preview_image: image, alt: image.alt } : image ?? null
       }
     }
-    const resource = { id, settings: values }
+    const resource = { id, settings: values, index }
     if (kind === 'block') resource.shopify_attributes = globals.request.design_mode
       ? attributes({ 'data-shopify-editor-block': JSON.stringify({ id, type: entry.type }) }) : ''
     const context = { ...parent, [kind]: resource, _entry: entry }
@@ -244,7 +270,7 @@ export function renderer({ dir = core, fixture = 'normal', locale = 'en', settin
     return kind === 'section' ? `<div id="shopify-section-${escape(id)}" class="shopify-section">${body}</div>` : body
   }
   function compose(doc) {
-    return doc.order.map(id => component('section', id, doc.sections[id])).join('\n')
+    return doc.order.map((id, i) => component('section', id, doc.sections[id], {}, i + 1)).join('\n')
   }
   engine.registerTag('sections', {
     parse(token) {
@@ -256,7 +282,8 @@ export function renderer({ dir = core, fixture = 'normal', locale = 'en', settin
   })
   engine.registerTag('content_for', {
     parse(token) {
-      if (/^['"]blocks['"]$/.test(token.args)) return
+      const dynamic = token.args.match(/^['"]blocks['"](?:,\s*closest\.product:\s*([\w.]+))?$/)
+      if (dynamic) { this.product = dynamic[1]; return }
       const m = token.args.match(/^['"]block['"],\s*type:\s*['"]([\w-]+)['"],\s*id:\s*['"]([\w-]+)['"](?:,\s*closest\.product:\s*([\w.]+))?(?:,\s*loading:\s*(\w+))?$/)
       if (!m) throw Error('Unsupported content_for: ' + token.args)
       ;[, this.type, this.id, this.product, this.loading] = m
@@ -312,6 +339,7 @@ export function renderer({ dir = core, fixture = 'normal', locale = 'en', settin
       if (id === 'showcase' && store.data.showcase) return component('section', id, this.document().sections.showcase)
       const documents = ['sections/header-group', 'sections/drawer-group', 'sections/footer-group', 'templates/cart', 'templates/product']
       if (!['gift_card', 'policy', 'recommendations'].includes(page.type)) documents.unshift('templates/' + page.template)
+      if (id === 'featured-product') return component('section', id, { type: id })
       if (id === 'predictive-search') return component('section', id, { type: id })
       for (const path of documents) {
         const sections = data(path).sections

@@ -1,4 +1,11 @@
 @layer components {
+  .identity h2 a { color: inherit; text-decoration: none; }
+  .identity h2 a:hover { text-decoration: underline; }
+  [data-featured-product] .decision { align-self: center; }
+  @media (min-width: 740px) and (max-width: 899px) {
+    [data-featured-product] .product { grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: var(--space); align-items: center; }
+    [data-featured-product] .slide { --photo-size: 42vw; }
+  }
   .product { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); }
   .region.product-main { margin-block-start: 10px; }
   .product-main:not([data-tone="page"]) { margin-block-start: 0; padding-block-start: 10px; }
@@ -16,6 +23,8 @@
   media-gallery:not(:defined) .specimen { order: -1; }
   .media-index { display: flex; justify-content: center; align-items: center; color: var(--color-text-muted); gap: 6px; font-size: .85rem; font-variant-numeric: tabular-nums; }
   .media-index button:first-child { transform: rotate(180deg); }
+  .media-index:dir(rtl) button { transform: rotate(180deg); }
+  .media-index:dir(rtl) button:first-child { transform: none; }
   .media-index svg { inline-size: 18px; }
   .media-index button:disabled { color: var(--color-control-border); }
   .thumbs { display: flex; gap: 8px; overflow: auto; padding-block: 6px; scrollbar-width: thin; }
@@ -59,9 +68,9 @@
   .decision, [data-product-controls], .purchase, [data-variant-fields] { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; align-content: start; }
   .identity, .evidence, .offer, .choices, .buy-row, .sticky-buy { display: flex; align-items: center; gap: 8px; }
   .identity { justify-content: space-between; align-items: baseline; flex-wrap: wrap; }
-  .identity h1 { font-size: clamp(1.42rem, 2.35vw, 2.45rem); letter-spacing: -.018em; word-spacing: .035em; }
-  .identity.wide h1 { inline-size: 100%; font-size: clamp(1.25rem, 2vw, 2rem); }
-  .identity.lengthy h1 { font-size: clamp(1.08rem, 1.5vw, 1.5rem); }
+  .identity :is(h1,h2) { font-size: clamp(1.42rem, 2.35vw, 2.45rem); letter-spacing: -.018em; word-spacing: .035em; }
+  .identity.wide :is(h1,h2) { inline-size: 100%; font-size: clamp(1.25rem, 2vw, 2rem); }
+  .identity.lengthy :is(h1,h2) { font-size: clamp(1.08rem, 1.5vw, 1.5rem); }
   .identity .price { font-size: 1.2rem; }
   .evidence, .choices, .offer { flex-wrap: wrap; font-size: .9rem; }
   div.offer:not(:has(span:not([hidden]))) { display: none; }
@@ -116,18 +125,18 @@
       & > *, & > .shopify-section > * { grid-column: 1 / -1; }
       & > :first-child .product-main, & > :first-child .product { display: contents; }
       & .product-main::before { content: ''; grid-area: 1 / 1 / 3 / -1; z-index: -1; background: var(--color-surface); }
-      & [data-product-media] { grid-area: 1 / 2 / 3; margin-block: var(--space); min-inline-size: 0; }
-      & .decision { grid-area: 1 / 4; margin-block-start: var(--space); }
+      & .product-main [data-product-media] { grid-area: 1 / 2 / 3; margin-block: var(--space); min-inline-size: 0; }
+      & .product-main .decision { grid-area: 1 / 4; margin-block-start: var(--space); }
       & > :nth-child(2) .product-details { grid-area: 2 / 4; align-self: start; }
       &:has(.product-main:not([data-tone="page"])) .product-details { padding: var(--gap); border-radius: var(--radius); }
-      &:has(> :nth-child(2):empty) .decision { grid-row: 1 / 3; align-self: center; gap: 22px; margin-block: var(--space); }
+      &:has(> :nth-child(2):empty) .product-main .decision { grid-row: 1 / 3; align-self: center; gap: 22px; margin-block: var(--space); }
       &:has(> :nth-child(2):empty) [data-product-controls] { gap: 26px; }
       &:has(> :nth-child(2):empty) media-gallery:not(:has(.thumbs)) { max-inline-size: clamp(390px, 40vw, 65svh); margin-inline: auto; }
       &:has(.product-details .fold):not(:has(.product-details .fold[open])) {
         grid-template-rows: 1fr auto auto 1fr;
-        & .decision { grid-row: 2; }
+        & .product-main .decision { grid-row: 2; }
         & > :nth-child(2) .product-details { grid-row: 3; }
-        & [data-product-media], & .product-main::before { grid-row-end: 5; }
+        & .product-main [data-product-media], & .product-main::before { grid-row-end: 5; }
       }
       & .product-details > .reading { inline-size: 100%; }
     }

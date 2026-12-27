@@ -1,0 +1,11 @@
+{% doc %}
+  Show the publication day and an optional author.
+  @param {article} post - Published post.
+  @param {boolean} author - Include author name.
+{% enddoc %}
+{% if post.published_at != blank %}
+  <div class="byline">
+    <time datetime="{{ post.published_at | date: '%Y-%m-%d' }}">{{ post.published_at | date: format: 'calendar' }}</time>
+    {% if author and post.author != blank %} · {{ post.author | escape }}{% endif %}
+  </div>
+{% endif %}
