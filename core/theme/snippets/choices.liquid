@@ -4,6 +4,7 @@
 {% enddoc %}
 {% unless product.has_only_default_variant %}
   {% for option in product.options_with_values %}
+    {% if option.values.size < 2 %}{% continue %}{% endif %}
     {% comment %}Shopify limits a single for loop to 50 iterations.{% endcomment %}
     {% assign last_batch = option.values.size | minus: 1 | divided_by: 50 %}
     {% capture links %}
