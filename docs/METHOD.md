@@ -164,6 +164,12 @@ In Chromium, compare a tile with the same unstyled picture at equal scale. Mask 
 
 Turn a defect into a [lesson](LESSONS.md). For example, a collection introduction moves below the grid visually but stays above it in reading order. Appending products now jumps past them. Reproduce with a short introduction. Align reading and visual order, then check the first new card's position and focus. Test with and without the introduction. Run the check against the broken and fixed versions. Look for other pages using the same pattern. Keep the general rule here and the exact dimensions with the style.
 
+### Check loading on a saved draft
+
+- Use the same URLs, locale and device profile for the baseline and draft. Confirm the theme ID and record the preview bar. Repeat cold loads of home, collection, product, search and cart. Report the median, run count and failures. Keep lab timings separate from field interaction data.
+- Compare the grid position before and after filters initialize. Inspect the selected variant's first photo in the network panel. Check its requested width at device scale, hidden thumbnail requests, keyboard selection, zoom and the fallback with JavaScript disabled. Repeat with one portrait, a full mixed grid and a final page of one.
+- Check [theme performance guidance](https://shopify.dev/docs/storefronts/themes/best-practices/performance) and [Theme Store review requirements](https://shopify.dev/docs/storefronts/themes/store/requirements) separately. Keep the same products and theme when measuring an [app's storefront impact](https://shopify.dev/docs/apps/build/performance/storefront). Load extension assets with the blocks that use them. Keep catalog imports and background synchronization out of the storefront request.
+
 ## Applying the method to different catalogues
 
 **Two shelves serve different purposes.** The first gives an overview. Change the rhythm for the next decision with larger pictures, a compact list or a scrolling row. Use populated collections or the real catalogue. For one source, set the second shelf’s `start_after` to the number shown on the first. Reset it to zero for a different collection. Hide a shelf with nothing left. Never invent categories or duplicate products to fill a row.

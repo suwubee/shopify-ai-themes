@@ -63,11 +63,12 @@
       {% endunless %}
       <div{% unless preview %} class="grid"{% endunless %}>
         {% for row in products offset: start_after limit: limit %}
+          {% assign single = false %}{% if forloop.length == 1 %}{% assign single = true %}{% endif %}
           {% assign item = row %}
           {% if preview %}{% assign item = nil %}{% endif %}
           {% assign loading = 'lazy' %}
           {% if index <= 3 and start_after == 0 and forloop.index <= 8 %}{% assign loading = 'eager' %}{% endif %}
-          {% content_for 'block', type: '_product-card', id: 'card', closest.product: item, loading: loading %}
+          {% content_for 'block', type: '_product-card', id: 'card', closest.product: item, loading: loading, single: single %}
         {% endfor %}
         {% if section.settings.shelf_layout == 'pair' and count > 2 and preview == false %}
           <a class="closing" data-tone="tint_5" href="{{ shelf.url }}">

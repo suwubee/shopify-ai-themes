@@ -114,7 +114,7 @@ export function renderer({ dir = core, fixture = 'normal', locale = 'en', settin
   })
   installConditions(engine)
   for (const key of Object.keys(engine.filters)) {
-    if (!'replace_first url_encode prepend where slice upcase round newline_to_br downcase strip_html divided_by remove_first truncatewords at_most escape escape_once sort replace strip_newlines default append split times strip date plus minus first last size map join json'.split(' ').includes(key)) {
+    if (!'replace_first url_encode prepend where slice upcase round floor newline_to_br downcase strip_html divided_by remove_first truncatewords at_most escape escape_once sort replace strip_newlines default append split times strip date plus minus first last size map join json'.split(' ').includes(key)) {
       delete engine.filters[key]
     }
   }
@@ -333,19 +333,21 @@ export function renderer({ dir = core, fixture = 'normal', locale = 'en', settin
     parse(token) {
       const dynamic = token.args.match(/^['"]blocks['"](?:,\s*closest\.product:\s*([\w.]+))?$/)
       if (dynamic) { this.product = dynamic[1]; return }
-      const m = token.args.match(/^['"]block['"],\s*type:\s*['"]([\w-]+)['"],\s*id:\s*['"]([\w-]+)['"](?:,\s*closest\.product:\s*([\w.]+))?(?:,\s*loading:\s*(\w+))?(?:,\s*(fallback|earlier):\s*([\w.]+))?$/)
+      const m = token.args.match(/^['"]block['"],\s*type:\s*['"]([\w-]+)['"],\s*id:\s*['"]([\w-]+)['"](?:,\s*closest\.product:\s*([\w.]+))?(?:,\s*loading:\s*(\w+))?(?:,\s*(fallback|earlier|single):\s*([\w.]+))?(?:,\s*column:\s*'(primary|secondary|tertiary)')?$/)
       if (!m) throw Error('Unsupported content_for: ' + token.args)
-      ;[, this.type, this.id, this.product, this.loading, this.param, this.source] = m
+      ;[, this.type, this.id, this.product, this.loading, this.param, this.source, this.column] = m
     },
     render(ctx) {
       const entry = ctx.getSync(['_entry'])
       const parent = { section: ctx.getSync(['section']), closest: ctx.environments.closest ?? { product: globals.product } }
       if (this.product) parent.closest = { product: ctx.getSync(this.product.split('.')) }
       if (this.type === '_footer-menu') {
+        parent.column = this.column
         parent.fallback = null
         parent.earlier = ''
         if (this.param) parent[this.param] = ctx.getSync(this.source.split('.'))
       }
+      if (this.type === '_product-card') parent.single = this.param === 'single' && ctx.getSync(this.source.split('.'))
       if (this.loading) parent.loading = ctx.getSync([this.loading])
       if (!this.id) {
         return (entry.block_order ?? []).map(id => component('block', id, entry.blocks[id], parent)).join('')

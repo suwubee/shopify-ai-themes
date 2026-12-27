@@ -1,4 +1,11 @@
 {
+  "footer": {
+    "explore": "Entdecken",
+    "information": "Informationen",
+    "links": "Direktlinks",
+    "support": "Kundenservice",
+    "legal": "Datenschutz & Rechtliches"
+  },
   "general": {
     "timeline": "Unsere Geschichte",
     "skip": "Zum Inhalt",

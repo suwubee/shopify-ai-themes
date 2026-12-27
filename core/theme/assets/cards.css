@@ -15,7 +15,7 @@
   .card-link:focus-visible { outline: none; }
   .card-link:focus-visible::after { outline: 3px solid var(--color-focus); outline-offset: 3px; }
   .card-link::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: var(--radius); }
-  .card:only-child { grid-column: 1 / -1; max-inline-size: 460px; }
+  .card:only-child { grid-column: 1 / -1; inline-size: 100%; max-inline-size: 400px; justify-self: center; }
   .card-copy { inline-size: 100%; }
   .card h3 {
     font-size: .9375rem;
@@ -25,7 +25,7 @@
   }
   .grid > .card:not(:only-child) {
     display: grid;
-    grid-row: span 3;
+    grid-row: span 4;
     grid-template-rows: subgrid;
     grid-template-columns: minmax(0, 1fr);
     row-gap: 0;
@@ -38,18 +38,16 @@
   }
   .grid > .card:not(:only-child) .no-photo { aspect-ratio: 1; min-block-size: 0; }
   .grid > .card { margin-block-end: var(--gap); }
-  .card-compact:only-child {
-    flex-direction: row;
-    align-items: center;
-    gap: 20px;
-    padding-block: 16px;
-    max-inline-size: none;
-    border-block: 1px solid var(--color-border);
+  .card .picture { background: var(--tile); outline: 1px solid var(--color-border); outline-offset: -1px; }
+  .card .picture img { outline: none; }
+  /* A portrait catalogue should fill its columns without cropping. */
+  .grid:not(:has(> .card > .picture:not([data-portrait]))) > .card:not(:only-child) .picture[data-portrait] {
+    aspect-ratio: .75;
   }
-  .card-compact:only-child .no-photo { inline-size: 96px; min-block-size: 96px; flex: none; }
-  .card-compact:only-child .card-copy { min-inline-size: 0; }
-  .card-compact:only-child h3 { margin-block-start: 0; font-size: 1.125rem; }
-  .card-compact:only-child .badge { position: static; display: inline-block; margin-block-end: 4px; }
+  .card:only-child .picture { aspect-ratio: clamp(.75, var(--ratio, 1), 1.4); }
+  .card:only-child h3 { font-size: 1.125rem; }
+  .card:only-child .price { font-size: 1.25rem; }
+  .card-meta .price { color: var(--color-link); }
   .badge {
     position: absolute;
     inset-block-start: 8px;
@@ -62,13 +60,20 @@
     font-weight: 600;
   }
   .sale { background: var(--color-highlight); color: var(--color-on-highlight); }
-  .card:only-child:not(.card-compact) { display: grid; grid-template-columns: minmax(0, 1fr); }
-  .card > :is(.picture, .no-photo, .quick-add, .choose) { grid-area: 1 / 1; }
-  .card .quick-add, .choose { place-self: end; margin: 5px; z-index: 2; }
-  .card-compact:only-child :is(.quick-add, .choose) { align-self: center; order: 1; }
-  .card .quick-add button, .choose { background: var(--color-surface); color: var(--color-text); border-radius: var(--radius-round); font-size: 1.5rem; box-shadow: 0 1px 5px color-mix(in srgb, var(--color-text) 12%, transparent); }
-  .choose svg { inline-size: 18px; }
-  .card .quick-add button:hover, .choose:hover { color: var(--color-on-action); background: var(--color-action); }
+  /* Keep the action in its own row above the stretched product hit area. */
+  .card :is(.quick-add, .choose) { position: relative; z-index: 2; inline-size: 100%; margin-block-start: 9px; }
+  .card .quick-add button, .card .choose {
+    inline-size: 100%; gap: 7px; padding: 6px; font-size: .875rem; line-height: 1.2;
+    font-weight: 600; text-decoration: none; text-align: center; color: var(--color-link);
+    background: var(--color-surface); border: 1px solid var(--color-control-border); border-radius: var(--radius);
+  }
+  .card :is(.quick-add, .choose) svg { flex: none; inline-size: 17px; block-size: 17px; }
+  .card .quick-add button:hover, .card .choose:hover { color: var(--color-on-action); background: var(--color-action); }
+  @media (max-width: 679px) {
+    browse-results .grid .card:not(:only-child) .picture { aspect-ratio: 1.28; }
+    .card :is(.quick-add, .choose) { margin-block-start: 5px; font-size: .81rem; }
+    .card .quick-add button { font-size: .81rem; }
+  }
   .card-meta .error { font-size: .85rem; }
   .card .alternate { --ratio: var(--alternate-ratio, 1); opacity: 0; }
   @media (hover: hover) {

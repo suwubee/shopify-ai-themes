@@ -31,7 +31,20 @@
           {{ shop | login_button: action: 'follow' }}
         {% endif %}
       </div>
-      {% capture first_menu %}{% content_for 'block', type: '_footer-menu', id: 'primary', fallback: linklists.footer %}{% endcapture %}
+      {% capture choices %}
+        {% assign seen = '' %}
+        {% for link in linklists.footer.links %}
+          {% assign handle = link.url | split: '?' | first | split: '#' | first | split: '/' | last %}
+          {% if handle == 'data-sharing-opt-out' or handle == 'your-privacy-choices' or handle == 'ccpa-opt-out' %}
+            {% assign destination = link.url | escape | prepend: 'href="' | append: '"' %}
+            {% if seen contains destination or link.title == blank %}{% continue %}{% endif %}
+            {% assign seen = seen | append: destination %}
+            <a {{ destination }}>{{ link.title | escape }}</a>
+          {% endif %}
+        {% endfor %}
+      {% endcapture %}
+      {% assign choices = choices | strip %}
+      {% capture first_menu %}{% content_for 'block', type: '_footer-menu', id: 'primary', earlier: choices, column: 'primary' %}{% endcapture %}
       {% assign first_menu = first_menu | strip %}
       {% assign catalog_count = collections.all.products_count | default: 0 %}
       {% if section.settings.footer_layout == 'columns' and first_menu == blank and catalog_count > 0 %}
@@ -46,16 +59,43 @@
         </nav>
         {% endif %}
         <nav class="foot-links">
-          <h2>{{ 'general.menu' | t }}</h2>
+          <h2>{{ 'footer.explore' | t | escape_once }}</h2>
           <a href="{{ routes.all_products_collection_url }}">{{ 'general.catalog' | t }}</a>
           <a href="{{ routes.search_url }}">{{ 'general.search' | t }}</a>
           <a href="{{ routes.cart_url }}">{{ 'general.cart' | t }}</a>
         </nav>
       {% else %}{{ first_menu }}{% endif %}
-      {% capture second_menu %}{% content_for 'block', type: '_footer-menu', id: 'secondary', earlier: first_menu %}{% endcapture %}
+      {% assign earlier = choices | append: first_menu %}
+      {% capture second_menu %}{% content_for 'block', type: '_footer-menu', id: 'secondary', earlier: earlier, column: 'secondary' %}{% endcapture %}
       {{ second_menu }}
-      {% assign earlier = first_menu | append: second_menu %}
-      {% content_for 'block', type: '_footer-menu', id: 'tertiary', earlier: earlier %}
+      {% assign earlier = earlier | append: second_menu %}
+      {% content_for 'block', type: '_footer-menu', id: 'tertiary', earlier: earlier, column: 'tertiary' %}
+      {% assign care = '' %}
+      {% assign legal = '' %}
+      {% for policy in shop.policies %}
+        {% if policy.url == blank or policy.title == blank %}{% continue %}{% endif %}
+        {% assign destination = policy.url | escape | prepend: 'href="' | append: '"' %}
+        {% if choices contains destination or care contains destination or legal contains destination %}{% continue %}{% endif %}
+        {% capture entry %}<a {{ destination }}>{{ policy.title | escape }}</a>{% endcapture %}
+        {% assign handle = policy.url | split: '/' | last %}
+        {% if handle == 'shipping-policy' or handle == 'refund-policy' or handle == 'subscription-policy' or handle == 'contact-information' %}
+          {% assign care = care | append: entry %}
+        {% else %}
+          {% assign legal = legal | append: entry %}
+        {% endif %}
+      {% endfor %}
+      {% if care != blank %}
+        <nav class="foot-policies" aria-label="{{ 'footer.support' | t | escape_once }}">
+          <h2>{{ 'footer.support' | t | escape_once }}</h2>
+          {{ care }}
+        </nav>
+      {% endif %}
+      {% if legal != blank or choices != blank %}
+        <nav class="foot-policies" aria-label="{{ 'footer.legal' | t | escape_once }}">
+          <h2>{{ 'footer.legal' | t | escape_once }}</h2>
+          {{ legal }}{{ choices }}
+        </nav>
+      {% endif %}
       {% content_for 'block', type: '_footer-text', id: 'contact' %}
       {% content_for 'blocks' %}
       {% if section.settings.newsletter %}
@@ -72,13 +112,6 @@
         </div>
       {% endif %}
     </div>
-    {% if shop.policies.size > 0 %}
-      <div class="policies">
-        {% for policy in shop.policies %}
-          {% if policy != blank %}<a href="{{ policy.url | escape }}">{{ policy.title | escape }}</a>{% endif %}
-        {% endfor %}
-      </div>
-    {% endif %}
   </div>
 </footer>
 

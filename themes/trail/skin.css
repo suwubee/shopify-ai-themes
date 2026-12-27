@@ -36,6 +36,7 @@
   .shelf-head h2 { font-size: clamp(1.15rem, 2vw, 1.75rem); }
   .shelf-head h2::before { margin-inline: 5px 16px; box-shadow: 5px 0 var(--color-surface), 10px 0 var(--color-link); }
   .card h3 { font-weight: 700; margin-block: 7px 4px; }
+  browse-results .card h3 { line-height: 1.24; }
   .price { font-variant-numeric: tabular-nums; }
   .card-spec, .evidence > span:not(.rating) {
     order: -1; background: var(--color-text); color: var(--color-surface);
@@ -58,7 +59,8 @@
     [data-lead="catalog"] .hero > img { block-size: 100%; max-block-size: none; }
     .wordmark { font-size: clamp(1rem, 5.7vw, 1.4rem); }
     .product-main .slide { --photo-size: min(37svh, 340px); }
-    .card .picture { aspect-ratio: 1.18; }
+    .shelf .card:not(:only-child) .picture:not([data-portrait]) { aspect-ratio: 1.18; }
+    browse-results .card:not(:only-child) .picture:not([data-portrait]) { aspect-ratio: 1.39; }
     .shortcuts a { font-size: .875rem; padding-inline: 12px; }
   }
 }

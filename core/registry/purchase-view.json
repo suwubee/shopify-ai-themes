@@ -1,7 +1,7 @@
 {
   "kind": "snippet",
   "id": "purchase-view",
-  "purpose": "Keep the gallery and buying controls together for each product",
+  "purpose": "Group the selected price with the title above purchase controls and keep service terms below them",
   "aliases": {
     "en": [
       "Product and purchase controls"
@@ -13,6 +13,7 @@
   "modules": [],
   "slots": [
     "S0",
+    "S1",
     "S5"
   ],
   "pages": [
@@ -28,7 +29,6 @@
     "specification": "product.metafields.custom.key_spec.value",
     "tax": "cart.taxes_included",
     "duty": "cart.duties_included",
-    "policy": "shop.shipping_policy",
     "identifiers": "settings.show_identifiers",
     "vendor": "product.vendor",
     "sku": "variant.sku"

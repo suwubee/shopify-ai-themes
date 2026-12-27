@@ -170,7 +170,7 @@ export function loadShop(name = 'normal', params = new URLSearchParams()) {
   const policy = data.policy || data.menu ? { title: 'Delivery policy', url: '/policies/shipping-policy' } : null
   return { data, products, collections, menu: { links, title: 'Shop', handle: 'main-menu' }, countries, languages,
     shop: { features: { 'follow_on_shop?': false }, brand: { logo: null }, name: data.name, description: null, url: '/', currency: 'USD', password_message: null,
-      policies: policy ? [policy] : [], shipping_policy: policy, customer_accounts_enabled: Boolean(data.navigation),
+      policies: policy ? [policy] : [], shipping_policy: policy, refund_policy: null, customer_accounts_enabled: Boolean(data.navigation),
       enabled_payment_types: data.international ? ['visa', 'master'] : [] },
     image: data.hero && products.length && !data.noImages ? { ...data.hero, src: '/' + data.hero.src } : null }
 }

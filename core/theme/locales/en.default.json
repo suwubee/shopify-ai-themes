@@ -1,4 +1,11 @@
 {
+  "footer": {
+    "explore": "Explore",
+    "information": "Information",
+    "links": "Quick links",
+    "support": "Customer care",
+    "legal": "Privacy & terms"
+  },
   "general": {
     "timeline": "Brand timeline",
     "skip": "Skip to content",

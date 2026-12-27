@@ -38,7 +38,7 @@ Filter out incomplete, expired, irrelevant and conflicting records **before** so
 2. For one card use **sold out → sale → tracked low stock → verified bestseller → verified new arrival**. If there is a badge, skip a separate volume chip. Never advertise a whole range based on a different variant's markdown.
 3. For cart costs use the confirmed response. If an estimate disagrees, withdraw it and investigate. Keep checkout available.
 
-The base [offer block](../core/theme/blocks/_offer.liquid) checks D03, then D07 for products without plan choices, then D01. The [coupon section](../core/theme/sections/coupon.liquid) is separate. The [card badge](../core/theme/snippets/badge.liquid) covers the first three statuses. Adding an editor setting alone cannot enable a missing offer.
+The base [offer block](../core/theme/blocks/_offer.liquid) checks D03, then D07 for products without plan choices, then D01. The [coupon section](../core/theme/sections/coupon.liquid) is separate. The [card badge](../core/theme/snippets/badge.liquid) covers the first three statuses. With consistent selling and compare-at prices it rounds savings down to a whole percent. A reduction below one percent keeps the label alone. Adding an editor setting alone cannot enable a missing offer.
 
 ## Evidence rules
 

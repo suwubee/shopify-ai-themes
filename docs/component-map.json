@@ -2855,7 +2855,8 @@
           "missing or conflicting required shop value"
         ],
         "never": [
-          "repeat automatic policy links"
+          "repeat automatic policy links",
+          "use an internal menu name as a storefront heading"
         ]
       },
       "file": "blocks/_footer-menu.liquid",
@@ -3189,7 +3190,7 @@
     {
       "kind": "block",
       "id": "_product-card",
-      "purpose": "Open a product or add a single-variant item",
+      "purpose": "Align the image, title, price and labeled purchase action in reading order",
       "aliases": {
         "en": [
           "Product card",
@@ -3237,8 +3238,8 @@
       },
       "empty": "omit, editor guidance only",
       "heightPx": {
-        "market": 270,
-        "joy": 270
+        "market": 320,
+        "joy": 320
       },
       "conflicts": [],
       "priority": [],
@@ -3250,7 +3251,8 @@
           "missing or conflicting product destination"
         ],
         "never": [
-          "duplicate promotional labels"
+          "duplicate promotional labels",
+          "overlay the purchase control on the product photo"
         ]
       },
       "file": "blocks/_product-card.liquid",
@@ -4177,7 +4179,7 @@
     {
       "kind": "snippet",
       "id": "badge",
-      "purpose": "Choose one verified status",
+      "purpose": "Choose one verified status with whole-percent savings on consistent prices",
       "aliases": {
         "en": [
           "Product label",
@@ -4235,7 +4237,8 @@
           "missing or conflicting low stock threshold"
         ],
         "never": [
-          "claim scarcity without inventory"
+          "claim scarcity without inventory",
+          "round up savings or infer discounts from variable prices"
         ]
       },
       "file": "snippets/badge.liquid",
@@ -6537,7 +6540,7 @@
     {
       "kind": "snippet",
       "id": "commerce-facts",
-      "purpose": "Read store terms from one shared setting per fact",
+      "purpose": "Group published service terms with their policy links and share one store setting per fact",
       "aliases": {
         "en": [
           "Store terms",
@@ -6574,7 +6577,9 @@
         "settings_delivery_time": "settings.delivery_time",
         "settings_returns": "settings.returns",
         "settings_free_shipping": "settings.free_shipping",
-        "shop_currency": "shop.currency"
+        "shop_currency": "shop.currency",
+        "policy": "shop.shipping_policy.url",
+        "returns_policy": "shop.refund_policy.url"
       },
       "requires": {
         "all": []
@@ -9285,7 +9290,8 @@
           "missing or conflicting menu"
         ],
         "never": [
-          "invent policy links"
+          "invent policy links",
+          "hide privacy choices or repeat policies below the copyright"
         ]
       },
       "placementReason": "Owns the footer group",
@@ -9502,7 +9508,8 @@
           "missing or conflicting required shop value"
         ],
         "never": [
-          "invent claims"
+          "invent claims",
+          "prioritize thumbnails or secondary photos over the selected product image"
         ]
       },
       "file": "snippets/gallery.liquid",
@@ -13450,7 +13457,7 @@
     {
       "kind": "snippet",
       "id": "purchase-view",
-      "purpose": "Keep the gallery and buying controls together for each product",
+      "purpose": "Group the selected price with the title above purchase controls and keep service terms below them",
       "aliases": {
         "en": [
           "Product and purchase controls"
@@ -13462,6 +13469,7 @@
       "modules": [],
       "slots": [
         "S0",
+        "S1",
         "S5"
       ],
       "pages": [
@@ -13477,7 +13485,6 @@
         "specification": "product.metafields.custom.key_spec.value",
         "tax": "cart.taxes_included",
         "duty": "cart.duties_included",
-        "policy": "shop.shipping_policy",
         "identifiers": "settings.show_identifiers",
         "vendor": "product.vendor",
         "sku": "variant.sku"
@@ -13619,7 +13626,7 @@
     {
       "kind": "snippet",
       "id": "quick-action",
-      "purpose": "Open a product or add a single-variant item",
+      "purpose": "Add an eligible item or direct shoppers to its product options",
       "aliases": {
         "en": [
           "Quick purchase"
@@ -13656,8 +13663,8 @@
       },
       "empty": "omit",
       "heightPx": {
-        "market": 270,
-        "joy": 270
+        "market": 44,
+        "joy": 44
       },
       "conflicts": [],
       "priority": [],
@@ -13669,7 +13676,8 @@
           "missing or conflicting product destination"
         ],
         "never": [
-          "duplicate promotional labels"
+          "duplicate promotional labels",
+          "skip required options, selling plans or quantity rules"
         ]
       },
       "file": "snippets/quick-action.liquid",
@@ -17203,7 +17211,7 @@
         "empty_search": "Hide these shortcuts when the search page has results.",
         "announcement_link": "Makes the message above the header clickable. Leave blank for text only.",
         "footer_links": "Choose a menu for this footer column. Policy links appear separately below.",
-        "footer_heading": "Above this column of links. Leave blank for the menu name.",
+        "footer_heading": "Shown above the links. Leave blank for a translated heading.",
         "footer_contact": "Shows contact details or opening hours under this footer heading. Leave blank to hide the block.",
         "promise_name": "Name the commitment beside the service icon. Include any limits here or in the terms.",
         "space_above": "Changes space above this section only. Standard follows the store rhythm.",
@@ -17736,7 +17744,7 @@
         "empty_search": "搜索页有结果时隐藏这组快捷入口。",
         "announcement_link": "顾客可点击页头上方的公告跳转。留空只显示文字。",
         "footer_links": "选择本栏显示的菜单。政策链接在页脚下方单独展示。",
-        "footer_heading": "显示在本栏链接上方。留空使用菜单名称。",
+        "footer_heading": "显示在本栏链接上方，留空使用与店铺语言一致的默认标题。",
         "footer_contact": "在页脚标题下方展示联系方式或营业时间。留空隐藏区块。",
         "promise_name": "在服务图标旁说明承诺，适用限制写在标题或条款中。",
         "space_above": "只调整本节上方的空间。标准跟随全店节奏。",

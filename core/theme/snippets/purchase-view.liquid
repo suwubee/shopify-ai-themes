@@ -21,7 +21,7 @@
   endif
 %}
 {% if direct %}<product-view class="wrap product" data-section="{{ host }}"{% if featured %} data-featured{% endif %} data-error="{{ 'product.retry' | t }}">{% else %}<div class="wrap product">{% endif %}
-  <div data-product-media>{% render 'gallery', product: product, variant: chosen %}</div>
+  <div data-product-media>{% render 'gallery', product: product, variant: chosen, featured: featured %}</div>
   <div class="decision">
     <div data-product-controls>
       <div class="identity{% if product.title.size > 30 %} wide{% endif %}{% if product.title.size > 75 %} lengthy{% endif %}">
@@ -48,13 +48,12 @@
         {% endif %}
       {% endif %}
       {% if chosen != blank %}
-        <div class="price-note">
-          {% if cart.taxes_included %}<span>{{ 'product.tax' | t }}</span>{% endif %}
-          {% if cart.duties_included %}<span>{{ 'product.duty' | t }}</span>{% endif %}
-          {% if shop.shipping_policy != blank and chosen.requires_shipping %}
-            <a href="{{ shop.shipping_policy.url | escape }}">{{ shop.shipping_policy.title | escape }}</a>
-          {% endif %}
-        </div>
+        {% if cart.taxes_included or cart.duties_included %}
+          <div class="price-note">
+            {% if cart.taxes_included %}<span>{{ 'product.tax' | t }}</span>{% endif %}
+            {% if cart.duties_included %}<span>{{ 'product.duty' | t }}</span>{% endif %}
+          </div>
+        {% endif %}
       {% endif %}
       {% capture evidence %}{%- render 'rating', product: product -%}{% if spec != blank %}<span>{{ spec | escape }}</span>{% endif %}{% endcapture %}
       {% assign evidence = evidence | strip %}

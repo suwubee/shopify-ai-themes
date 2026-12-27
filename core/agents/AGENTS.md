@@ -218,7 +218,7 @@ Use the file kind and ID below. A snippet is rendered by its caller. Check the h
 - `blocks/promises` · Service promises / 服务承诺 · H7 S6 · G05
 - `snippets/prose` · Rich text / 富文本 · body
 - `snippets/purchase-offer` · Purchase offer / 购买优惠 · S3
-- `snippets/purchase-view` · Product and purchase controls / 商品和购买控件 · S0 S5
+- `snippets/purchase-view` · Product and purchase controls / 商品和购买控件 · S0 S1 S5
 - `snippets/quantity-breaks` · Volume pricing / 数量折扣 · S3 · D03
 - `snippets/quantity` · Quantity / 数量 · S5 bag · D03
 - `snippets/quick-action` · Quick purchase / 快捷购买 · H1 card · C08 G01 B01

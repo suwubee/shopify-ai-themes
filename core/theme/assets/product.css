@@ -34,6 +34,14 @@
   .thumbs [aria-current], .pill[aria-current] { border-color: var(--color-action); }
   @media (max-width: 899px) {
     media-gallery:defined .thumbs { display: none; }
+    /* Hold the image requests until we know whether the fallback links are needed. */
+    @media (scripting: enabled) {
+      media-gallery:not(:defined) .thumbs { counter-reset: photo; }
+      media-gallery:not(:defined) .thumbs img { display: none; }
+      media-gallery:not(:defined) .thumbs a::before {
+        counter-increment: photo; content: counter(photo); display: grid; place-items: center; block-size: 42px;
+      }
+    }
   }
   .zoom { padding: 0; margin: 0; max-inline-size: none; max-block-size: none; inline-size: 100%; background: var(--color-surface); color: var(--color-text); border: none; }
   .zoom button { position: absolute; inset-block-start: 16px; inset-inline-end: 16px; background: var(--color-surface); border-radius: var(--radius-round); font-size: 1.8rem; }
@@ -42,7 +50,6 @@
   .zoom figure.enlarged img { inline-size: 200%; block-size: 200%; max-inline-size: none; cursor: zoom-out; }
   .choices small, .price-note { color: var(--color-text-muted); }
   .price-note { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; font-size: .85rem; margin-block: -6px; }
-  .price-note:not(:has(span,a)) { display: none; }
   .choice-list { flex: 1; }
   .choice-list summary { display: flex; justify-content: space-between; }
   .choice-values { display: grid; max-block-size: 34svh; overflow: auto; gap: 6px; margin-block-start: 8px; padding: 4px; }
@@ -67,11 +74,13 @@
   .product-details .fold .prose { padding-block-end: var(--gap); }
   .decision, [data-product-controls], .purchase, [data-variant-fields] { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; align-content: start; }
   .identity, .evidence, .offer, .choices, .buy-row, .sticky-buy { display: flex; align-items: center; gap: 8px; }
-  .identity { justify-content: space-between; align-items: baseline; flex-wrap: wrap; }
+  .identity { flex-direction: column; align-items: flex-start; gap: 4px; }
   .identity :is(h1,h2) { font-size: clamp(1.42rem, 2.35vw, 2.45rem); letter-spacing: -.018em; word-spacing: .035em; }
   .identity.wide :is(h1,h2) { inline-size: 100%; font-size: clamp(1.25rem, 2vw, 2rem); }
   .identity.lengthy :is(h1,h2) { font-size: clamp(1.08rem, 1.5vw, 1.5rem); }
-  .identity .price { font-size: 1.2rem; }
+  .identity .price { font-size: clamp(1.4375rem, 1.125rem + 1.2vw, 2rem); line-height: 1.15; letter-spacing: -.02em; }
+  .identity .price s { font-size: .68em; margin-inline-start: .2em; }
+  .identity .unit { letter-spacing: normal; line-height: 1.4; }
   .evidence, .choices, .offer { flex-wrap: wrap; font-size: .9rem; }
   div.offer:not(:has(span:not([hidden]))) { display: none; }
   .offer { column-gap: 16px; padding: 8px 12px; background: var(--color-raised); color: var(--color-on-raised); border-radius: var(--radius); }
@@ -87,7 +96,19 @@
   .buy { flex: 1 1 128px; padding-inline: 10px; min-block-size: var(--buy-height); border-radius: var(--radius-pill); gap: 6px; }
   .sticky-buy { position: fixed; inset: auto 0 0; z-index: 3; padding: 8px 16px max(8px, env(safe-area-inset-bottom)); border-block-start: 1px solid var(--color-border); background: var(--color-surface); }
   .sticky-buy img { inline-size: 52px; block-size: 52px; object-fit: contain; border-radius: var(--radius); }
-  .decision .facts { border-block-start: 1px solid var(--color-border); padding-block-start: 14px; }
+  .decision .facts {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 12px 20px;
+    border-block-start: 1px solid var(--color-border); padding-block-start: 16px;
+  }
+  .decision :where(.facts) > div { display: flex; align-items: start; gap: 10px; }
+  .decision .facts svg { flex: none; }
+  .decision .facts span { min-inline-size: 0; color: var(--color-text-muted); }
+  .decision .facts :is(strong, a) { display: block; font-weight: 600; color: var(--color-text); }
+  .decision .facts a { inline-size: fit-content; text-underline-offset: .2em; }
+  @media (max-width: 899px) and (max-height: 700px) {
+    [data-product-controls] { gap: 6px; }
+    .decision .offer { padding-block: 4px; }
+  }
   @media (min-width: 900px) {
     main related-items:has(a) { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
     main related-items h2 { grid-column: 1 / -1; }
@@ -108,8 +129,7 @@
     .thumbs a { inline-size: 64px; flex-basis: 64px; }
     .thumbs img { block-size: 60px; }
     .decision { padding-block-start: 8px; }
-    .decision .identity .price { text-align: end; }
-    .decision .facts { justify-content: space-between; }
+    .identity { gap: 10px; }
     .choices { gap: 12px; }
     .decision .price-note { margin-block: -10px; }
     .decision .buy-row { gap: 14px; }

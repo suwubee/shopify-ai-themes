@@ -50,8 +50,9 @@
   .module-hint span { max-inline-size: 62ch; }
   .stack:not(.wrap):has(.module) { inline-size: 100%; }
   .coupon-region .module { padding-inline: 0; }
-  main:has(.m-delivery) .delivery-estimate,
-  main:has(.m-delivery) [data-product-facts]:has(.delivery-estimate:only-child) { display: none; }
+  /* Product and content blocks describe the page product, not a featured item. */
+  main:has(:is(.product-main, .content) .m-delivery) .product-main
+    :is(.delivery-estimate, [data-product-facts]:has(.delivery-estimate:only-child)) { display: none; }
 }
 
 /* Match the unlayered rich text rules. The next disclosure supplies its own gap. */

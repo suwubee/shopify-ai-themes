@@ -44,7 +44,8 @@
       "missing or conflicting required shop value"
     ],
     "never": [
-      "repeat automatic policy links"
+      "repeat automatic policy links",
+      "use an internal menu name as a storefront heading"
     ]
   }
 }

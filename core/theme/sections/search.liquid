@@ -31,6 +31,7 @@
       <div class="grid">
         {% assign card_rendered = false %}
         {% for row in rows limit: 12 %}
+          {% assign single = false %}{% if forloop.length == 1 %}{% assign single = true %}{% endif %}
           {% assign item = row %}
           {% if forloop.index > 10 %}{% assign loading = 'lazy' %}{% endif %}
           {% if preview %}
@@ -40,7 +41,7 @@
             {% unless request.design_mode and forloop.last and card_rendered == false %}{% continue %}{% endunless %}
             {% assign item = nil %}
           {% endif %}
-          {% content_for 'block', type: '_product-card', id: 'card', closest.product: item, loading: loading %}
+          {% content_for 'block', type: '_product-card', id: 'card', closest.product: item, loading: loading, single: single %}
           {% assign card_rendered = true %}
         {% endfor %}
       </div>

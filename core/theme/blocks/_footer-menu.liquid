@@ -1,9 +1,10 @@
 {% doc %}
   Show unique destinations in this footer column.
-  @param {object} [fallback] - Shop footer menu for the primary column.
+  @param {string} column - Static column role supplied by the footer.
   @param {string} [earlier] - Columns already shown.
 {% enddoc %}
-{% assign menu = block.settings.menu | default: fallback %}
+{% assign menu = block.settings.menu %}
+{% if column == 'primary' and menu == blank %}{% assign menu = linklists.footer %}{% endif %}
 {% capture links %}
   {% assign policies = shop.policies | map: 'url' %}
   {% assign seen = earlier | default: '' %}
@@ -16,9 +17,21 @@
 {% endcapture %}
 {% assign links = links | strip %}
 {% if links != blank %}
-  <nav class="foot-links" {{ block.shopify_attributes }}>
-    {% assign heading = block.settings.heading | default: menu.title %}
-    {% if heading != blank %}<h2>{{ heading | escape }}</h2>{% endif %}
+  {% liquid
+    assign heading = block.settings.heading | strip
+    if heading == blank
+      case column
+        when 'secondary'
+          assign heading = 'footer.information' | t
+        when 'tertiary'
+          assign heading = 'footer.links' | t
+        else
+          assign heading = 'footer.explore' | t
+      endcase
+    endif
+  %}
+  <nav class="foot-links" aria-label="{{ heading | escape }}" {{ block.shopify_attributes }}>
+    <h2>{{ heading | escape }}</h2>
     {{ links }}
   </nav>
 {% elsif request.design_mode %}

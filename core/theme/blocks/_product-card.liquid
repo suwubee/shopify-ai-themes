@@ -1,21 +1,23 @@
 {% doc %}
   Present one linked product and an independent purchase or option action.
   @param {string} loading - Eager for the initial rows, lazy below.
+  @param {boolean} [single] - The only result on the page.
 {% enddoc %}
 {% assign item = closest.product %}
 {% if item != blank %}
   <div class="card{% unless item.featured_image %} card-compact{% endunless %}" data-result="{{ item.id }}" {{ block.shopify_attributes }}>
     {% if item.featured_image %}
-      <div class="picture" style="--ratio: {{ item.featured_image.aspect_ratio | default: 1 }}{% if settings.card_hover and item.images.size > 1 %}; --alternate-ratio: {{ item.images[1].aspect_ratio | default: 1 }}{% endif %}"{% if settings.picture_fit == 'cover' %} data-cover{% endif %}>
-        {{ item.featured_image | image_url: width: 800 | image_tag: loading: loading, widths: '200, 360, 540, 800', sizes: '(min-width: 1080px) 16vw, (min-width: 680px) 25vw, 50vw', alt: '' }}
+      {% assign image_sizes = '(min-width: 1080px) 16vw, (min-width: 680px) 25vw, 50vw' %}
+      {% if single %}{% assign image_sizes = '(min-width: 440px) 400px, 94vw' %}{% endif %}
+      <div class="picture"{% if item.featured_image.aspect_ratio < 0.9 %} data-portrait{% endif %} style="--ratio: {{ item.featured_image.aspect_ratio | default: 1 }}{% if settings.card_hover and item.images.size > 1 %}; --alternate-ratio: {{ item.images[1].aspect_ratio | default: 1 }}{% endif %}"{% if settings.picture_fit == 'cover' %} data-cover{% endif %}>
+        {{ item.featured_image | image_url: width: 800 | image_tag: loading: loading, widths: '180, 240, 360, 480, 640, 800', sizes: image_sizes, alt: '' }}
         {% if settings.card_hover and item.images.size > 1 %}
-          {{ item.images[1] | image_url: width: 640 | image_tag: class: 'alternate', loading: 'lazy', fetchpriority: 'low', alt: '' }}
+          {{ item.images[1] | image_url: width: 640 | image_tag: class: 'alternate', widths: '180, 240, 360, 480, 640', sizes: image_sizes, loading: 'lazy', fetchpriority: 'low', alt: '' }}
         {% endif %}
       </div>
     {% else %}
       <div class="no-photo">{% render 'icon', name: 'box' %} {{ 'product.photo' | t }}</div>
     {% endif %}
-    {% render 'quick-action', item: item, host: section.id, banner: false %}
     <div class="card-copy" data-card="{{ settings.card_layout }}">
       {% if settings.show_badges %}{% render 'badge', product: item %}{% endif %}
       <h3><a class="card-link" href="{{ item.url }}">{{ item.title | escape }}</a></h3>
@@ -45,6 +47,7 @@
         <span class="error" role="alert" data-card-error></span>
       </div>
     </div>
+    {% render 'quick-action', item: item, host: section.id, banner: false %}
   </div>
 {% elsif request.design_mode %}
   <div class="preview-cards" {{ block.shopify_attributes }}>

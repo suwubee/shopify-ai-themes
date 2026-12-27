@@ -1,7 +1,7 @@
 {
   "kind": "snippet",
   "id": "badge",
-  "purpose": "Choose one verified status",
+  "purpose": "Choose one verified status with whole-percent savings on consistent prices",
   "aliases": {
     "en": [
       "Product label",
@@ -59,7 +59,8 @@
       "missing or conflicting low stock threshold"
     ],
     "never": [
-      "claim scarcity without inventory"
+      "claim scarcity without inventory",
+      "round up savings or infer discounts from variable prices"
     ]
   }
 }

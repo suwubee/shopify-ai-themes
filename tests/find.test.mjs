@@ -142,8 +142,8 @@ test('system fonts skip downloads and repeated leads and distant thumbnails do n
   fonts.heading_font = fonts.body_font = { family: 'System', weight: 400, 'system?': true, fallback_families: 'sans-serif' }
   assert.doesNotMatch(view.tokens(), /font-face|preload/)
   const gallery = view.render().split('class="thumbs"')[1].split('</media-gallery>')[0]
-  assert.equal(gallery.match(/loading="eager"/g).length, 6)
-  assert.equal(gallery.match(/loading="lazy"/g).length, 9)
+  assert.doesNotMatch(gallery, /loading="eager"/)
+  assert.equal(gallery.match(/loading="lazy" fetchpriority="low"/g).length, 15)
   const leads = renderer().compose(documentFor({ first: section('hero'), second: section('hero') }))
   assert.equal(leads.match(/fetchpriority="high"/g).length, 1)
   assert.match(leads, /loading="lazy"/)

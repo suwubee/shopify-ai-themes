@@ -30,12 +30,48 @@
 {% elsif mode == 'delivery' %}
   {% if settings.delivery_time != blank %}{{ settings.delivery_time | escape }}{% endif %}
 {% else %}
-  {% assign estimate = settings.delivery_time %}
-  {% unless shippable %}{% assign estimate = '' %}{% endunless %}
-  {% if estimate != blank or settings.returns != blank %}
+  {% liquid
+    assign estimate = ''
+    assign shipping_url = ''
+    assign returns_url = ''
+    if shippable
+      assign estimate = settings.delivery_time
+      if shop.shipping_policy != blank
+        assign shipping_url = shop.shipping_policy.url
+      endif
+    endif
+    if shop.refund_policy != blank
+      assign returns_url = shop.refund_policy.url
+    endif
+  %}
+  {% if estimate != blank or shipping_url != blank or settings.returns != blank or returns_url != blank %}
     <div class="facts">
-      {% if estimate != blank %}<div class="delivery-estimate"><strong>{{ 'product.delivery' | t }}</strong> {{ settings.delivery_time | escape }}</div>{% endif %}
-      {% if settings.returns != blank %}<div><strong>{{ 'product.returns' | t }}</strong> {{ settings.returns | escape }}</div>{% endif %}
+      {% if estimate != blank or shipping_url != blank %}
+        <div class="delivery-estimate">
+          {% render 'icon', name: 'truck' %}
+          <span>
+            {% if shipping_url != blank %}
+              <a href="{{ shipping_url | escape }}">{{ 'product.delivery' | t }}</a>
+            {% else %}
+              <strong>{{ 'product.delivery' | t }}</strong>
+            {% endif %}
+            {{ estimate | escape }}
+          </span>
+        </div>
+      {% endif %}
+      {% if settings.returns != blank or returns_url != blank %}
+        <div>
+          {% render 'icon', name: 'return' %}
+          <span>
+            {% if returns_url != blank %}
+              <a href="{{ returns_url | escape }}">{{ 'product.returns' | t }}</a>
+            {% else %}
+              <strong>{{ 'product.returns' | t }}</strong>
+            {% endif %}
+            {{ settings.returns | escape }}
+          </span>
+        </div>
+      {% endif %}
     </div>
   {% endif %}
 {% endif %}

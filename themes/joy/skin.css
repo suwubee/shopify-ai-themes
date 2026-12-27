@@ -49,6 +49,7 @@
     border-radius: 0;
   }
   @media (min-width: 900px) {
+    .lead[data-lead="product"] .hero :is(img, .hero-item) { block-size: min(28vw, 34svh, 330px); }
     .identity:not(.wide) h1 { font-size: clamp(2rem, 3vw, 3.25rem); }
     .hero .intro h1 { font-size: clamp(2.5rem, 4.4vw, 4.35rem); }
     .intro .button { min-block-size: 56px; }

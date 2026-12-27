@@ -1,7 +1,7 @@
 {
   "kind": "block",
   "id": "_product-card",
-  "purpose": "Open a product or add a single-variant item",
+  "purpose": "Align the image, title, price and labeled purchase action in reading order",
   "aliases": {
     "en": [
       "Product card",
@@ -49,8 +49,8 @@
   },
   "empty": "omit, editor guidance only",
   "heightPx": {
-    "market": 270,
-    "joy": 270
+    "market": 320,
+    "joy": 320
   },
   "conflicts": [],
   "priority": [],
@@ -62,7 +62,8 @@
       "missing or conflicting product destination"
     ],
     "never": [
-      "duplicate promotional labels"
+      "duplicate promotional labels",
+      "overlay the purchase control on the product photo"
     ]
   }
 }

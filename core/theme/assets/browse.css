@@ -52,6 +52,7 @@
     browse-results > :not(h1, .facets) { grid-column: 1 / -1; }
     .facets { justify-content: end; min-inline-size: 0; }
     .sheet { position: relative; }
+    .facets .facet-list { padding-block: 0; }
     browse-results:defined .sheet > summary { display: none; }
     .facet { inline-size: auto; position: relative; }
     .facet .panel { position: absolute; inset-block-start: calc(100% + 6px); inset-inline-end: 0; inline-size: 285px; z-index: 3; max-block-size: 60vh; overflow: auto; }

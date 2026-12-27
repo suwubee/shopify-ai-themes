@@ -1,7 +1,7 @@
 {
   "kind": "snippet",
   "id": "commerce-facts",
-  "purpose": "Read store terms from one shared setting per fact",
+  "purpose": "Group published service terms with their policy links and share one store setting per fact",
   "aliases": {
     "en": [
       "Store terms",
@@ -38,7 +38,9 @@
     "settings_delivery_time": "settings.delivery_time",
     "settings_returns": "settings.returns",
     "settings_free_shipping": "settings.free_shipping",
-    "shop_currency": "shop.currency"
+    "shop_currency": "shop.currency",
+    "policy": "shop.shipping_policy.url",
+    "returns_policy": "shop.refund_policy.url"
   },
   "requires": {
     "all": []

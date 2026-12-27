@@ -146,7 +146,7 @@
     "empty_search": "Hide these shortcuts when the search page has results.",
     "announcement_link": "Makes the message above the header clickable. Leave blank for text only.",
     "footer_links": "Choose a menu for this footer column. Policy links appear separately below.",
-    "footer_heading": "Above this column of links. Leave blank for the menu name.",
+    "footer_heading": "Shown above the links. Leave blank for a translated heading.",
     "footer_contact": "Shows contact details or opening hours under this footer heading. Leave blank to hide the block.",
     "promise_name": "Name the commitment beside the service icon. Include any limits here or in the terms.",
     "space_above": "Changes space above this section only. Standard follows the store rhythm.",

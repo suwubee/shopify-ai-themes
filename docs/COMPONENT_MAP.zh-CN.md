@@ -39,7 +39,7 @@
 ### 商品页
 
 - **S0 · 商品媒体** — [推荐单品](#section-featured-product) · [图库](#snippet-gallery) · [商品购买](#section-product) · [商品和购买控件](#snippet-purchase-view)
-- **S1 · 商品与价格** — [商品购买](#section-product) · [单位价格](#snippet-unit-price)
+- **S1 · 商品与价格** — [商品购买](#section-product) · [商品和购买控件](#snippet-purchase-view) · [单位价格](#snippet-unit-price)
 - **S2 · 证据** — [商品购买](#section-product) · [评分](#snippet-rating)
 - **S3 · 唯一主优惠** — [主要优惠](#block-_offer) · [优惠码](#block-coupon) · [活动时段](#snippet-campaign) · [真实活动倒计时](#block-deadline) · [商品购买](#section-product) · [购买优惠](#snippet-purchase-offer) · [数量折扣](#snippet-quantity-breaks)
 - **S4 · 选规格** — [规格选项](#snippet-choices) · [测量数据行](#snippet-measurements) · [购买表单](#snippet-product-form) · [商品购买](#section-product) · [礼品卡收件人](#snippet-recipient) · [尺码指南](#block-size-guide) · [色样](#snippet-swatch)
@@ -454,7 +454,7 @@
 - **模块与优先级** — —
 - **AI 可做** — 调整布局
 - **仅在以下情况询问** — 必要店铺设置缺失或相互矛盾
-- **禁止** — 重复自动政策链接
+- **禁止** — 重复自动政策链接 · 直接将后台菜单名称用作店面标题
 
 <a id="block-_footer-text"></a>
 
@@ -538,7 +538,7 @@
 
 ### 商品卡片
 
-[`blocks/_product-card.liquid`](../core/theme/blocks/_product-card.liquid) · 打开商品或加购单规格商品
+[`blocks/_product-card.liquid`](../core/theme/blocks/_product-card.liquid) · 按阅读顺序对齐图片、标题、价格和带文字的购买按钮
 
 - **页面与位置** — `*` · card
 - **父级** — `featured-products` · `collection` · `search`
@@ -546,13 +546,13 @@
 - **设置** — —
 - **数据** — `closest.product` · `settings.show_ratings` · `settings.show_badges` · `settings.card_hover` · `settings.card_swatches` · `product.metafields.custom.requires_customization` · `closest.product.variants_count` · `settings.card_layout` · `closest.product.metafields.custom.key_spec` · `settings.spec_count`
 - **前提** — 商品
-- **紧凑布局参考** — 270 px
+- **紧凑布局参考** — 320 px
 - **空状态** — 隐藏，仅在编辑器提示
 - **冲突** — —
 - **模块与优先级** — C08 · F01
 - **AI 可做** — 调整间距或标签可见性
 - **仅在以下情况询问** — 商品链接缺失或相互矛盾
-- **禁止** — 重复促销标签
+- **禁止** — 重复促销标签 · 将购买按钮叠放在商品图片上
 
 <a id="block-_promise"></a>
 
@@ -715,7 +715,7 @@
 
 ### 商品标签
 
-[`snippets/badge.liquid`](../core/theme/snippets/badge.liquid) · 选择一个有依据的状态
+[`snippets/badge.liquid`](../core/theme/snippets/badge.liquid) · 仅显示一项有依据的状态，价格一致时可显示向下取整的优惠百分比
 
 - **页面与位置** — `*` · card
 - **父级** — `_product-card`
@@ -729,7 +729,7 @@
 - **模块与优先级** — C05 · sold out → sale → low stock
 - **AI 可做** — 调整标签形状
 - **仅在以下情况询问** — 低库存门槛缺失或相互矛盾
-- **禁止** — 无库存依据宣称稀缺
+- **禁止** — 无库存依据宣称稀缺 · 向上取整优惠比例或用不同规格的价格推算折扣
 
 <a id="block-before-after"></a>
 
@@ -1115,13 +1115,13 @@
 
 ### 交易信息
 
-[`snippets/commerce-facts.liquid`](../core/theme/snippets/commerce-facts.liquid) · 每项店铺条款只读取一个全局设置
+[`snippets/commerce-facts.liquid`](../core/theme/snippets/commerce-facts.liquid) · 合并已发布的服务条款及政策链接，各项信息共用对应的店铺设置
 
 - **页面与位置** — `*` · H7 · S6 · bag
 - **父级** — `_free-shipping` · `delivery` · `product` · `services` · `purchase-view`
 - **子级** — —
 - **设置** — —
-- **数据** — `settings.delivery_time` · `settings.returns` · `settings.free_shipping` · `shop.currency`
+- **数据** — `settings.delivery_time` · `settings.returns` · `settings.free_shipping` · `shop.currency` · `shop.shipping_policy.url` · `shop.refund_policy.url`
 - **空状态** — 隐藏
 - **冲突** — —
 - **模块与优先级** — A02 · G04 · G05 · G06
@@ -1384,7 +1384,7 @@
 - **模块与优先级** — —
 - **AI 可做** — 调整链接间距
 - **仅在以下情况询问** — 菜单缺失或相互矛盾
-- **禁止** — 编造政策链接
+- **禁止** — 编造政策链接 · 隐藏隐私选项或在版权行下方重复显示政策
 
 <a id="snippet-gallery"></a>
 
@@ -1402,7 +1402,7 @@
 - **模块与优先级** — F02
 - **AI 可做** — 调整布局
 - **仅在以下情况询问** — 必要店铺设置缺失或相互矛盾
-- **禁止** — 捏造宣传内容
+- **禁止** — 捏造宣传内容 · 让缩略图或其他照片优先于当前所选的商品主图加载
 
 <a id="section-gift-finder"></a>
 
@@ -2035,13 +2035,13 @@
 
 ### 商品和购买控件
 
-[`snippets/purchase-view.liquid`](../core/theme/snippets/purchase-view.liquid) · 将每件商品的相册与购买控件放在一起
+[`snippets/purchase-view.liquid`](../core/theme/snippets/purchase-view.liquid) · 将所选规格价格与标题置于购买区上方，服务条款放在购买区下方
 
-- **页面与位置** — `*` · S0 · S5
+- **页面与位置** — `*` · S0 · S1 · S5
 - **父级** — `product` · `featured-product`
 - **子级** — —
 - **设置** — —
-- **数据** — `product.selected_or_first_available_variant` · `product.metafields.custom.key_spec.value` · `cart.taxes_included` · `cart.duties_included` · `shop.shipping_policy` · `settings.show_identifiers` · `product.vendor` · `variant.sku`
+- **数据** — `product.selected_or_first_available_variant` · `product.metafields.custom.key_spec.value` · `cart.taxes_included` · `cart.duties_included` · `settings.show_identifiers` · `product.vendor` · `variant.sku`
 - **前提** — 启用的内容
 - **空状态** — 隐藏
 - **冲突** — —
@@ -2090,7 +2090,7 @@
 
 ### 快捷购买
 
-[`snippets/quick-action.liquid`](../core/theme/snippets/quick-action.liquid) · 打开商品或加购单规格商品
+[`snippets/quick-action.liquid`](../core/theme/snippets/quick-action.liquid) · 符合条件时直接加购，否则引导买家选择商品规格
 
 - **页面与位置** — `*` · H1 · card
 - **父级** — `hero` · `_product-card`
@@ -2098,13 +2098,13 @@
 - **设置** — —
 - **数据** — `item` · `item.variants.first`
 - **前提** — 商品
-- **紧凑布局参考** — 270 px
+- **紧凑布局参考** — 44 px
 - **空状态** — 隐藏
 - **冲突** — —
 - **模块与优先级** — C08 · G01 · B01
 - **AI 可做** — 调整间距或标签可见性
 - **仅在以下情况询问** — 商品链接缺失或相互矛盾
-- **禁止** — 重复促销标签
+- **禁止** — 重复促销标签 · 跳过必选规格、销售计划或数量限制
 
 <a id="block-ranking"></a>
 

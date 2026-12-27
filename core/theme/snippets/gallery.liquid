@@ -2,6 +2,7 @@
   Present product media in a native scroll area with direct links and full-size images.
   @param {product} product - Current product.
   @param {variant} variant - Selected combination.
+  @param {boolean} featured - Gallery inside a secondary product feature.
 {% enddoc %}
 {% assign current = variant.featured_media | default: product.featured_media %}
 {% if current %}
@@ -12,13 +13,30 @@
         {% assign start = batch | times: 50 %}
         {% for item in product.media offset: start limit: 50 %}
           {% assign number = start | plus: forloop.index %}
-          {% assign loading = 'lazy' %}
-          {% if item.id == current.id %}{% assign loading = 'eager' %}{% assign position = number %}{% endif %}
+          {% liquid
+            assign loading = 'lazy'
+            assign priority = 'low'
+            if item.id == current.id
+              assign position = number
+              unless featured
+                assign loading = 'eager'
+                assign priority = 'high'
+              endunless
+            endif
+          %}
           <div class="slide{% if item.id == current.id %} specimen{% endif %}" data-media="{{ item.id }}">
             {% case item.media_type %}
               {% when 'image' %}
-                <a class="picture" style="--ratio: {{ item.preview_image.aspect_ratio | default: 1 }}" href="{{ item | image_url: width: 3000 }}" data-zoom-image aria-label="{{ 'product.zoom' | t }} {{ number }}">
-                  {{ item | image_url: width: 1600 | image_tag: widths: '480, 800, 1200, 1600', sizes: '(min-width: 900px) 50vw, 100vw', loading: loading }}
+                {% liquid
+                  # Match the fitted width in the height-limited frame in product.css.
+                  assign ratio = item.preview_image.aspect_ratio | default: 1
+                  assign sizes = '(min-width: 900px) min(46.5vw, clamp(390px, 40vw, 65svh) * RATIO), (max-height: 700px) min(100vw - 32px, 40svh * RATIO), min(100vw - 32px, min(42svh, 460px) * RATIO)' | replace: 'RATIO', ratio
+                  if loading == 'lazy'
+                    assign sizes = sizes | prepend: 'auto, '
+                  endif
+                %}
+                <a class="picture" style="--ratio: {{ ratio }}" href="{{ item | image_url: width: 3000 }}" data-zoom-image aria-label="{{ 'product.zoom' | t }} {{ number }}">
+                  {{ item | image_url: width: 1600 | image_tag: widths: '320, 450, 540, 640, 720, 800, 960, 1200, 1600', sizes: sizes, loading: loading, fetchpriority: priority }}
                 </a>
               {% when 'video' %}{{ item | video_tag: controls: true, playsinline: true, preload: 'none' }}
               {% when 'external_video' %}{{ item | external_video_tag: loading: 'lazy' }}
@@ -46,9 +64,7 @@
           {% for item in product.media offset: start limit: 50 %}
             {% assign number = start | plus: forloop.index %}
             <a href="{{ item.preview_image | image_url: width: 1800 }}" data-photo="{{ item.id }}" aria-label="{{ 'product.view' | t: number: number }}"{% if item.id == current.id %} aria-current="true"{% endif %}>
-              {% assign loading = 'lazy' %}
-              {% if number <= 6 or item.id == current.id %}{% assign loading = 'eager' %}{% endif %}
-              {{ item.preview_image | image_url: width: 128 | image_tag: loading: loading, fetchpriority: 'low', alt: '' }}
+              {{ item.preview_image | image_url: width: 128 | image_tag: widths: '60, 84, 128', sizes: 'auto, (min-width: 900px) 60px, 42px', loading: 'lazy', fetchpriority: 'low', alt: '' }}
               {% unless item.media_type == 'image' %}<span>{% if item.media_type == 'model' %}{% render 'icon', name: 'box' %}{% else %}▶{% endif %}</span>{% endunless %}
             </a>
           {% endfor %}

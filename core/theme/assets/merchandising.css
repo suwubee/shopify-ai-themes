@@ -25,6 +25,10 @@
     .shelf .grid:has(> :nth-child(5):last-child) { grid-template-columns: repeat(5, minmax(0, 1fr)); }
     .shelf .picture, .shelf .no-photo { max-block-size: 340px; }
   }
+  @media (min-width: 680px) and (max-width: 899px) {
+    .shelf .grid .card:not(:only-child) .picture { aspect-ratio: 1.25; }
+    .shelf .card:not(:only-child) h3 { line-height: 1.23; }
+  }
   @media (max-width: 679px) {
     .region:not(.shelf-rail) .shelf .grid > .card:last-child:nth-child(odd):not(:only-child) {
       grid-column: 1 / -1;
@@ -34,6 +38,8 @@
       gap: var(--gap);
     }
     .region:not(.shelf-rail) .shelf .grid > .card:last-child:nth-child(odd) .card-copy { display: block; }
+    .region:not(.shelf-rail) .shelf .card:last-child:nth-child(odd):not(:only-child) :is(.quick-add, .choose) { grid-column: 2; margin: 0; }
+    .region:not(.shelf-rail) .shelf .card:last-child:nth-child(odd):not(:only-child) :is(.picture, .no-photo) { grid-row: 1 / 3; }
   }
   @media (min-width: 680px) {
     .hero:not(.hero-simple) { grid-template-columns: 40% 60%; text-align: start; }
@@ -55,7 +61,7 @@
   .shelf-rail .shelf .grid > .card:not(:only-child) {
     flex: 0 0 clamp(215px, 24vw, 318px);
     scroll-snap-align: start;
-    grid-template-rows: auto auto 1fr;
+    grid-template-rows: auto auto 1fr auto;
     grid-template-columns: minmax(0, 1fr);
   }
   @media (min-width: 1080px) {
@@ -79,12 +85,13 @@
   }
   .shelf[data-shelf="list"] .grid { grid-template-columns: repeat(auto-fit,minmax(min(100%,340px),1fr)); gap: 0 24px; }
   .region .shelf[data-shelf="list"] .grid > .card {
-    grid-area: auto; grid-template-columns: 80px minmax(0,1fr) auto; grid-template-rows: auto;
+    grid-area: auto; grid-template-columns: 80px minmax(0,1fr); grid-template-rows: auto;
     display: grid; align-items: center; gap: 14px; border-block-start: 1px solid var(--color-border);
     padding-block: 10px; margin: 0;
   }
   [data-shelf="list"] .grid .card:not(:only-child) .card-copy { display: block; }
-  [data-shelf="list"] .grid .card :is(.quick-add, .choose) { grid-column: 3; align-self: center; margin: 0; }
+  [data-shelf="list"] .grid .card :is(.quick-add, .choose) { grid-column: 2; margin: 0; }
+  [data-shelf="list"] .card :is(.picture, .no-photo) { grid-row: 1 / 3; }
   [data-shelf="list"] h3 { margin-block-start: 0; }
   .shelf[data-shelf="pair"] .grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .closing {
@@ -99,7 +106,7 @@
     [data-lead="product"] .hero .intro { padding: 20px 8%; gap: 12px; }
     [data-lead="catalog"] .hero img, [data-lead="catalog"] .hero-item { block-size: min(23vw, 32svh, 300px); }
     .shelf[data-shelf="pair"]:has(.closing) .grid { grid-template-columns: 1fr 1fr 2fr; }
-    .closing { grid-area: 1/3/4; font-size: clamp(1.6rem, 3vw, 3rem); margin-block-end: var(--gap); }
+    .closing { grid-area: 1/3/5; font-size: clamp(1.6rem, 3vw, 3rem); margin-block-end: var(--gap); }
   }
   @media (min-width: 680px) and (max-width: 899px) {
     [data-lead="product"] .hero .intro { padding-block: 12px; }

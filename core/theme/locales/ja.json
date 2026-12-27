@@ -1,4 +1,11 @@
 {
+  "footer": {
+    "explore": "ストアを見る",
+    "information": "ご案内",
+    "links": "便利なリンク",
+    "support": "お客様サポート",
+    "legal": "プライバシーと規約"
+  },
   "general": {
     "timeline": "ブランドの歩み",
     "skip": "本文へ",

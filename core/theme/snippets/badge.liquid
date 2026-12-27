@@ -6,7 +6,8 @@
 {% if product.available == false %}
   <span class="badge">{{ 'product.sold' | t }}</span>
 {% elsif product.price_varies == false and product.compare_at_price_varies == false and product.compare_at_price > product.price %}
-  <span class="badge sale">{{ 'product.sale' | t }}</span>
+  {% assign saving = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price | floor %}
+  <span class="badge sale">{{ 'product.sale' | t }}{% if saving > 0 %} · −{{ saving }}%{% endif %}</span>
 {% elsif product.has_only_default_variant and variant.inventory_management != blank and variant.inventory_policy == 'deny' %}
   {% assign low_stock_limit = settings.low_stock_threshold | default: 0 %}
   {% if variant.inventory_quantity > 0 and variant.inventory_quantity <= low_stock_limit %}

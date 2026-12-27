@@ -1,4 +1,11 @@
 {
+  "footer": {
+    "explore": "探索店铺",
+    "information": "店铺信息",
+    "links": "常用链接",
+    "support": "客户服务",
+    "legal": "隐私与条款"
+  },
   "general": {
     "timeline": "品牌历程",
     "skip": "跳至正文",

@@ -381,5 +381,16 @@
   "captioned upload or YouTube or Vimeo link": "带字幕的上传视频或 YouTube 或 Vimeo 链接",
   "picture, heading, text or labelled link": "图片、标题、正文或带文字的链接",
   "picture, heading or labelled link": "图片、标题或带文字的链接",
-  "available variant and a volume price, eligible campaign or note": "可售款式，以及阶梯价、适用活动或说明中的一项"
+  "available variant and a volume price, eligible campaign or note": "可售款式，以及阶梯价、适用活动或说明中的一项",
+  "use an internal menu name as a storefront heading": "直接将后台菜单名称用作店面标题",
+  "Align the image, title, price and labeled purchase action in reading order": "按阅读顺序对齐图片、标题、价格和带文字的购买按钮",
+  "overlay the purchase control on the product photo": "将购买按钮叠放在商品图片上",
+  "Choose one verified status with whole-percent savings on consistent prices": "仅显示一项有依据的状态，价格一致时可显示向下取整的优惠百分比",
+  "round up savings or infer discounts from variable prices": "向上取整优惠比例或用不同规格的价格推算折扣",
+  "Group published service terms with their policy links and share one store setting per fact": "合并已发布的服务条款及政策链接，各项信息共用对应的店铺设置",
+  "hide privacy choices or repeat policies below the copyright": "隐藏隐私选项或在版权行下方重复显示政策",
+  "Group the selected price with the title above purchase controls and keep service terms below them": "将所选规格价格与标题置于购买区上方，服务条款放在购买区下方",
+  "Add an eligible item or direct shoppers to its product options": "符合条件时直接加购，否则引导买家选择商品规格",
+  "skip required options, selling plans or quantity rules": "跳过必选规格、销售计划或数量限制",
+  "prioritize thumbnails or secondary photos over the selected product image": "让缩略图或其他照片优先于当前所选的商品主图加载"
 }

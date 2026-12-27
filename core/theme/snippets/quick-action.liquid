@@ -22,12 +22,12 @@
     {% form 'product', item, id: quick_id, class: 'quick-add' %}
       <input type="hidden" name="id" value="{{ variant.id }}">
       <input type="hidden" name="quantity" value="{{ variant.quantity_rule.min }}">
-      <button type="submit" aria-label="{{ 'product.add' | t }} {{ item.title | escape }}"{% if banner %} class="button"{% endif %}>{% if banner %}{% render 'icon', name: 'bag' %} {{ 'product.add' | t }}{% else %}+{% endif %}</button>
+      <button type="submit" aria-label="{{ 'product.add' | t }} {{ item.title | escape }}"{% if banner %} class="button"{% endif %}>{% render 'icon', name: 'bag' %} {{ 'product.add' | t }}</button>
     {% endform %}
   {% elsif banner %}
     <a class="button" href="{{ item.url }}">{{ 'product.choose' | t }}</a>
   {% else %}
-    <a class="choose" href="{{ item.url }}" aria-label="{{ 'product.choose' | t }} {{ item.title | escape }}" title="{{ 'product.choose' | t }}">{% render 'icon', name: 'options' %}</a>
+    <a class="choose" href="{{ item.url }}" aria-label="{{ 'product.choose' | t }} {{ item.title | escape }}">{% render 'icon', name: 'options' %} {{ 'product.choose' | t }}</a>
   {% endif %}
 {% elsif banner %}
   <a class="button" href="{{ item.url }}">{{ 'hero.item' | t }}</a>

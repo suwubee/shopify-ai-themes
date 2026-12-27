@@ -39,7 +39,7 @@ The slot indicates intent. Check the host and page restrictions before adding an
 ### Product
 
 - **S0 · Product media** — [Featured product](#section-featured-product) · [Gallery](#snippet-gallery) · [Product purchase](#section-product) · [Product and purchase controls](#snippet-purchase-view)
-- **S1 · Identity and price** — [Product purchase](#section-product) · [Unit price](#snippet-unit-price)
+- **S1 · Identity and price** — [Product purchase](#section-product) · [Product and purchase controls](#snippet-purchase-view) · [Unit price](#snippet-unit-price)
 - **S2 · Evidence** — [Product purchase](#section-product) · [Review score](#snippet-rating)
 - **S3 · One primary offer** — [Primary offer](#block-_offer) · [Coupon](#block-coupon) · [Campaign window](#snippet-campaign) · [Countdown to a real date](#block-deadline) · [Product purchase](#section-product) · [Purchase offer](#snippet-purchase-offer) · [Volume pricing](#snippet-quantity-breaks)
 - **S4 · Option selection** — [Variant picker](#snippet-choices) · [Measurement rows](#snippet-measurements) · [Purchase form](#snippet-product-form) · [Product purchase](#section-product) · [Gift recipient](#snippet-recipient) · [Size guide](#block-size-guide) · [Option sample](#snippet-swatch)
@@ -455,7 +455,7 @@ The slot indicates intent. Check the host and page restrictions before adding an
 - **Modules / priority** — —
 - **AI may** — adjust layout
 - **Ask only when** — missing or conflicting required shop value
-- **Never** — repeat automatic policy links
+- **Never** — repeat automatic policy links · use an internal menu name as a storefront heading
 
 <a id="block-_footer-text"></a>
 
@@ -539,7 +539,7 @@ The slot indicates intent. Check the host and page restrictions before adding an
 
 ### Product card
 
-[`blocks/_product-card.liquid`](../core/theme/blocks/_product-card.liquid) · Open a product or add a single-variant item
+[`blocks/_product-card.liquid`](../core/theme/blocks/_product-card.liquid) · Align the image, title, price and labeled purchase action in reading order
 
 - **Pages / slots** — `*` · card
 - **Hosts** — `featured-products` · `collection` · `search`
@@ -547,13 +547,13 @@ The slot indicates intent. Check the host and page restrictions before adding an
 - **Settings** — —
 - **Data** — `closest.product` · `settings.show_ratings` · `settings.show_badges` · `settings.card_hover` · `settings.card_swatches` · `product.metafields.custom.requires_customization` · `closest.product.variants_count` · `settings.card_layout` · `closest.product.metafields.custom.key_spec` · `settings.spec_count`
 - **Requires** — product
-- **Compact reference** — 270 px
+- **Compact reference** — 320 px
 - **Empty** — omit, editor guidance only
 - **Conflicts** — —
 - **Modules / priority** — C08 · F01
 - **AI may** — change spacing or badge visibility
 - **Ask only when** — missing or conflicting product destination
-- **Never** — duplicate promotional labels
+- **Never** — duplicate promotional labels · overlay the purchase control on the product photo
 
 <a id="block-_promise"></a>
 
@@ -716,7 +716,7 @@ The slot indicates intent. Check the host and page restrictions before adding an
 
 ### Product label
 
-[`snippets/badge.liquid`](../core/theme/snippets/badge.liquid) · Choose one verified status
+[`snippets/badge.liquid`](../core/theme/snippets/badge.liquid) · Choose one verified status with whole-percent savings on consistent prices
 
 - **Pages / slots** — `*` · card
 - **Hosts** — `_product-card`
@@ -730,7 +730,7 @@ The slot indicates intent. Check the host and page restrictions before adding an
 - **Modules / priority** — C05 · sold out → sale → low stock
 - **AI may** — adjust label shape
 - **Ask only when** — missing or conflicting low stock threshold
-- **Never** — claim scarcity without inventory
+- **Never** — claim scarcity without inventory · round up savings or infer discounts from variable prices
 
 <a id="block-before-after"></a>
 
@@ -1116,13 +1116,13 @@ The slot indicates intent. Check the host and page restrictions before adding an
 
 ### Store terms
 
-[`snippets/commerce-facts.liquid`](../core/theme/snippets/commerce-facts.liquid) · Read store terms from one shared setting per fact
+[`snippets/commerce-facts.liquid`](../core/theme/snippets/commerce-facts.liquid) · Group published service terms with their policy links and share one store setting per fact
 
 - **Pages / slots** — `*` · H7 · S6 · bag
 - **Hosts** — `_free-shipping` · `delivery` · `product` · `services` · `purchase-view`
 - **Children** — —
 - **Settings** — —
-- **Data** — `settings.delivery_time` · `settings.returns` · `settings.free_shipping` · `shop.currency`
+- **Data** — `settings.delivery_time` · `settings.returns` · `settings.free_shipping` · `shop.currency` · `shop.shipping_policy.url` · `shop.refund_policy.url`
 - **Empty** — omit
 - **Conflicts** — —
 - **Modules / priority** — A02 · G04 · G05 · G06
@@ -1385,7 +1385,7 @@ The slot indicates intent. Check the host and page restrictions before adding an
 - **Modules / priority** — —
 - **AI may** — adjust spacing between links
 - **Ask only when** — missing or conflicting menu
-- **Never** — invent policy links
+- **Never** — invent policy links · hide privacy choices or repeat policies below the copyright
 
 <a id="snippet-gallery"></a>
 
@@ -1403,7 +1403,7 @@ The slot indicates intent. Check the host and page restrictions before adding an
 - **Modules / priority** — F02
 - **AI may** — adjust layout
 - **Ask only when** — missing or conflicting required shop value
-- **Never** — invent claims
+- **Never** — invent claims · prioritize thumbnails or secondary photos over the selected product image
 
 <a id="section-gift-finder"></a>
 
@@ -2036,13 +2036,13 @@ The slot indicates intent. Check the host and page restrictions before adding an
 
 ### Product and purchase controls
 
-[`snippets/purchase-view.liquid`](../core/theme/snippets/purchase-view.liquid) · Keep the gallery and buying controls together for each product
+[`snippets/purchase-view.liquid`](../core/theme/snippets/purchase-view.liquid) · Group the selected price with the title above purchase controls and keep service terms below them
 
-- **Pages / slots** — `*` · S0 · S5
+- **Pages / slots** — `*` · S0 · S1 · S5
 - **Hosts** — `product` · `featured-product`
 - **Children** — —
 - **Settings** — —
-- **Data** — `product.selected_or_first_available_variant` · `product.metafields.custom.key_spec.value` · `cart.taxes_included` · `cart.duties_included` · `shop.shipping_policy` · `settings.show_identifiers` · `product.vendor` · `variant.sku`
+- **Data** — `product.selected_or_first_available_variant` · `product.metafields.custom.key_spec.value` · `cart.taxes_included` · `cart.duties_included` · `settings.show_identifiers` · `product.vendor` · `variant.sku`
 - **Requires** — enabled content
 - **Empty** — omit
 - **Conflicts** — —
@@ -2091,7 +2091,7 @@ The slot indicates intent. Check the host and page restrictions before adding an
 
 ### Quick purchase
 
-[`snippets/quick-action.liquid`](../core/theme/snippets/quick-action.liquid) · Open a product or add a single-variant item
+[`snippets/quick-action.liquid`](../core/theme/snippets/quick-action.liquid) · Add an eligible item or direct shoppers to its product options
 
 - **Pages / slots** — `*` · H1 · card
 - **Hosts** — `hero` · `_product-card`
@@ -2099,13 +2099,13 @@ The slot indicates intent. Check the host and page restrictions before adding an
 - **Settings** — —
 - **Data** — `item` · `item.variants.first`
 - **Requires** — product
-- **Compact reference** — 270 px
+- **Compact reference** — 44 px
 - **Empty** — omit
 - **Conflicts** — —
 - **Modules / priority** — C08 · G01 · B01
 - **AI may** — change spacing or badge visibility
 - **Ask only when** — missing or conflicting product destination
-- **Never** — duplicate promotional labels
+- **Never** — duplicate promotional labels · skip required options, selling plans or quantity rules
 
 <a id="block-ranking"></a>
 

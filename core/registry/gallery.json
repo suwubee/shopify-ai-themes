@@ -49,7 +49,8 @@
       "missing or conflicting required shop value"
     ],
     "never": [
-      "invent claims"
+      "invent claims",
+      "prioritize thumbnails or secondary photos over the selected product image"
     ]
   }
 }

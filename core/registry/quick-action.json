@@ -1,7 +1,7 @@
 {
   "kind": "snippet",
   "id": "quick-action",
-  "purpose": "Open a product or add a single-variant item",
+  "purpose": "Add an eligible item or direct shoppers to its product options",
   "aliases": {
     "en": [
       "Quick purchase"
@@ -38,8 +38,8 @@
   },
   "empty": "omit",
   "heightPx": {
-    "market": 270,
-    "joy": 270
+    "market": 44,
+    "joy": 44
   },
   "conflicts": [],
   "priority": [],
@@ -51,7 +51,8 @@
       "missing or conflicting product destination"
     ],
     "never": [
-      "duplicate promotional labels"
+      "duplicate promotional labels",
+      "skip required options, selling plans or quantity rules"
     ]
   }
 }
