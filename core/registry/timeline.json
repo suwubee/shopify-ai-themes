@@ -1,0 +1,56 @@
+{
+  "kind": "block",
+  "id": "timeline",
+  "purpose": "Present up to eight merchant milestones in order",
+  "aliases": {
+    "en": [
+      "Brand timeline"
+    ],
+    "zh": [
+      "品牌历程"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "body"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "content",
+    "_blocks",
+    "group",
+    "product-details",
+    "product"
+  ],
+  "children": [
+    "_milestone"
+  ],
+  "sources": {},
+  "requires": {
+    "all": [
+      "complete merchant milestones"
+    ]
+  },
+  "empty": "omit, editor guidance only",
+  "heightPx": {
+    "joy": 0,
+    "market": 0
+  },
+  "conflicts": [
+    "duplicate facts in the same slot"
+  ],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout and labels within the slot"
+    ],
+    "ask": [
+      "missing or conflicting required content or evidence"
+    ],
+    "never": [
+      "invent dates or events"
+    ]
+  }
+}

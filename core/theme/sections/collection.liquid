@@ -5,6 +5,7 @@
         {{ collection.image | image_url: width: 160 | image_tag: alt: '', loading: 'eager' }}
       {% endif %}
       {{ collection.title | escape }}
+      <small class="match-count" role="status"><span class="visually-hidden">{{ 'browse.matches' | t }}</span> ({{ collection.products_count | default: 0 }})</small>
     </h1>
     {% render 'filters', host: section.id, results: collection, destination: collection.url %}
     {% paginate collection.products by 12 %}
@@ -19,14 +20,15 @@
             {% assign item = row %}
             {% if collection.products == blank %}{% assign item = nil %}{% endif %}
             {% assign loading = 'lazy' %}
-            {% if paginate.current_page == 1 %}{% assign loading = 'eager' %}{% endif %}
+            {% if paginate.current_page == 1 and forloop.index <= 10 %}{% assign loading = 'eager' %}{% endif %}
             {% content_for 'block', type: '_product-card', id: 'card', closest.product: item, loading: loading %}
           {% endfor %}
         </div>
         {% render 'pagination', pager: paginate %}
       {% endif %}
     {% endpaginate %}
-    {% if collection.products_count > 0 and collection.description != blank %}{% render 'prose', content: collection.description %}{% endif %}
+    {% assign count = collection.products_count | default: 0 %}
+    {% if count > 0 and collection.description != blank %}{% render 'prose', content: collection.description %}{% endif %}
   </browse-results>
 </div>
 

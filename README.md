@@ -4,6 +4,8 @@
 
 Three Shopify Online Store 2.0 themes share one buying path and a vocabulary for changing it. A merchant can ask for a warmer shop, a new shelf or a real offer. The theme gives an editor or coding agent named settings, existing blocks and rules for what to show when evidence is missing.
 
+In one English-language development store with one product, Sidekick edited settings and used the built-in Coupon section when named. Canvas read the theme guides, reused FAQs and built a missing timeline. [See the real-store trials](docs/AI_EDITING.md#tried-on-a-real-store).
+
 ## Choose a storefront
 
 **Joy** is for gift discovery. A buyable lead, occasion shortcuts, soft picture tiles and a second shelf of two large items give the page its rhythm. Choose a shortcuts menu to offer real budgets and occasions. Otherwise the pills link to available collections.
@@ -35,7 +37,7 @@ Screenshots use the fictional showroom, trail and marketing fixtures. Demo inven
 3. Try “Use forest green for primary actions and keep the rest of my colours.” Ask Sidekick in a supported editing surface or change the Brand setting in the palette. The [editing guide](docs/AI_EDITING.md) explains classic editor and Canvas differences. Review changes before publishing.
 4. Test a real variant, a sold-out item, shipping, language, cart and checkout handoff on a phone. An offer shown in the theme still needs an active discount in Shopify.
 
-[51 phrases](prompts/sidekick-phrases.md) · [Recolour](prompts/recolor.md) · [Seasonal changes](prompts/season.md) · [Add a component](prompts/add-component.md)
+[59 phrases](prompts/sidekick-phrases.md) · [Recolour](prompts/recolor.md) · [Seasonal changes](prompts/season.md) · [Add a component](prompts/add-component.md)
 
 ## How it fits together
 
@@ -59,11 +61,13 @@ Shared Liquid, settings and native forms     Component registry + schemas
 
 Themes vary. Many already provide schemes and blocks. The difference here is the published [map by slot](docs/COMPONENT_MAP.md), [machine-readable catalogue](docs/component-map.json) and repeatable checks.
 
+**Finding products.** The header offers three logo sizes, a grouped desktop menu with optional collection pictures, a phone drawer, navigation on upward scroll and Shopify account access. Search suggestions can include editorial pages. Listings show counts, labelled conditions, samples and complete names. The footer starts with the shop footer menu and supports eight social profiles and Follow on Shop. Password signup, larger text, product sharing and compatible 3D viewing use shared controls.
+
 **Page layouts** include Picture beside text, Equal columns, Rich text, Collection tiles, Latest articles, manual Promotional slides, Video demonstration, Featured product and Custom Liquid. Add only the sections you need. Shared controls change spacing, width and alignment locally.
 
 **Buying** supports a drawer or cart page, Shopify express buttons and payment terms where eligible, variant limits, purchase frequencies, gift recipients and issued gift cards. Turn on vendor and SKU details if useful. Set a personalisation label for products marked `custom.requires_customization`. See [purchase data and checks](docs/MARKETING.md).
 
-**Marketing** includes coupons, real deadlines, promises, FAQs, step cards, comparisons, before-and-after sliders, shoppable scenes, testimonials, signup, video, rankings, measurements, review summaries and optional browsing history. The [status ledger](docs/COMPONENT_STATUS.md) covers 80 needs, including 39 built, 15 shared and 26 requiring future work, apps or other surfaces. It also records 12 declined designs and alternatives. See [marketing data](docs/MARKETING.md) before connecting claims.
+**Marketing** includes coupons, real deadlines, promises, FAQs, brand timelines, step cards, comparisons, before-and-after sliders, shoppable scenes, testimonials, signup, video, rankings, measurements, review summaries and optional browsing history. The [status ledger](docs/COMPONENT_STATUS.md) covers 80 needs, including 39 built, 15 shared and 26 requiring future work, apps or other surfaces. It also records 12 declined designs and alternatives. See [marketing data](docs/MARKETING.md) before connecting claims.
 
 ## For theme makers
 
@@ -99,8 +103,6 @@ Each request ran once with a fresh agent in a built theme folder. The first tria
 
 ## Verification and licence
 
-On 2026-12-27 an unpublished Joy 0.1.0 draft was uploaded to a Shopify development store. [Theme editor trials with Sidekick](prompts/sidekick-phrases.md#tried-with-the-real-sidekick) verified colour, corners, returns, FAQs and two refusals. Free shipping took a follow-up and spacing needed clarification. The fixes still need a repeat upload.
-
-Automated tests use LiquidJS and Chromium. Canvas, live shops, preset switching in the admin, third-party apps, international pricing, payments and checkout remain untested on Shopify. Other browsers need manual review. This independent project makes no Theme Store certification claim.
+Automated tests use LiquidJS and Chromium. Live shops, preset switching in the admin, third-party apps, international pricing, payments and checkout remain untested on Shopify. Other browsers need manual review. This independent project makes no Theme Store certification claim.
 
 [Changelog](CHANGELOG.md) · [MIT](LICENSE) · [Third-party notices](NOTICE) · [Contributing](CONTRIBUTING.md)

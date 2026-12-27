@@ -38,9 +38,17 @@ On a product page, lead with the category and the difference that matters. Write
 
 Try 8 px between related items and 12 px between groups. Hide the borders. Can you still tell which amount belongs to which product? Shrink the screenshot. Can you still point to the next action?
 
+### Find and return
+
+Keep one working search field at each width, including shops with articles alone. Put Shopify’s returned total beside the listing heading. Keep text beside samples. Clear criteria without losing the query or sort. A sparse directory page can lead to another page of groups or to all products. Keep full names on cards. In the 200-character fixture four complete listing pictures fit at 390 × 844 across all three themes. The ordinary target stays six.
+
+Use the grouped menu for deep trees and the returning header when people repeatedly switch categories. Check the last leaf, Escape, focus and the original scroll position. Test a portrait logo, a wide logo and the shop name. Use the shop footer menu once. Supply only verified social links. Confirm Shop eligibility and account navigation in a draft.
+
 ### Arrange content in the editor
 
 Start with Picture beside text, Equal columns or Rich text in Add section. For a sequence, alternate the picture side and set the first item on phones independently. Keep only complete links. Use two to four columns for comparable subjects and reading width for longer copy. Room above and below follow the store rhythm by default. Start or centre applies locally. Preserve the existing lead and first shelf when adding editorial content.
+
+Brand timeline shows up to eight real events in editor order, across on desktop and down on phones. Supply a year, title and one sentence per entry. Incomplete entries disappear and an empty timeline takes no space.
 
 Collection tiles follow a hand-picked list or up to six populated collections from the first 50. Each uses its own picture, then its first product’s picture, then a box symbol. Product grid spacing on search and collection pages is independent of storewide density. Latest articles follows the chosen blog’s publication order. Dates use the store language. Authors are optional on each surface. Comment pages follow the blog’s moderation policy.
 

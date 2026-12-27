@@ -16,7 +16,7 @@ export function font(handle, optional = false) {
     console.warn('Preview font unavailable, using Instrument Sans for', handle)
     return font('instrument_sans_n4', true)
   }
-  return { family, handle, weight: Number(weight) * 100, style: italic ? 'italic' : 'normal',
+  return { 'system?': false, family, handle, weight: Number(weight) * 100, style: italic ? 'italic' : 'normal',
     fallback_families: ['Newsreader', 'Fraunces', 'Young Serif'].includes(family) ? 'serif' : 'sans-serif', file }
 }
 

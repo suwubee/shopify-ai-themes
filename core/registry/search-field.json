@@ -23,7 +23,8 @@
   ],
   "children": [],
   "sources": {
-    "search_terms": "search.terms"
+    "search_terms": "search.terms",
+    "scope": "settings.suggestion_scope"
   },
   "requires": {
     "all": []

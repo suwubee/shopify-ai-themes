@@ -1,5 +1,12 @@
 # Editing this storefront
 
+## Start here
+
+- Main colour → edit only `palette.brand` in the active `current` object or its named preset in `config/settings_data.json`. Keep section tones, all other settings and IDs. Record the previous value in DESIGN.md.
+- Look up the exact editor name below. Reuse Coupon (`sections/coupon.liquid`), FAQs (`blocks/faq.liquid` with `_question`) or Brand timeline (`blocks/timeline.liquid` with `_milestone`). Put the instance in the requested template or section group.
+- Missing component → add a reusable file in `blocks/`, a named Add section preset in `sections/content.liquid` and an editor hint for missing content. Reuse the section’s `.region`, `data-tone`, `.wrap` and `.stack`. For editorial blocks add `data-editorial` and use `@layer components` in `assets/editorial.css`. Reserve `@layer skin` in `assets/skin.css` for decoration. Use logical properties, `--space`, `--gap`, `--radius` and paired `--color-*` tokens.
+- In `locales/` add schema labels and help in English and Simplified Chinese and storefront text in English, Simplified Chinese, German, French, Spanish and Japanese. Never write literal component colours, private data, invented claims, dates, reviews or urgency.
+
 ## Protect the shop first
 
 1. Identify the live template, instance ID, market, language and current saved value before editing. Different templates can share a section file. A file change affects every instance. Keep a copy and preview changes on an unpublished theme.
@@ -16,6 +23,11 @@ Write new copy in the shop’s primary language. Read existing merchant copy or 
 
 | Request | Reuse | What must be true |
 | --- | --- | --- |
+| Deep navigation, 多级导航 | header menu_style, menu_picture, logo_size and return_header | Reuse the merchant menu and parent destinations. Account access uses account_menu when enabled. |
+| Mixed suggestions, 混合搜索 | global suggestion_scope | Products first. Keep native search and returned facet labels, counts and links. |
+| Footer links, 页脚链接 | primary _footer-menu, optional social URLs and follow_shop | Use the shop footer once. Confirm Shop eligibility and supplied URLs. |
+| Launch signup, 开店订阅 | password launch_signup | Keep password entry and consent separate. |
+| Share product, 分享商品 | product share_product | Share only the public variant. Test copy after changing the choice. |
 | Urgency, countdown, 倒计时 | deadline | Label in benefit or terms and a genuine ends_at with offset. Ask for missing facts and stop. |
 | Only X left, 仅剩 | stock | Use tracked variant inventory under low_stock_threshold, no overselling. Never hardcode X. |
 | Coupon, 优惠码 | coupon section after first shelf or coupon block | code + terms suffice. An undated offer has no timer. |
@@ -35,6 +47,7 @@ Write new copy in the shop’s primary language. Read existing merchant copy or 
 | Before-after, 前后对比 | before-after | Two images, matching conditions and source. |
 | Picture beside text, 图文并排 | picture-text | picture_side and phone_first are independent. Supply the image and copy. |
 | Equal columns, 等宽分栏 | columns + _column | Two to four separate stories. Omit incomplete links. |
+| Brand timeline, 品牌历程 | timeline + _milestone | Up to eight events in order. Supply year, title and one sentence each. |
 | Rich text, 富文本 | content with heading, text and button | Use section_width, alignment, space_above and space_below locally. |
 | Collection tiles, 系列图块 | collection-tiles | selection in order, empty for automatic. Only populated collections. |
 | Latest articles, 最新文章 | article-row | journal, post_limit and optional show_author. Use published posts. |
@@ -108,7 +121,7 @@ Read closest.product and its selected variant. Use variant facts before shared p
 - Keep data-fact on product facts for disclosures.css and data-marketing on showcase blocks for marketing.css and marketing.js. Timed readings and coupons use campaign.css and campaign.js. Preserve variant and campaign markers so assets are ready for a new choice. CSS container queries choose the presentation before enhancement, so a change of width needs no rebuild.
 - Native forms, links, details and keyboard access come first. Use plain ES modules and guarded custom elements. Clean up observers, timers and listeners on disconnect because section rendering replaces DOM. Retain variant comment boundaries, discard stale reads, preserve focus and app fields. Send form FormData with sections and sections_url. Never replay writes. Display the server response and recover from line errors.
 - Keep labels, help and choices in en.default.schema and zh-CN.schema. Translate storefront keys in en.default, zh-CN, de, fr, es and ja with identical placeholders. Use the Liquid t filter. Preserve untranslated merchant data.
-- Check phone, tablet and desktop, keyboard, reduced motion, no script, long names, missing data and sold-out variants. At 390 × 844 keep two full home pictures, six listing pictures and the inline purchase button visible on their respective pages. At 1440 × 900 keep six, eight and the button. Check 280 px containers, 44 px targets, every tone, no overflow, editor reloads and the real cart path. Run Shopify Theme Check. If unavailable, parse every changed JSON file, compare keys and values with the relevant schema, and report “Theme Check did not run” with the reason. In the source repository also regenerate the map, run check, test and build. Report unverified integrations and never publish without approval.
+- Check phone, tablet and desktop, keyboard, reduced motion, no script, long names, missing data and sold-out variants. At 390 × 844 keep two full home pictures, six listing pictures and the inline purchase button visible on their respective pages. At 1440 × 900 keep six, eight and the button. Check 280 px containers, 44 px targets, every tone, no overflow, editor reloads and the real cart path. Run Shopify Theme Check. If unavailable, parse every changed JSON file, compare keys and values with the relevant schema, and report “Theme Check did not run” with the reason. Report unverified integrations and never publish without approval.
 
 ## Find a component
 
@@ -124,6 +137,7 @@ Use the file kind and ID below. A snippet is rendered by its caller. Check the h
 - `blocks/_footer-menu` · Footer menu / 页脚菜单 · footer
 - `blocks/_footer-text` · Contact information / 联系信息 · footer · A09
 - `blocks/_free-shipping` · Free shipping progress bar, Free shipping progress, Free shipping bar / 购物车包邮进度条、包邮进度、包邮门槛 · bag · G06
+- `blocks/_milestone` · Brand milestone / 品牌里程碑 · body
 - `blocks/_offer` · Primary offer / 主要优惠 · S3 · D01 D03 D07
 - `blocks/_product-card` · Product card, product tile, Card measurements / 商品卡片、商品格、卡片规格 · card · C08 F01
 - `blocks/_promise` · Promise / 承诺 · H7 S6 · G05
@@ -167,13 +181,13 @@ Use the file kind and ID below. A snippet is rendered by its caller. Check the h
 - `blocks/faq` · FAQs, Frequently asked questions / 常见问题 · S8 H7 L7 · F10
 - `sections/featured-product` · Featured product / 推荐单品 · body S0 S5 · F01
 - `sections/featured-products` · Featured products, product shelf / 精选商品、商品货架 · H3 H6 L6 bag
-- `snippets/filters` · Filters / 筛选 · L3 · C03 C04
-- `sections/footer` · Store footer, bottom links / 店铺页脚、底部链接 · footer
-- `snippets/gallery` · Gallery / 图库 · S0 · F02
+- `snippets/filters` · Filters, Clear filters / 筛选、清除筛选 · L3 · C03 C04
+- `sections/footer` · Store footer, bottom links, Social profiles / 店铺页脚、底部链接、社交主页 · footer
+- `snippets/gallery` · Gallery, View in your space / 图库、在你的空间中查看 · S0 · F02
 - `sections/gift-finder` · Gift finder / 选礼助手 · H4 · B04 B07
 - `blocks/group` · Group, row or stack / 组合、横排或纵排 · body
 - `snippets/head` · Search and sharing / 搜索与分享 · layout
-- `sections/header` · Store header, navigation / 店铺页头、导航栏 · header
+- `sections/header` · Store header, navigation, Customer account menu / 店铺页头、导航栏、客户账户菜单 · header
 - `blocks/heading` · Heading, section title / 标题、小标题 · body
 - `sections/hero` · Main banner, cover image / 主横幅、首屏大图 · H1 · B01 B02
 - `snippets/icon` · Icon, symbol / 图标、符号 · header body card
@@ -184,13 +198,13 @@ Use the file kind and ID below. A snippet is rendered by its caller. Check the h
 - `snippets/mark` · Brand mark, logo detail / 品牌标记、品牌装饰 · header
 - `snippets/measurements` · Measurement rows / 测量数据行 · S4 S8
 - `snippets/message-fields` · Message fields / 留言字段 · body
-- `snippets/navigation` · Main menu / 主菜单 · header · A04 B05
+- `snippets/navigation` · Main menu, Grouped menu / 主菜单、分组菜单 · header · A04 B05
 - `blocks/newsletter` · Newsletter / 邮件订阅 · footer H7 · A10
 - `snippets/no-results` · No matches / 无结果 · L6 · C10
 - `blocks/origin` · Documented origin / 产地证明 · S6 S8 · E09
 - `sections/page` · Page / 页面 · body
 - `snippets/pagination` · Pagination / 分页 · L5
-- `sections/password` · Password / 密码 · body
+- `sections/password` · Password, Launch signup / 密码、开店订阅 · body
 - `snippets/pickup` · Local pickup / 到店自提 · S6
 - `sections/picture-text` · Picture beside text / 图文并排 · body · B08
 - `snippets/placeholders` · Editor samples / 编辑器示意图 · body
@@ -199,7 +213,7 @@ Use the file kind and ID below. A snippet is rendered by its caller. Check the h
 - `sections/product-details` · Product details / 商品详情 · S8
 - `snippets/product-form` · Purchase form, Personalisation, Selling plans / 购买表单、定制文字、销售计划 · S4 S5 · D10 G01 G02
 - `snippets/product-row` · Numbered product / 带序号商品 · H5 H6 S8
-- `sections/product` · Product purchase / 商品购买 · S0 S1 S2 S3 S4 S5 S6 · F01
+- `sections/product` · Product purchase, Share product / 商品购买、分享商品 · S0 S1 S2 S3 S4 S5 S6 · F01
 - `blocks/promises` · Service promises / 服务承诺 · H7 S6 · G05
 - `snippets/prose` · Rich text / 富文本 · body
 - `snippets/purchase-offer` · Purchase offer / 购买优惠 · S3
@@ -230,7 +244,8 @@ Use the file kind and ID below. A snippet is rendered by its caller. Check the h
 - `snippets/swatch` · Option sample / 色样 · S4 card · F03
 - `blocks/testimonial` · Customer voices / 顾客心声 · S7 H7 · E03
 - `blocks/text` · Text, description / 文字、说明文案 · body
-- `snippets/theme-tokens` · Theme colours and sizing, primary colour, square corners, rounded corners / 主题配色和尺寸、主色调、直角、圆角 · layout
+- `snippets/theme-tokens` · Theme colours and sizing, primary colour, square corners, rounded corners, Larger text / 主题配色和尺寸、主色调、直角、圆角、放大文字 · layout
+- `blocks/timeline` · Brand timeline / 品牌历程 · body
 - `snippets/unit-price` · Unit price / 单位价格 · bag card S1 · C06
 - `blocks/video` · Video demonstration / 视频演示 · S8 H6 · F07
 - `blocks/viewers` · Current viewers / 实时浏览 · S6 · E08

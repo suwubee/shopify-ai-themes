@@ -1,15 +1,27 @@
 {% doc %}
-  Show a headed footer menu without repeating automatic policy links. No parameters.
+  Show unique destinations in this footer column.
+  @param {object} [fallback] - Shop footer menu for the primary column.
+  @param {string} [earlier] - Columns already shown.
 {% enddoc %}
-{% assign menu = block.settings.menu %}
-{% if menu.links != blank %}
+{% assign menu = block.settings.menu | default: fallback %}
+{% capture links %}
+  {% assign policies = shop.policies | map: 'url' %}
+  {% assign seen = earlier | default: '' %}
+  {% for link in menu.links %}
+    {% capture destination %}href="{{ link.url | escape }}"{% endcapture %}
+    {% if link.url == blank or policies contains link.url or seen contains destination %}{% continue %}{% endif %}
+    {% assign seen = seen | append: destination %}
+    <a {{ destination }}>{{ link.title | escape }}</a>
+  {% endfor %}
+{% endcapture %}
+{% assign links = links | strip %}
+{% if links != blank %}
   <nav class="foot-links" {{ block.shopify_attributes }}>
     <h2>{{ block.settings.heading | default: menu.title | escape }}</h2>
-    {% assign policies = shop.policies | map: 'url' %}
-    {% for link in menu.links %}
-      {% unless policies contains link.url %}<a href="{{ link.url | escape }}">{{ link.title | escape }}</a>{% endunless %}
-    {% endfor %}
+    {{ links }}
   </nav>
+{% elsif request.design_mode %}
+  <small {{ block.shopify_attributes }}>{{ 'editor.empty' | t }}</small>
 {% endif %}
 
 {% schema %}

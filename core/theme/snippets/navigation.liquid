@@ -2,6 +2,8 @@
   Three levels of merchant links with keyboard-operable disclosures.
   @param {object} menu - Main navigation.
   @param {boolean} catalog - Include a shop-all link when missing.
+  @param {string} style - Compact, grouped or drawer presentation.
+  @param {boolean} picture - Include the parent collection image.
 {% enddoc %}
 {% if catalog %}<a href="{{ routes.all_products_collection_url }}">{{ 'general.catalog' | t }}</a>{% endif %}
 {% for item in menu.links %}
@@ -9,16 +11,28 @@
     <details class="branch" name="main-navigation">
       <summary>{{ item.title | escape }} {% render 'icon', name: 'chevron' %}</summary>
       <div class="submenu">
+        {% if style == 'drawer' %}<button type="button" data-back hidden>{{ 'general.back' | t }}</button>{% endif %}
+        {% if style == 'grouped' and picture and item.type == 'collection_link' and item.object.featured_image != blank %}
+          {{ item.object.featured_image | image_url: width: 540 | image_tag: alt: '', loading: 'lazy' }}
+        {% endif %}
         <a href="{{ item.url | escape }}">{{ item.title | escape }} {% render 'icon', name: 'arrow' %}</a>
         {% for child in item.links %}
           {% if child.links.size > 0 %}
-            <details class="branch">
-              <summary>{{ child.title | escape }} {% render 'icon', name: 'chevron' %}</summary>
-              <div class="submenu">
-                <a href="{{ child.url | escape }}">{{ child.title | escape }} {% render 'icon', name: 'arrow' %}</a>
+            {% if style == 'grouped' %}
+              <div class="link-group">
+                <a href="{{ child.url | escape }}"><strong>{{ child.title | escape }}</strong></a>
                 {% for leaf in child.links %}<a href="{{ leaf.url | escape }}">{{ leaf.title | escape }}</a>{% endfor %}
               </div>
-            </details>
+            {% else %}
+              <details class="branch">
+                <summary>{{ child.title | escape }} {% render 'icon', name: 'chevron' %}</summary>
+                <div class="submenu">
+                  {% if style == 'drawer' %}<button type="button" data-back hidden>{{ 'general.back' | t }}</button>{% endif %}
+                  <a href="{{ child.url | escape }}">{{ child.title | escape }} {% render 'icon', name: 'arrow' %}</a>
+                  {% for leaf in child.links %}<a href="{{ leaf.url | escape }}">{{ leaf.title | escape }}</a>{% endfor %}
+                </div>
+              </details>
+            {% endif %}
           {% else %}
             <a href="{{ child.url | escape }}">{{ child.title | escape }}</a>
           {% endif %}

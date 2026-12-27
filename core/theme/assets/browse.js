@@ -6,6 +6,19 @@ class BrowseResults extends HTMLElement {
     const sheet = this.querySelector('.sheet')
     const media = matchMedia('(min-width: 900px)')
     if (sheet) {
+      const form = sheet.closest('form')
+      const validate = () => {
+        for (const high of sheet.querySelectorAll('[data-range]')) {
+          const low = high.closest('.panel').querySelector('input')
+          high.setCustomValidity(low.valueAsNumber > high.valueAsNumber ? high.dataset.range : '')
+        }
+      }
+      form.addEventListener('input', validate, { signal })
+      form.addEventListener('invalid', event => {
+        sheet.open = true
+        event.target.closest('.facet').open = true
+      }, { capture: true, signal })
+      validate()
       const adapt = () => {
         sheet.open = media.matches
         sheet.querySelector('[data-dismiss]').hidden = media.matches
@@ -15,10 +28,17 @@ class BrowseResults extends HTMLElement {
       const close = () => {
         sheet.querySelectorAll('.facet').forEach(node => { node.open = false })
         if (!media.matches) {
+          form.reset()
+          validate()
           sheet.open = false
           sheet.querySelector('summary').focus()
         }
       }
+      sheet.addEventListener('toggle', event => {
+        if (event.target !== sheet || media.matches) return
+        if (sheet.open) sheet.querySelector('[data-dismiss]').focus()
+        else { form.reset(); validate() }
+      }, { signal })
       sheet.querySelector('[data-dismiss]').onclick = close
       sheet.addEventListener('keydown', event => {
         if (event.key === 'Escape') {
@@ -26,7 +46,7 @@ class BrowseResults extends HTMLElement {
           close()
         }
         if (event.key !== 'Tab' || media.matches || !sheet.open) return
-        const focusable = [...sheet.querySelectorAll('button, summary, input, select')]
+        const focusable = [...sheet.querySelectorAll('.facet-list :is(button, summary, input, select)')]
           .filter(el => !el.disabled && el.getClientRects().length)
         const first = focusable[0]
         const last = focusable.at(-1)
@@ -56,6 +76,10 @@ class BrowseResults extends HTMLElement {
     }
     this.addEventListener('change', event => {
       if (event.target.matches('[name=sort_by]')) event.target.form.requestSubmit()
+    }, { signal })
+    window.addEventListener('pagehide', () => {
+      const listing = history.state?.listing
+      if (listing && this.pages) history.replaceState({ ...history.state, listing: { ...listing, y: scrollY } }, '')
     }, { signal })
     this.addEventListener('click', event => {
       const next = event.target.closest('[data-next]')
@@ -104,9 +128,16 @@ class BrowseResults extends HTMLElement {
       const doc = new DOMParser().parseFromString(await response.text(), 'text/html')
       const incoming = doc.querySelector('browse-results .grid')
       if (!incoming?.children.length) throw Error()
-      const first = incoming.firstElementChild
-      const y = scrollY
       const grid = this.querySelector('.grid')
+      const seen = new Set([...grid.children].map(item => item.dataset.result).filter(Boolean))
+      for (const item of [...incoming.children]) {
+        const key = item.dataset.result
+        if (key && seen.has(key)) item.remove()
+        else seen.add(key)
+      }
+      const first = incoming.firstElementChild
+      if (!first) throw Error()
+      const y = scrollY
       grid.append(...incoming.children)
       const pager = doc.querySelector('.pagination')
       this.querySelector('.pagination').replaceWith(...(pager ? [pager] : []))

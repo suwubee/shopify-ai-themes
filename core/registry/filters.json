@@ -4,10 +4,12 @@
   "purpose": "Narrow the current results",
   "aliases": {
     "en": [
-      "Filters"
+      "Filters",
+      "Clear filters"
     ],
     "zh": [
-      "筛选"
+      "筛选",
+      "清除筛选"
     ]
   },
   "modules": [
@@ -26,7 +28,10 @@
   ],
   "children": [],
   "sources": {
-    "results_filters": "results.filters"
+    "results_filters": "results.filters",
+    "sort": "results.sort_by",
+    "samples": "filter_value.swatch",
+    "image": "filter_value.image"
   },
   "requires": {
     "all": []

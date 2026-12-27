@@ -4,6 +4,14 @@
 {% enddoc %}
 <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
   {% case name %}
+    {% when 'instagram' %}<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.1"/>
+    {% when 'facebook' %}<path d="M17 3h-3a5 5 0 0 0-5 5v2H6v4h3v7h4v-7h3l1-4h-4V8q0-1 1-1h3z"/>
+    {% when 'youtube' %}<rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9v6l5-3z"/>
+    {% when 'tiktok' %}<path d="M13 3h3q.5 4 5 5v3q-3 0-5-2v6a6 6 0 1 1-7-6v3a3 3 0 1 0 4 3z"/>
+    {% when 'x' %}<path d="M4 3h5l11 18h-5zM4 21l6.5-8M14 10l6-7"/>
+    {% when 'pinterest' %}<path d="M6 15C1 6 12-1 18 5c5 5 0 16-6 12q-2-1-1-5c2-6 5 0 0 3l-2 6"/>
+    {% when 'linkedin' %}<circle cx="5" cy="5" r="1.5"/><path d="M4 10v10h2V10zM10 20V10h3v2c2-4 7-3 7 2v6h-3v-5c0-4-4-3-4 0v5z"/>
+    {% when 'whatsapp' %}<path d="M4 16a9 9 0 1 1 4 4l-5 1zM8 8l2 3-1 1q1 2 3 3l2-1 2 2q-1 3-6-1T8 8z"/>
     {% when 'play' %}<path d="M8 5v14l11-7z" fill="currentColor" stroke-linejoin="round"/>
     {% when 'truck' %}<path d="M3 17H2V5h12v12H9m5-9h4l4 5v4h-1m-7 0h2"/><circle cx="6" cy="17" r="2.5"/><circle cx="18.5" cy="17" r="2.5"/>
     {% when 'return' %}<path d="M8 4 3 9l5 5M4 9h11a5.5 5.5 0 0 1 0 11H9"/>

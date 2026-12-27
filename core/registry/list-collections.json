@@ -28,7 +28,7 @@
   "requires": {
     "all": []
   },
-  "empty": "omit",
+  "empty": "offer the next page or a catalogue route",
   "heightPx": {
     "market": 0,
     "joy": 0

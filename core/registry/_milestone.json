@@ -1,0 +1,56 @@
+{
+  "kind": "block",
+  "id": "_milestone",
+  "purpose": "Show one dated brand milestone",
+  "aliases": {
+    "en": [
+      "Brand milestone"
+    ],
+    "zh": [
+      "品牌里程碑"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "body"
+  ],
+  "pages": [
+    "*"
+  ],
+  "parents": [
+    "timeline"
+  ],
+  "children": [],
+  "sources": {
+    "year": "block.settings.year",
+    "title": "block.settings.title",
+    "sentence": "block.settings.sentence"
+  },
+  "requires": {
+    "all": [
+      "year",
+      "title",
+      "sentence"
+    ]
+  },
+  "empty": "omit, editor guidance only",
+  "heightPx": {
+    "joy": 0,
+    "market": 0
+  },
+  "conflicts": [
+    "duplicate facts in the same slot"
+  ],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout and labels within the slot"
+    ],
+    "ask": [
+      "missing or conflicting required content or evidence"
+    ],
+    "never": [
+      "invent dates or events"
+    ]
+  }
+}

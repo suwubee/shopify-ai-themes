@@ -1,7 +1,7 @@
 {% capture offer %}{% content_for 'block', type: '_offer', id: 'offer', closest.product: product %}{% endcapture %}
 {% capture extensions %}{% content_for 'blocks' %}{% endcapture %}
 <div class="region product-main" data-tone="{{ section.settings.tone }}">
-  {% render 'purchase-view', product: product, host: section.id, featured: false, direct: true, offer: offer, extensions: extensions %}
+  {% render 'purchase-view', product: product, host: section.id, featured: false, share: section.settings.share_product, direct: true, offer: offer, extensions: extensions %}
 </div>
 
 {% schema %}
@@ -60,6 +60,13 @@
       ],
       "info": "t:help.tone",
       "default": "page"
+    },
+    {
+      "type": "checkbox",
+      "id": "share_product",
+      "label": "t:fields.share_product",
+      "info": "t:help.share_product",
+      "default": false
     }
   ],
   "enabled_on": {

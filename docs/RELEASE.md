@@ -33,8 +33,12 @@ Upload only as an authorised unpublished copy. Compare the preview with the prin
 
 ## Real-store checklist
 
-On 2026-12-27 Shopify accepted an unpublished Joy 0.1.0 draft in a development store. [Sidekick in the theme editor](../prompts/sidekick-phrases.md#tried-with-the-real-sidekick) changed colour, corners, returns and FAQs, and declined two false claims. Shipping needed a hint and spacing needed clarification. Repeat the checks below with the candidate. Canvas, live shops, payments and third-party apps were outside that trial.
+On 2026-12-27 an unpublished Joy 0.1.0 draft was [tried with Sidekick and Canvas](AI_EDITING.md#tried-on-a-real-store) on one English-language development store with one product. Repeat the checks below with the candidate. Live shops, payments and third-party apps were outside those trials.
 
+- [ ] Before publishing, review [customer account migration](https://shopify.dev/docs/storefronts/themes/architecture/templates). These themes omit classic customer templates. Publishing can upgrade a shop’s account experience. Test [Shopify account access](https://shopify.dev/docs/storefronts/themes/customer-engagement/account-component) signed in, signed out and with the component delayed. Check the selected menu, focus return and any legacy handoff.
+- [ ] Check the real footer menu, profile URLs, Shop eligibility, payment marks and policy links. On a locked draft test failed then successful password entry and newsletter consent separately. Submit the second of two forms and check the returned fragment and focus.
+- [ ] Check translated suggestions, a facet with over 50 values, one-sided price bounds and a page of empty collections. Open a shared variant link and compare its price, image, canonical link and structured data with the store. Repeat for a published article.
+- [ ] Verify [model controls and device viewing](https://shopify.dev/docs/storefronts/themes/product-merchandising/media/support-media) on supported phones. Check media playback, poster fallback, native sharing, font requests and focal points with a cold cache. Record mobile and desktop transfer timing and browser results.
 - [ ] The editor opens on every template, tested in a visible browser tab.
 - [ ] On home try zero products, one product and an offset past the last product. Select each empty shelf in the editor and verify it disappears for visitors.
 - [ ] Scan the full HTML of every page type for `Liquid error`, `Liquid syntax error` and missing translations. Include a missing home collection, empty cart, 404, empty search, no matches and positive results. Verify the lone product appears in the hero and recovery shelves.

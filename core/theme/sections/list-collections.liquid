@@ -1,6 +1,7 @@
 <div class="region" data-tone="{{ section.settings.tone }}">
   <div class="wrap">
     <h1 class="page-title">{{ 'browse.collections' | t }}</h1>
+    {% assign count = collections.all.products_count | default: 0 %}
     {% paginate collections by 24 %}
       {% capture cards %}
         {% for group in collections %}
@@ -8,7 +9,22 @@
         {% endfor %}
       {% endcapture %}
       {% assign cards = cards | strip %}
-      {% if cards == blank %}{% render 'no-results' %}{% else %}<div class="tiles">{{ cards }}</div>{% endif %}
+      {% if cards != blank %}
+        <div class="tiles">{{ cards }}</div>
+      {% else %}
+        <div class="empty directory-empty">
+          {% if paginate.next %}
+            <p>{{ 'browse.continue' | t }}</p>
+          {% else %}
+            <p>{{ 'browse.directory' | t }}</p>
+          {% endif %}
+          {% if count > 0 %}
+            <a class="button" href="{{ routes.all_products_collection_url }}">{{ 'general.catalog' | t }}</a>
+          {% else %}
+            <a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a>
+          {% endif %}
+        </div>
+      {% endif %}
       {% render 'pagination', pager: paginate %}
     {% endpaginate %}
   </div>

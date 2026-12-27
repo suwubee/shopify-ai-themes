@@ -2,11 +2,14 @@
 {% if request.page_type == 'index' %}
   {% assign logo = section.settings.logo | default: shop.brand.logo %}
   <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"Organization","name":{{ shop.name | json }},"url":{{ shop.url | json }}
+    {"@context":"https://schema.org","@type":"Organization","name":{{ shop.name | json }},"url":{{ routes.root_url | prepend: request.origin | json }}
       {% if logo %},"logo":{{ logo | image_url: width: 600 | prepend: 'https:' | json }}{% endif %}}
   </script>
 {% endif %}
-<header data-tone="{{ section.settings.tone }}">
+{% if section.settings.return_header or request.design_mode %}
+  <script type="module" src="{{ 'return-header.js' | asset_url }}"></script>
+{% endif %}
+<header{% if section.settings.return_header %} data-return{% endif %} data-tone="{{ section.settings.tone }}">
   <div class="wrap mast" data-nav="{{ section.settings.arrangement }}">
     {% liquid
       assign menu = section.settings.menu
@@ -24,19 +27,19 @@
         endif
       endfor
     %}
-    {% if count > 0 or link_count > 0 or localization.available_countries.size > 1 or localization.available_languages.size > 1 or shop.customer_accounts_enabled %}
+    {% if count > 0 or link_count > 0 or localization.available_countries.size > 1 or localization.available_languages.size > 1 %}
       <store-menu class="mobile-menu{% if link_count > 6 or menu_width > 62 %} more-links{% endif %}">
         <details>
           <summary aria-label="{{ 'general.menu' | t }}">{% render 'icon', name: 'menu' %}</summary>
           <nav class="flyout" aria-label="{{ 'general.menu' | t }}">
-            {% render 'navigation', menu: menu, catalog: show_catalog %}
-            {% if shop.customer_accounts_enabled %}<a href="{{ routes.account_url }}">{{ 'general.account' | t }}</a>{% endif %}
+            <button type="button" data-close-menu hidden>{{ 'general.close' | t }} ×</button>
+            {% render 'navigation', menu: menu, catalog: show_catalog, style: 'drawer', picture: false %}
             {% render 'localization', location: 'MenuLocale' %}
           </nav>
         </details>
       </store-menu>
     {% endif %}
-    <a class="wordmark" href="{{ routes.root_url }}">
+    <a class="wordmark" data-size="{{ section.settings.logo_size }}" href="{{ routes.root_url }}">
       {% render 'mark' %}
       {% if section.settings.logo != blank %}
         {{ section.settings.logo | image_url: width: 360 | image_tag: alt: shop.name }}
@@ -45,19 +48,20 @@
       {% endif %}
     </a>
     {% if count > 0 or link_count > 0 %}
-      <store-menu class="desktop-menu">
+      <store-menu class="desktop-menu" data-menu="{{ section.settings.menu_style }}">
         <nav class="links" aria-label="{{ 'general.menu' | t }}">
-          {% render 'navigation', menu: menu, catalog: show_catalog %}
+          {% render 'navigation', menu: menu, catalog: show_catalog, style: section.settings.menu_style, picture: section.settings.menu_picture %}
         </nav>
       </store-menu>
     {% endif %}
-    {% if count > 0 %}
-      {% if section.settings.search_style == 'field' and count > 6 %}
-        <div class="header-search">{% render 'search-field', host: section.id %}</div>
-      {% endif %}
-      <a class="utility find" href="{{ routes.search_url }}" aria-label="{{ 'general.search' | t }}">{% render 'icon', name: 'search' %}</a>
+    {% if section.settings.search_style == 'field' and count > 6 %}
+      <div class="header-search">{% render 'search-field', host: section.id %}</div>
     {% endif %}
+    <a class="utility find" href="{{ routes.search_url }}" aria-label="{{ 'general.search' | t }}">{% render 'icon', name: 'search' %}</a>
     {% if shop.customer_accounts_enabled %}
+      <shopify-account menu="{{ section.settings.account_menu.handle | default: 'customer-account-main-menu' | escape }}" aria-label="{{ 'general.account' | t }}">
+        <span slot="signed-out-avatar">{% render 'icon', name: 'account' %}</span>
+      </shopify-account>
       <a class="utility account" href="{{ routes.account_url }}" aria-label="{{ 'general.account' | t }}">{% render 'icon', name: 'account' %}</a>
     {% endif %}
     <a class="utility" data-open-cart href="{{ routes.cart_url }}" aria-label="{{ 'general.cart' | t }} ({{ cart.item_count }})">
@@ -133,10 +137,69 @@
       "info": "t:help.menu"
     },
     {
+      "type": "select",
+      "id": "menu_style",
+      "label": "t:fields.menu_style",
+      "info": "t:help.menu_style",
+      "default": "compact",
+      "options": [
+        {
+          "value": "compact",
+          "label": "t:choices.menu_style_compact"
+        },
+        {
+          "value": "grouped",
+          "label": "t:choices.menu_style_grouped"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "menu_picture",
+      "label": "t:fields.menu_picture",
+      "info": "t:help.menu_picture",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "return_header",
+      "label": "t:fields.return_header",
+      "info": "t:help.return_header",
+      "default": false
+    },
+    {
+      "type": "link_list",
+      "id": "account_menu",
+      "label": "t:fields.account_menu",
+      "info": "t:help.account_menu",
+      "default": "customer-account-main-menu"
+    },
+    {
       "type": "image_picker",
       "id": "logo",
       "label": "t:fields.logo",
       "info": "t:help.logo"
+    },
+    {
+      "type": "select",
+      "id": "logo_size",
+      "label": "t:fields.logo_size",
+      "info": "t:help.logo_size",
+      "default": "standard",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:choices.logo_size_small"
+        },
+        {
+          "value": "standard",
+          "label": "t:choices.logo_size_standard"
+        },
+        {
+          "value": "large",
+          "label": "t:choices.logo_size_large"
+        }
+      ]
     },
     {
       "id": "search_style",

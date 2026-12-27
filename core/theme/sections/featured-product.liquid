@@ -14,7 +14,7 @@
   {% capture offer %}{% render 'purchase-offer', item: item, note: '', attributes: '' %}{% endcapture %}
   {% capture extensions %}{% content_for 'blocks', closest.product: item %}{% endcapture %}
   <div class="region" data-tone="{{ section.settings.tone }}"{% render 'section-layout', above: section.settings.space_above, below: section.settings.space_below, width: section.settings.section_width, alignment: section.settings.alignment, reading: false %} data-featured-product>
-    {% render 'purchase-view', product: item, host: section.id, featured: true, direct: direct, offer: offer, extensions: extensions %}
+    {% render 'purchase-view', product: item, host: section.id, featured: true, share: false, direct: direct, offer: offer, extensions: extensions %}
   </div>
 {% elsif request.design_mode %}
   <div class="wrap preview-cards">{{ 'editor.feature' | t }}</div>

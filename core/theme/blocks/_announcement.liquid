@@ -1,13 +1,14 @@
 {% doc %}
   Show a merchant message, optionally linked. No parameters.
 {% enddoc %}
-{% if block.settings.message != blank or request.design_mode %}
+{% if block.settings.message != blank %}
   <div class="notice" data-tone="{{ block.settings.tone }}" {{ block.shopify_attributes }}>
     {% if block.settings.link != blank %}<a href="{{ block.settings.link | escape }}">{% endif %}
-    {% assign hint = 'editor.empty' | t %}
-    {{ block.settings.message | default: hint | escape }}
+    {{ block.settings.message | escape }}
     {% if block.settings.link != blank %}</a>{% endif %}
   </div>
+{% elsif request.design_mode %}
+  <small class="notice-hint" {{ block.shopify_attributes }}>{{ 'editor.empty' | t }}</small>
 {% endif %}
 
 {% schema %}

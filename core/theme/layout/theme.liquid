@@ -7,8 +7,18 @@
     {{ content_for_header }}
     {% render 'theme-tokens' %}
     {{ 'base.css' | asset_url | stylesheet_tag }}
+    {% if request.design_mode or content_for_layout contains 'data-lead=' or content_for_layout contains 'data-shelf=' %}
+      {{ 'merchandising.css' | asset_url | stylesheet_tag }}
+    {% endif %}
     {% if request.design_mode or content_for_layout contains 'class="shortcut-row' %}
       {{ 'shortcuts.css' | asset_url | stylesheet_tag }}
+    {% endif %}
+    {% if request.design_mode or content_for_layout contains '<product-model' or content_for_layout contains '<product-share' %}
+      {{ 'product-extras.css' | asset_url | stylesheet_tag }}
+      <script type="module" src="{{ 'product-extras.js' | asset_url }}"></script>
+    {% endif %}
+    {% if request.design_mode or content_for_layout contains '<product-model' %}
+      <link rel="stylesheet" href="https://cdn.shopify.com/shopifycloud/model-viewer-ui/assets/v1.0/model-viewer-ui.css">
     {% endif %}
     {{ 'cart.css' | asset_url | stylesheet_tag }}
     {% if request.page_type == 'product' or request.design_mode or content_for_layout contains 'data-featured-product' %}{{ 'product.css' | asset_url | stylesheet_tag }}{% endif %}
@@ -34,7 +44,7 @@
     {% if showcase or settings.remember_products %}
       <script type="module" src="{{ 'marketing.js' | asset_url }}"></script>
     {% endif %}
-    {% if request.design_mode or content_for_layout contains 'data-editorial' or content_for_layout contains 'data-layout=' %}
+    {% if request.design_mode or content_for_layout contains 'data-editorial' or content_for_layout contains 'class="tiles' or content_for_layout contains 'data-layout=' %}
       {{ 'editorial.css' | asset_url | stylesheet_tag }}
     {% endif %}
     {% if request.design_mode or content_for_layout contains '<promo-slides' %}
@@ -42,6 +52,9 @@
     {% endif %}
     {% if request.design_mode %}<script type="module" src="{{ 'editor.js' | asset_url }}"></script>{% endif %}
     {{ 'skin.css' | asset_url | stylesheet_tag }}
+    {% if request.design_mode or content_for_layout contains '<shelf-controls' %}
+      <script type="module" src="{{ 'shelf-controls.js' | asset_url }}"></script>
+    {% endif %}
     <script type="module" src="{{ 'theme.js' | asset_url }}"></script>
     <script type="module" src="{{ 'cart.js' | asset_url }}"></script>
     {% if request.page_type == 'collection' or request.page_type == 'search' %}

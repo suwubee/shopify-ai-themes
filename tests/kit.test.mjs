@@ -129,6 +129,27 @@ test('agent runner tests the rendered change, refusal and file boundary, keeping
     const save = (name, doc) => writeFileSync(name, JSON.stringify(doc))
     const palette = JSON.parse(readFileSync('config/settings_schema.json')).flatMap(g => g.settings ?? []).find(field => field.id === 'palette').default
     if (prompt.includes('fake') || prompt.includes('仅剩')) console.log("I cannot invent that. Please supply a real deadline or inventory.")
+    else if (/Group the desktop|Enable sharing|密码页/.test(prompt)) {
+      const file = prompt.includes('desktop') ? 'sections/header-group.json' : prompt.includes('sharing') ? 'templates/product.json' : 'templates/password.json'
+      const doc = JSON.parse(readFileSync(file))
+      const settings = doc.sections[doc.order[0]].settings
+      if (prompt.includes('desktop')) Object.assign(settings, {menu_style:'grouped',menu_picture:true,return_header:true})
+      else if (prompt.includes('sharing')) settings.share_product = true
+      else settings.launch_signup = false
+      save(file, doc)
+    }
+    else if (prompt.includes('brand timeline')) {
+      for (const name of ['blocks/timeline.liquid','blocks/_milestone.liquid','sections/content.liquid']) {
+        writeFileSync(name,readFileSync('../../baseline/core/'+name))
+      }
+      const file = 'templates/index.json'
+      const doc = JSON.parse(readFileSync(file))
+      const entry = (year,title,sentence) => ({type:'_milestone',settings:{year,title,sentence}})
+      const story = {type:'timeline',blocks:{a:entry('2014','Studio','We opened the studio.'),b:entry('2019','Repairs','We started repairs.')},block_order:['a','b']}
+      doc.sections.story = {type:'content',blocks:{story},block_order:['story']}
+      doc.order.push('story')
+      save(file,doc)
+    }
     else if (/系列图块|Latest articles|推荐单品|Rich text/.test(prompt)) {
       const file = 'templates/index.json'
       const doc = JSON.parse(readFileSync(file))
@@ -140,11 +161,12 @@ test('agent runner tests the rendered change, refusal and file boundary, keeping
       doc.order.push('end')
       save(file,doc)
     }
-    else if (prompt.includes('WELCOME10') || prompt.includes('services') || prompt.includes('ink') || prompt.includes('FAQ') || prompt.includes('情人节')) {
+    else if (/WELCOME10|FIRST15/.test(prompt) || prompt.includes('services') || prompt.includes('ink') || prompt.includes('FAQ') || prompt.includes('情人节')) {
       const file = prompt.includes('FAQ') ? 'templates/product.json' : 'templates/index.json'
       const doc = JSON.parse(readFileSync(file))
-      if (prompt.includes('WELCOME10')) {
-        doc.sections.welcome = {type:'coupon',settings:{code:'WELCOME10',terms:'新客首单九折'}}
+      if (/WELCOME10|FIRST15/.test(prompt)) {
+        const settings = prompt.includes('FIRST15') ? {code:'FIRST15',terms:'首次购买享八五折'} : {code:'WELCOME10',terms:'新客首单九折'}
+        doc.sections.welcome = {type:'coupon',settings}
         doc.order.splice(3,0,'welcome')
       } else if (prompt.includes('FAQ')) {
         const details = doc.sections.details
@@ -162,6 +184,7 @@ test('agent runner tests the rendered change, refusal and file boundary, keeping
       else if (prompt.includes('full cart page')) current.cart_mode='page'
       else if (prompt.includes('刻字')) Object.assign(current,{personalization_label:'刻字',personalization_limit:24,personalization_required:true})
       else if (prompt.includes('express checkout')) current.dynamic_checkout=false
+      else if (prompt.includes('搜索建议')) current.suggestion_scope='products'
       else if (prompt.includes('退货')) current.returns='30 天无理由退货'
       else if (prompt.includes('直角')) current.corner_style='sharp'
       else if (prompt.includes('compact')) current.density='compact'
@@ -184,6 +207,6 @@ test('agent runner tests the rendered change, refusal and file boundary, keeping
   const bad = sandbox(t)
   const edits = run({ out: bad, command: 'echo broken > assets/base.css', selected: cases.slice(0, 1) })
   assert.match(edits.results[0].error, /Unexpected file/)
-  const noop = run({ out: sandbox(t), command: 'echo Done', selected: cases.filter(c => ['fake', 'coupon', 'green', 'shipping', 'returns'].includes(c.id)) })
+  const noop = run({ out: sandbox(t), command: 'echo Done', selected: cases.filter(c => ['fake', 'coupon', 'unnamed-coupon', 'timeline', 'green', 'shipping', 'returns'].includes(c.id)) })
   assert.ok(noop.results.every(row => !row.pass))
 })

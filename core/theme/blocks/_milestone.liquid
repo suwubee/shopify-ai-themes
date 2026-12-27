@@ -1,0 +1,42 @@
+{% doc %}
+  Show a complete moment in the brand's history. No parameters.
+{% enddoc %}
+{% if block.settings.year != blank and block.settings.title != blank and block.settings.sentence != blank %}
+  <li {{ block.shopify_attributes }}>
+    <strong>{{ block.settings.year | escape }}</strong>
+    <h3>{{ block.settings.title | escape }}</h3>
+    <p>{{ block.settings.sentence | escape }}</p>
+  </li><!--milestone-->
+{% elsif request.design_mode %}
+  <li {{ block.shopify_attributes }}><small>{{ 'editor.milestone' | t }}</small></li><!--milestone-->
+{% endif %}
+
+{% schema %}
+{
+  "name": "t:components._milestone",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "year",
+      "label": "t:fields.milestone_year",
+      "info": "t:help.milestone_year"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:fields.milestone_title",
+      "info": "t:help.milestone_title"
+    },
+    {
+      "type": "text",
+      "id": "sentence",
+      "label": "t:fields.milestone_sentence",
+      "info": "t:help.milestone_sentence"
+    }
+  ],
+  "presets": [
+    { "name": "t:components._milestone" }
+  ]
+}
+{% endschema %}

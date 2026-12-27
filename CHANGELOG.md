@@ -2,6 +2,12 @@
 
 ## 0.1.0 (unreleased)
 
+- Added the Brand timeline block and section preset with up to eight merchant-supplied events. Documented the 2026-12-27 Sidekick and Canvas trials and added editing evaluations for timelines and unnamed coupons.
+- Aligned desktop product galleries and search suggestions, separated password signup from the introduction and suppressed duplicate quantity pricing. Kept sharing on the product page and loaded optional gallery and shelf assets only when needed.
+- Added labelled listing counts, filter samples, clear-all links, mixed search suggestions and full product names. Improved return position and sparse collection navigation.
+- Added header account access, sized logos, grouped menus, a phone drawer and optional navigation on upward scroll. Added footer menu fallback, social icons, Follow on Shop and a compact empty notice hint.
+- Updated page headings, form feedback, password signup, font faces, larger text, optional variant sharing, model controls, link previews and image loading.
+
 - Added page layout presets and local spacing controls, collection tiles, article rows, publication details and moderated comment feedback. Added manual slides, external video on request, independent featured products, Custom Liquid and editor selection handling.
 - Shared purchasing rules across featured products and product pages. Kept form IDs and selections local to each instance.
 - Fitted picture backgrounds to the image, unified toned section spacing and preserved the banner gap across empty shelves. Updated play controls, volume pricing and specification labels.

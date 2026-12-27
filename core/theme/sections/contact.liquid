@@ -1,13 +1,13 @@
 <div class="region" data-tone="{{ section.settings.tone }}"{% render 'section-layout', above: section.settings.space_above, below: section.settings.space_below, width: section.settings.section_width, alignment: section.settings.alignment, reading: true %}>
   <div class="wrap reading">
-    {% assign form_id = 'Message-' | append: section.id %}
-    {% form 'contact', id: form_id, class: 'fields' %}
+    {% assign form_id = 'Contact-' | append: section.id %}
+    {% assign label = 'forms.send' | t | append: ' · ' | append: section.index %}
+    {% form 'contact', class: 'fields', id: form_id, aria-label: label %}
       {% if form.posted_successfully? %}
-        <p role="status">{{ 'forms.thanks' | t }}</p>
-      {% else %}
-        {% render 'message-fields', entry: form, group: 'contact', form_id: form_id %}
-        <button class="button">{{ 'forms.send' | t }}</button>
+        <p role="status" tabindex="-1" data-feedback>{{ 'forms.thanks' | t }}</p>
       {% endif %}
+      {% render 'message-fields', entry: form, group: 'contact', form_id: form_id %}
+      <button class="button">{{ 'forms.send' | t }}</button>
     {% endform %}
   </div>
 </div>

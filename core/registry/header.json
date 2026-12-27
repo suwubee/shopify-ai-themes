@@ -5,11 +5,13 @@
   "aliases": {
     "en": [
       "Store header",
-      "navigation"
+      "navigation",
+      "Customer account menu"
     ],
     "zh": [
       "店铺页头",
-      "导航栏"
+      "导航栏",
+      "客户账户菜单"
     ]
   },
   "modules": [],
@@ -38,7 +40,12 @@
     "countries": "localization.available_countries",
     "brand_logo": "shop.brand.logo",
     "arrangement": "section.settings.arrangement",
-    "cart_label": "section.settings.cart_label"
+    "cart_label": "section.settings.cart_label",
+    "account_menu": "section.settings.account_menu",
+    "logo_size": "section.settings.logo_size",
+    "menu_style": "section.settings.menu_style",
+    "menu_picture": "section.settings.menu_picture",
+    "return_header": "section.settings.return_header"
   },
   "requires": {
     "all": []

@@ -8,6 +8,7 @@
   @param {number} [minimum] - Minimum additional quantity on product pages.
   @param {number} [maximum] - Total order limit including tracked stock on product pages.
   @param {number} [eligible] - Existing one-time quantity for tiers.
+  @param {boolean} [tiers_shown] - Volume prices already appear in the offer.
 {% enddoc %}
 {% liquid
   assign rule = variant.quantity_rule
@@ -47,9 +48,12 @@
       {% assign total = value | plus: eligible %}
       {% assign limit = cap | minus: existing | plus: eligible %}
       {% assign upcoming = nil %}
+      {% assign changed = false %}
       {% for tier in variant.quantity_price_breaks %}
         {% if cap != blank and tier.minimum_quantity > limit %}{% break %}{% endif %}
+        {% if tier.minimum_quantity > value and tier.minimum_quantity <= total %}{% assign changed = true %}{% endif %}
         {% if tier.minimum_quantity > total %}
+          {% if tiers_shown and changed == false %}{% break %}{% endif %}
           {% assign upcoming = tier %}
           {% break %}
         {% endif %}

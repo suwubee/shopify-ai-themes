@@ -1,14 +1,34 @@
 {% if predictive_search.performed %}
   <div data-tone="{{ section.settings.tone }}" data-matches>
+    {% assign shown = 0 %}
     {% for item in predictive_search.resources.products %}
-      <a href="{{ item.url }}" class="mini">
+      <a href="{{ item.url | escape }}" class="mini">
         {% if item.featured_image %}{{ item.featured_image | image_url: width: 120 | image_tag: alt: '', loading: 'eager', fetchpriority: 'low' }}{% else %}{% render 'icon', name: 'box' %}{% endif %}
         <span>{{ item.title | escape }}</span>
         {% render 'price', purchase: false, product: item, variant: nil %}
       </a>
-    {% else %}
-      <p>{{ 'browse.empty' | t }}</p>
+      {% assign shown = shown | plus: 1 %}
     {% endfor %}
+    {% if settings.suggestion_scope == 'mixed' %}
+      {% assign groups = 'queries,collections,articles,pages' | split: ',' %}
+      {% for group in groups %}
+        {% assign items = predictive_search.resources[group] %}
+        {% if items == blank %}{% continue %}{% endif %}
+        <strong>
+          {% case group %}
+            {% when 'queries' %}{{ 'browse.queries' | t }}
+            {% when 'collections' %}{{ 'browse.collections' | t }}
+            {% when 'articles' %}{{ 'browse.articles' | t }}
+            {% when 'pages' %}{{ 'browse.content_pages' | t }}
+          {% endcase %}
+        </strong>
+        {% for item in items %}
+          <a href="{{ item.url | escape }}">{% if group == 'queries' %}{{ item.text | escape }}{% else %}{{ item.title | escape }}{% endif %}</a>
+          {% assign shown = shown | plus: 1 %}
+        {% endfor %}
+      {% endfor %}
+    {% endif %}
+    {% if shown == 0 %}<p>{{ 'browse.empty' | t }}</p>{% endif %}
   </div>
 {% endif %}
 

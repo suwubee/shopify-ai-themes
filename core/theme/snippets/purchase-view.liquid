@@ -4,11 +4,16 @@
   @param {string} host - Unique section ID.
   @param {boolean} featured - Preserve the surrounding page.
   @param {boolean} direct - Eligible for purchase here.
+  @param {boolean} [share] - Offer the public product link on the product page.
   @param {string} offer - One resolved offer.
   @param {string} extensions - Blocks below the controls.
 {% enddoc %}
 {% liquid
   assign chosen = product.selected_or_first_available_variant
+  assign tiers_shown = false
+  if offer contains 'data-break='
+    assign tiers_shown = true
+  endif
   assign form_id = 'Buy-' | append: host
   assign spec = product.metafields.custom.key_spec.value
   if product.metafields.custom.key_spec.list?
@@ -57,13 +62,13 @@
       {% if direct %}
         {{ offer }}
         {% render 'choices', product: product %}
-        {% render 'product-form', product: product, variant: chosen, form_id: form_id, native_gift: false, featured: featured %}
+        {% render 'product-form', product: product, variant: chosen, form_id: form_id, tiers_shown: tiers_shown, native_gift: false, featured: featured %}
         {% if product.gift_card? and chosen.available %}
           {% assign gift_id = form_id | append: '-gift' %}
           <noscript>
             <details class="fold" open>
               <summary>{{ 'gift.send' | t }}</summary>
-              {% render 'product-form', product: product, variant: chosen, form_id: gift_id, native_gift: true, featured: false %}
+              {% render 'product-form', product: product, variant: chosen, form_id: gift_id, tiers_shown: tiers_shown, native_gift: true, featured: false %}
             </details>
           </noscript>
         {% endif %}
@@ -75,6 +80,15 @@
     <div class="visually-hidden" role="status" data-choice-status data-available="{{ 'product.available' | t }}"></div>
     <p id="{{ form_id }}-error" role="alert" class="error" data-buy-error></p>
     <div data-product-facts>{% render 'commerce-facts', mode: 'product', shippable: chosen.requires_shipping %}</div>
+    {% if share and featured == false %}
+      <product-share data-url="{{ product.url | escape }}" data-copied="{{ 'product.copied_link' | t | escape }}">
+        <button type="button" hidden>{{ 'product.share' | t }}</button>
+        <span role="status"></span>
+        <label for="Share-{{ host }}">{{ 'product.copy_link' | t }}
+          <input id="Share-{{ host }}" type="url" readonly value="{{ canonical_url | split: '?' | first | escape }}{% if chosen != blank %}?variant={{ chosen.id }}{% endif %}">
+        </label>
+      </product-share>
+    {% endif %}
     {{ extensions }}
   </div>
 {% if direct %}</product-view>{% else %}</div>{% endif %}

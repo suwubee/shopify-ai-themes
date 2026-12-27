@@ -4,10 +4,12 @@
   "purpose": "Inspect variant media and zoom in on photographs",
   "aliases": {
     "en": [
-      "Gallery"
+      "Gallery",
+      "View in your space"
     ],
     "zh": [
-      "图库"
+      "图库",
+      "在你的空间中查看"
     ]
   },
   "modules": [
@@ -26,7 +28,8 @@
   "children": [],
   "sources": {
     "media": "product.media",
-    "selection": "variant.featured_media"
+    "selection": "variant.featured_media",
+    "models": "product.media"
   },
   "requires": {
     "all": []

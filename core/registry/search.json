@@ -29,7 +29,8 @@
   "sources": {
     "tone": "section.settings.tone",
     "search_results": "search.results",
-    "listing_space": "section.settings.listing_space"
+    "listing_space": "section.settings.listing_space",
+    "count": "search.results_count"
   },
   "requires": {
     "all": []

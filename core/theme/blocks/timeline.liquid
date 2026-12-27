@@ -1,0 +1,43 @@
+{% doc %}
+  Present up to eight merchant milestones in the chosen order. No parameters.
+{% enddoc %}
+{% capture entries %}{% content_for 'blocks' %}{% endcapture %}
+{% assign entries = entries | strip %}
+{% if entries != blank %}
+  {% assign items = entries | split: '<!--milestone-->' %}
+  <div class="timeline" data-editorial {{ block.shopify_attributes }}>
+    <h2>{{ 'general.timeline' | t }}</h2>
+    <ol>
+      {{ items | slice: 0, 8 | join: '' }}
+    </ol>
+    {% if request.design_mode and items.size > 8 %}<small>{{ 'editor.timeline' | t }}</small>{% endif %}
+  </div>
+{% elsif request.design_mode %}
+  <small {{ block.shopify_attributes }}>{{ 'editor.timeline' | t }}</small>
+{% endif %}
+
+{% schema %}
+{
+  "name": "t:components.timeline",
+  "tag": null,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:setup.timeline"
+    }
+  ],
+  "blocks": [
+    { "type": "_milestone" }
+  ],
+  "presets": [
+    {
+      "name": "t:components.timeline",
+      "blocks": [
+        { "type": "_milestone" },
+        { "type": "_milestone" },
+        { "type": "_milestone" }
+      ]
+    }
+  ]
+}
+{% endschema %}

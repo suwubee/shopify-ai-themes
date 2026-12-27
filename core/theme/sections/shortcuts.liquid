@@ -1,3 +1,6 @@
+{% assign index = section.index | default: 1 %}
+{% assign loading = 'lazy' %}
+{% if index <= 3 %}{% assign loading = 'eager' %}{% endif %}
 {% capture links %}
   {% assign shown = 0 %}
   {% assign destinations = section.settings.destinations.links | default: collections %}
@@ -9,7 +12,7 @@
     <a href="{{ group.url | escape }}"{% if section.settings.link_style == 'pills' %} data-tone="tint_{{ shown }}"{% endif %}>
       {% if section.settings.link_style == 'pictures' and section.settings.destinations.links == blank %}
         {% assign thumb = group.products.first.featured_image %}
-        {% if thumb %}{{ thumb | image_url: width: 108 | image_tag: loading: 'eager', alt: '' }}{% endif %}
+        {% if thumb %}{{ thumb | image_url: width: 108 | image_tag: loading: loading, alt: '' }}{% endif %}
       {% endif %}
       {{ group.title | escape }}
     </a>

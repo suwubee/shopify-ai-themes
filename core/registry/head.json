@@ -27,7 +27,10 @@
     "page_title": "page_title",
     "page_description": "page_description",
     "collection": "collection.url",
-    "origin": "request.origin"
+    "origin": "request.origin",
+    "image": "page_image",
+    "variant": "product.selected_or_first_available_variant",
+    "article": "article.image"
   },
   "requires": {
     "all": []

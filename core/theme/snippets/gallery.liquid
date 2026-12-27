@@ -22,7 +22,13 @@
                 </a>
               {% when 'video' %}{{ item | video_tag: controls: true, playsinline: true, preload: 'none' }}
               {% when 'external_video' %}{{ item | external_video_tag: loading: 'lazy' }}
-              {% when 'model' %}{{ item | model_viewer_tag: reveal: 'interaction', camera-controls: true }}
+              {% when 'model' %}
+                <product-model>
+                  {% if item.preview_image %}{{ item.preview_image | image_url: width: 900 | image_tag: loading: loading, alt: item.alt }}{% endif %}
+                  {{ item | model_viewer_tag: reveal: 'interaction', camera-controls: true }}
+                  <script type="application/json" data-model>{{ item | json | replace: '<', '\u003c' }}</script>
+                  <button type="button" class="button" data-shopify-xr data-shopify-xr-hidden data-shopify-model3d-id="{{ item.id }}" data-shopify-title="{{ product.title | escape }}">{{ 'product.spatial' | t }}</button>
+                </product-model>
             {% endcase %}
           </div>
         {% endfor %}
@@ -40,7 +46,9 @@
           {% for item in product.media offset: start limit: 50 %}
             {% assign number = start | plus: forloop.index %}
             <a href="{{ item.preview_image | image_url: width: 1800 }}" data-photo="{{ item.id }}" aria-label="{{ 'product.view' | t: number: number }}"{% if item.id == current.id %} aria-current="true"{% endif %}>
-              {{ item.preview_image | image_url: width: 128 | image_tag: loading: 'eager', fetchpriority: 'low', alt: '' }}
+              {% assign loading = 'lazy' %}
+              {% if number <= 6 or item.id == current.id %}{% assign loading = 'eager' %}{% endif %}
+              {{ item.preview_image | image_url: width: 128 | image_tag: loading: loading, fetchpriority: 'low', alt: '' }}
               {% unless item.media_type == 'image' %}<span>{% if item.media_type == 'model' %}{% render 'icon', name: 'box' %}{% else %}▶{% endif %}</span>{% endunless %}
             </a>
           {% endfor %}

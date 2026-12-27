@@ -22,7 +22,8 @@
   ],
   "parents": [
     "newsletter",
-    "footer"
+    "footer",
+    "password"
   ],
   "children": [],
   "sources": {

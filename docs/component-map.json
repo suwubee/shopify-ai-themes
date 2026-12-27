@@ -481,7 +481,7 @@
         "en": "Newsletter signup",
         "zh": "邮件订阅"
       },
-      "slot": "Footer",
+      "slot": "Footer / password",
       "route": "Theme",
       "status": "built",
       "rule": {
@@ -492,11 +492,11 @@
         "newsletter",
         "signup"
       ],
-      "slotZh": "页脚",
+      "slotZh": "页脚 / 密码页",
       "onByDefault": true,
       "fill": {
-        "en": "Enable footer signup or supply signup title",
-        "zh": "开启页脚订阅或填写订阅标题"
+        "en": "Enable footer or launch signup, or supply a signup title",
+        "zh": "打开页脚或开店订阅，或填写订阅标题"
       }
     },
     "B01": {
@@ -732,21 +732,21 @@
         "en": "Search suggestions",
         "zh": "搜索建议"
       },
-      "slot": "Header search",
+      "slot": "Header / search",
       "route": "Theme",
       "status": "built",
       "rule": {
-        "en": "Suggest matching items and categories. Keep full search on failure.",
-        "zh": "显示匹配商品和类别，建议失败仍能提交原词。"
+        "en": "Show products first, then optional queries, collections, articles and pages. Keep full search on failure.",
+        "zh": "先展示商品，可继续展示搜索词、系列、文章和页面。建议失败仍能提交原词。"
       },
       "components": [
         "predictive-search"
       ],
-      "slotZh": "搜索框下",
+      "slotZh": "页头 / 搜索页",
       "onByDefault": true,
       "fill": {
-        "en": "Search query and results",
-        "zh": "搜索词和结果"
+        "en": "Search term and available resources",
+        "zh": "搜索词和可用资源"
       }
     },
     "C02": {
@@ -781,8 +781,8 @@
       "route": "Theme",
       "status": "built",
       "rule": {
-        "en": "Render returned attributes and counts. Hide unavailable controls.",
-        "zh": "按实际返回的属性和数量显示，没条件就收起入口。"
+        "en": "Use returned counts, samples and removal URLs. Clear filters while preserving the term and order.",
+        "zh": "使用平台返回的数量、样本和移除链接。清除筛选时保留搜索词和排序。"
       },
       "components": [
         "filters"
@@ -790,8 +790,8 @@
       "slotZh": "L3",
       "onByDefault": true,
       "fill": {
-        "en": "Storefront filters",
-        "zh": "店铺筛选项"
+        "en": "Storefront filters and optional samples",
+        "zh": "店铺筛选项和可选样本"
       }
     },
     "C04": {
@@ -2835,7 +2835,8 @@
       "children": [],
       "sources": {
         "heading": "block.settings.heading",
-        "menu": "block.settings.menu"
+        "menu": "block.settings.menu",
+        "primary": "linklists.footer"
       },
       "requires": {
         "all": []
@@ -3019,6 +3020,92 @@
           }
         ],
         "tag": null
+      }
+    },
+    {
+      "kind": "block",
+      "id": "_milestone",
+      "purpose": "Show one dated brand milestone",
+      "aliases": {
+        "en": [
+          "Brand milestone"
+        ],
+        "zh": [
+          "品牌里程碑"
+        ]
+      },
+      "modules": [],
+      "slots": [
+        "body"
+      ],
+      "pages": [
+        "*"
+      ],
+      "parents": [
+        "timeline"
+      ],
+      "children": [],
+      "sources": {
+        "year": "block.settings.year",
+        "title": "block.settings.title",
+        "sentence": "block.settings.sentence"
+      },
+      "requires": {
+        "all": [
+          "year",
+          "title",
+          "sentence"
+        ]
+      },
+      "empty": "omit, editor guidance only",
+      "heightPx": {
+        "joy": 0,
+        "market": 0
+      },
+      "conflicts": [
+        "duplicate facts in the same slot"
+      ],
+      "priority": [],
+      "ai": {
+        "may": [
+          "adjust layout and labels within the slot"
+        ],
+        "ask": [
+          "missing or conflicting required content or evidence"
+        ],
+        "never": [
+          "invent dates or events"
+        ]
+      },
+      "file": "blocks/_milestone.liquid",
+      "schema": {
+        "name": "t:components._milestone",
+        "tag": null,
+        "settings": [
+          {
+            "type": "text",
+            "id": "year",
+            "label": "t:fields.milestone_year",
+            "info": "t:help.milestone_year"
+          },
+          {
+            "type": "text",
+            "id": "title",
+            "label": "t:fields.milestone_title",
+            "info": "t:help.milestone_title"
+          },
+          {
+            "type": "text",
+            "id": "sentence",
+            "label": "t:fields.milestone_sentence",
+            "info": "t:help.milestone_sentence"
+          }
+        ],
+        "presets": [
+          {
+            "name": "t:components._milestone"
+          }
+        ]
       }
     },
     {
@@ -5778,7 +5865,8 @@
       "children": [],
       "sources": {
         "count": "group.products_count",
-        "image": "group.image"
+        "image": "group.image",
+        "featured_image": "group.featured_image"
       },
       "requires": {
         "all": [
@@ -6075,7 +6163,8 @@
         "tone": "section.settings.tone",
         "collection_products": "collection.products",
         "cover": "section.settings.show_collection_image",
-        "listing_space": "section.settings.listing_space"
+        "listing_space": "section.settings.listing_space",
+        "count": "collection.products_count"
       },
       "requires": {
         "all": []
@@ -7211,6 +7300,25 @@
             "settings": {
               "tone": "soft"
             }
+          },
+          {
+            "name": "t:components.timeline",
+            "blocks": [
+              {
+                "type": "timeline",
+                "blocks": [
+                  {
+                    "type": "_milestone"
+                  },
+                  {
+                    "type": "_milestone"
+                  },
+                  {
+                    "type": "_milestone"
+                  }
+                ]
+              }
+            ]
           },
           {
             "name": "t:components.steps",
@@ -9052,10 +9160,12 @@
       "purpose": "Narrow the current results",
       "aliases": {
         "en": [
-          "Filters"
+          "Filters",
+          "Clear filters"
         ],
         "zh": [
-          "筛选"
+          "筛选",
+          "清除筛选"
         ]
       },
       "modules": [
@@ -9074,7 +9184,10 @@
       ],
       "children": [],
       "sources": {
-        "results_filters": "results.filters"
+        "results_filters": "results.filters",
+        "sort": "results.sort_by",
+        "samples": "filter_value.swatch",
+        "image": "filter_value.image"
       },
       "requires": {
         "all": []
@@ -9107,11 +9220,13 @@
       "aliases": {
         "en": [
           "Store footer",
-          "bottom links"
+          "bottom links",
+          "Social profiles"
         ],
         "zh": [
           "店铺页脚",
-          "底部链接"
+          "底部链接",
+          "社交主页"
         ]
       },
       "modules": [],
@@ -9139,7 +9254,14 @@
         "name": "shop.name",
         "payments": "shop.enabled_payment_types",
         "policies": "shop.policies",
-        "footer_layout": "section.settings.footer_layout"
+        "footer_layout": "section.settings.footer_layout",
+        "tiktok": "section.settings.tiktok",
+        "x": "section.settings.x",
+        "pinterest": "section.settings.pinterest",
+        "linkedin": "section.settings.linkedin",
+        "whatsapp": "section.settings.whatsapp",
+        "follow_shop": "section.settings.follow_shop",
+        "follow": "shop.features.follow_on_shop?"
       },
       "requires": {
         "all": []
@@ -9246,6 +9368,43 @@
             "info": "t:help.youtube"
           },
           {
+            "type": "url",
+            "id": "tiktok",
+            "label": "t:fields.tiktok",
+            "info": "t:help.tiktok"
+          },
+          {
+            "type": "url",
+            "id": "x",
+            "label": "t:fields.x",
+            "info": "t:help.x"
+          },
+          {
+            "type": "url",
+            "id": "pinterest",
+            "label": "t:fields.pinterest",
+            "info": "t:help.pinterest"
+          },
+          {
+            "type": "url",
+            "id": "linkedin",
+            "label": "t:fields.linkedin",
+            "info": "t:help.linkedin"
+          },
+          {
+            "type": "url",
+            "id": "whatsapp",
+            "label": "t:fields.whatsapp",
+            "info": "t:help.whatsapp"
+          },
+          {
+            "type": "checkbox",
+            "id": "follow_shop",
+            "label": "t:fields.follow_shop",
+            "info": "t:help.follow_shop",
+            "default": true
+          },
+          {
             "type": "select",
             "id": "footer_layout",
             "label": "t:fields.footer_layout",
@@ -9294,10 +9453,12 @@
       "purpose": "Inspect variant media and zoom in on photographs",
       "aliases": {
         "en": [
-          "Gallery"
+          "Gallery",
+          "View in your space"
         ],
         "zh": [
-          "图库"
+          "图库",
+          "在你的空间中查看"
         ]
       },
       "modules": [
@@ -9316,7 +9477,8 @@
       "children": [],
       "sources": {
         "media": "product.media",
-        "selection": "variant.featured_media"
+        "selection": "variant.featured_media",
+        "models": "product.media"
       },
       "requires": {
         "all": []
@@ -9691,7 +9853,10 @@
         "page_title": "page_title",
         "page_description": "page_description",
         "collection": "collection.url",
-        "origin": "request.origin"
+        "origin": "request.origin",
+        "image": "page_image",
+        "variant": "product.selected_or_first_available_variant",
+        "article": "article.image"
       },
       "requires": {
         "all": []
@@ -9724,11 +9889,13 @@
       "aliases": {
         "en": [
           "Store header",
-          "navigation"
+          "navigation",
+          "Customer account menu"
         ],
         "zh": [
           "店铺页头",
-          "导航栏"
+          "导航栏",
+          "客户账户菜单"
         ]
       },
       "modules": [],
@@ -9757,7 +9924,12 @@
         "countries": "localization.available_countries",
         "brand_logo": "shop.brand.logo",
         "arrangement": "section.settings.arrangement",
-        "cart_label": "section.settings.cart_label"
+        "cart_label": "section.settings.cart_label",
+        "account_menu": "section.settings.account_menu",
+        "logo_size": "section.settings.logo_size",
+        "menu_style": "section.settings.menu_style",
+        "menu_picture": "section.settings.menu_picture",
+        "return_header": "section.settings.return_header"
       },
       "requires": {
         "all": []
@@ -9846,10 +10018,69 @@
             "info": "t:help.menu"
           },
           {
+            "type": "select",
+            "id": "menu_style",
+            "label": "t:fields.menu_style",
+            "info": "t:help.menu_style",
+            "default": "compact",
+            "options": [
+              {
+                "value": "compact",
+                "label": "t:choices.menu_style_compact"
+              },
+              {
+                "value": "grouped",
+                "label": "t:choices.menu_style_grouped"
+              }
+            ]
+          },
+          {
+            "type": "checkbox",
+            "id": "menu_picture",
+            "label": "t:fields.menu_picture",
+            "info": "t:help.menu_picture",
+            "default": false
+          },
+          {
+            "type": "checkbox",
+            "id": "return_header",
+            "label": "t:fields.return_header",
+            "info": "t:help.return_header",
+            "default": false
+          },
+          {
+            "type": "link_list",
+            "id": "account_menu",
+            "label": "t:fields.account_menu",
+            "info": "t:help.account_menu",
+            "default": "customer-account-main-menu"
+          },
+          {
             "type": "image_picker",
             "id": "logo",
             "label": "t:fields.logo",
             "info": "t:help.logo"
+          },
+          {
+            "type": "select",
+            "id": "logo_size",
+            "label": "t:fields.logo_size",
+            "info": "t:help.logo_size",
+            "default": "standard",
+            "options": [
+              {
+                "value": "small",
+                "label": "t:choices.logo_size_small"
+              },
+              {
+                "value": "standard",
+                "label": "t:choices.logo_size_standard"
+              },
+              {
+                "value": "large",
+                "label": "t:choices.logo_size_large"
+              }
+            ]
           },
           {
             "id": "search_style",
@@ -10427,7 +10658,7 @@
       "requires": {
         "all": []
       },
-      "empty": "omit",
+      "empty": "offer the next page or a catalogue route",
       "heightPx": {
         "market": 0,
         "joy": 0
@@ -11045,10 +11276,12 @@
       "purpose": "Expose three levels of links",
       "aliases": {
         "en": [
-          "Main menu"
+          "Main menu",
+          "Grouped menu"
         ],
         "zh": [
-          "主菜单"
+          "主菜单",
+          "分组菜单"
         ]
       },
       "modules": [
@@ -11066,7 +11299,8 @@
       ],
       "children": [],
       "sources": {
-        "links": "menu.links"
+        "links": "menu.links",
+        "picture": "link.object.featured_image"
       },
       "requires": {
         "all": []
@@ -11700,13 +11934,15 @@
     {
       "kind": "section",
       "id": "password",
-      "purpose": "Present password with an onward route",
+      "purpose": "Show the opening message, optional signup and password entry",
       "aliases": {
         "en": [
-          "Password"
+          "Password",
+          "Launch signup"
         ],
         "zh": [
-          "密码"
+          "密码",
+          "开店订阅"
         ]
       },
       "modules": [],
@@ -11722,7 +11958,8 @@
       "children": [],
       "sources": {
         "tone": "section.settings.tone",
-        "shop_password_message": "shop.password_message"
+        "shop_password_message": "shop.password_message",
+        "launch_signup": "section.settings.launch_signup"
       },
       "requires": {
         "all": []
@@ -11802,6 +12039,13 @@
             ],
             "info": "t:help.tone",
             "default": "page"
+          },
+          {
+            "type": "checkbox",
+            "id": "launch_signup",
+            "label": "t:fields.launch_signup",
+            "info": "t:help.launch_signup",
+            "default": true
           }
         ],
         "enabled_on": {
@@ -12226,7 +12470,7 @@
     {
       "kind": "section",
       "id": "predictive-search",
-      "purpose": "Link live product matches",
+      "purpose": "Suggest products, queries, collections, articles and pages",
       "aliases": {
         "en": [
           "Search suggestions"
@@ -12250,7 +12494,9 @@
       "children": [],
       "sources": {
         "tone": "section.settings.tone",
-        "predictive_search_resources_products": "predictive_search.resources.products"
+        "predictive_search_resources_products": "predictive_search.resources.products",
+        "scope": "settings.suggestion_scope",
+        "other_matches": "predictive_search.resources"
       },
       "requires": {
         "all": []
@@ -12764,10 +13010,12 @@
       "purpose": "Keep selection, price and purchase together",
       "aliases": {
         "en": [
-          "Product purchase"
+          "Product purchase",
+          "Share product"
         ],
         "zh": [
-          "商品购买"
+          "商品购买",
+          "分享商品"
         ]
       },
       "modules": [
@@ -12796,7 +13044,8 @@
       "sources": {
         "tone": "section.settings.tone",
         "product_selected_or_first_available_variant": "product.selected_or_first_available_variant",
-        "product_metafields_custom_key_spec_value": "product.metafields.custom.key_spec.value"
+        "product_metafields_custom_key_spec_value": "product.metafields.custom.key_spec.value",
+        "share_product": "section.settings.share_product"
       },
       "requires": {
         "all": [
@@ -12886,6 +13135,13 @@
             ],
             "info": "t:help.tone",
             "default": "page"
+          },
+          {
+            "type": "checkbox",
+            "id": "share_product",
+            "label": "t:fields.share_product",
+            "info": "t:help.share_product",
+            "default": false
           }
         ],
         "enabled_on": {
@@ -14192,7 +14448,8 @@
       ],
       "children": [],
       "sources": {
-        "search_terms": "search.terms"
+        "search_terms": "search.terms",
+        "scope": "settings.suggestion_scope"
       },
       "requires": {
         "all": []
@@ -14249,7 +14506,8 @@
       "sources": {
         "tone": "section.settings.tone",
         "search_results": "search.results",
-        "listing_space": "section.settings.listing_space"
+        "listing_space": "section.settings.listing_space",
+        "count": "search.results_count"
       },
       "requires": {
         "all": []
@@ -14925,7 +15183,8 @@
       ],
       "parents": [
         "newsletter",
-        "footer"
+        "footer",
+        "password"
       ],
       "children": [],
       "sources": {
@@ -16254,13 +16513,15 @@
           "Theme colours and sizing",
           "primary colour",
           "square corners",
-          "rounded corners"
+          "rounded corners",
+          "Larger text"
         ],
         "zh": [
           "主题配色和尺寸",
           "主色调",
           "直角",
-          "圆角"
+          "圆角",
+          "放大文字"
         ]
       },
       "modules": [],
@@ -16285,7 +16546,8 @@
         "corner_style": "settings.corner_style",
         "button_style": "settings.button_style",
         "picture_fit": "settings.picture_fit",
-        "picture_background": "settings.picture_background"
+        "picture_background": "settings.picture_background",
+        "larger_text": "settings.larger_text"
       },
       "requires": {
         "all": []
@@ -16312,6 +16574,94 @@
       },
       "file": "snippets/theme-tokens.liquid",
       "schema": null
+    },
+    {
+      "kind": "block",
+      "id": "timeline",
+      "purpose": "Present up to eight merchant milestones in order",
+      "aliases": {
+        "en": [
+          "Brand timeline"
+        ],
+        "zh": [
+          "品牌历程"
+        ]
+      },
+      "modules": [],
+      "slots": [
+        "body"
+      ],
+      "pages": [
+        "*"
+      ],
+      "parents": [
+        "content",
+        "_blocks",
+        "group",
+        "product-details",
+        "product"
+      ],
+      "children": [
+        "_milestone"
+      ],
+      "sources": {},
+      "requires": {
+        "all": [
+          "complete merchant milestones"
+        ]
+      },
+      "empty": "omit, editor guidance only",
+      "heightPx": {
+        "joy": 0,
+        "market": 0
+      },
+      "conflicts": [
+        "duplicate facts in the same slot"
+      ],
+      "priority": [],
+      "ai": {
+        "may": [
+          "adjust layout and labels within the slot"
+        ],
+        "ask": [
+          "missing or conflicting required content or evidence"
+        ],
+        "never": [
+          "invent dates or events"
+        ]
+      },
+      "file": "blocks/timeline.liquid",
+      "schema": {
+        "name": "t:components.timeline",
+        "tag": null,
+        "settings": [
+          {
+            "type": "paragraph",
+            "content": "t:setup.timeline"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "_milestone"
+          }
+        ],
+        "presets": [
+          {
+            "name": "t:components.timeline",
+            "blocks": [
+              {
+                "type": "_milestone"
+              },
+              {
+                "type": "_milestone"
+              },
+              {
+                "type": "_milestone"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "kind": "snippet",
@@ -16680,9 +17030,13 @@
   "labels": {
     "en": {
       "help": {
+        "milestone_year": "Show the actual year beside this point on the timeline.",
+        "milestone_title": "Name the event below its year on the timeline.",
+        "milestone_sentence": "Describe what happened in one sentence below the milestone title.",
         "palette": "Brand (brand) colours buttons and links across the store. Use accent for offers, surface for pages, surface_2 for panels, on_surface for text and tint_1 to tint_6 for backgrounds. Text adjusts for contrast.",
         "heading_font": "Sets the type for page titles, product headings and section titles.",
         "body_font": "Sets the type for descriptions, menus, prices and controls across the store.",
+        "larger_text": "Increase text size across the storefront, including headings and controls.",
         "corner_style": "Changes buttons, fields, pictures, panels and tickets across the store. Colour samples and slider handles stay round.",
         "density": "Compact reduces gaps between product cards and other content across the store. Comfortable adds space.",
         "page_width": "Limits the width of the header, content and footer on large screens.",
@@ -16692,8 +17046,15 @@
         "show_badges": "Show one label per card for sold out, sale or low stock, in that order.",
         "low_stock_threshold": "Show units left on single-variant cards and in the product’s Low stock block at or below this number. Tracked stock only, no overselling. Set 0 to hide.",
         "tone": "Changes this area only. Text and buttons adjust to the selected background.",
+        "share_product": "Offer sharing or copying a link to the selected variant below the product controls.",
+        "launch_signup": "Invite visitors to subscribe above password entry on the pre-launch page. Publish your privacy terms first.",
         "menu": "Choose links for the header and phone menu. Nested links open in place.",
+        "menu_style": "Open submenus in a compact list or across the desktop header in groups.",
+        "menu_picture": "Use the parent collection’s picture in a grouped desktop menu when available.",
+        "return_header": "Bring navigation back at the top of the screen when customers scroll up.",
+        "account_menu": "Choose the links in Shopify’s account panel in the header. Requires enabled accounts.",
         "logo": "Replaces the store name in the header. Leave blank to show the name.",
+        "logo_size": "Fit the complete logo in a smaller or larger space in the header.",
         "heading": "Names this group of content. Leave blank for the default heading where available.",
         "image": "Shown in this block. Add alternative text for shoppers using a screen reader.",
         "collection": "Fills this shelf in collection order. Leave blank to use the home collection, another large collection or all products.",
@@ -16705,6 +17066,7 @@
         "text": "Displays formatted text at this position in the section.",
         "label": "Shown on the button. Describe what opens when shoppers select it.",
         "favicon": "Use a square image in browser tabs. Leave blank for the bag icon.",
+        "suggestion_scope": "Show products only or include search terms, collections, articles and pages under search fields.",
         "picture_background": "Adds a background behind cutouts and around fitted product pictures. Opaque photos keep their own colours.",
         "picture_fit": "Show the whole picture on product cards or crop it to fill the frame.",
         "search_style": "Show a search field in the desktop header above six products, or always use an icon.",
@@ -16736,6 +17098,12 @@
         "instagram": "Link the store’s public profile beside its name in the footer. Leave blank to hide.",
         "facebook": "Link the store’s public profile beside its name in the footer. Leave blank to hide.",
         "youtube": "Link the store’s public profile beside its name in the footer. Leave blank to hide.",
+        "tiktok": "Link the store’s public profile beside its name in the footer. Leave blank to hide.",
+        "x": "Link the store’s public profile beside its name in the footer. Leave blank to hide.",
+        "pinterest": "Link the store’s public profile beside its name in the footer. Leave blank to hide.",
+        "linkedin": "Link the store’s public profile beside its name in the footer. Leave blank to hide.",
+        "whatsapp": "Link the store’s public profile beside its name in the footer. Leave blank to hide.",
+        "follow_shop": "Show Shopify’s follow button beside the store details in the footer when eligible.",
         "support": "Shows hours and time zone in the service strip beside delivery and returns.",
         "warranty": "Shows coverage and duration in the service strip.",
         "campaign_id": "Optional internal reference on this offer. It appears in page markup, so use a public ID.",
@@ -16834,6 +17202,7 @@
         "colors": "Colours",
         "type": "Type",
         "layout": "Shape and spacing",
+        "search": "Search",
         "cards": "Product cards",
         "facts": "Commerce facts"
       },
@@ -16864,6 +17233,13 @@
         "contain": "Show entire picture",
         "cover": "Fill frame",
         "field": "Search field",
+        "suggestion_scope_products": "Products only",
+        "suggestion_scope_mixed": "All results",
+        "menu_style_compact": "Compact",
+        "menu_style_grouped": "Grouped",
+        "logo_size_small": "Small",
+        "logo_size_standard": "Standard",
+        "logo_size_large": "Large",
         "icon": "Icon",
         "related": "Similar products",
         "complementary": "Matching extras",
@@ -16911,8 +17287,12 @@
         "cart_page": "Cart page"
       },
       "fields": {
+        "milestone_year": "Year",
+        "milestone_title": "Milestone title",
+        "milestone_sentence": "One sentence",
         "heading_font": "Store heading font",
         "body_font": "Store text font",
+        "larger_text": "Larger text",
         "corner_style": "Storewide corners",
         "density": "Storewide spacing",
         "page_width": "Store page width",
@@ -16922,8 +17302,15 @@
         "show_badges": "Product card labels",
         "low_stock_threshold": "Low stock threshold",
         "tone": "Section or block colours",
+        "share_product": "Share product",
+        "launch_signup": "Launch email signup",
         "menu": "Navigation menu",
+        "menu_style": "Desktop menu",
+        "menu_picture": "Show collection picture",
+        "return_header": "Show header on scroll up",
+        "account_menu": "Customer account menu",
         "logo": "Header logo",
+        "logo_size": "Logo size",
         "heading": "Display heading",
         "image": "Picture",
         "collection": "Shelf collection",
@@ -16935,6 +17322,7 @@
         "text": "Body copy",
         "label": "Button text",
         "favicon": "Browser tab icon",
+        "suggestion_scope": "Search suggestions",
         "picture_background": "Product picture background",
         "picture_fit": "Product picture fit",
         "search_style": "Desktop header search",
@@ -16966,6 +17354,12 @@
         "instagram": "Footer Instagram link",
         "facebook": "Footer Facebook link",
         "youtube": "Footer Youtube link",
+        "tiktok": "Footer TikTok link",
+        "x": "Footer X link",
+        "pinterest": "Footer Pinterest link",
+        "linkedin": "Footer LinkedIn link",
+        "whatsapp": "Footer WhatsApp link",
+        "follow_shop": "Follow on Shop",
         "support": "Service hours",
         "warranty": "Warranty summary",
         "campaign_id": "Campaign reference",
@@ -17062,6 +17456,8 @@
       },
       "components": {
         "404": "Page not found",
+        "timeline": "Brand timeline",
+        "_milestone": "Brand milestone",
         "header": "Header and navigation",
         "footer": "Footer and store links",
         "hero": "Main banner",
@@ -17134,6 +17530,7 @@
         "custom-liquid": "Custom Liquid block"
       },
       "setup": {
+        "timeline": "Show up to eight real events in order in the page timeline. They run across on desktop and down on phones.",
         "specs": "Use product or variant custom.specifications. Each row needs label, value, unit and method. Only complete measurements appear.",
         "box-contents": "Enter shipped items, counts and exclusions in custom.box_contents. The selected variant takes priority over the product.",
         "delivery": "Set Delivery time on products in Theme settings → Commerce facts or publish a shipping policy. This block appears for shippable variants.",
@@ -17166,9 +17563,13 @@
     },
     "zh": {
       "help": {
+        "milestone_year": "真实年份显示在品牌历程的节点旁。",
+        "milestone_title": "年份下方显示这件事的名称。",
+        "milestone_sentence": "在历程标题下用一句话说明发生了什么。",
         "palette": "全店主色调 brand 用于按钮与链接。优惠用 accent，页面用 surface，面板用 surface_2，文字用 on_surface，区域底色用 tint_1 至 tint_6。文字颜色会自动调整以便阅读。",
         "heading_font": "用于页面标题、商品标题和各分区标题。",
         "body_font": "用于全店的说明文字、菜单、价格和控件。",
+        "larger_text": "放大全店文字，包括标题和操作控件。",
         "corner_style": "一起调整全店按钮、输入框、图片、面板和优惠券。色样和滑块手柄保留圆形。",
         "density": "紧凑会缩小全店商品卡片和其他内容之间的间距。宽松会增大间距。",
         "page_width": "控制大屏幕上页头、页面内容和页脚的最大宽度。",
@@ -17178,8 +17579,15 @@
         "show_badges": "每张卡片只显示一个标签，依次优先显示售罄、促销、低库存。",
         "low_stock_threshold": "库存不高于此数时，在单规格商品卡片和商品页低库存区块显示余量。仅限跟踪库存且不超卖的规格。填 0 隐藏。",
         "tone": "只改变此处的背景，文字和按钮颜色随之调整。",
+        "share_product": "在商品购买控件下方分享或复制已选规格的链接。",
+        "launch_signup": "在开店前页面的密码框上方邀请访客订阅邮件。请先发布隐私条款。",
         "menu": "选择页头和手机菜单中的链接。下级菜单可展开。",
+        "menu_style": "将桌面页头子菜单显示为紧凑列表或横向分组。",
+        "menu_picture": "在桌面分组菜单中显示上级系列的图片（如有）。",
+        "return_header": "顾客向上滚动时，在屏幕顶部重新显示导航。",
+        "account_menu": "选择页头 Shopify 账户面板内的链接。需先启用客户账户。",
         "logo": "显示在页头店名的位置。留空显示店名。",
+        "logo_size": "在页头调整标志的显示空间，始终保留完整图案。",
         "heading": "显示在这组内容上方。留空时，如有默认标题则使用默认标题。",
         "image": "显示在此区块内。请为使用读屏软件的顾客填写替代文字。",
         "collection": "按系列顺序填充此货架。留空时优先使用首页系列，其次选择商品较多的系列或全部商品。",
@@ -17191,6 +17599,7 @@
         "text": "在分区内的当前位置显示带格式的正文。",
         "label": "显示在按钮上，说明点击后会打开什么。",
         "favicon": "显示在浏览器标签页上。请使用方图，留空显示购物袋图标。",
+        "suggestion_scope": "搜索框下方只推荐商品，或同时显示搜索词、系列、文章和页面。",
         "picture_background": "在透明商品图下方及完整图片的留白处显示底色。不改变照片原色。",
         "picture_fit": "控制商品卡片中的图片。可完整显示或裁剪边缘以填满画框。",
         "search_style": "商品超过六件时可在桌面页头显示搜索框，也可始终用图标。",
@@ -17222,6 +17631,12 @@
         "instagram": "链接显示在页脚店名旁，指向店铺公开主页。留空隐藏。",
         "facebook": "链接显示在页脚店名旁，指向店铺公开主页。留空隐藏。",
         "youtube": "链接显示在页脚店名旁，指向店铺公开主页。留空隐藏。",
+        "tiktok": "链接显示在页脚店名旁，指向店铺公开主页。留空隐藏。",
+        "x": "链接显示在页脚店名旁，指向店铺公开主页。留空隐藏。",
+        "pinterest": "链接显示在页脚店名旁，指向店铺公开主页。留空隐藏。",
+        "linkedin": "链接显示在页脚店名旁，指向店铺公开主页。留空隐藏。",
+        "whatsapp": "链接显示在页脚店名旁，指向店铺公开主页。留空隐藏。",
+        "follow_shop": "店铺符合条件时，在页脚的店铺信息旁显示 Shopify 关注按钮。",
         "support": "在服务说明栏的配送和退货信息旁显示客服时间和时区。",
         "warranty": "在服务说明栏显示保修范围和时长。",
         "campaign_id": "可选，仅供识别活动。编号写入网页源码，请使用可公开的编号。",
@@ -17320,6 +17735,7 @@
         "colors": "颜色",
         "type": "字体",
         "layout": "形状与间距",
+        "search": "搜索",
         "cards": "商品卡片",
         "facts": "交易信息"
       },
@@ -17350,6 +17766,13 @@
         "contain": "完整显示",
         "cover": "填满画面",
         "field": "搜索框",
+        "suggestion_scope_products": "仅商品",
+        "suggestion_scope_mixed": "全部结果",
+        "menu_style_compact": "紧凑",
+        "menu_style_grouped": "分组",
+        "logo_size_small": "小",
+        "logo_size_standard": "标准",
+        "logo_size_large": "大",
         "icon": "图标",
         "related": "相似商品",
         "complementary": "搭配商品",
@@ -17397,8 +17820,12 @@
         "cart_page": "购物车页面"
       },
       "fields": {
+        "milestone_year": "年份",
+        "milestone_title": "里程碑标题",
+        "milestone_sentence": "一句说明",
         "heading_font": "全店标题字体",
         "body_font": "全店正文字体",
+        "larger_text": "放大文字",
         "corner_style": "全店圆角",
         "density": "全店间距",
         "page_width": "全店页面宽度",
@@ -17408,8 +17835,15 @@
         "show_badges": "商品卡片标签",
         "low_stock_threshold": "低库存提醒上限",
         "tone": "分区或区块配色",
+        "share_product": "分享商品",
+        "launch_signup": "开店邮件订阅",
         "menu": "导航菜单",
+        "menu_style": "桌面菜单",
+        "menu_picture": "显示系列图片",
+        "return_header": "向上滚动时显示页头",
+        "account_menu": "客户账户菜单",
         "logo": "页头标志",
+        "logo_size": "标志大小",
         "heading": "展示标题",
         "image": "展示图片",
         "collection": "货架商品系列",
@@ -17421,6 +17855,7 @@
         "text": "正文内容",
         "label": "按钮文字",
         "favicon": "浏览器标签页图标",
+        "suggestion_scope": "搜索建议",
         "picture_background": "商品图片底色",
         "picture_fit": "商品图片显示方式",
         "search_style": "桌面页头搜索",
@@ -17452,6 +17887,12 @@
         "instagram": "页脚 Instagram 链接",
         "facebook": "页脚 Facebook 链接",
         "youtube": "页脚 Youtube 链接",
+        "tiktok": "页脚 TikTok 链接",
+        "x": "页脚 X 链接",
+        "pinterest": "页脚 Pinterest 链接",
+        "linkedin": "页脚 LinkedIn 链接",
+        "whatsapp": "页脚 WhatsApp 链接",
+        "follow_shop": "在 Shop 上关注",
         "support": "客服时间",
         "warranty": "保修说明",
         "campaign_id": "活动编号",
@@ -17548,6 +17989,8 @@
       },
       "components": {
         "404": "找不到页面",
+        "timeline": "品牌历程",
+        "_milestone": "品牌里程碑",
         "header": "页头与导航",
         "footer": "页脚与店铺链接",
         "hero": "主横幅",
@@ -17620,6 +18063,7 @@
         "custom-liquid": "自定义 Liquid 区块"
       },
       "setup": {
+        "timeline": "在页面的品牌历程中按顺序展示最多八条真实事件。电脑上横排，手机上竖排。",
         "specs": "读取商品或规格的 custom.specifications。每行需填写 label、value、unit 和 method，仅展示完整测量值。",
         "box-contents": "在 custom.box_contents 中填写随附物品、数量和不含项，优先显示已选规格的数据。",
         "delivery": "请在主题设置 → 交易信息中填写商品页配送时间，或发布配送政策。仅为需配送的规格显示此区块。",
@@ -17708,6 +18152,13 @@
           "label": "t:fields.body_font",
           "info": "t:help.body_font",
           "default": "instrument_sans_n4"
+        },
+        {
+          "type": "checkbox",
+          "id": "larger_text",
+          "label": "t:fields.larger_text",
+          "info": "t:help.larger_text",
+          "default": false
         }
       ]
     },
@@ -17801,6 +18252,28 @@
             {
               "value": "below",
               "label": "t:choices.thumbnails_below"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "t:groups.search",
+      "settings": [
+        {
+          "type": "select",
+          "id": "suggestion_scope",
+          "label": "t:fields.suggestion_scope",
+          "info": "t:help.suggestion_scope",
+          "default": "mixed",
+          "options": [
+            {
+              "value": "products",
+              "label": "t:choices.suggestion_scope_products"
+            },
+            {
+              "value": "mixed",
+              "label": "t:choices.suggestion_scope_mixed"
             }
           ]
         }

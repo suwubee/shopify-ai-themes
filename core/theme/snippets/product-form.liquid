@@ -5,6 +5,7 @@
   @param {string} form_id - Unique purchase form ID shared by the mobile action.
   @param {boolean} featured - Inline products have no sticky action.
   @param {boolean} native_gift - Separate opt-in form when scripting is disabled.
+  @param {boolean} [tiers_shown] - Volume prices already appear in the offer.
 {% enddoc %}
 {% form 'product', product, id: form_id, class: 'purchase' %}
   {% if native_gift %}
@@ -91,7 +92,7 @@
         </div>
       {% endif %}
       <div class="buy-row">
-        {% render 'quantity', value: minimum, minimum: minimum, maximum: maximum, eligible: eligible, variant: variant, name: 'quantity', field_id: form_id, context: product.title %}
+        {% render 'quantity', tiers_shown: tiers_shown, value: minimum, minimum: minimum, maximum: maximum, eligible: eligible, variant: variant, name: 'quantity', field_id: form_id, context: product.title %}
         {{ action }}
       </div>
       {% if variant.available and limited == false and blocked == false and variant.requires_selling_plan == false and product.gift_card? == false %}

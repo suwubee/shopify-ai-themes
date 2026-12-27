@@ -80,13 +80,31 @@ versions(({ dir, serve, renderer, settings, header, shelves, home, hero: lead })
     assert.ok(await summary.evaluate(node => node === document.activeElement))
   })
 
+  test('one header change preserves the saved tone on home and search', () => {
+    const group = json(join(dir, 'sections/header-group.json'))
+    group.sections.header.settings.return_header = true
+    for (const path of ['/', '/search']) {
+      const view = renderer({ path })
+      const tone = html => html.match(/<header[^>]*data-tone="([^"]+)"/)[1]
+      assert.equal(tone(view.render()), header.tone)
+      const modified = view.compose(group)
+      assert.match(modified, /<header data-return/)
+      assert.equal(tone(modified), header.tone)
+    }
+  })
+
   test('media rail scrolls independently, selects images, zooms and restores keyboard focus', async t => {
     const { page } = await visit(t, 'media', path, { width: 1440 })
     assert.equal(await page.locator('[data-zoom-image]').count(), 12)
     const track = await page.locator('media-gallery .media-track').boundingBox()
     const thumbs = await page.locator('.thumbs').boundingBox()
     if (settings.thumbnails === 'side') assert.ok(thumbs.x + thumbs.width <= track.x)
-    else assert.ok(thumbs.y >= track.y + track.height)
+    else {
+      assert.ok(thumbs.y >= track.y + track.height)
+      const photo = await page.locator('.specimen img').boundingBox()
+      assert.equal(photo.x, thumbs.x)
+      assert.ok(Math.abs(photo.width - track.width) < 1)
+    }
     for (const name of ['video', 'iframe', 'model-viewer']) assert.equal(await page.locator('.slide ' + name).count(), 1)
     assert.ok(await page.locator('.thumbs').evaluate(el => el.scrollHeight > el.clientHeight || el.scrollWidth > el.clientWidth))
     await page.locator('[data-photo]').nth(11).click()
@@ -219,8 +237,11 @@ versions(({ dir, serve, renderer, settings, header, shelves, home, hero: lead })
 
   test('footer provides three merchant menus, contact, socials, policies and payments', () => {
     const shop = renderer({ fixture: 'store' })
+    for (const id of ['primary', 'secondary', 'tertiary']) {
+      shop.globals.linklists[id] = { title: id, links: [{ title: id, url: '/pages/' + id }] }
+    }
     const blocks = Object.fromEntries(['primary', 'secondary', 'tertiary'].map(heading =>
-      [heading, { type: '_footer-menu', static: true, settings: { heading, menu: 'shop' } }]))
+      [heading, { type: '_footer-menu', static: true, settings: { heading, menu: heading } }]))
     blocks.contact = { type: '_footer-text', static: true, settings: { heading: 'Visit', text: '<p>Weekends</p>' } }
     const footer = shop.compose({ order: ['end'], sections: { end: {
       type: 'footer', blocks, settings: { instagram: '/social', youtube: '/watch', facebook: '/follow' }

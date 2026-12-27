@@ -1,23 +1,74 @@
-// Server-side validation returns a new document. Honour the submitted form anchor.
-const invalidField = 'input[aria-invalid=true], textarea[aria-invalid=true], select[aria-invalid=true]'
-const submitted = document.getElementById(location.hash.slice(1))
-;(submitted?.querySelector(invalidField) ?? document.querySelector(invalidField))?.focus()
-
 class StoreMenu extends HTMLElement {
   connectedCallback() {
     this.controller?.abort()
     this.controller = new AbortController()
     const { signal } = this.controller
     const close = () => this.querySelectorAll('details[open]').forEach(item => { item.open = false })
+    const flyout = this.querySelector('.flyout')
+    if (flyout && typeof HTMLDialogElement !== 'undefined') {
+      const root = this.querySelector('details')
+      const trigger = root.querySelector('summary')
+      const drawer = document.createElement('dialog')
+      drawer.className = 'menu-drawer'
+      drawer.setAttribute('aria-label', flyout.getAttribute('aria-label'))
+      const finish = () => {
+        close()
+        drawer.close()
+        root.append(flyout)
+        drawer.remove()
+        trigger.focus({ preventScroll: true })
+      }
+      const back = item => {
+        item.open = false
+        item.querySelector('summary').focus()
+      }
+      const exit = flyout.querySelector('[data-close-menu]')
+      exit.hidden = false
+      exit.onclick = finish
+      for (const button of flyout.querySelectorAll('[data-back]')) {
+        button.hidden = false
+        button.onclick = () => back(button.closest('details'))
+      }
+      drawer.oncancel = event => {
+        event.preventDefault()
+        const branch = [...flyout.querySelectorAll('details[open]')].at(-1)
+        if (branch) back(branch)
+        else finish()
+      }
+      drawer.onclick = event => {
+        const box = drawer.getBoundingClientRect()
+        if (event.target === drawer && (event.clientX < box.left || event.clientX > box.right)) finish()
+      }
+      root.ontoggle = () => {
+        if (!root.open || drawer.open) return
+        root.append(drawer)
+        drawer.append(flyout)
+        drawer.showModal()
+      }
+      window.addEventListener('resize', () => {
+        if (drawer.open && !this.getClientRects().length) finish()
+      }, { signal })
+    }
     this.addEventListener('toggle', event => {
       const item = event.target
       if (!item.open) return
+      if (item.matches('.branch')) {
+        const panel = item.querySelector('.submenu')
+        if (flyout?.closest('dialog')) panel.querySelector('[data-back]').focus()
+        if (item.matches('.links > .branch')) {
+          panel.style.transform = ''
+          const box = panel.getBoundingClientRect()
+          const bounds = this.closest('.mast').getBoundingClientRect()
+          const shift = Math.max(bounds.left - box.left, Math.min(0, bounds.right - box.right))
+          if (shift) panel.style.transform = 'translateX(' + shift + 'px)'
+        }
+      }
       for (const other of item.parentElement.querySelectorAll(':scope > details[open]')) {
         if (item !== other) other.open = false
       }
     }, { capture: true, signal })
     this.addEventListener('keydown', event => {
-      if (event.key !== 'Escape') return
+      if (event.key !== 'Escape' || event.target.closest('dialog')) return
       const item = event.target.closest('details[open]')
       if (item) {
         item.open = false
@@ -70,33 +121,23 @@ for (const table of document.querySelectorAll('.prose table, .shopify-policy__bo
   scroll.append(table)
 }
 
-class ShelfControls extends HTMLElement {
-  connectedCallback() {
-    const rail = this.closest('.shelf, .shortcut-row').querySelector('.grid, .shortcuts')
-    if (rail.children.length < 2) return
-    const [previous, next] = this.querySelectorAll('button')
-    const refresh = () => {
-      this.hidden = rail.scrollWidth <= rail.clientWidth
-      const offset = Math.abs(rail.scrollLeft)
-      previous.disabled = offset <= 1
-      next.disabled = offset + rail.clientWidth >= rail.scrollWidth - 1
+// Shopify can return the same result on multiple forms of a single type.
+const invalid = 'input[aria-invalid=true], textarea[aria-invalid=true], select[aria-invalid=true]'
+const forms = [...document.forms].filter(form => form.querySelector('[data-feedback], ' + invalid))
+if (forms.length) {
+  const current = forms.find(form => form.id === location.hash.slice(1)) ?? forms[0]
+  for (const form of forms) {
+    if (form === current || !form.matches('.fields, .newsletter')) continue
+    for (const el of form.querySelectorAll('[data-feedback]')) el.remove()
+    for (const field of form.querySelectorAll(invalid)) {
+      field.removeAttribute('aria-invalid')
+      field.removeAttribute('aria-describedby')
     }
-    const move = direction => {
-      const step = rail.children[1].getBoundingClientRect().left - rail.children[0].getBoundingClientRect().left
-      rail.scrollBy({ left: direction * step * Math.max(1, Math.floor(rail.clientWidth / Math.abs(step))) })
-      refresh()
-    }
-    previous.onclick = () => move(-1)
-    next.onclick = () => move(1)
-    rail.onscroll = refresh
-    this.resize = new ResizeObserver(refresh)
-    this.resize.observe(rail)
-    refresh()
   }
-  disconnectedCallback() { this.resize?.disconnect() }
+  current.setAttribute('data-submitted', '')
+  const target = current.querySelector('[data-feedback]:not(small)') ?? current.querySelector(invalid)
+  window.addEventListener('pageshow', () => requestAnimationFrame(() => target.focus()), { once: true })
 }
-
-if (!customElements.get('shelf-controls')) customElements.define('shelf-controls', ShelfControls)
 
 // Shopify replaces sections in the editor, so delegate from the document.
 document.addEventListener('change', event => {
@@ -110,11 +151,15 @@ class StoreSearch extends HTMLElement {
     const { signal } = this.events
     const input = this.querySelector('input')
     const panel = this.querySelector('.suggest')
+    const status = this.querySelector('[role=status]')
     const close = () => {
+      input.setAttribute('aria-expanded', 'false')
+      status.textContent = ''
       clearTimeout(this.timer)
       this.request?.abort()
       panel.hidden = true
     }
+    input.addEventListener('compositionend', () => input.dispatchEvent(new Event('input')), { signal })
     input.addEventListener('input', event => {
       close()
       const q = input.value.trim()
@@ -123,7 +168,10 @@ class StoreSearch extends HTMLElement {
         const controller = new AbortController()
         this.request = controller
         const url = new URL(this.dataset.suggest, location.origin)
-        url.search = new URLSearchParams({ q, section_id: 'predictive-search', 'resources[type]': 'product', 'resources[limit]': '5' })
+        const productsOnly = this.dataset.scope === 'products'
+        url.search = new URLSearchParams({ q, section_id: 'predictive-search',
+          'resources[type]': productsOnly ? 'product' : 'product,query,collection,article,page',
+          'resources[limit]': productsOnly ? '5' : '10' })
         try {
           const response = await fetch(url, { signal: controller.signal })
           if (!response.ok) return
@@ -132,14 +180,27 @@ class StoreSearch extends HTMLElement {
           if (controller.signal.aborted || !matches) return
           panel.replaceChildren(matches)
           panel.hidden = false
+          input.setAttribute('aria-expanded', 'true')
+          status.textContent = panel.getAttribute('aria-label') + ' ' + matches.querySelectorAll('a').length
         } catch { /* Keep native search available. */ }
       }, 200)
     }, { signal })
     this.addEventListener('keydown', event => {
-      if (event.key === 'Escape') { close(); input.focus() }
-      if (event.key === 'ArrowDown' && !panel.hidden) {
+      if (event.isComposing || panel.hidden) return
+      if (event.key === 'Tab') {
+        if (panel.contains(event.target)) input.focus()
+        close()
+      }
+      if (event.key === 'Escape') {
         event.preventDefault()
-        panel.querySelector('a')?.focus()
+        close()
+        input.focus()
+      }
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault()
+        const choices = [input, ...panel.querySelectorAll('a')]
+        const offset = event.key === 'ArrowDown' ? 1 : -1
+        choices[(choices.indexOf(event.target) + offset + choices.length) % choices.length].focus()
       }
     }, { signal })
     document.addEventListener('pointerdown', e => { if (!this.contains(e.target)) close() }, { signal })

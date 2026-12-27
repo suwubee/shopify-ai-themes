@@ -14,7 +14,7 @@
 | A05 | 首单优惠 | coupon | H4 或购物车 | 否 | 首单码与条件 |
 | A06 | 地区服务 | localization | 页头或页脚 | 是 | 启用多语言或多国家 |
 | A09 | 帮助与客服 | contact, _footer-text | S6 或页脚 | 是 | 联系页面或页脚联系方式 |
-| A10 | 邮件订阅 | newsletter, signup | 页脚 | 是 | 开启页脚订阅或填写订阅标题 |
+| A10 | 邮件订阅 | newsletter, signup | 页脚 / 密码页 | 是 | 打开页脚或开店订阅，或填写订阅标题 |
 | B01 | 可购主推 | hero, quick-action | H1 | 是 | 商品目录或指定商品 |
 | B02 | 场景图文 | hero | H1 或专题 | 是 | 主图与系列 |
 | B03 | 分类捷径 | shortcuts, collection-tiles | H2 或系列总览 | 是 | 有商品的系列 |
@@ -24,8 +24,8 @@
 | B07 | 选购问答 | gift-finder | H4 | 否 | 问题和带链接的答案 |
 | B08 | 选购指南 | content, picture-text, columns, article-row | H4 后或 L7 | 否 | 审核过的指南内容 |
 | B09 | 按场景搭配购 | lookbook | 专题或 S8 后 | 否 | 场景图与标注的在售商品 |
-| C01 | 搜索建议 | predictive-search | 搜索框下 | 是 | 搜索词和结果 |
-| C03 | 分类筛选 | filters | L3 | 是 | 店铺筛选项 |
+| C01 | 搜索建议 | predictive-search | 页头 / 搜索页 | 是 | 搜索词和可用资源 |
+| C03 | 分类筛选 | filters | L3 | 是 | 店铺筛选项和可选样本 |
 | C04 | 一键筛选 | filters | L3 或 H2 | 是 | 启用单项筛选 |
 | C05 | 状态角标 | badge, stock | 卡片图角 | 是 | 售罄、真实降价或跟踪低库存 |
 | C06 | 单位价与件数 | unit-price | 卡片价格旁 | 是 | 计量单位和单价 |

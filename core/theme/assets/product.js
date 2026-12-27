@@ -20,6 +20,7 @@ class MediaGallery extends HTMLElement {
       if (i !== index) {
         const previous = slides[index]
         previous?.querySelector('video')?.pause()
+        previous?.querySelector('model-viewer')?.controlsUI?.pause()
         const frame = previous?.querySelector('iframe')
         if (frame) frame.src = frame.src
       }
@@ -216,6 +217,11 @@ class ProductView extends HTMLElement {
       const facts = featured ? [] : await variantFacts(this, next, url, request.signal)
       if (request.signal.aborted) return
       const restore = choice === document.activeElement
+      const share = this.querySelector('product-share')
+      if (share) {
+        share.querySelector('label').hidden = true
+        share.querySelector('[role=status]').textContent = ''
+      }
       // Preserve merchant and app additions to the form, including file inputs.
       const oldFields = previous.querySelector('[data-variant-fields]')
       const newForm = next.querySelector('form.purchase')
@@ -312,9 +318,10 @@ class ProductView extends HTMLElement {
       tier.classList.toggle('earned', tier === active)
     }
     const hint = this.querySelector('[data-next-tier]')
-    if (hint) {
+    if (hint && tiers.length) {
       const next = tiers.find(tier => Number(tier.dataset.break) > total)
-      hint.hidden = !next || Boolean(plan?.value) || !quantity.validity.valid ||
+      const standalone = tiers.find(tier => Number(tier.dataset.break) > count)
+      hint.hidden = !next || next === standalone || Boolean(plan?.value) || !quantity.validity.valid ||
         quantity.max !== '' && Number(next.dataset.break) > Number(quantity.max) + Number(rule.eligible)
       if (!hint.hidden) hint.firstElementChild.textContent = next.textContent.trim()
     }

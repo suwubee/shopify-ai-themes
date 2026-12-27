@@ -23,7 +23,8 @@
   "children": [],
   "sources": {
     "heading": "block.settings.heading",
-    "menu": "block.settings.menu"
+    "menu": "block.settings.menu",
+    "primary": "linklists.footer"
   },
   "requires": {
     "all": []

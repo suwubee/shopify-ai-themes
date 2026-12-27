@@ -101,7 +101,7 @@ function productFor(item, index, data, params, items) {
     images, featured_image: images[0] ?? null, price: p.price, price_varies: options && !p.compare_at_price,
     compare_at_price: p.compare_at_price ?? null, compare_at_price_varies: false,
     description: p.description ?? (data.brief ? '' : options ? sample.details + (data.evidence ? sample.wide : '') : sample.story),
-    available: p.available, has_only_default_variant: !options, variants, selected_or_first_available_variant: chosen,
+    available: p.available, has_only_default_variant: !options, variants, selected_variant: ids || params.has('variant') ? chosen : null, selected_or_first_available_variant: chosen,
     requires_selling_plan: plan === 'required',
     options_with_values: groups.map((group, n) => ({
       name: n ? "Size" : "Colour", selected_value: values[n], position: n + 1,
@@ -145,15 +145,15 @@ export function loadShop(name = 'normal', params = new URLSearchParams()) {
     const handle = title.toLowerCase()
     const url = '/collections/' + handle
     const list = handle === 'all' ? products : products.filter((_, i) => items[i % items.length].category === title)
-    const group = { title, url, handle, products: list, products_count: list.length, image: data.navigation ? list[0]?.featured_image ?? null : null,
+    const group = { featured_image: list[0]?.featured_image ?? null, title, url, handle, products: list, products_count: list.length, image: data.navigation ? list[0]?.featured_image ?? null : null,
       description: data.collection_description ?? '<p>Useful objects and simple forms for the kitchen, the desk and the spaces in between.</p>' }
     collections[handle] = group
     if (handle !== 'all') {
       collections.push(group)
-      if (list.length) links.push({ title: data.menu ? title + ' and everyday accessories' : title, url, links: [] })
+      if (list.length) links.push({ type: 'collection_link', object: group, title: data.menu ? title + ' and everyday accessories' : title, url, links: [] })
     }
   }
-  if (data.menu) links.push({ title: 'The journal', url: '/blogs/journal',
+  if (data.menu) links.push({ type: 'blog_link', object: null, title: 'The journal', url: '/blogs/journal',
     links: [{ title: 'A quieter morning', url: '/blogs/journal/morning', links: [] }] })
   if (data.navigation) {
     links[0].links = [{ title: 'Tableware', url: links[0].url, links: [
@@ -168,8 +168,8 @@ export function loadShop(name = 'normal', params = new URLSearchParams()) {
     languages.push({ iso_code: 'fr', endonym_name: 'Français' }, { iso_code: 'ja', endonym_name: '日本語' })
   }
   const policy = data.policy || data.menu ? { title: 'Delivery policy', url: '/policies/shipping-policy' } : null
-  return { data, products, collections, menu: { links, title: 'Shop' }, countries, languages,
-    shop: { brand: { logo: null }, name: data.name, description: null, url: '/', currency: 'USD', password_message: null,
+  return { data, products, collections, menu: { links, title: 'Shop', handle: 'main-menu' }, countries, languages,
+    shop: { features: { 'follow_on_shop?': false }, brand: { logo: null }, name: data.name, description: null, url: '/', currency: 'USD', password_message: null,
       policies: policy ? [policy] : [], shipping_policy: policy, customer_accounts_enabled: Boolean(data.navigation),
       enabled_payment_types: data.international ? ['visa', 'master'] : [] },
     image: data.hero && products.length && !data.noImages ? { ...data.hero, src: '/' + data.hero.src } : null }
@@ -218,7 +218,7 @@ function listing(products, url) {
     return url.pathname + '?' + query
   }
   const choices = ['Kitchen', 'Living'].map((name, i) => ({
-    label: name, value: name, param_name: color, count: products.filter(p => p.id % 2 === i).length,
+    swatch: null, image: null, label: name, value: name, param_name: color, count: products.filter(p => p.id % 2 === i).length,
     active: params.getAll(color).includes(name),
     url_to_remove: clean(color) + params.getAll(color).filter(value => value !== name)
       .map(value => '&' + color + '=' + encodeURIComponent(value)).join('')
@@ -229,7 +229,7 @@ function listing(products, url) {
   const sort = params.get('sort_by')
   if (sort === 'price-ascending') results.sort((a, b) => a.price - b.price)
   return {
-    results, products: results, default_sort_by: 'manual', sort_by: sort,
+    results, products_count: results.length, products: results, default_sort_by: 'manual', sort_by: sort,
     sort_options: [{ value: 'manual', name: 'Featured' }, { value: 'price-ascending', name: 'Price, low to high' }],
     filters: [
       { type: 'list', label: 'Category', values: choices, active_values: active },
@@ -273,7 +273,7 @@ export function pageContext(store, url, state) {
     product, page, blog, article, cart: basket(store, state),
     collection: collection ? { ...collection, ...listing(collection.products, url) } : null,
     search: { results_count: listing(matches, url).results.length, performed: Boolean(terms), terms, ...listing(matches, url) },
-    predictive_search: { results_count: listing(matches, url).results.length, performed: handle === 'suggest', resources: { products: matches.slice(0, 5) } },
+    predictive_search: { results_count: listing(matches, url).results.length, performed: handle === 'suggest', resources: { products: matches.slice(0, 5), queries: [], collections: [], articles: [], pages: [] } },
     recommendations: { intent, 'performed?': path === 'recommendations', products_count: recs.length, products: recs },
     gift_card: { qr_identifier: 'sample-issued-card', pass_url: null, enabled: true, expired: Boolean(store.data.expired), expires_on: '2028-05-01', balance: 7500, code: 'SAMPLE0000000000' },
     page_title: product?.title ?? collection?.title ?? ({ article, blog, page })[type]?.title ?? store.shop.name,

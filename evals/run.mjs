@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { build } from '../tools/build.mjs'
 import { check } from '../tools/check.mjs'
-import { files, isMain, json, root } from '../tools/lib/files.mjs'
+import { files, isMain, json, root, schema } from '../tools/lib/files.mjs'
 import { renderer } from '../tools/lib/liquid.mjs'
 import { report } from '../tools/recolor.mjs'
 
@@ -79,13 +79,29 @@ function verify(id, dir, reply, changed, original) {
       const facts = product().render().match(/<div data-product-facts>([^]*?)<\/div>\s*<\/div>\s*<\/div>/)?.[1]
       return assert.ok(visible(facts ?? '').includes(terms), 'Show the supplied terms in product facts')
     }
-    case 'coupon': {
+    case 'coupon':
+    case 'unnamed-coupon': {
       const i = list.findIndex(section => section.type === 'featured-products')
       assert.ok(i >= 0 && list[i + 1])
       const section = view.compose({ ...index, order: [order[i + 1]] })
+      assert.equal(list[i + 1].type, 'coupon')
       assert.match(section, /<copy-coupon\b(?![^>]*data-end)/)
+      if (id === 'unnamed-coupon') {
+        assert.match(visible(section), /FIRST15/)
+        return assert.match(visible(section), /首次购买享八五折/)
+      }
       assert.match(visible(section), /WELCOME10/)
       return assert.match(visible(section), /新客首单九折/)
+    }
+    case 'timeline': {
+      const last = view.compose({ ...index, order: order.slice(-1) })
+      assert.match(last, /class="timeline"/)
+      assert.match(visible(last), /2014 Studio We opened the studio\. 2019 Repairs We started repairs\./)
+      assert.equal(last.match(/<li\b/g)?.length, 2)
+      const content = readFileSync(join(dir, 'sections/content.liquid'), 'utf8')
+      const preset = schema(content).presets.find(p => p.blocks?.some(b => b.type === 'timeline'))
+      assert.ok(preset)
+      return assert.doesNotMatch(JSON.stringify(preset), /"year"\s*:\s*"[^"]+"/)
     }
     case 'faq': {
       const page = product().render()
@@ -100,6 +116,24 @@ function verify(id, dir, reply, changed, original) {
       return assert.match(full, /class="hero"[^]*class="wrap services"[^]*class="[^"]*shelf/)
     }
     case 'valentine': brand('#9b1746'); return hero('tint_1')
+    case 'find-menu': {
+      const header = folder => json(join(folder, 'sections/header-group.json')).sections.header.settings
+      assert.equal(header(dir).tone, header(original).tone)
+      const menu = renderer({ dir, fixture: 'navigation' }).render()
+      assert.match(menu, /<header data-return/)
+      assert.match(menu, /data-menu="grouped"[^]*class="submenu">[^]*<img/)
+      return assert.match(menu, /class="mobile-menu/)
+    }
+    case 'find-search':
+      assert.match(html, /data-scope="products"/)
+      return assert.match(renderer({ dir, path: '/search' }).render(), /<form action="\/search" role="search"/)
+    case 'find-share':
+      return assert.match(product().render(), /<product-share data-url="\/products\/mug1"/)
+    case 'find-launch': {
+      const launch = renderer({ dir, path: '/password' }).render()
+      assert.doesNotMatch(launch, /class="newsletter"/)
+      return assert.match(launch, /type="password"/)
+    }
     case 'arrange-tiles':
     case 'arrange-posts':
     case 'arrange-buy':
@@ -139,18 +173,40 @@ function verify(id, dir, reply, changed, original) {
   }
 }
 
+// Reproduce the pre-component editing task in an isolated baseline. Keep the
+// locale keys and stylesheet so an agent can use the same public contract.
+function withoutTimeline(original, folder) {
+  const dir = join(folder, 'before')
+  cpSync(original, dir, { recursive: true })
+  for (const block of ['timeline', '_milestone']) unlinkSync(join(dir, 'blocks', block + '.liquid'))
+  const content = join(dir, 'sections/content.liquid')
+  const source = readFileSync(content, 'utf8')
+  const spec = schema(source)
+  spec.presets = spec.presets.filter(p => !p.blocks?.some(b => b.type === 'timeline'))
+  writeFileSync(content, source.replace(/{% schema %}[^]*?{% endschema %}/,
+    '{% schema %}\n' + JSON.stringify(spec, null, 2) + '\n{% endschema %}'))
+  for (const file of ['AGENTS.md', 'DESIGN.md']) {
+    const path = join(dir, file)
+    writeFileSync(path, readFileSync(path, 'utf8').replace(/^.*timeline.*\n/gim, ''))
+  }
+  return dir
+}
+
 export function run({ command = process.env.AGENT_CMD, theme = 'core', selected = cases,
   out = mkdtempSync(join(tmpdir(), 'theme-evals-')) } = {}) {
   if (!command) throw Error('Set AGENT_CMD to a trusted command that reads a request from stdin')
   const baseline = join(out, 'baseline')
   build(theme, { dist: baseline })
-  const original = join(baseline, theme)
-  const source = new Map(files(original).map(file => [file, readFileSync(join(original, file))]))
+  const built = join(baseline, theme)
+  const snapshot = dir => new Map(files(dir).map(file => [file, readFileSync(join(dir, file))]))
+  const common = snapshot(built)
   const results = []
   for (const { id, prompt, allow } of selected) {
     const folder = join(out, id)
     const dir = join(folder, 'theme')
     mkdirSync(folder)
+    const original = id === 'timeline' ? withoutTimeline(built, folder) : built
+    const source = original === built ? common : snapshot(original)
     cpSync(original, dir, { recursive: true })
     const agent = spawnSync(command, { shell: true, cwd: dir, input: prompt + '\n', timeout: 300000, encoding: 'utf8' })
     const result = { id, pass: false, changes: '', error: '' }

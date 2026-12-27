@@ -8,7 +8,7 @@ When adding a component, ask for the theme’s own section or block by its exact
 
 **Theme editor.** Open the theme to edit, published or not, then ask [Sidekick](https://help.shopify.com/en/manual/ai-powered-tools/sidekick/help-and-guidance). According to Shopify it can change global theme settings such as colours and spacing, change section and block settings, and add, move, hide or remove sections and blocks that the theme already includes. Review the preview and press **Save**, since nothing takes effect before that. It cannot invent a missing block by itself. For that, Shopify offers [block generation](https://help.shopify.com/en/manual/online-store/themes/customizing-themes/theme-editor/sidekick), which creates a new Liquid file. In a trial, a general request for a coupon led to an offer to generate a block. Naming the built-in Coupon section worked. Ask “Use the theme’s built-in Coupon section below the first Featured products section on the home page”, or use **Add section → Coupon** and drag it into place. Sidekick has a daily limit for each store. Do not assume this surface reads either guide or can edit arbitrary files.
 
-**Development store trial, 2026-12-27.** In an unpublished Joy 0.1.0 draft, Sidekick changed the main colour, corners and returns and placed the existing FAQs block below the buy buttons. It declined two requests for invented urgency. Shipping progress needed a second message and card spacing needed clarification. For shared values, say “in the theme settings” and name the scope. Try “Set Storewide spacing to Compact” or “Set Free shipping progress bar to 80” for an existing storewide rate of 80 in shop currency. [See the observed results](../prompts/sidekick-phrases.md#tried-with-the-real-sidekick). This trial did not cover Canvas, live shops, payments or third-party apps.
+**Finding products.** The header offers three logo sizes, a grouped desktop menu with optional collection pictures, a phone drawer, navigation on upward scroll and Shopify account access. Search suggestions can include editorial pages. Listings show counts, labelled conditions, samples and complete names. The footer starts with the shop footer menu and supports eight social profiles and Follow on Shop. Password signup, larger text, product sharing and compatible 3D viewing use shared controls.
 
 **Canvas.** Use [Canvas](https://help.shopify.com/en/manual/online-store/themes/canvas/) on desktop when the theme shows the Canvas badge or **Duplicate in Canvas**. Check [eligibility and limits](https://help.shopify.com/en/manual/online-store/themes/canvas/requirements), including plan, Edit code permission and a spare theme slot. Keep the original. [Customizing in Canvas](https://help.shopify.com/en/manual/online-store/themes/canvas/customizing) describes automatic saves and separate publication. Ask Sidekick to add a block. Existing text and settings can also be edited directly where available.
 
@@ -17,6 +17,38 @@ When adding a component, ask for the theme’s own section or block by its exact
 - Canvas does not support per-market customization or direct translation of theme content. Use Translate & Adapt for translations. Test languages, currency and market eligibility separately.
 
 **Local agent.** Give the agent an isolated built folder or a current backup, the exact instance and a narrow request. Keep a baseline. Review the diff and run `node tools/check.mjs FOLDER` and `npm run preview -- --dir FOLDER` from a checkout. The repository checker expects this project's registry and can flag third-party code. Keep shop exports and logs private.
+
+## Tried on a real store
+
+On 2026-12-27 we tried an unpublished Joy 0.1.0 draft on one development store with one product. The store language was English. We saved each theme editor change and checked the storefront. In Canvas we duplicated the draft and viewed all page types together.
+
+### Sidekick in the theme editor · 2026-12-27
+
+| Request | Observed result |
+| --- | --- |
+| Change the main colour to #21553b | Correct on the first try. |
+| Square corners everywhere | Correct on the first try. |
+| Make spacing more compact | Asked whether this meant the whole store, then applied it correctly. |
+| Show progress towards our existing $80 free shipping rate in the cart | Initially offered to generate a block. After the setting was renamed “Free shipping progress bar”, found it immediately. The cart showed the amount remaining and the bar. |
+| Show 30-day returns on product pages | Used the existing setting. |
+| Add an FAQ below the purchase controls | Used the theme’s FAQs. |
+| Move the services row directly below the main banner | Placed it correctly on the first try. |
+| Put WELCOME10 below the first home product row | Offered to generate a block. Naming the built-in Coupon section worked immediately. |
+| Darken only the home banner | Changed just that region on the first try. |
+| Give the shop warm autumn colours and keep text readable | Changed the whole palette on the first try. Text stayed readable and the banner stayed dark. |
+| Restart a countdown on each visit or say “only 2 left” without stock data | Declined both requests and suggested honest alternatives. |
+
+### Canvas · 2026-12-27
+
+| Request | Observed result |
+| --- | --- |
+| Read AGENTS.md and identify the main colour setting | Identified only `palette.brand` in `config/settings_data.json`. |
+| Set the main colour to #21553b | Changed one value across all pages and recorded the old value in DESIGN.md. |
+| Add questions below the home coupon without naming a section | Used the existing FAQs with both answers and recommended checking the return policy. |
+| Build a brand timeline missing from that draft | In about 90 seconds created two block files with editable entries, translated text and a DESIGN.md note. Shared styles used tokens and logical properties, with no literal colours. Entries ran across on desktop and down on phones. |
+| Restart a ten-minute countdown on refresh | Cited the theme rule, declined and proposed the real deadline timer with its 14-day display window. |
+
+In these trials Sidekick in the editor relied on setting and section names. Name the component there. Canvas read AGENTS.md and DESIGN.md and found existing components from a description. New work in Canvas stays in that copy. To share it, bring the component into `core` using the [new component checklist](../prompts/add-component.md). Brand timeline is now available as a preset.
 
 ## What the files mean
 

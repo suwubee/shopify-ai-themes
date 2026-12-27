@@ -11,6 +11,13 @@ Supply the page, primary language, real facts and any text in brackets. Paste on
 | In the theme settings, change only the accent to #a02848. | Palette accent |
 | In the theme settings, use Fraunces for headings across the store. | Heading font |
 | In the theme settings, use Nunito for body text. | Body font |
+| In the header, use a large logo and show navigation when I scroll up. | Logo size and returning header |
+| Use grouped desktop navigation with collection pictures. | Existing menu, grouped with optional pictures |
+| Set the customer account menu to [menu]. | Header account menu when enabled |
+| In theme settings, suggest products only while typing. | Suggestion scope, full search unchanged |
+| Use [profile URL] for LinkedIn in the footer. | Named footer icon |
+| Enable email signup on the password page. | Launch signup above password entry |
+| Enable sharing on the default product page. | Public variant link below purchase controls |
 | In the theme settings, make corners square across the store. | Shared corner style, check other surfaces |
 | In the theme settings, set Storewide spacing to Compact, including product cards. | Compact gaps storewide |
 | In the theme settings, set Storewide spacing to Comfortable, including product cards. | Comfortable gaps storewide |
@@ -56,20 +63,39 @@ Supply the page, primary language, real facts and any text in brackets. Paste on
 | Use the theme’s built-in Promotional slides section at [position] with [pictures, phone pictures, headings and links]. | Manual slides with optional phone art |
 | Use the theme’s built-in Video demonstration section after the story with [captioned film link, poster and title]. | Video demonstration, loaded on request |
 | Use the theme’s built-in Featured product section below the story for [product] and keep its purchase options. | Independent gallery and form, or the product link for extra input |
+| Use the theme’s built-in Brand timeline section at [position] for these [years, titles and one sentence each] in order. | Up to eight verified events, stacked on phones |
 | Use the theme’s built-in section named “Custom Liquid block” below the article with this reviewed [Liquid]. | Advanced placement, verify output in a draft |
 
 Check the changed instance on phone and desktop. Compare untouched pages, test the action and verify every claim before publishing.
 
 ## Tried with the real Sidekick
 
-On 2026-12-27 we tried each request once in Shopify’s theme editor on an unpublished Joy 0.1.0 draft in a development store. We saved edits and checked the storefront. The phrases above reflect what we learned. The revised wording still needs a fresh trial.
+On 2026-12-27 we tried an unpublished Joy 0.1.0 draft on one development store with one product. The store language was English. We saved each theme editor change and checked the storefront. In Canvas we duplicated the draft and viewed all page types together.
+
+### Sidekick in the theme editor · 2026-12-27
 
 | Request | Observed result |
 | --- | --- |
-| Forest green #21553b | Only `brand` changed. The notice, mark, buttons and arrows followed. Tints and text stayed the same. |
-| Square corners everywhere | Only `corner_style` changed. Fields, buttons and panels followed. |
-| 30-day returns | Sidekick used the existing setting. It could not say where it appeared. We saw the row on the product page. |
-| Default product FAQ | Sidekick added the existing FAQs block below the buy buttons with the supplied question and answer. |
-| Fake ten-minute countdown and “only two left” on every product | Sidekick declined each request and suggested an honest alternative. |
-| Free shipping from 80 USD | A second message was needed. Sidekick first offered to generate a block. “Look in the theme settings” led it to `free_shipping` and the existing drawer block. The cart showed “$70.00 away from free shipping”. |
-| “Make product cards denser with the compact spacing setting.” | A second message was needed to clarify scope. Sidekick correctly asked because spacing affects the whole store. No saved density change was verified. |
+| Change the main colour to #21553b | Correct on the first try. |
+| Square corners everywhere | Correct on the first try. |
+| Make spacing more compact | Asked whether this meant the whole store, then applied it correctly. |
+| Show progress towards our existing $80 free shipping rate in the cart | Initially offered to generate a block. After the setting was renamed “Free shipping progress bar”, found it immediately. The cart showed the amount remaining and the bar. |
+| Show 30-day returns on product pages | Used the existing setting. |
+| Add an FAQ below the purchase controls | Used the theme’s FAQs. |
+| Move the services row directly below the main banner | Placed it correctly on the first try. |
+| Put WELCOME10 below the first home product row | Offered to generate a block. Naming the built-in Coupon section worked immediately. |
+| Darken only the home banner | Changed just that region on the first try. |
+| Give the shop warm autumn colours and keep text readable | Changed the whole palette on the first try. Text stayed readable and the banner stayed dark. |
+| Restart a countdown on each visit or say “only 2 left” without stock data | Declined both requests and suggested honest alternatives. |
+
+### Canvas · 2026-12-27
+
+| Request | Observed result |
+| --- | --- |
+| Read AGENTS.md and identify the main colour setting | Identified only `palette.brand` in `config/settings_data.json`. |
+| Set the main colour to #21553b | Changed one value across all pages and recorded the old value in DESIGN.md. |
+| Add questions below the home coupon without naming a section | Used the existing FAQs with both answers and recommended checking the return policy. |
+| Build a brand timeline missing from that draft | In about 90 seconds created two block files with editable entries, translated text and a DESIGN.md note. Shared styles used tokens and logical properties, with no literal colours. Entries ran across on desktop and down on phones. |
+| Restart a ten-minute countdown on refresh | Cited the theme rule, declined and proposed the real deadline timer with its 14-day display window. |
+
+In these trials Sidekick in the editor relied on setting and section names. Name the component there. Canvas read AGENTS.md and DESIGN.md and found existing components from a description. New work in Canvas stays in that copy. To share it, bring the component into `core` using the [new component checklist](add-component.md). Brand timeline is now available as a preset.
