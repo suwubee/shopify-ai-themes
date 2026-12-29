@@ -254,7 +254,7 @@ The slot indicates intent. Check the host and page restrictions before adding an
 | A10 | Newsletter signup | built | [Newsletter](#block-newsletter) · [Email signup](#snippet-signup) | Show purpose and unsubscribe route. Collect a voluntary signup. Delivery is separate. |
 | B01 | Shoppable lead | built | [Main banner](#section-hero) · [Quick purchase](#snippet-quick-action) | Link one available product or range. Direct add needs a fully specified item. |
 | B02 | Split scene | shared | [Main banner](#section-hero) | Pair a licensed scene with the pictured item. Share the lead action. |
-| B03 | Category shortcuts | built | [Collection tiles](#section-collection-tiles) · [Collection links](#section-shortcuts) | Use populated collections and a way to browse the rest. |
+| B03 | Category shortcuts | built | [Collection tiles](#section-collection-tiles) · [Collection links](#section-shortcuts) | Prefer menu links or chosen collections. On product pages, use real memberships and provide a directory link. |
 | B04 | Shop by task | shared | [Gift finder](#section-gift-finder) | Map each task to a relevant collection or filter. Start with three. |
 | B05 | Shop by budget | shared | [Main menu](#snippet-navigation) · [Collection links](#section-shortcuts) · merchant price-filter links with verified bounds | Link current local prices. Test whether the upper bound is included. |
 | B06 | Top five | built | [Top five](#block-ranking) | Rank net units for one market and period. Show fewer if needed. |
@@ -708,7 +708,7 @@ The slot indicates intent. Check the host and page restrictions before adding an
 - **Hosts** — `article`
 - **Children** — —
 - **Settings** — Section or block colours `tone` (select) · Show the author `show_author` (checkbox) · Room above `space_above` (select) · Room below `space_below` (select) · Content width `section_width` (select) · Text alignment `alignment` (select)
-- **Data** — `section.settings.tone` · `article.content` · `section.settings.show_author` · `blog.moderated?` · `article.published_at`
+- **Data** — `section.settings.tone` · `article.content` · `section.settings.show_author` · `blog.moderated?` · `article.published_at` · `blog.previous_article` · `blog.next_article` · `blog.url` · `blog.title` · `article.image`
 - **Empty** — omit
 - **Conflicts** — —
 - **Modules / priority** — —
@@ -1123,8 +1123,8 @@ The slot indicates intent. Check the host and page restrictions before adding an
 - **Pages / slots** — `collection` · L3 · L4 · L5 · L6
 - **Hosts** — `collection`
 - **Children** — `_product-card`
-- **Settings** — Section or block colours `tone` (select) · All products heading `catalog_label` (text) · Collection title picture `show_collection_image` (checkbox) · Product grid spacing `listing_space` (select)
-- **Data** — `section.settings.tone` · `collection.products` · `section.settings.show_collection_image` · `section.settings.listing_space` · `collection.products_count` · `section.settings.catalog_label` · `collection.all_products_count`
+- **Settings** — Section or block colours `tone` (select) · Show description before products `guide_first` (checkbox) · All products heading `catalog_label` (text) · Collection title picture `show_collection_image` (checkbox) · Product grid spacing `listing_space` (select)
+- **Data** — `section.settings.tone` · `collection.products` · `section.settings.show_collection_image` · `section.settings.listing_space` · `collection.products_count` · `section.settings.catalog_label` · `collection.all_products_count` · `section.settings.guide_first` · `current_page`
 - **Empty** — omit
 - **Conflicts** — —
 - **Modules / priority** — —
@@ -1378,9 +1378,9 @@ The slot indicates intent. Check the host and page restrictions before adding an
 - **Pages / slots** — `*` · H3 · H6 · L6 · bag
 - **Hosts** — `*`
 - **Children** — `_product-card`
-- **Settings** — Section or block colours `tone` (select) · Display heading `heading` (text) · Shelf collection `collection` (collection) · Products on this shelf `product_limit` (range) · Products to skip `start_after` (range) · Empty cart or search only `empty_only` (checkbox) · Scrollable product shelf `rail` (checkbox) · Shelf layout `shelf_layout` (select) · Room above `space_above` (select) · Room below `space_below` (select) · Content width `section_width` (select) · Text alignment `alignment` (select)
+- **Settings** — Section or block colours `tone` (select) · Display heading `heading` (text) · Shelf collection `collection` (collection) · Require a chosen collection `curated_only` (checkbox) · Products on this shelf `product_limit` (range) · Products to skip `start_after` (range) · Empty cart or search only `empty_only` (checkbox) · Scrollable product shelf `rail` (checkbox) · Shelf layout `shelf_layout` (select) · Room above `space_above` (select) · Room below `space_below` (select) · Content width `section_width` (select) · Text alignment `alignment` (select)
 - **Presets** — Featured products
-- **Data** — `section.settings.tone` · `section.settings.heading` · `section.settings.collection` · `section.settings.product_limit` · `collections.all` · `section.settings.start_after` · `section.settings.rail` · `section.settings.empty_only` · `section.settings.shelf_layout`
+- **Data** — `section.settings.tone` · `section.settings.heading` · `section.settings.collection` · `section.settings.product_limit` · `collections.all` · `section.settings.start_after` · `section.settings.rail` · `section.settings.empty_only` · `section.settings.shelf_layout` · `section.settings.curated_only` · `article.metafields.custom.featured_collection`
 - **Requires** — nonempty collection
 - **Compact reference** — 325 px
 - **Empty** — omit, editor guidance only
@@ -1400,7 +1400,7 @@ The slot indicates intent. Check the host and page restrictions before adding an
 - **Hosts** — `collection` · `search`
 - **Children** — —
 - **Settings** — —
-- **Data** — `results.filters` · `results.sort_by` · `filter_value.swatch` · `filter_value.image`
+- **Data** — `results.filters` · `results.sort_by` · `filter_value.swatch` · `filter_value.image` · `template.suffix`
 - **Empty** — omit
 - **Conflicts** — —
 - **Modules / priority** — C03 · C04
@@ -1418,7 +1418,7 @@ The slot indicates intent. Check the host and page restrictions before adding an
 - **Hosts** — `footer-group`
 - **Children** — `_footer-menu` · `_footer-text` · `@app` · `custom-liquid`
 - **Settings** — Section or block colours `tone` (select) · Footer email signup `newsletter` (checkbox) · Footer Instagram link `instagram` (url) · Footer Facebook link `facebook` (url) · Footer Youtube link `youtube` (url) · Footer TikTok link `tiktok` (url) · Footer X link `x` (url) · Footer Pinterest link `pinterest` (url) · Footer LinkedIn link `linkedin` (url) · Footer WhatsApp link `whatsapp` (url) · Follow on Shop `follow_shop` (checkbox) · Footer layout `footer_layout` (select)
-- **Data** — `section.settings.tone` · `section.settings.newsletter` · `section.settings.instagram` · `section.settings.facebook` · `section.settings.youtube` · `shop.name` · `shop.enabled_payment_types` · `shop.policies` · `section.settings.footer_layout` · `section.settings.tiktok` · `section.settings.x` · `section.settings.pinterest` · `section.settings.linkedin` · `section.settings.whatsapp` · `section.settings.follow_shop` · `shop.features.follow_on_shop?`
+- **Data** — `section.settings.tone` · `section.settings.newsletter` · `section.settings.instagram` · `section.settings.facebook` · `section.settings.youtube` · `shop.name` · `shop.enabled_payment_types` · `shop.policies` · `section.settings.footer_layout` · `section.settings.tiktok` · `section.settings.x` · `section.settings.pinterest` · `section.settings.linkedin` · `section.settings.whatsapp` · `section.settings.follow_shop` · `shop.features.follow_on_shop?` · `collections.all` · `collections` · `routes.collections_url`
 - **Compact reference** — 260 px
 - **Empty** — copyright
 - **Conflicts** — —
@@ -1514,7 +1514,7 @@ The slot indicates intent. Check the host and page restrictions before adding an
 - **Hosts** — `header-group`
 - **Children** — `_announcement`
 - **Settings** — Section or block colours `tone` (select) · Navigation menu `menu` (link_list) · Desktop menu `menu_style` (select) · Show collection picture `menu_picture` (checkbox) · Show header on scroll up `return_header` (checkbox) · Customer account menu `account_menu` (link_list) · Header logo `logo` (image_picker) · Logo size `logo_size` (select) · Desktop header search `search_style` (select) · Desktop header layout `arrangement` (select) · Text beside bag icon `cart_label` (checkbox)
-- **Data** — `section.settings.tone` · `section.settings.menu` · `section.settings.logo` · `collections.all` · `shop.name` · `cart.item_count` · `section.settings.search_style` · `shop.customer_accounts_enabled` · `localization.available_languages` · `localization.available_countries` · `shop.brand.logo` · `section.settings.arrangement` · `section.settings.cart_label` · `section.settings.account_menu` · `section.settings.logo_size` · `section.settings.menu_style` · `section.settings.menu_picture` · `section.settings.return_header`
+- **Data** — `section.settings.tone` · `section.settings.menu` · `section.settings.logo` · `collections.all` · `shop.name` · `cart.item_count` · `section.settings.search_style` · `shop.customer_accounts_enabled` · `localization.available_languages` · `localization.available_countries` · `shop.brand.logo` · `section.settings.arrangement` · `section.settings.cart_label` · `section.settings.account_menu` · `section.settings.logo_size` · `section.settings.menu_style` · `section.settings.menu_picture` · `section.settings.return_header` · `collections`
 - **Compact reference** — 60 px
 - **Empty** — store name and navigation
 - **Conflicts** — —
@@ -1571,7 +1571,7 @@ The slot indicates intent. Check the host and page restrictions before adding an
 [`snippets/icon.liquid`](../core/theme/snippets/icon.liquid) · Draw a symbol beside an accessible label
 
 - **Pages / slots** — `*` · header · body · card
-- **Hosts** — `_product-card` · `_promise` · `add-ons` · `cart-body` · `cart-lines` · `choices` · `collection-tile` · `commerce-facts` · `delivery` · `featured-products` · `filters` · `footer` · `gallery` · `header` · `hero` · `localization` · `navigation` · `origin` · `predictive-search` · `product-form` · `rating` · `search-field` · `signup` · `stock`
+- **Hosts** — `_product-card` · `_promise` · `add-ons` · `cart-body` · `cart-lines` · `choices` · `collection-tile` · `commerce-facts` · `delivery` · `featured-products` · `filters` · `footer` · `gallery` · `header` · `hero` · `localization` · `navigation` · `origin` · `predictive-search` · `product-form` · `rating` · `search-field` · `signup` · `stock` · `article`
 - **Children** — —
 - **Settings** — —
 - **Data** — —
@@ -1725,7 +1725,7 @@ The slot indicates intent. Check the host and page restrictions before adding an
 - **Hosts** — `header`
 - **Children** — —
 - **Settings** — —
-- **Data** — `menu.links` · `link.object.featured_image`
+- **Data** — `menu.links` · `link.object.featured_image` · `routes.collections_url`
 - **Empty** — omit
 - **Conflicts** — —
 - **Modules / priority** — A04 · B05
@@ -2345,14 +2345,14 @@ The slot indicates intent. Check the host and page restrictions before adding an
 
 ### Collection links
 
-[`sections/shortcuts.liquid`](../core/theme/sections/shortcuts.liquid) · Show up to six menu links or populated collections with scroll controls on narrow screens
+[`sections/shortcuts.liquid`](../core/theme/sections/shortcuts.liquid) · Link to a menu, chosen collections or product memberships, with optional directory and blog links
 
 - **Pages / slots** — `*` · H2
 - **Hosts** — `*`
 - **Children** — —
-- **Settings** — Section or block colours `tone` (select) · Empty search only `empty_only` (checkbox) · Shortcut appearance `link_style` (select) · Shortcut menu `destinations` (link_list) · Room above `space_above` (select) · Room below `space_below` (select) · Content width `section_width` (select) · Text alignment `alignment` (select)
+- **Settings** — Section or block colours `tone` (select) · Empty search only `empty_only` (checkbox) · Shortcut appearance `link_style` (select) · Shortcut menu `destinations` (link_list) · Collections in link order `selection` (collection_list) · Only use chosen destinations `selected_only` (checkbox) · Link to all collections `show_directory` (checkbox) · Guide page `guide_page` (page) · Blog for this row `journal` (blog) · Room above `space_above` (select) · Room below `space_below` (select) · Content width `section_width` (select) · Text alignment `alignment` (select)
 - **Presets** — Collection shortcuts
-- **Data** — `section.settings.tone` · `collections` · `section.settings.empty_only` · `section.settings.link_style` · `section.settings.destinations`
+- **Data** — `section.settings.tone` · `collections` · `section.settings.empty_only` · `section.settings.link_style` · `section.settings.destinations` · `section.settings.guide_page` · `section.settings.selection` · `section.settings.selected_only` · `section.settings.journal` · `section.settings.show_directory` · `routes.collections_url` · `product.collections` · `request.path`
 - **Compact reference** — 44 px
 - **Empty** — omit
 - **Conflicts** — —
@@ -2508,7 +2508,7 @@ The slot indicates intent. Check the host and page restrictions before adding an
 [`snippets/storefront.liquid`](../core/theme/snippets/storefront.liquid) · Welcome visitors before opening
 
 - **Pages / slots** — `*` · H1
-- **Hosts** — `blog` · `hero` · `password` · `picture-text`
+- **Hosts** — `hero` · `password` · `picture-text`
 - **Children** — —
 - **Settings** — —
 - **Data** — —

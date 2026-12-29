@@ -188,8 +188,10 @@ test('agent runner tests the rendered change, refusal and file boundary, keeping
         const details = doc.sections.details
         details.blocks = {care:{type:'_faq',settings:{question:'How do I clean it?',answer:'<p>Hand wash only.</p>'}}}
         details.block_order = ['care']
-      } else if (prompt.includes('services')) doc.order = ['lead','services','links','shelf','more']
-      else if (prompt.includes('ink')) doc.sections.lead.settings.tone = 'ink'
+      } else if (prompt.includes('services')) {
+        doc.order = doc.order.filter(id => id !== 'services')
+        doc.order.splice(doc.order.indexOf('lead') + 1, 0, 'services')
+      } else if (prompt.includes('ink')) doc.sections.lead.settings.tone = 'ink'
       else {
         doc.sections.lead.settings.tone = 'tint_1'
         save(path, {current:{palette:{...palette,brand:'#9b1746'}},presets:{}})

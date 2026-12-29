@@ -39,6 +39,20 @@
 
 [59 句常用说法](prompts/sidekick-phrases.zh-CN.md) · [换色](prompts/recolor.zh-CN.md) · [节日活动](prompts/season.zh-CN.md) · [添加组件](prompts/add-component.zh-CN.md)
 
+## 搭建选购指南
+
+三套店面共用以下 [Shopify 备用模板](https://shopify.dev/docs/storefronts/themes/architecture/templates/alternate-templates)。可以直接使用店铺已有的页面、系列和文章。
+
+| 模板 | 在主题编辑器中配置 | 在草稿预览中验证 |
+| --- | --- | --- |
+| `page.guide` | 选择最多六个系列并排序，选定博客后显示最新文章。 | `/pages/<页面>?view=guide` |
+| `collection.guide` | 把系列说明放到第一页的筛选器前，读者可直接跳到商品区。 | `/collections/<系列>?view=guide` |
+| `article.shop` | 选择关联系列，默认展示四件商品。文章的 `custom.featured_collection` 优先，类型为单个系列引用 `collection_reference`。两处都留空时不显示商品区。 | `/blogs/<博客>/<文章>?view=shop` |
+
+在「系列快捷入口」中选择菜单或手动排列系列，已配置且有内容的菜单优先。开启自动换行后，手机可直接看到全部入口。还可分别添加指南页、全部系列和博客。商品页默认读取商品所属的系列，最多展示六个。首页文章区选定博客后才会显示。
+
+先进入未发布主题预览，在同一浏览器会话中把示例里的占位符换为真实网址中的名称。预览参数只选择本次请求的视图，跳转到其他页面时仍使用目标页面原有的模板。文章模板内选定的系列会供所有使用该模板的文章共用。涉及多个主题时，建议留空并在每篇文章中单独设置系列引用。核对各个入口后再决定是否指派模板。
+
 ## 工作原理
 
 ```text

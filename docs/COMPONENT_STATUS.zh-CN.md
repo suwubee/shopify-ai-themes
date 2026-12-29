@@ -17,7 +17,7 @@
 | A10 | 邮件订阅 | newsletter, signup | 页脚 / 密码页 | 是 | 打开页脚或开店订阅，或填写订阅标题 |
 | B01 | 可购主推 | hero, quick-action | H1 | 是 | 商品目录或指定商品 |
 | B02 | 场景图文 | hero | H1 或专题 | 是 | 主图与系列 |
-| B03 | 分类捷径 | shortcuts, collection-tiles | H2 或系列总览 | 是 | 有商品的系列 |
+| B03 | 分类捷径 | shortcuts, collection-tiles | H2、系列总览、指南或商品页 | 是 | 菜单、有商品的系列或商品所属系列，可附加页面、系列目录和博客。 |
 | B04 | 按用途选购 | gift-finder | H2 | 否 | 需求及对应系列链接 |
 | B05 | 按预算选购 | navigation, shortcuts | H2 | 否 | 菜单链接到真实价格筛选 |
 | B06 | 热卖前五 | ranking | H5 | 否 | 按销量排序的系列、国家、时段和口径 |

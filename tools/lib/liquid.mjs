@@ -76,6 +76,7 @@ export function renderer({ dir = core, fixture = 'normal', locale = 'en', settin
     }
     localize(store)
     localize(page.globals)
+    localize(page.pages)
   }
   const data = path => json(join(dir, path + '.json'))
   const messages = data('locales/' + (locale === 'en' ? 'en.default' : safeName(locale)))
@@ -97,11 +98,13 @@ export function renderer({ dir = core, fixture = 'normal', locale = 'en', settin
     pages: handles(page.pages),
     all_products: handles(Object.fromEntries(store.products.map(item => [item.handle, item]))),
     metaobjects,
-    request: { origin: url.origin, page_type: page.type, locale: { iso_code: locale }, design_mode: designMode ?? store.data.editor ?? false },
+    template: { name: page.type, suffix: page.template.split('.')[1] ?? null },
+    current_page: Math.max(1, Number(url.searchParams.get('page')) || 1),
+    request: { path: localized(url.pathname), origin: url.origin, page_type: page.type, locale: { iso_code: locale }, design_mode: designMode ?? store.data.editor ?? false },
     settings: { ...config, ...saved, ...store.data.settings, ...settings },
     routes: {
       cart_add_url: '/cart/add', cart_change_url: '/cart/change', cart_update_url: '/cart/update',
-      account_url: '/account', root_url: '/', cart_url: '/cart', search_url: '/search', all_products_collection_url: '/collections/all',
+      account_url: '/account', root_url: '/', cart_url: '/cart', search_url: '/search', all_products_collection_url: '/collections/all', collections_url: '/collections',
       product_recommendations_url: '/recommendations/products', predictive_search_url: '/search/suggest'
     }
   }

@@ -48,6 +48,24 @@
         endcapture
         assign brand_menu = brand_menu | strip
       endif
+      assign show_directory = false
+      if link_count == 0 and brand_menu == blank and count > 1
+        assign populated = 0
+        for group in collections limit: 50
+          assign available = group.products_count | default: 0
+          if available == 0
+            continue
+          endif
+          if group.url == routes.all_products_collection_url or group.url == blank or group.title == blank
+            continue
+          endif
+          assign populated = populated | plus: 1
+          if populated == 2
+            assign show_directory = true
+            break
+          endif
+        endfor
+      endif
       assign menu_width = 0
       assign show_catalog = true
       if count == 0
@@ -66,7 +84,7 @@
           <summary aria-label="{{ 'general.menu' | t }}">{% render 'icon', name: 'menu' %}</summary>
           <nav class="flyout" aria-label="{{ 'general.menu' | t }}">
             <button type="button" data-close-menu hidden>{{ 'general.close' | t }} ×</button>
-            {% if brand_menu != blank %}{{ brand_menu }}{% else %}{% render 'navigation', menu: menu, catalog: show_catalog, style: 'drawer', picture: false %}{% endif %}
+            {% if brand_menu != blank %}{{ brand_menu }}{% else %}{% render 'navigation', menu: menu, catalog: show_catalog, directory: show_directory, style: 'drawer', picture: false %}{% endif %}
             {% if brand_menu != blank and shop.customer_accounts_enabled %}<a href="{{ routes.account_url }}">{{ 'general.account' | t }}</a>{% endif %}
             {% render 'localization', location: 'MenuLocale' %}
           </nav>
@@ -86,7 +104,7 @@
     {% if brand_menu != blank or count > 0 or link_count > 0 %}
       <store-menu class="desktop-menu"{% if brand_menu != blank %} data-brand-menu{% endif %} data-menu="{{ section.settings.menu_style }}">
         <nav class="links" aria-label="{{ 'general.menu' | t }}">
-          {% if brand_menu != blank %}{{ brand_menu }}{% else %}{% render 'navigation', menu: menu, catalog: show_catalog, style: section.settings.menu_style, picture: section.settings.menu_picture %}{% endif %}
+          {% if brand_menu != blank %}{{ brand_menu }}{% else %}{% render 'navigation', menu: menu, catalog: show_catalog, directory: show_directory, style: section.settings.menu_style, picture: section.settings.menu_picture %}{% endif %}
         </nav>
       </store-menu>
     {% endif %}

@@ -39,6 +39,20 @@ Screenshots use the fictional showroom, trail and marketing fixtures. Demo inven
 
 [59 phrases](prompts/sidekick-phrases.md) · [Recolour](prompts/recolor.md) · [Seasonal changes](prompts/season.md) · [Add a component](prompts/add-component.md)
 
+## Build a shopping guide
+
+Start with a page, a collection or an article the shop already has. Each storefront includes the same three [alternate templates](https://shopify.dev/docs/storefronts/themes/architecture/templates/alternate-templates).
+
+| Template | In the theme editor | Test in a draft preview |
+| --- | --- | --- |
+| `page.guide` | Pick and reorder up to six collection tiles. Choose a blog for the latest stories. | `/pages/<handle>?view=guide` |
+| `collection.guide` | Keep the title and put the description on page one above the native product filters. A skip link moves focus to the results. | `/collections/<handle>?view=guide` |
+| `article.shop` | Choose a collection for the four product cards. An article's `custom.featured_collection` metafield of type `collection_reference` takes priority. Without either source the shelf stays empty. | `/blogs/<blog>/<post>?view=shop` |
+
+In **Collection links**, choose a menu or order collections directly. A populated menu takes precedence. Enable wrapping to show every link on a phone. Add the guide page, directory or blog separately. Product pages use up to six of the product's own collections by default. Choose the blog for the home page article row to enable it.
+
+Open the unpublished theme preview first, then use a real handle in the same browser session. These examples only select the view for that request. Links to other resources continue to use their assigned templates. A collection chosen in the article template applies to every article using that template. For mixed topics, leave it blank and set the reference on each article. Check each destination in the draft before assigning any templates in Shopify.
+
 ## How it fits together
 
 ```text

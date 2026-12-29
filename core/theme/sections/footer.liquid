@@ -64,30 +64,47 @@
       {{ groups }}
       {% capture first_menu %}{% content_for 'block', type: '_footer-menu', id: 'primary', earlier: earlier, column: 'primary' %}{% endcapture %}
       {% assign first_menu = first_menu | strip %}
+      {% assign earlier = earlier | append: first_menu %}
+      {% capture second_menu %}{% content_for 'block', type: '_footer-menu', id: 'secondary', earlier: earlier, column: 'secondary' %}{% endcapture %}
+      {% assign second_menu = second_menu | strip %}
+      {% assign earlier = earlier | append: second_menu %}
+      {% capture third_menu %}{% content_for 'block', type: '_footer-menu', id: 'tertiary', earlier: earlier, column: 'tertiary' %}{% endcapture %}
+      {% assign third_menu = third_menu | strip %}
+      {{ first_menu }}{{ second_menu }}{{ third_menu }}
       {% assign catalog_count = collections.all.products_count | default: 0 %}
-      {% if section.settings.footer_layout == 'columns' and groups == blank and first_menu == blank and catalog_count > 0 %}
+      {% if groups == blank and first_menu == blank and second_menu == blank and third_menu == blank and catalog_count > 0 %}
+        {% assign populated = 0 %}
         {% capture group_links %}
-          {% for group in collections limit: 4 %}{% assign count = group.products_count | default: 0 %}{% if count > 0 %}<a href="{{ group.url }}">{{ group.title | escape }}</a>{% endif %}{% endfor %}
+          {% for group in collections limit: 50 %}
+            {% assign available = group.products_count | default: 0 %}
+            {% if available == 0 %}{% continue %}{% endif %}
+            {% if group.url == routes.all_products_collection_url or group.url == blank or group.title == blank %}{% continue %}{% endif %}
+            {% assign populated = populated | plus: 1 %}
+            {% if section.settings.footer_layout == 'columns' %}
+              <a href="{{ group.url | escape }}">{{ group.title | escape }}</a>
+              {% if populated == 4 %}{% break %}{% endif %}
+            {% elsif populated == 2 %}{% break %}{% endif %}
+          {% endfor %}
         {% endcapture %}
         {% assign group_links = group_links | strip %}
         {% if group_links != blank %}
-        <nav class="foot-links">
-          <h2>{{ 'browse.collections' | t }}</h2>
-          {{ group_links }}
-        </nav>
+          <nav class="foot-links">
+            <h2>{{ 'browse.collections' | t }}</h2>
+            {{ group_links }}
+          </nav>
         {% endif %}
-        <nav class="foot-links">
-          <h2>{{ 'footer.explore' | t | escape_once }}</h2>
-          <a href="{{ routes.all_products_collection_url }}">{{ 'general.catalog' | t }}</a>
-          <a href="{{ routes.search_url }}">{{ 'general.search' | t }}</a>
-          <a href="{{ routes.cart_url }}">{{ 'general.cart' | t }}</a>
-        </nav>
-      {% else %}{{ first_menu }}{% endif %}
-      {% assign earlier = earlier | append: first_menu %}
-      {% capture second_menu %}{% content_for 'block', type: '_footer-menu', id: 'secondary', earlier: earlier, column: 'secondary' %}{% endcapture %}
-      {{ second_menu }}
-      {% assign earlier = earlier | append: second_menu %}
-      {% content_for 'block', type: '_footer-menu', id: 'tertiary', earlier: earlier, column: 'tertiary' %}
+        {% if section.settings.footer_layout == 'columns' or populated > 1 and catalog_count > 1 %}
+          <nav class="foot-links">
+            <h2>{{ 'footer.explore' | t | escape_once }}</h2>
+            <a href="{{ routes.all_products_collection_url }}">{{ 'general.catalog' | t }}</a>
+            {% if populated > 1 and catalog_count > 1 %}<a href="{{ routes.collections_url }}">{{ 'browse.collections' | t }}</a>{% endif %}
+            {% if section.settings.footer_layout == 'columns' %}
+              <a href="{{ routes.search_url }}">{{ 'general.search' | t }}</a>
+              <a href="{{ routes.cart_url }}">{{ 'general.cart' | t }}</a>
+            {% endif %}
+          </nav>
+        {% endif %}
+      {% endif %}
       {% assign legal = '' %}
       {% for policy in shop.policies %}
         {% if policy.url == blank or policy.title == blank %}{% continue %}{% endif %}

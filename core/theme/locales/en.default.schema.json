@@ -132,8 +132,8 @@
     "second_line": "Adds an emphasised line below the main banner heading.",
     "arrangement": "Places category links beside the logo or in a row below the search field.",
     "cart_label": "Adds the cart name beside the bag in the desktop header.",
-    "link_style": "Show these links as text, category pictures or tinted pills in the shortcut row.",
-    "destinations": "Use links for occasions or budgets. Leave blank to show collections with products in this row.",
+    "link_style": "Wrap links to keep every destination visible on phones, or use a scrolling row.",
+    "destinations": "A menu takes priority over the collection list. Up to six distinct links appear.",
     "shelf_layout": "Show a grid, compact list or two large pictures with a closing link. Turn off scrolling for lists and pairs.",
     "footer_layout": "Choose columns for menus and contact details or a short sign-off above the footer links.",
     "spec_count": "Compare and Summary cards show up to three short values from custom.key_spec. The product page uses the first. Include units.",
@@ -168,7 +168,14 @@
     "featured_item": "Show the product here. Gift cards and products needing app input open their product page. Marked products use the theme’s personalisation field here when configured.",
     "custom_liquid": "Shows here as entered. Use trusted code only. Check headings, keyboard access and privacy before publishing.",
     "large_cards": "Use four columns on wide screens and request photos sized for those columns.",
-    "catalog_label": "Optional title for the full catalog. Other collections keep their own titles."
+    "catalog_label": "Optional title for the full catalog. Other collections keep their own titles.",
+    "guide_page": "Link directly to a published page, such as a guide or size chart.",
+    "shortcut_selection": "Reorder up to six collections. Without a selection, product pages use their own collections and other pages use the catalog.",
+    "selected_only": "Turn off automatic collection links. The directory and blog links still work.",
+    "show_directory": "Include a link to the directory when there are populated collections.",
+    "shortcut_journal": "Link to a blog with published articles.",
+    "curated_only": "Use a selected collection instead of filling gaps from the catalog. On articles, a custom.featured_collection reference takes priority.",
+    "guide_first": "Start the first page with the collection description and a shortcut to the product list."
   },
   "groups": {
     "colors": "Colours",
@@ -256,7 +263,8 @@
     "arrange_compact": "Compact",
     "arrange_roomy": "Roomy",
     "cart_drawer": "Drawer",
-    "cart_page": "Cart page"
+    "cart_page": "Cart page",
+    "link_style_wrap": "Wrap to new lines"
   },
   "fields": {
     "milestone_year": "Year",
@@ -426,7 +434,13 @@
     "featured_item": "Product to sell here",
     "custom_liquid": "Custom Liquid code",
     "large_cards": "Large product cards",
-    "catalog_label": "All products heading"
+    "catalog_label": "All products heading",
+    "guide_page": "Guide page",
+    "shortcut_selection": "Collections in link order",
+    "selected_only": "Only use chosen destinations",
+    "show_directory": "Link to all collections",
+    "curated_only": "Require a chosen collection",
+    "guide_first": "Show description before products"
   },
   "components": {
     "timeline": "Brand timeline",

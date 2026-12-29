@@ -26,6 +26,11 @@
       {% endif %}
       <small class="match-count" role="status"><span class="visually-hidden">{{ 'browse.matches' | t }}</span> ({{ collection.products_count | default: 0 }})</small>
     </h1>
+    {% if section.settings.guide_first and collection.description != blank and current_page == 1 %}
+      <a class="button" href="#Products-{{ section.id }}">{{ 'browse.jump' | t }}</a>
+      {% render 'prose', content: collection.description %}
+    {% endif %}
+    {% if section.settings.guide_first %}<div id="Products-{{ section.id }}" tabindex="-1">{% endif %}
     {% unless single_catalog %}
       {% render 'filters', host: section.id, results: collection, destination: collection.url %}
     {% endunless %}
@@ -49,8 +54,9 @@
         {% render 'pagination', pager: paginate %}
       {% endif %}
     {% endpaginate %}
+    {% if section.settings.guide_first %}</div>{% endif %}
     {% assign count = collection.products_count | default: 0 %}
-    {% if count > 0 and collection.description != blank %}{% render 'prose', content: collection.description %}{% endif %}
+    {% if section.settings.guide_first == false and count > 0 and collection.description != blank %}{% render 'prose', content: collection.description %}{% endif %}
   </browse-results>
 </div>
 
@@ -110,6 +116,13 @@
       ],
       "info": "t:help.tone",
       "default": "page"
+    },
+    {
+      "type": "checkbox",
+      "id": "guide_first",
+      "label": "t:fields.guide_first",
+      "info": "t:help.guide_first",
+      "default": false
     },
     {
       "type": "text",

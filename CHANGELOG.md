@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Added guide pages, collection guides and shoppable articles to the shared theme. The shortcut row accepts ordered collections, a guide page, a blog and a directory link. Product pages can show their own collections.
+- Added a responsive journal row to the home page, adjacent article links and collection directory fallbacks for shops without a configured menu. Single posts and posts without covers use the space available.
+- Added phone and desktop coverage for the new templates, including translated links, empty collections, portrait photos and unconfigured article shelves.
+
 ## 0.1.0 (preview, 2026-12-27)
 
 See the [release notes](docs/releases/v0.1.0.md) for what has not been tested yet.

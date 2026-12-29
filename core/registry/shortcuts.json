@@ -1,7 +1,7 @@
 {
   "kind": "section",
   "id": "shortcuts",
-  "purpose": "Show up to six menu links or populated collections with scroll controls on narrow screens",
+  "purpose": "Link to a menu, chosen collections or product memberships, with optional directory and blog links",
   "aliases": {
     "en": [
       "Collection links"
@@ -30,7 +30,15 @@
     "collections": "collections",
     "empty_only": "section.settings.empty_only",
     "link_style": "section.settings.link_style",
-    "destinations": "section.settings.destinations"
+    "destinations": "section.settings.destinations",
+    "guide_page": "section.settings.guide_page",
+    "selection": "section.settings.selection",
+    "selected_only": "section.settings.selected_only",
+    "journal": "section.settings.journal",
+    "show_directory": "section.settings.show_directory",
+    "directory": "routes.collections_url",
+    "membership": "product.collections",
+    "path": "request.path"
   },
   "requires": {
     "all": []

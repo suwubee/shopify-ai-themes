@@ -26,7 +26,12 @@
     "article_content": "article.content",
     "show_author": "section.settings.show_author",
     "moderation": "blog.moderated?",
-    "publication": "article.published_at"
+    "publication": "article.published_at",
+    "previous": "blog.previous_article",
+    "next": "blog.next_article",
+    "blog_url": "blog.url",
+    "blog_title": "blog.title",
+    "image": "article.image"
   },
   "requires": {
     "all": []

@@ -28,7 +28,8 @@
   "children": [],
   "sources": {
     "links": "menu.links",
-    "picture": "link.object.featured_image"
+    "picture": "link.object.featured_image",
+    "directory": "routes.collections_url"
   },
   "requires": {
     "all": []

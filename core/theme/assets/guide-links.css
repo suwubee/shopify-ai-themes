@@ -1,0 +1,21 @@
+@layer components {
+  .guide-row { container-type: inline-size; margin-block: var(--gap); }
+  .guide-row .shortcuts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .guide-row .shortcuts a {
+    flex: 1 1 10rem;
+    min-inline-size: 0;
+    min-block-size: 44px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 8px;
+    text-align: center;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .guide-row .shortcuts a:hover { border-color: var(--color-control-border); text-decoration: underline; }
+  @container (width < 560px) {
+    .guide-row .shortcuts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .guide-row .shortcuts a:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  }
+}

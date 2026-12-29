@@ -78,3 +78,12 @@ browse-results .page-title img { inline-size: clamp(34px, 5vw, 64px); aspect-rat
 @layer components {
   browse-results[data-spacing="roomy"] .grid { row-gap: calc(2 * var(--space)); column-gap: var(--space); }
 }
+
+@layer components {
+  browse-results > a[href^="#Products-"] { justify-self: start; }
+  browse-results > [id^="Products-"] { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); scroll-margin-block-start: 6rem; }
+  @media (min-width: 900px) {
+    browse-results:has(> [id^="Products-"]) { grid-template-columns: minmax(0, 1fr) auto; }
+    browse-results > a[href^="#Products-"] { grid-column: 2; grid-row: 1; }
+  }
+}

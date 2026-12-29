@@ -3,11 +3,13 @@
     <h1 class="page-title">{{ blog.title | escape }}</h1>
     {% paginate blog.articles by 9 %}
       <div class="tiles stories">
-        {% for post in blog.articles %}
-          {% render 'article-card', post: post, nested: false, author: section.settings.show_author %}
-        {% else %}
-          {% render 'no-results' %}
-        {% endfor %}
+        {% capture cards %}
+          {% for post in blog.articles %}
+            {% render 'article-card', post: post, nested: false, author: section.settings.show_author %}
+          {% endfor %}
+        {% endcapture %}
+        {% assign cards = cards | strip %}
+        {% if cards == blank %}{% render 'no-results' %}{% else %}{{ cards }}{% endif %}
       </div>
       {% render 'pagination', pager: paginate %}
     {% endpaginate %}

@@ -31,7 +31,8 @@
     "results_filters": "results.filters",
     "sort": "results.sort_by",
     "samples": "filter_value.swatch",
-    "image": "filter_value.image"
+    "image": "filter_value.image",
+    "view": "template.suffix"
   },
   "requires": {
     "all": []

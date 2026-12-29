@@ -248,15 +248,21 @@ export function pageContext(store, url, state) {
   const params = url.searchParams
   const product = path === 'products' ? products.find(p => p.handle === (within || handle)) ?? null : null
   const collection = route === 'collections' && handle ? collections[handle] : null
-  const article = { author: 'Editorial team', published_at: '2025-06-12', created_at: '2025-05-10', title: 'A quieter morning', url: '/blogs/journal/morning', image, content: sample.story,
+  if (product) {
+    // Avoid circular product → collection → product references in JSON output.
+    product.collections = collections.filter(group => group.products.includes(product))
+      .map(({ products, ...group }) => ({ ...group, products: [{ featured_image: products[0].featured_image }] }))
+  }
+  const article = { metafields: { custom: { featured_collection: null } }, author: 'Editorial team', published_at: '2025-06-12', created_at: '2025-05-10', title: 'A quieter morning', url: '/blogs/journal/morning', image, content: sample.story,
     excerpt_or_content: sample.story, comments: [{ author: 'Alex', content: '<p>A lovely way to start the day.</p>' }] }
-  const blog = { title: 'Journal', url: '/blogs/journal', 'comments_enabled?': true, 'moderated?': false,
-    articles: products.length ? [article, { ...article, title: 'Setting the table', image: null }] : [] }
+  const blog = { title: 'Journal', previous_article: null, next_article: null, articles_count: products.length ? 2 : 0, url: '/blogs/journal', 'comments_enabled?': true, 'moderated?': false,
+    articles: products.length ? [article, { ...article, url: '/blogs/journal/table', title: 'Setting the table', image: null }] : [] }
   const pages = {
     contact: { title: 'Contact', content: '<p>Send us a question about your order.</p>' },
     about: { title: 'Our studio', content: '<h1>Our studio</h1>' + sample.story + sample.wide },
     sizing: { title: 'Sizing', content: '<p>Measure across the rim.</p>' }
   }
+  for (const [key, item] of Object.entries(pages)) item.url = '/pages/' + key
   const page = { ...(Object.hasOwn(pages, handle) ? pages[handle] : pages.about) }
   const terms = params.get('q') ?? ''
   const matches = products.filter(p => p.title.toLowerCase().includes(terms.toLowerCase()))
@@ -288,5 +294,7 @@ export function pageContext(store, url, state) {
     globals.page_title = page.title
   }
   if (type === 'page' && handle === 'contact') template = 'page.contact'
+  if (['page', 'collection'].includes(type) && params.get('view') === 'guide') template = type + '.guide'
+  if (type === 'article' && params.get('view') === 'shop') template = 'article.shop'
   return { globals, template, type, pages }
 }

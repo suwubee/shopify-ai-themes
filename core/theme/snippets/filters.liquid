@@ -6,7 +6,10 @@
 {% enddoc %}
 {% assign selected = results.sort_by | default: results.default_sort_by %}
 {% if results.filters != blank or results.sort_options != blank %}
+  {% assign guide = false %}
+  {% if request.page_type == 'collection' and template.suffix == 'guide' %}{% assign guide = true %}{% endif %}
   <form action="{{ destination | escape }}" class="facets">
+    {% if guide %}<input type="hidden" name="view" value="guide">{% endif %}
     {% if request.page_type == 'search' %}<input name="q" type="hidden" value="{{ search.terms | escape }}">{% endif %}
     {% if results.filters != blank %}
       <details class="sheet">
@@ -86,7 +89,7 @@
   {% if active != blank %}
     <div class="active-filters">
       {{ active }}
-      <a href="{{ destination | escape }}?{% if request.page_type == 'search' %}q={{ search.terms | url_encode }}&amp;{% endif %}sort_by={{ selected | url_encode }}">{{ 'browse.clear' | t }}</a>
+      <a href="{{ destination | escape }}?{% if guide %}view=guide&amp;{% endif %}{% if request.page_type == 'search' %}q={{ search.terms | url_encode }}&amp;{% endif %}sort_by={{ selected | url_encode }}">{{ 'browse.clear' | t }}</a>
     </div>
   {% endif %}
 {% endif %}

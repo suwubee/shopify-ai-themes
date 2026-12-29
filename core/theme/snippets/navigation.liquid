@@ -2,10 +2,12 @@
   Three levels of merchant links with keyboard-operable disclosures.
   @param {object} menu - Main navigation.
   @param {boolean} catalog - Include a shop-all link when missing.
+  @param {boolean} directory - Include the collections directory for an empty menu.
   @param {string} style - Compact, grouped or drawer presentation.
   @param {boolean} picture - Include the parent collection image.
 {% enddoc %}
 {% if catalog %}<a href="{{ routes.all_products_collection_url }}">{{ 'general.catalog' | t }}</a>{% endif %}
+{% if directory %}<a href="{{ routes.collections_url }}">{{ 'browse.collections' | t }}</a>{% endif %}
 {% for item in menu.links %}
   {% if item.links.size > 0 %}
     <details class="branch" name="main-navigation">

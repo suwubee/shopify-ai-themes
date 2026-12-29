@@ -1,0 +1,30 @@
+{
+  "sections": {
+    "main": {
+      "type": "page",
+      "settings": {}
+    },
+    "topics": {
+      "type": "collection-tiles",
+      "settings": {}
+    },
+    "journal": {
+      "type": "article-row",
+      "settings": {}
+    },
+    "links": {
+      "type": "shortcuts",
+      "settings": {
+        "link_style": "wrap",
+        "show_directory": true,
+        "selected_only": true
+      }
+    }
+  },
+  "order": [
+    "main",
+    "topics",
+    "journal",
+    "links"
+  ]
+}

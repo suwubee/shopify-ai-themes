@@ -275,22 +275,22 @@
       "en": "Category shortcuts",
       "zh": "分类捷径"
     },
-    "slot": "H2 / directory",
+    "slot": "H2 / directory / guide / product",
     "route": "Theme",
     "status": "built",
     "rule": {
-      "en": "Use populated collections and a way to browse the rest.",
-      "zh": "只列有商品的系列，留一个浏览其余分类的入口。"
+      "en": "Prefer menu links or chosen collections. On product pages, use real memberships and provide a directory link.",
+      "zh": "优先使用指定菜单或系列。商品页自动读取真实所属系列，可添加系列总览入口。"
     },
     "components": [
       "shortcuts",
       "collection-tiles"
     ],
-    "slotZh": "H2 或系列总览",
+    "slotZh": "H2、系列总览、指南或商品页",
     "onByDefault": true,
     "fill": {
-      "en": "Available collections",
-      "zh": "有商品的系列"
+      "en": "Menu, populated collections or product memberships. Optional page, directory and blog.",
+      "zh": "菜单、有商品的系列或商品所属系列，可附加页面、系列目录和博客。"
     }
   },
   "B04": {

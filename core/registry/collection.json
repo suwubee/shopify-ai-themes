@@ -33,7 +33,9 @@
     "listing_space": "section.settings.listing_space",
     "count": "collection.products_count",
     "catalog_label": "section.settings.catalog_label",
-    "catalog_size": "collection.all_products_count"
+    "catalog_size": "collection.all_products_count",
+    "guide_first": "section.settings.guide_first",
+    "page": "current_page"
   },
   "requires": {
     "all": []

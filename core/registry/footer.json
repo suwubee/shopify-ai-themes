@@ -46,7 +46,10 @@
     "linkedin": "section.settings.linkedin",
     "whatsapp": "section.settings.whatsapp",
     "follow_shop": "section.settings.follow_shop",
-    "follow": "shop.features.follow_on_shop?"
+    "follow": "shop.features.follow_on_shop?",
+    "catalog": "collections.all",
+    "collections": "collections",
+    "directory": "routes.collections_url"
   },
   "requires": {
     "all": []

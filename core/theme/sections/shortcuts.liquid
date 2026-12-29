@@ -2,34 +2,96 @@
 {% assign loading = 'lazy' %}
 {% if index <= 3 %}{% assign loading = 'eager' %}{% endif %}
 {% capture links %}
-  {% assign shown = 0 %}
-  {% assign destinations = section.settings.destinations.links | default: collections %}
+  {% liquid
+    assign shown = 0
+    assign seen = '|'
+    assign menu = section.settings.destinations.links
+    assign destinations = menu
+    if menu == blank
+      assign destinations = section.settings.selection
+      if destinations == blank and section.settings.selected_only == false
+        if request.page_type == 'product'
+          assign destinations = product.collections
+        else
+          assign destinations = collections
+        endif
+      endif
+    endif
+  %}
   {% for group in destinations limit: 50 %}
-    {% if section.settings.destinations.links == blank %}
-      {% assign count = group.products_count | default: 0 %}
-      {% if count == 0 %}{% continue %}{% endif %}
-    {% endif %}
-    {% assign shown = shown | plus: 1 %}
+    {% liquid
+      if group == blank or group.url == blank or group.title == blank or group.url == request.path
+        continue
+      endif
+      if menu == blank
+        assign count = group.all_products_count | default: group.products_count | default: 0
+        if count == 0
+          continue
+        endif
+        if request.page_type == 'product' and section.settings.selection == blank
+          if group.handle == 'all' or group.handle == 'frontpage'
+            continue
+          endif
+        endif
+      endif
+      assign key = group.url | url_encode | prepend: '|' | append: '|'
+      if seen contains key
+        continue
+      endif
+      assign seen = seen | append: key
+      assign shown = shown | plus: 1
+    %}
     <a href="{{ group.url | escape }}"{% if section.settings.link_style == 'pills' %} data-tone="tint_{{ shown }}"{% endif %}>
-      {% if section.settings.link_style == 'pictures' and section.settings.destinations.links == blank %}
-        {% assign thumb = group.products.first.featured_image %}
+      {% if section.settings.link_style == 'pictures' and menu == blank %}
+        {% assign thumb = group.featured_image | default: group.products.first.featured_image %}
         {% if thumb %}{{ thumb | image_url: width: 108 | image_tag: loading: loading, alt: '' }}{% endif %}
       {% endif %}
       {{ group.title | escape }}
     </a>
     {% if shown == 6 %}{% break %}{% endif %}
   {% endfor %}
+  {% if section.settings.show_directory and routes.collections_url != request.path %}
+    {% assign key = routes.collections_url | url_encode | prepend: '|' | append: '|' %}
+    {% unless seen contains key %}
+      {% for group in collections limit: 50 %}
+        {% if group.all_products_count > 0 %}
+          <a href="{{ routes.collections_url | escape }}">{{ 'browse.all_collections' | t }}</a>
+          {% assign shown = shown | plus: 1 %}
+          {% break %}
+        {% endif %}
+      {% endfor %}
+    {% endunless %}
+  {% endif %}
+  {% assign guide = section.settings.guide_page %}
+  {% if guide != blank and guide.url != request.path %}
+    {% assign key = guide.url | url_encode | prepend: '|' | append: '|' %}
+    {% unless seen contains key %}
+      <a href="{{ guide.url | escape }}">{{ guide.title | escape }}</a>
+      {% assign shown = shown | plus: 1 %}
+    {% endunless %}
+  {% endif %}
+  {% assign journal = section.settings.journal %}
+  {% assign posts = journal.articles_count | default: 0 %}
+  {% if journal != blank and journal.url != request.path and posts > 0 %}
+    {% assign key = journal.url | url_encode | prepend: '|' | append: '|' %}
+    {% unless seen contains key %}
+      <a href="{{ journal.url | escape }}">{{ journal.title | escape }}</a>
+      {% assign shown = shown | plus: 1 %}
+    {% endunless %}
+  {% endif %}
 {% endcapture %}
 {% assign visible = true %}
 {% if section.settings.empty_only and search.performed and search.results_count > 0 %}{% assign visible = false %}{% endif %}
 {% if shown > 0 and visible %}
   <div class="region" data-tone="{{ section.settings.tone }}"{% render 'section-layout', above: section.settings.space_above, below: section.settings.space_below, width: section.settings.section_width, alignment: section.settings.alignment, reading: false %}>
-    <div class="shortcut-row wrap">
+    <div class="{% if section.settings.link_style == 'wrap' %}guide-row{% else %}shortcut-row{% endif %} wrap">
       <nav class="shortcuts" data-links="{{ section.settings.link_style }}" aria-label="{{ 'browse.collections' | t }}">{{ links }}</nav>
-      <shelf-controls hidden>
-        <button type="button" aria-label="{{ 'shelf.previous_links' | t }}">{% render 'icon', name: 'arrow' %}</button>
-        <button type="button" aria-label="{{ 'shelf.next_links' | t }}">{% render 'icon', name: 'arrow' %}</button>
-      </shelf-controls>
+      {% unless section.settings.link_style == 'wrap' %}
+        <shelf-controls hidden>
+          <button type="button" aria-label="{{ 'shelf.previous_links' | t }}">{% render 'icon', name: 'arrow' %}</button>
+          <button type="button" aria-label="{{ 'shelf.next_links' | t }}">{% render 'icon', name: 'arrow' %}</button>
+        </shelf-controls>
+      {% endunless %}
     </div>
   </div>
 {% elsif request.design_mode and visible %}
@@ -118,6 +180,10 @@
         {
           "value": "pills",
           "label": "t:choices.link_style_pills"
+        },
+        {
+          "value": "wrap",
+          "label": "t:choices.link_style_wrap"
         }
       ]
     },
@@ -126,6 +192,39 @@
       "id": "destinations",
       "label": "t:fields.destinations",
       "info": "t:help.destinations"
+    },
+    {
+      "type": "collection_list",
+      "id": "selection",
+      "label": "t:fields.shortcut_selection",
+      "info": "t:help.shortcut_selection",
+      "limit": 6
+    },
+    {
+      "type": "checkbox",
+      "id": "selected_only",
+      "label": "t:fields.selected_only",
+      "info": "t:help.selected_only",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_directory",
+      "label": "t:fields.show_directory",
+      "info": "t:help.show_directory",
+      "default": false
+    },
+    {
+      "type": "page",
+      "id": "guide_page",
+      "label": "t:fields.guide_page",
+      "info": "t:help.guide_page"
+    },
+    {
+      "type": "blog",
+      "id": "journal",
+      "label": "t:fields.journal",
+      "info": "t:help.shortcut_journal"
     },
     {
       "type": "select",

@@ -19,6 +19,14 @@
         }
       }
     },
+    "journal": {
+      "type": "article-row",
+      "settings": {}
+    },
+    "services": {
+      "type": "services",
+      "settings": {}
+    },
     "more": {
       "type": "featured-products",
       "settings": {
@@ -33,16 +41,13 @@
           "settings": {}
         }
       }
-    },
-    "services": {
-      "type": "services",
-      "settings": {}
     }
   },
   "order": [
     "lead",
     "links",
     "shelf",
+    "journal",
     "services",
     "more"
   ]

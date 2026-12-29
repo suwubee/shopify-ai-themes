@@ -109,6 +109,14 @@
             }
           }
         },
+        "journal": {
+          "type": "article-row",
+          "settings": {}
+        },
+        "services": {
+          "type": "services",
+          "settings": {}
+        },
         "more": {
           "type": "featured-products",
           "settings": {
@@ -124,16 +132,13 @@
               "settings": {}
             }
           }
-        },
-        "services": {
-          "type": "services",
-          "settings": {}
         }
       },
       "order": [
         "lead",
         "links",
         "shelf",
+        "journal",
         "services",
         "more"
       ]
@@ -168,6 +173,13 @@
             "expanded": true
           }
         },
+        "memberships": {
+          "type": "shortcuts",
+          "settings": {
+            "link_style": "wrap",
+            "show_directory": true
+          }
+        },
         "complementary": {
           "type": "recommendations",
           "settings": {
@@ -184,6 +196,7 @@
       "order": [
         "purchase",
         "details",
+        "memberships",
         "complementary",
         "related"
       ]

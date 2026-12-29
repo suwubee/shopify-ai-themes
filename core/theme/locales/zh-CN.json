@@ -214,7 +214,9 @@
     "pages": "页码",
     "previous": "上一页",
     "more": "加载更多",
-    "clear_search": "清空搜索"
+    "clear_search": "清空搜索",
+    "all_collections": "全部系列",
+    "jump": "跳转至商品"
   },
   "forms": {
     "comments": "评论",

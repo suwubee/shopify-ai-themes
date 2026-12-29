@@ -214,7 +214,9 @@
     "pages": "ページ",
     "previous": "前へ",
     "more": "もっと見る",
-    "clear_search": "検索をクリア"
+    "clear_search": "検索をクリア",
+    "all_collections": "すべてのコレクション",
+    "jump": "商品へ移動"
   },
   "forms": {
     "comments": "コメント",

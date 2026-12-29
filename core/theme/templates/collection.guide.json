@@ -1,0 +1,34 @@
+{
+  "sections": {
+    "main": {
+      "type": "collection",
+      "settings": {
+        "guide_first": true
+      },
+      "blocks": {
+        "card": {
+          "type": "_product-card",
+          "static": true,
+          "settings": {}
+        }
+      }
+    },
+    "journal": {
+      "type": "article-row",
+      "settings": {}
+    },
+    "links": {
+      "type": "shortcuts",
+      "settings": {
+        "link_style": "wrap",
+        "show_directory": true,
+        "selected_only": true
+      }
+    }
+  },
+  "order": [
+    "main",
+    "journal",
+    "links"
+  ]
+}

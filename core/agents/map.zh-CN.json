@@ -86,7 +86,6 @@
   "Connect a rating and count for the same product.": "核对同一商品的评分和数量",
   "Submit search terms or open a match": "提交搜索词或打开匹配结果",
   "Present search results with an onward route": "展示搜索结果及后续入口",
-  "Show up to six menu links or populated collections with scroll controls on narrow screens": "展示最多六个菜单链接或非空系列，窄屏下提供滚动按钮",
   "Gather explicit email consent": "征得明确邮件订阅许可",
   "Select a size chart page or enter headings and measurements.": "选择尺码页或填写表头和数据",
   "Describe the process in order.": "按顺序说明流程",
@@ -395,5 +394,6 @@
   "prioritize thumbnails or secondary photos over the selected product image": "让缩略图或其他照片优先于当前所选的商品主图加载",
   "Provide optional theme artwork for a banner or story": "为横幅或图文分区提供可选的主题配图",
   "Supply fallback identity and sharing assets": "提供默认品牌标识和分享图",
-  "Supply optional navigation and support links": "提供可选导航和服务链接"
+  "Supply optional navigation and support links": "提供可选导航和服务链接",
+  "Link to a menu, chosen collections or product memberships, with optional directory and blog links": "展示菜单、自选系列或商品所属系列，可附加系列目录和博客入口"
 }

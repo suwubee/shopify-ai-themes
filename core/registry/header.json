@@ -45,7 +45,8 @@
     "logo_size": "section.settings.logo_size",
     "menu_style": "section.settings.menu_style",
     "menu_picture": "section.settings.menu_picture",
-    "return_header": "section.settings.return_header"
+    "return_header": "section.settings.return_header",
+    "collections": "collections"
   },
   "requires": {
     "all": []

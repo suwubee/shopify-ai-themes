@@ -253,7 +253,7 @@
 | A10 | 邮件订阅 | 已实现 | [邮件订阅](#block-newsletter) · [邮件注册](#snippet-signup) | 写清内容和退订方式，主动订阅，另由邮件服务发送。 |
 | B01 | 可购主推 | 已实现 | [主横幅](#section-hero) · [快捷购买](#snippet-quick-action) | 主推一件有货商品或一个系列，规格明确才可直接加购。 |
 | B02 | 场景图文 | 复用 | [主横幅](#section-hero) | 用获准的实景图对应实际商品，与主推共用按钮。 |
-| B03 | 分类捷径 | 已实现 | [系列图块](#section-collection-tiles) · [系列快捷入口](#section-shortcuts) | 只列有商品的系列，留一个浏览其余分类的入口。 |
+| B03 | 分类捷径 | 已实现 | [系列图块](#section-collection-tiles) · [系列快捷入口](#section-shortcuts) | 优先使用指定菜单或系列。商品页自动读取真实所属系列，可添加系列总览入口。 |
 | B04 | 按用途选购 | 复用 | [选礼助手](#section-gift-finder) | 每种用途对应一个系列或筛选条件，先放三个常用项。 |
 | B05 | 按预算选购 | 复用 | [主菜单](#snippet-navigation) · [系列快捷入口](#section-shortcuts) ·  | 按当地可售价格筛选，实测边界，分清“低于”和“不超过”。 |
 | B06 | 热卖前五 | 已实现 | [销量前五](#block-ranking) | 按同一市场、同一时段的净销量排序，不足五件就少列。 |
@@ -707,7 +707,7 @@
 - **父级** — `article`
 - **子级** — —
 - **设置** — 分区或区块配色 `tone` (select) · 显示作者 `show_author` (checkbox) · 上方留白 `space_above` (select) · 下方留白 `space_below` (select) · 内容宽度 `section_width` (select) · 文字对齐 `alignment` (select)
-- **数据** — `section.settings.tone` · `article.content` · `section.settings.show_author` · `blog.moderated?` · `article.published_at`
+- **数据** — `section.settings.tone` · `article.content` · `section.settings.show_author` · `blog.moderated?` · `article.published_at` · `blog.previous_article` · `blog.next_article` · `blog.url` · `blog.title` · `article.image`
 - **空状态** — 隐藏
 - **冲突** — —
 - **模块与优先级** — —
@@ -1122,8 +1122,8 @@
 - **页面与位置** — `collection` · L3 · L4 · L5 · L6
 - **父级** — `collection`
 - **子级** — `_product-card`
-- **设置** — 分区或区块配色 `tone` (select) · 全部商品页标题 `catalog_label` (text) · 系列标题图片 `show_collection_image` (checkbox) · 商品网格间距 `listing_space` (select)
-- **数据** — `section.settings.tone` · `collection.products` · `section.settings.show_collection_image` · `section.settings.listing_space` · `collection.products_count` · `section.settings.catalog_label` · `collection.all_products_count`
+- **设置** — 分区或区块配色 `tone` (select) · 商品前显示系列说明 `guide_first` (checkbox) · 全部商品页标题 `catalog_label` (text) · 系列标题图片 `show_collection_image` (checkbox) · 商品网格间距 `listing_space` (select)
+- **数据** — `section.settings.tone` · `collection.products` · `section.settings.show_collection_image` · `section.settings.listing_space` · `collection.products_count` · `section.settings.catalog_label` · `collection.all_products_count` · `section.settings.guide_first` · `current_page`
 - **空状态** — 隐藏
 - **冲突** — —
 - **模块与优先级** — —
@@ -1377,9 +1377,9 @@
 - **页面与位置** — `*` · H3 · H6 · L6 · bag
 - **父级** — `*`
 - **子级** — `_product-card`
-- **设置** — 分区或区块配色 `tone` (select) · 展示标题 `heading` (text) · 货架商品系列 `collection` (collection) · 货架商品数 `product_limit` (range) · 货架跳过商品数 `start_after` (range) · 仅空购物车或无搜索结果时显示 `empty_only` (checkbox) · 横向滚动商品货架 `rail` (checkbox) · 商品货架布局 `shelf_layout` (select) · 上方留白 `space_above` (select) · 下方留白 `space_below` (select) · 内容宽度 `section_width` (select) · 文字对齐 `alignment` (select)
+- **设置** — 分区或区块配色 `tone` (select) · 展示标题 `heading` (text) · 货架商品系列 `collection` (collection) · 仅展示指定系列 `curated_only` (checkbox) · 货架商品数 `product_limit` (range) · 货架跳过商品数 `start_after` (range) · 仅空购物车或无搜索结果时显示 `empty_only` (checkbox) · 横向滚动商品货架 `rail` (checkbox) · 商品货架布局 `shelf_layout` (select) · 上方留白 `space_above` (select) · 下方留白 `space_below` (select) · 内容宽度 `section_width` (select) · 文字对齐 `alignment` (select)
 - **预设** — 精选商品货架
-- **数据** — `section.settings.tone` · `section.settings.heading` · `section.settings.collection` · `section.settings.product_limit` · `collections.all` · `section.settings.start_after` · `section.settings.rail` · `section.settings.empty_only` · `section.settings.shelf_layout`
+- **数据** — `section.settings.tone` · `section.settings.heading` · `section.settings.collection` · `section.settings.product_limit` · `collections.all` · `section.settings.start_after` · `section.settings.rail` · `section.settings.empty_only` · `section.settings.shelf_layout` · `section.settings.curated_only` · `article.metafields.custom.featured_collection`
 - **前提** — 非空系列
 - **紧凑布局参考** — 325 px
 - **空状态** — 隐藏，仅在编辑器提示
@@ -1399,7 +1399,7 @@
 - **父级** — `collection` · `search`
 - **子级** — —
 - **设置** — —
-- **数据** — `results.filters` · `results.sort_by` · `filter_value.swatch` · `filter_value.image`
+- **数据** — `results.filters` · `results.sort_by` · `filter_value.swatch` · `filter_value.image` · `template.suffix`
 - **空状态** — 隐藏
 - **冲突** — —
 - **模块与优先级** — C03 · C04
@@ -1417,7 +1417,7 @@
 - **父级** — `footer-group`
 - **子级** — `_footer-menu` · `_footer-text` · `@app` · `custom-liquid`
 - **设置** — 分区或区块配色 `tone` (select) · 页脚邮件订阅 `newsletter` (checkbox) · 页脚 Instagram 链接 `instagram` (url) · 页脚 Facebook 链接 `facebook` (url) · 页脚 Youtube 链接 `youtube` (url) · 页脚 TikTok 链接 `tiktok` (url) · 页脚 X 链接 `x` (url) · 页脚 Pinterest 链接 `pinterest` (url) · 页脚 LinkedIn 链接 `linkedin` (url) · 页脚 WhatsApp 链接 `whatsapp` (url) · 在 Shop 上关注 `follow_shop` (checkbox) · 页脚布局 `footer_layout` (select)
-- **数据** — `section.settings.tone` · `section.settings.newsletter` · `section.settings.instagram` · `section.settings.facebook` · `section.settings.youtube` · `shop.name` · `shop.enabled_payment_types` · `shop.policies` · `section.settings.footer_layout` · `section.settings.tiktok` · `section.settings.x` · `section.settings.pinterest` · `section.settings.linkedin` · `section.settings.whatsapp` · `section.settings.follow_shop` · `shop.features.follow_on_shop?`
+- **数据** — `section.settings.tone` · `section.settings.newsletter` · `section.settings.instagram` · `section.settings.facebook` · `section.settings.youtube` · `shop.name` · `shop.enabled_payment_types` · `shop.policies` · `section.settings.footer_layout` · `section.settings.tiktok` · `section.settings.x` · `section.settings.pinterest` · `section.settings.linkedin` · `section.settings.whatsapp` · `section.settings.follow_shop` · `shop.features.follow_on_shop?` · `collections.all` · `collections` · `routes.collections_url`
 - **紧凑布局参考** — 260 px
 - **空状态** — 版权信息
 - **冲突** — —
@@ -1513,7 +1513,7 @@
 - **父级** — `header-group`
 - **子级** — `_announcement`
 - **设置** — 分区或区块配色 `tone` (select) · 导航菜单 `menu` (link_list) · 桌面菜单 `menu_style` (select) · 显示系列图片 `menu_picture` (checkbox) · 向上滚动时显示页头 `return_header` (checkbox) · 客户账户菜单 `account_menu` (link_list) · 页头标志 `logo` (image_picker) · 标志大小 `logo_size` (select) · 桌面页头搜索 `search_style` (select) · 桌面页头布局 `arrangement` (select) · 购物袋图标旁的文字 `cart_label` (checkbox)
-- **数据** — `section.settings.tone` · `section.settings.menu` · `section.settings.logo` · `collections.all` · `shop.name` · `cart.item_count` · `section.settings.search_style` · `shop.customer_accounts_enabled` · `localization.available_languages` · `localization.available_countries` · `shop.brand.logo` · `section.settings.arrangement` · `section.settings.cart_label` · `section.settings.account_menu` · `section.settings.logo_size` · `section.settings.menu_style` · `section.settings.menu_picture` · `section.settings.return_header`
+- **数据** — `section.settings.tone` · `section.settings.menu` · `section.settings.logo` · `collections.all` · `shop.name` · `cart.item_count` · `section.settings.search_style` · `shop.customer_accounts_enabled` · `localization.available_languages` · `localization.available_countries` · `shop.brand.logo` · `section.settings.arrangement` · `section.settings.cart_label` · `section.settings.account_menu` · `section.settings.logo_size` · `section.settings.menu_style` · `section.settings.menu_picture` · `section.settings.return_header` · `collections`
 - **紧凑布局参考** — 60 px
 - **空状态** — 店名与导航
 - **冲突** — —
@@ -1570,7 +1570,7 @@
 [`snippets/icon.liquid`](../core/theme/snippets/icon.liquid) · 在无障碍标签旁绘制图标
 
 - **页面与位置** — `*` · header · body · card
-- **父级** — `_product-card` · `_promise` · `add-ons` · `cart-body` · `cart-lines` · `choices` · `collection-tile` · `commerce-facts` · `delivery` · `featured-products` · `filters` · `footer` · `gallery` · `header` · `hero` · `localization` · `navigation` · `origin` · `predictive-search` · `product-form` · `rating` · `search-field` · `signup` · `stock`
+- **父级** — `_product-card` · `_promise` · `add-ons` · `cart-body` · `cart-lines` · `choices` · `collection-tile` · `commerce-facts` · `delivery` · `featured-products` · `filters` · `footer` · `gallery` · `header` · `hero` · `localization` · `navigation` · `origin` · `predictive-search` · `product-form` · `rating` · `search-field` · `signup` · `stock` · `article`
 - **子级** — —
 - **设置** — —
 - **数据** — —
@@ -1724,7 +1724,7 @@
 - **父级** — `header`
 - **子级** — —
 - **设置** — —
-- **数据** — `menu.links` · `link.object.featured_image`
+- **数据** — `menu.links` · `link.object.featured_image` · `routes.collections_url`
 - **空状态** — 隐藏
 - **冲突** — —
 - **模块与优先级** — A04 · B05
@@ -2344,14 +2344,14 @@
 
 ### 系列快捷入口
 
-[`sections/shortcuts.liquid`](../core/theme/sections/shortcuts.liquid) · 展示最多六个菜单链接或非空系列，窄屏下提供滚动按钮
+[`sections/shortcuts.liquid`](../core/theme/sections/shortcuts.liquid) · 展示菜单、自选系列或商品所属系列，可附加系列目录和博客入口
 
 - **页面与位置** — `*` · H2
 - **父级** — `*`
 - **子级** — —
-- **设置** — 分区或区块配色 `tone` (select) · 仅未搜索或无结果时显示 `empty_only` (checkbox) · 快捷入口样式 `link_style` (select) · 快捷入口菜单 `destinations` (link_list) · 上方留白 `space_above` (select) · 下方留白 `space_below` (select) · 内容宽度 `section_width` (select) · 文字对齐 `alignment` (select)
+- **设置** — 分区或区块配色 `tone` (select) · 仅未搜索或无结果时显示 `empty_only` (checkbox) · 快捷入口样式 `link_style` (select) · 快捷入口菜单 `destinations` (link_list) · 按链接顺序选择系列 `selection` (collection_list) · 仅使用指定入口 `selected_only` (checkbox) · 显示全部系列入口 `show_directory` (checkbox) · 指南页面 `guide_page` (page) · 本行博客 `journal` (blog) · 上方留白 `space_above` (select) · 下方留白 `space_below` (select) · 内容宽度 `section_width` (select) · 文字对齐 `alignment` (select)
 - **预设** — 系列快捷入口
-- **数据** — `section.settings.tone` · `collections` · `section.settings.empty_only` · `section.settings.link_style` · `section.settings.destinations`
+- **数据** — `section.settings.tone` · `collections` · `section.settings.empty_only` · `section.settings.link_style` · `section.settings.destinations` · `section.settings.guide_page` · `section.settings.selection` · `section.settings.selected_only` · `section.settings.journal` · `section.settings.show_directory` · `routes.collections_url` · `product.collections` · `request.path`
 - **紧凑布局参考** — 44 px
 - **空状态** — 隐藏
 - **冲突** — —
@@ -2507,7 +2507,7 @@
 [`snippets/storefront.liquid`](../core/theme/snippets/storefront.liquid) · 开店前欢迎访客
 
 - **页面与位置** — `*` · H1
-- **父级** — `blog` · `hero` · `password` · `picture-text`
+- **父级** — `hero` · `password` · `picture-text`
 - **子级** — —
 - **设置** — —
 - **数据** — —

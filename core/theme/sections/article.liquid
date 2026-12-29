@@ -1,10 +1,21 @@
 <div class="region" data-editorial data-tone="{{ section.settings.tone }}"{% render 'section-layout', above: section.settings.space_above, below: section.settings.space_below, width: section.settings.section_width, alignment: section.settings.alignment, reading: true %}>
   <article class="wrap reading">
-    <a href="{{ blog.url }}">{{ blog.title | escape }}</a>
+    <a href="{{ blog.url | escape }}">{{ blog.title | escape }}</a>
     <h1>{{ article.title | escape }}</h1>
     {% render 'byline', post: article, author: section.settings.show_author %}
-    {% if article.image %}{{ article.image | image_url: width: 1520 | image_tag }}{% endif %}
+    {% if article.image %}
+      {{ article.image | image_url: width: 1520 | image_tag: widths: '320, 480, 640, 760, 1024, 1520', sizes: '(min-width: 820px) 760px, 93vw' }}
+    {% endif %}
     {% render 'prose', content: article.content %}
+    <nav class="article-links" aria-label="{{ 'browse.articles' | t | escape }}">
+      <a href="{{ blog.url | escape }}">{{ blog.title | escape }}</a>
+      {% if blog.previous_article %}
+        <a rel="prev" href="{{ blog.previous_article.url | escape }}">{% render 'icon', name: 'arrow' %}{{ blog.previous_article.title | escape }}</a>
+      {% endif %}
+      {% if blog.next_article %}
+        <a rel="next" href="{{ blog.next_article.url | escape }}">{{ blog.next_article.title | escape }}{% render 'icon', name: 'arrow' %}</a>
+      {% endif %}
+    </nav>
     {% if blog.comments_enabled? %}
       <h2 class="comments-title">{{ 'forms.comments' | t }}</h2>
       {% paginate article.comments by 10 %}

@@ -1,0 +1,35 @@
+{
+  "sections": {
+    "main": {
+      "type": "article",
+      "settings": {}
+    },
+    "edit": {
+      "type": "featured-products",
+      "settings": {
+        "product_limit": 4,
+        "curated_only": true
+      },
+      "blocks": {
+        "card": {
+          "type": "_product-card",
+          "static": true,
+          "settings": {}
+        }
+      }
+    },
+    "links": {
+      "type": "shortcuts",
+      "settings": {
+        "link_style": "wrap",
+        "show_directory": true,
+        "selected_only": true
+      }
+    }
+  },
+  "order": [
+    "main",
+    "edit",
+    "links"
+  ]
+}

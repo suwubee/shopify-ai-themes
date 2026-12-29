@@ -37,7 +37,9 @@
     "start_after": "section.settings.start_after",
     "rail": "section.settings.rail",
     "empty_only": "section.settings.empty_only",
-    "shelf_layout": "section.settings.shelf_layout"
+    "shelf_layout": "section.settings.shelf_layout",
+    "curated_only": "section.settings.curated_only",
+    "reference": "article.metafields.custom.featured_collection"
   },
   "requires": {
     "all": [

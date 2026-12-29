@@ -70,6 +70,7 @@ function entryFor({ id, kind }, field, value, pictures) {
   const example = examples[id]
   const data = { ...example?.settings, ...sample[id] }
   if (['hero', 'picture-text', '_slide', '_column', '_step'].includes(id)) data.image = image
+  if (id === 'featured-products' && field === 'curated_only') data.collection = null
   if (id === 'header') data.logo = image
   if (id === 'video') Object.assign(data, { film: null, external_film: 'https://vimeo.com/123456', poster: image })
   const child = children[id]

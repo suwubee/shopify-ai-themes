@@ -549,22 +549,22 @@
         "en": "Category shortcuts",
         "zh": "分类捷径"
       },
-      "slot": "H2 / directory",
+      "slot": "H2 / directory / guide / product",
       "route": "Theme",
       "status": "built",
       "rule": {
-        "en": "Use populated collections and a way to browse the rest.",
-        "zh": "只列有商品的系列，留一个浏览其余分类的入口。"
+        "en": "Prefer menu links or chosen collections. On product pages, use real memberships and provide a directory link.",
+        "zh": "优先使用指定菜单或系列。商品页自动读取真实所属系列，可添加系列总览入口。"
       },
       "components": [
         "shortcuts",
         "collection-tiles"
       ],
-      "slotZh": "H2 或系列总览",
+      "slotZh": "H2、系列总览、指南或商品页",
       "onByDefault": true,
       "fill": {
-        "en": "Available collections",
-        "zh": "有商品的系列"
+        "en": "Menu, populated collections or product memberships. Optional page, directory and blog.",
+        "zh": "菜单、有商品的系列或商品所属系列，可附加页面、系列目录和博客。"
       }
     },
     "B04": {
@@ -3993,7 +3993,12 @@
         "article_content": "article.content",
         "show_author": "section.settings.show_author",
         "moderation": "blog.moderated?",
-        "publication": "article.published_at"
+        "publication": "article.published_at",
+        "previous": "blog.previous_article",
+        "next": "blog.next_article",
+        "blog_url": "blog.url",
+        "blog_title": "blog.title",
+        "image": "article.image"
       },
       "requires": {
         "all": []
@@ -6276,7 +6281,9 @@
         "listing_space": "section.settings.listing_space",
         "count": "collection.products_count",
         "catalog_label": "section.settings.catalog_label",
-        "catalog_size": "collection.all_products_count"
+        "catalog_size": "collection.all_products_count",
+        "guide_first": "section.settings.guide_first",
+        "page": "current_page"
       },
       "requires": {
         "all": []
@@ -6356,6 +6363,13 @@
             ],
             "info": "t:help.tone",
             "default": "page"
+          },
+          {
+            "type": "checkbox",
+            "id": "guide_first",
+            "label": "t:fields.guide_first",
+            "info": "t:help.guide_first",
+            "default": false
           },
           {
             "type": "text",
@@ -9019,7 +9033,9 @@
         "start_after": "section.settings.start_after",
         "rail": "section.settings.rail",
         "empty_only": "section.settings.empty_only",
-        "shelf_layout": "section.settings.shelf_layout"
+        "shelf_layout": "section.settings.shelf_layout",
+        "curated_only": "section.settings.curated_only",
+        "reference": "article.metafields.custom.featured_collection"
       },
       "requires": {
         "all": [
@@ -9112,6 +9128,13 @@
             "id": "collection",
             "label": "t:fields.collection",
             "info": "t:help.collection"
+          },
+          {
+            "type": "checkbox",
+            "id": "curated_only",
+            "label": "t:fields.curated_only",
+            "info": "t:help.curated_only",
+            "default": false
           },
           {
             "type": "range",
@@ -9307,7 +9330,8 @@
         "results_filters": "results.filters",
         "sort": "results.sort_by",
         "samples": "filter_value.swatch",
-        "image": "filter_value.image"
+        "image": "filter_value.image",
+        "view": "template.suffix"
       },
       "requires": {
         "all": []
@@ -9381,7 +9405,10 @@
         "linkedin": "section.settings.linkedin",
         "whatsapp": "section.settings.whatsapp",
         "follow_shop": "section.settings.follow_shop",
-        "follow": "shop.features.follow_on_shop?"
+        "follow": "shop.features.follow_on_shop?",
+        "catalog": "collections.all",
+        "collections": "collections",
+        "directory": "routes.collections_url"
       },
       "requires": {
         "all": []
@@ -10051,7 +10078,8 @@
         "logo_size": "section.settings.logo_size",
         "menu_style": "section.settings.menu_style",
         "menu_picture": "section.settings.menu_picture",
-        "return_header": "section.settings.return_header"
+        "return_header": "section.settings.return_header",
+        "collections": "collections"
       },
       "requires": {
         "all": []
@@ -10651,7 +10679,8 @@
         "rating",
         "search-field",
         "signup",
-        "stock"
+        "stock",
+        "article"
       ],
       "children": [],
       "sources": {},
@@ -11423,7 +11452,8 @@
       "children": [],
       "sources": {
         "links": "menu.links",
-        "picture": "link.object.featured_image"
+        "picture": "link.object.featured_image",
+        "directory": "routes.collections_url"
       },
       "requires": {
         "all": []
@@ -15039,7 +15069,7 @@
     {
       "kind": "section",
       "id": "shortcuts",
-      "purpose": "Show up to six menu links or populated collections with scroll controls on narrow screens",
+      "purpose": "Link to a menu, chosen collections or product memberships, with optional directory and blog links",
       "aliases": {
         "en": [
           "Collection links"
@@ -15068,7 +15098,15 @@
         "collections": "collections",
         "empty_only": "section.settings.empty_only",
         "link_style": "section.settings.link_style",
-        "destinations": "section.settings.destinations"
+        "destinations": "section.settings.destinations",
+        "guide_page": "section.settings.guide_page",
+        "selection": "section.settings.selection",
+        "selected_only": "section.settings.selected_only",
+        "journal": "section.settings.journal",
+        "show_directory": "section.settings.show_directory",
+        "directory": "routes.collections_url",
+        "membership": "product.collections",
+        "path": "request.path"
       },
       "requires": {
         "all": []
@@ -15173,6 +15211,10 @@
               {
                 "value": "pills",
                 "label": "t:choices.link_style_pills"
+              },
+              {
+                "value": "wrap",
+                "label": "t:choices.link_style_wrap"
               }
             ]
           },
@@ -15181,6 +15223,39 @@
             "id": "destinations",
             "label": "t:fields.destinations",
             "info": "t:help.destinations"
+          },
+          {
+            "type": "collection_list",
+            "id": "selection",
+            "label": "t:fields.shortcut_selection",
+            "info": "t:help.shortcut_selection",
+            "limit": 6
+          },
+          {
+            "type": "checkbox",
+            "id": "selected_only",
+            "label": "t:fields.selected_only",
+            "info": "t:help.selected_only",
+            "default": false
+          },
+          {
+            "type": "checkbox",
+            "id": "show_directory",
+            "label": "t:fields.show_directory",
+            "info": "t:help.show_directory",
+            "default": false
+          },
+          {
+            "type": "page",
+            "id": "guide_page",
+            "label": "t:fields.guide_page",
+            "info": "t:help.guide_page"
+          },
+          {
+            "type": "blog",
+            "id": "journal",
+            "label": "t:fields.journal",
+            "info": "t:help.shortcut_journal"
           },
           {
             "type": "select",
@@ -16266,7 +16341,6 @@
         "*"
       ],
       "parents": [
-        "blog",
         "hero",
         "password",
         "picture-text"
@@ -17366,8 +17440,8 @@
         "second_line": "Adds an emphasised line below the main banner heading.",
         "arrangement": "Places category links beside the logo or in a row below the search field.",
         "cart_label": "Adds the cart name beside the bag in the desktop header.",
-        "link_style": "Show these links as text, category pictures or tinted pills in the shortcut row.",
-        "destinations": "Use links for occasions or budgets. Leave blank to show collections with products in this row.",
+        "link_style": "Wrap links to keep every destination visible on phones, or use a scrolling row.",
+        "destinations": "A menu takes priority over the collection list. Up to six distinct links appear.",
         "shelf_layout": "Show a grid, compact list or two large pictures with a closing link. Turn off scrolling for lists and pairs.",
         "footer_layout": "Choose columns for menus and contact details or a short sign-off above the footer links.",
         "spec_count": "Compare and Summary cards show up to three short values from custom.key_spec. The product page uses the first. Include units.",
@@ -17402,7 +17476,14 @@
         "featured_item": "Show the product here. Gift cards and products needing app input open their product page. Marked products use the theme’s personalisation field here when configured.",
         "custom_liquid": "Shows here as entered. Use trusted code only. Check headings, keyboard access and privacy before publishing.",
         "large_cards": "Use four columns on wide screens and request photos sized for those columns.",
-        "catalog_label": "Optional title for the full catalog. Other collections keep their own titles."
+        "catalog_label": "Optional title for the full catalog. Other collections keep their own titles.",
+        "guide_page": "Link directly to a published page, such as a guide or size chart.",
+        "shortcut_selection": "Reorder up to six collections. Without a selection, product pages use their own collections and other pages use the catalog.",
+        "selected_only": "Turn off automatic collection links. The directory and blog links still work.",
+        "show_directory": "Include a link to the directory when there are populated collections.",
+        "shortcut_journal": "Link to a blog with published articles.",
+        "curated_only": "Use a selected collection instead of filling gaps from the catalog. On articles, a custom.featured_collection reference takes priority.",
+        "guide_first": "Start the first page with the collection description and a shortcut to the product list."
       },
       "groups": {
         "colors": "Colours",
@@ -17490,7 +17571,8 @@
         "arrange_compact": "Compact",
         "arrange_roomy": "Roomy",
         "cart_drawer": "Drawer",
-        "cart_page": "Cart page"
+        "cart_page": "Cart page",
+        "link_style_wrap": "Wrap to new lines"
       },
       "fields": {
         "milestone_year": "Year",
@@ -17660,7 +17742,13 @@
         "featured_item": "Product to sell here",
         "custom_liquid": "Custom Liquid code",
         "large_cards": "Large product cards",
-        "catalog_label": "All products heading"
+        "catalog_label": "All products heading",
+        "guide_page": "Guide page",
+        "shortcut_selection": "Collections in link order",
+        "selected_only": "Only use chosen destinations",
+        "show_directory": "Link to all collections",
+        "curated_only": "Require a chosen collection",
+        "guide_first": "Show description before products"
       },
       "components": {
         "404": "Page not found",
@@ -17903,8 +17991,8 @@
         "second_line": "在主横幅标题下方添加一行强调文字。",
         "arrangement": "将分类链接放在标志旁或搜索框下方的一行。",
         "cart_label": "在桌面页头的购物袋图标旁显示购物车名称。",
-        "link_style": "快捷入口栏可显示文字、分类商品图或轮换浅色的胶囊按钮。",
-        "destinations": "在快捷入口栏链接到场合或预算分类。留空展示有商品的系列。",
+        "link_style": "自动换行可让手机用户看到全部入口，也可以选择横向滚动。",
+        "destinations": "菜单优先于所选系列，最多显示六个不同的链接。",
         "shelf_layout": "在货架内展示网格、紧凑列表或双图加末尾链接。列表与双图模式请关闭滚动。",
         "footer_layout": "选择分栏展示菜单与联系信息，或在页脚链接上方显示简短寄语。",
         "spec_count": "对比和简洁模式在卡片上显示 custom.key_spec 中最多三项短参数。商品页使用第一项，请注明单位。",
@@ -17939,7 +18027,14 @@
         "featured_item": "在本节展示商品。礼品卡和需要应用收集信息的商品会打开商品页。已设置主题定制文字时，标记的商品可在此填写。",
         "custom_liquid": "在此处显示代码输出。仅使用可信代码。发布前检查标题、键盘操作与隐私。",
         "large_cards": "宽屏使用四列，商品图片按对应列宽加载。",
-        "catalog_label": "选填，仅应用于全部商品页，其他系列保留原标题。"
+        "catalog_label": "选填，仅应用于全部商品页，其他系列保留原标题。",
+        "guide_page": "直接链接到已发布的页面，例如选购指南或尺码表。",
+        "shortcut_selection": "可选择并排序最多六个系列。留空时，商品页使用该商品所属系列，其他页面从目录中选择。",
+        "selected_only": "停用自动选取系列。全部系列入口和博客链接仍可单独启用。",
+        "show_directory": "有包含商品的系列时显示系列目录入口。",
+        "shortcut_journal": "链接至有已发布文章的博客。",
+        "curated_only": "未指定系列时不从目录补充商品。文章优先使用 custom.featured_collection 系列引用。",
+        "guide_first": "在第一页的商品列表前显示系列介绍，并提供跳转至商品的快捷链接。"
       },
       "groups": {
         "colors": "颜色",
@@ -18027,7 +18122,8 @@
         "arrange_compact": "紧凑",
         "arrange_roomy": "宽松",
         "cart_drawer": "抽屉",
-        "cart_page": "购物车页面"
+        "cart_page": "购物车页面",
+        "link_style_wrap": "自动换行"
       },
       "fields": {
         "milestone_year": "年份",
@@ -18197,7 +18293,13 @@
         "featured_item": "要展示的商品",
         "custom_liquid": "自定义 Liquid 代码",
         "large_cards": "大号商品卡片",
-        "catalog_label": "全部商品页标题"
+        "catalog_label": "全部商品页标题",
+        "guide_page": "指南页面",
+        "shortcut_selection": "按链接顺序选择系列",
+        "selected_only": "仅使用指定入口",
+        "show_directory": "显示全部系列入口",
+        "curated_only": "仅展示指定系列",
+        "guide_first": "商品前显示系列说明"
       },
       "components": {
         "404": "找不到页面",

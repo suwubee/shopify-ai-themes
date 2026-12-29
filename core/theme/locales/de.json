@@ -214,7 +214,9 @@
     "pages": "Seiten",
     "previous": "Zurück",
     "more": "Mehr laden",
-    "clear_search": "Suche löschen"
+    "clear_search": "Suche löschen",
+    "all_collections": "Alle Kollektionen",
+    "jump": "Zu den Produkten"
   },
   "forms": {
     "comments": "Kommentare",

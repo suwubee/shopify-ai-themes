@@ -1,7 +1,13 @@
 {% liquid
   assign index = section.index | default: 1
   assign shelf = section.settings.collection
-  if shelf == blank
+  if section.settings.curated_only and request.page_type == 'article'
+    assign reference = article.metafields.custom.featured_collection
+    if reference.type == 'collection_reference' and reference.value != blank
+      assign shelf = reference.value
+    endif
+  endif
+  if shelf == blank and section.settings.curated_only == false
     capture choice
       render 'catalog'
     endcapture
@@ -56,7 +62,7 @@
             </shelf-controls>
           {% endif %}
           {% assign last_shown = start_after | plus: section.settings.product_limit %}
-          {% if count > last_shown and section.settings.shelf_layout != 'pair' %}
+          {% if section.settings.curated_only or count > last_shown and section.settings.shelf_layout != 'pair' %}
             <a href="{{ shelf.url }}">{{ 'shelf.all' | t }} {% render 'icon', name: 'arrow' %}</a>
           {% endif %}
         </div>
@@ -148,6 +154,13 @@
       "id": "collection",
       "label": "t:fields.collection",
       "info": "t:help.collection"
+    },
+    {
+      "type": "checkbox",
+      "id": "curated_only",
+      "label": "t:fields.curated_only",
+      "info": "t:help.curated_only",
+      "default": false
     },
     {
       "type": "range",

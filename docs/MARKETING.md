@@ -143,7 +143,7 @@ Update related readings together. If the source cannot guarantee a coherent snap
 | A10 | Newsletter signup | Footer / password | Theme | Show purpose and unsubscribe route. Collect a voluntary signup. Delivery is separate. |
 | B01 | Shoppable lead | H1 | Theme | Link one available product or range. Direct add needs a fully specified item. |
 | B02 | Split scene | H1 / feature | Theme | Pair a licensed scene with the pictured item. Share the lead action. |
-| B03 | Category shortcuts | H2 / directory | Theme | Use populated collections and a way to browse the rest. |
+| B03 | Category shortcuts | H2 / directory / guide / product | Theme | Prefer menu links or chosen collections. On product pages, use real memberships and provide a directory link. |
 | B04 | Shop by task | H2 | Theme | Map each task to a relevant collection or filter. Start with three. |
 | B05 | Shop by budget | H2 | Theme | Link current local prices. Test whether the upper bound is included. |
 | B06 | Top five | H5 | Data | Rank net units for one market and period. Show fewer if needed. |

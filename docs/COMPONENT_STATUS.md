@@ -17,7 +17,7 @@ Generated from the registry. Defaults describe core placements. Data requirement
 | A10 | Newsletter signup | newsletter, signup | Footer / password | Yes | Enable footer or launch signup, or supply a signup title |
 | B01 | Shoppable lead | hero, quick-action | H1 | Yes | Catalog or a selected product |
 | B02 | Split scene | hero | H1 / feature | Yes | Lead picture and collection |
-| B03 | Category shortcuts | shortcuts, collection-tiles | H2 / directory | Yes | Available collections |
+| B03 | Category shortcuts | shortcuts, collection-tiles | H2 / directory / guide / product | Yes | Menu, populated collections or product memberships. Optional page, directory and blog. |
 | B04 | Shop by task | gift-finder | H2 | No | Task and collection links |
 | B05 | Shop by budget | navigation, shortcuts | H2 | No | Menu links to actual price filters |
 | B06 | Top five | ranking | H5 | No | Sales-ordered collection, country, period and basis |

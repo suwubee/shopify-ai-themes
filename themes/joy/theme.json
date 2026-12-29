@@ -169,6 +169,10 @@
             }
           }
         },
+        "journal": {
+          "type": "article-row",
+          "settings": {}
+        },
         "more": {
           "type": "featured-products",
           "settings": {
@@ -196,6 +200,7 @@
         "lead",
         "links",
         "shelf",
+        "journal",
         "more",
         "services"
       ]

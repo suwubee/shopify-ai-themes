@@ -132,8 +132,8 @@
     "second_line": "在主横幅标题下方添加一行强调文字。",
     "arrangement": "将分类链接放在标志旁或搜索框下方的一行。",
     "cart_label": "在桌面页头的购物袋图标旁显示购物车名称。",
-    "link_style": "快捷入口栏可显示文字、分类商品图或轮换浅色的胶囊按钮。",
-    "destinations": "在快捷入口栏链接到场合或预算分类。留空展示有商品的系列。",
+    "link_style": "自动换行可让手机用户看到全部入口，也可以选择横向滚动。",
+    "destinations": "菜单优先于所选系列，最多显示六个不同的链接。",
     "shelf_layout": "在货架内展示网格、紧凑列表或双图加末尾链接。列表与双图模式请关闭滚动。",
     "footer_layout": "选择分栏展示菜单与联系信息，或在页脚链接上方显示简短寄语。",
     "spec_count": "对比和简洁模式在卡片上显示 custom.key_spec 中最多三项短参数。商品页使用第一项，请注明单位。",
@@ -168,7 +168,14 @@
     "featured_item": "在本节展示商品。礼品卡和需要应用收集信息的商品会打开商品页。已设置主题定制文字时，标记的商品可在此填写。",
     "custom_liquid": "在此处显示代码输出。仅使用可信代码。发布前检查标题、键盘操作与隐私。",
     "large_cards": "宽屏使用四列，商品图片按对应列宽加载。",
-    "catalog_label": "选填，仅应用于全部商品页，其他系列保留原标题。"
+    "catalog_label": "选填，仅应用于全部商品页，其他系列保留原标题。",
+    "guide_page": "直接链接到已发布的页面，例如选购指南或尺码表。",
+    "shortcut_selection": "可选择并排序最多六个系列。留空时，商品页使用该商品所属系列，其他页面从目录中选择。",
+    "selected_only": "停用自动选取系列。全部系列入口和博客链接仍可单独启用。",
+    "show_directory": "有包含商品的系列时显示系列目录入口。",
+    "shortcut_journal": "链接至有已发布文章的博客。",
+    "curated_only": "未指定系列时不从目录补充商品。文章优先使用 custom.featured_collection 系列引用。",
+    "guide_first": "在第一页的商品列表前显示系列介绍，并提供跳转至商品的快捷链接。"
   },
   "groups": {
     "colors": "颜色",
@@ -256,7 +263,8 @@
     "arrange_compact": "紧凑",
     "arrange_roomy": "宽松",
     "cart_drawer": "抽屉",
-    "cart_page": "购物车页面"
+    "cart_page": "购物车页面",
+    "link_style_wrap": "自动换行"
   },
   "fields": {
     "milestone_year": "年份",
@@ -426,7 +434,13 @@
     "featured_item": "要展示的商品",
     "custom_liquid": "自定义 Liquid 代码",
     "large_cards": "大号商品卡片",
-    "catalog_label": "全部商品页标题"
+    "catalog_label": "全部商品页标题",
+    "guide_page": "指南页面",
+    "shortcut_selection": "按链接顺序选择系列",
+    "selected_only": "仅使用指定入口",
+    "show_directory": "显示全部系列入口",
+    "curated_only": "仅展示指定系列",
+    "guide_first": "商品前显示系列说明"
   },
   "components": {
     "timeline": "品牌历程",
