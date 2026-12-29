@@ -1,3 +1,5 @@
+const replayLimit = 5
+
 class BrowseResults extends HTMLElement {
   connectedCallback() {
     this.events?.abort()
@@ -83,7 +85,11 @@ class BrowseResults extends HTMLElement {
     }, { signal })
     this.addEventListener('click', event => {
       const next = event.target.closest('[data-next]')
-      if (!next || event.ctrlKey || event.metaKey || event.shiftKey) return
+      if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+      if (!next) {
+        if (this.pages > replayLimit && event.button === 0) this.rememberCard(event.target)
+        return
+      }
       event.preventDefault()
       this.load(next)
     }, { signal })
@@ -91,17 +97,37 @@ class BrowseResults extends HTMLElement {
     // follow the current page's next links to obtain fresh prices and stock.
     if (this.initialized) return
     this.initialized = true
+    this.startUrl = location.href
+    this.pageUrls = new WeakMap()
     const state = history.state?.listing
     this.pages = 0
     const age = Date.now() - state?.savedAt
     if (state?.url === location.href && performance.getEntriesByType('navigation')[0]?.type === 'back_forward' &&
-        age >= 0 && age < 600000 && Number.isInteger(state.pages) && state.pages > 0 && state.pages <= 5) {
-      this.restore(state)
+        age >= 0 && age < 600000) {
+      if (state.card && Number.isFinite(state.top)) {
+        this.save(0)
+        window.addEventListener('pageshow', () => requestAnimationFrame(() => {
+          const item = [...this.querySelectorAll('.grid [data-result]')].find(el => el.dataset.result === state.card)
+          if (item) scrollBy(0, item.getBoundingClientRect().top - state.top)
+        }), { once: true, signal })
+      } else if (Number.isInteger(state.pages) && state.pages > 0 && state.pages <= replayLimit) {
+        this.restore(state)
+      }
     } else if (state) this.save(0)
   }
 
+  // Beyond the replay budget, return to the card's native page in one request.
+  rememberCard(target) {
+    const item = target.closest('a[href]:not([target]):not([download])')?.closest('.grid [data-result]')
+    if (!item) return
+    const url = this.pageUrls.get(item) || this.startUrl
+    if (url.length > 1024 || new URL(url).origin !== location.origin) return
+    const listing = { url, savedAt: Date.now(), card: item.dataset.result, top: item.getBoundingClientRect().top }
+    history.replaceState({ ...history.state, listing }, '', url)
+  }
+
   save(pages) {
-    const listing = pages && pages <= 5 && location.href.length <= 1024
+    const listing = pages && pages <= replayLimit && location.href.length <= 1024
       ? { url: location.href, pages, savedAt: Date.now(), y: scrollY }
       : null
     history.replaceState({ ...history.state, listing }, '')
@@ -122,6 +148,8 @@ class BrowseResults extends HTMLElement {
     link.setAttribute('aria-busy', 'true')
     try {
       const url = new URL(link.href)
+      url.searchParams.delete('section_id')
+      const pageUrl = url.href
       url.searchParams.set('section_id', this.dataset.section)
       const response = await fetch(url, { signal: this.events.signal })
       if (!response.ok) throw Error()
@@ -131,6 +159,7 @@ class BrowseResults extends HTMLElement {
       const grid = this.querySelector('.grid')
       const seen = new Set([...grid.children].map(item => item.dataset.result).filter(Boolean))
       for (const item of [...incoming.children]) {
+        this.pageUrls.set(item, pageUrl)
         const key = item.dataset.result
         if (key && seen.has(key)) item.remove()
         else seen.add(key)

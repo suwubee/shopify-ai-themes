@@ -92,6 +92,41 @@ versions(({ name, serve, renderer }) => {
     assert.equal(await page.locator('.grid .card').count(), 12)
   })
 
+  test('deep lists return to the selected card without replaying every earlier page', async t => {
+    const { page } = await visit(t, '/collections/all?sort_by=price-ascending', { fixture: 'large', prefix: '/fr' })
+    await page.setViewportSize({ width: 375, height: 812 })
+    const cards = page.locator('browse-results .grid [data-result]')
+    for (let i = 1; i <= 9; i++) {
+      await page.click('[data-next]')
+      await cards.nth(i * 12).waitFor()
+    }
+    // Scroll back to a card from page nine after loading page ten.
+    const card = cards.nth(101)
+    const id = await card.getAttribute('data-result')
+    await card.evaluate(el => el.scrollIntoView({ block: 'center' }))
+    const before = (await card.boundingBox()).y
+    await card.locator('.card-link').click()
+    await page.waitForURL(/products/)
+    let requests = 0
+    page.on('request', req => { if (new URL(req.url()).searchParams.has('section_id')) requests++ })
+    await page.goBack()
+    const url = new URL(page.url())
+    assert.equal(url.pathname, '/fr/collections/all')
+    assert.equal(url.searchParams.get('sort_by'), 'price-ascending')
+    assert.equal(url.searchParams.get('page'), '9')
+    const restored = page.locator(`[data-result="${id}"]`)
+    await page.waitForFunction(([key, top]) => {
+      const row = document.querySelector(`[data-result="${key}"]`)
+      return row && Math.abs(row.getBoundingClientRect().top - top) < 3
+    }, [id, before])
+    assert.ok(await restored.isVisible())
+    assert.equal(requests, 0)
+    assert.equal(await page.evaluate(() => history.state.listing), null)
+    await page.click('[data-next]')
+    await cards.nth(23).waitFor()
+  })
+
+
   test('F5 organization logo and collection-aware product breadcrumbs', () => {
     const records = view => [...view.render().matchAll(/<script type="application\/ld\+json">([^]*?)<\/script>/g)].map(m => JSON.parse(m[1]))
     const view = renderer()
