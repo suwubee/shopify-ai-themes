@@ -96,6 +96,10 @@
     {% if artwork != blank %}
       {{ artwork }}
     {% elsif photo != blank %}
+      {% if section.settings.image == blank and fallback == false %}
+        {% assign ratio = photo.aspect_ratio | default: 1 %}
+        {% if ratio < 1 %}{% assign fallback = true %}{% endif %}
+      {% endif %}
       {% if fallback %}<div class="hero-item">{% endif %}
       {{ photo | image_url: width: 1680 | image_tag: widths: '400, 800, 1200, 1680', sizes: '(min-width: 760px) 60vw, 100vw', loading: loading, fetchpriority: priority }}
       {% if fallback %}</div>{% endif %}

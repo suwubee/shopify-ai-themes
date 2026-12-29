@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Fixed quoted font family names on uploaded themes. Portrait collection images used automatically in a hero keep their proportions.
+- Added FAQ and About page views, native blog topics, collection directory sorting, richer search results and a recovery search on missing pages.
+- Refined Joy product prices, Market short searches and keyboard focus, and Trail price alignment and wrapping headings.
 - Added guide pages, collection guides and shoppable articles to the shared theme. The shortcut row accepts ordered collections, a guide page, a blog and a directory link. Product pages can show their own collections.
 - Added a responsive journal row to the home page, adjacent article links and collection directory fallbacks for shops without a configured menu. Single posts and posts without covers use the space available.
 - Added phone and desktop coverage for the new templates, including translated links, empty collections, portrait photos and unconfigured article shelves.

@@ -11,7 +11,7 @@
 ### 全站
 
 - **announcement · 导航前** — [公告](#block-_announcement)
-- **body · 正文** — [页面未找到](#section-404) · [主题区块](#section-_blocks) · [图文栏](#block-_column) · [品牌里程碑](#block-_milestone) · [推广幻灯片](#block-_slide) · [文章预览](#snippet-article-card) · [最新文章](#section-article-row) · [文章](#section-article) · [自定义 Liquid 区块](#block-custom-liquid) · [博客](#section-blog) · [按钮](#block-button) · [发布日期](#snippet-byline) · [默认货架](#snippet-catalog) · [系列预览](#snippet-collection-tile) · [系列图块](#section-collection-tiles) · [等宽分栏](#section-columns) · [联系表单](#section-contact) · [自定义内容](#section-content) · [自定义 Liquid](#section-custom-liquid) · [推荐单品](#section-featured-product) · [组合](#block-group) · [标题](#block-heading) · [图标](#snippet-icon) · [图片](#block-image) · [系列列表](#section-list-collections) · [留言字段](#snippet-message-fields) · [页面](#section-page) · [密码](#section-password) · [图文并排](#section-picture-text) · [编辑器示意图](#snippet-placeholders) · [富文本](#snippet-prose) · [区段间距和宽度](#snippet-section-layout) · [手动轮播](#section-slideshow) · [图文和按钮](#snippet-story-copy) · [文字](#block-text) · [主题配图](#snippet-theme-media) · [品牌历程](#block-timeline)
+- **body · 正文** — [页面未找到](#section-404) · [主题区块](#section-_blocks) · [图文栏](#block-_column) · [品牌里程碑](#block-_milestone) · [推广幻灯片](#block-_slide) · [文章预览](#snippet-article-card) · [最新文章](#section-article-row) · [文章](#section-article) · [自定义 Liquid 区块](#block-custom-liquid) · [博客话题](#snippet-blog-topics) · [博客](#section-blog) · [按钮](#block-button) · [发布日期](#snippet-byline) · [默认货架](#snippet-catalog) · [系列预览](#snippet-collection-tile) · [系列图块](#section-collection-tiles) · [等宽分栏](#section-columns) · [联系表单](#section-contact) · [自定义内容](#section-content) · [自定义 Liquid](#section-custom-liquid) · [推荐单品](#section-featured-product) · [组合](#block-group) · [标题](#block-heading) · [图标](#snippet-icon) · [图片](#block-image) · [系列列表](#section-list-collections) · [留言字段](#snippet-message-fields) · [页面](#section-page) · [密码](#section-password) · [图文并排](#section-picture-text) · [编辑器示意图](#snippet-placeholders) · [富文本](#snippet-prose) · [区段间距和宽度](#snippet-section-layout) · [手动轮播](#section-slideshow) · [图文和按钮](#snippet-story-copy) · [文字](#block-text) · [主题配图](#snippet-theme-media) · [品牌历程](#block-timeline)
 - **footer · 正文之后** — [页脚菜单](#block-_footer-menu) · [联系信息](#block-_footer-text) · [内置品牌资料](#snippet-brand-defaults) · [内置导航](#snippet-brand-navigation) · [分隔线](#snippet-divider) · [店铺页脚](#section-footer) · [国家与语言](#snippet-localization) · [邮件订阅](#block-newsletter) · [邮件注册](#snippet-signup)
 - **header · 导航** — [内置品牌资料](#snippet-brand-defaults) · [内置导航](#snippet-brand-navigation) · [店铺页头](#section-header) · [图标](#snippet-icon) · [国家与语言](#snippet-localization) · [品牌标记](#snippet-mark) · [主菜单](#snippet-navigation) · [搜索商品](#snippet-search-field)
 - **layout · 文档头部** — [内置品牌资料](#snippet-brand-defaults) · [搜索与分享](#snippet-head) · [主题配色和尺寸](#snippet-theme-tokens)
@@ -58,8 +58,8 @@
 
 - `*` — [公告](#block-_announcement) · [选礼选项](#block-_answer) · [主题区块](#section-_blocks) · [图文栏](#block-_column) · [页脚菜单](#block-_footer-menu) · [联系信息](#block-_footer-text) · [购物车包邮进度条](#block-_free-shipping) · [品牌里程碑](#block-_milestone) · [商品卡片](#block-_product-card) · [承诺](#block-_promise) · [问题与答案](#block-_question) · [推广幻灯片](#block-_slide) · [操作步骤](#block-_step) · [关联商品](#snippet-add-ons) · [文章预览](#snippet-article-card) · [最新文章](#section-article-row) · [商品标签](#snippet-badge) · [前后对照](#block-before-after) · [优惠码](#block-coupon) · [自定义 Liquid 区块](#block-custom-liquid) · [内置品牌资料](#snippet-brand-defaults) · [内置导航](#snippet-brand-navigation) · [按钮](#block-button) · [加入购物车](#snippet-buy-button) · [发布日期](#snippet-byline) · [活动时段](#snippet-campaign) · [购物车内容](#snippet-cart-body) · [购物车抽屉](#section-cart-drawer) · [购物车商品](#snippet-cart-lines) · [订单合计](#snippet-cart-summary) · [默认货架](#snippet-catalog) · [规格选项](#snippet-choices) · [系列预览](#snippet-collection-tile) · [系列图块](#section-collection-tiles) · [等宽分栏](#section-columns) · [交易信息](#snippet-commerce-facts) · [对比](#block-comparison) · [联系表单](#section-contact) · [自定义内容](#section-content) · [优惠码](#section-coupon) · [自定义 Liquid](#section-custom-liquid) · [真实活动倒计时](#block-deadline) · [分隔线](#snippet-divider) · [常见问题](#block-faq) · [推荐单品](#section-featured-product) · [精选商品](#section-featured-products) · [筛选](#snippet-filters) · [店铺页脚](#section-footer) · [图库](#snippet-gallery) · [选礼助手](#section-gift-finder) · [组合](#block-group) · [搜索与分享](#snippet-head) · [店铺页头](#section-header) · [标题](#block-heading) · [图标](#snippet-icon) · [图片](#block-image) · [国家与语言](#snippet-localization) · [选购场景商品](#block-lookbook) · [品牌标记](#snippet-mark) · [测量数据行](#snippet-measurements) · [留言字段](#snippet-message-fields) · [主菜单](#snippet-navigation) · [邮件订阅](#block-newsletter) · [无结果](#snippet-no-results) · [分页](#snippet-pagination) · [到店自提](#snippet-pickup) · [图文并排](#section-picture-text) · [编辑器示意图](#snippet-placeholders) · [价格](#snippet-price) · [购买表单](#snippet-product-form) · [带序号商品](#snippet-product-row) · [服务承诺](#block-promises) · [富文本](#snippet-prose) · [购买优惠](#snippet-purchase-offer) · [商品和购买控件](#snippet-purchase-view) · [数量折扣](#snippet-quantity-breaks) · [数量](#snippet-quantity) · [快捷购买](#snippet-quick-action) · [销量前五](#block-ranking) · [评分](#snippet-rating) · [最近浏览](#block-recently-viewed) · [礼品卡收件人](#snippet-recipient) · [搜索商品](#snippet-search-field) · [区段间距和宽度](#snippet-section-layout) · [配送与退货](#section-services) · [系列快捷入口](#section-shortcuts) · [邮件注册](#snippet-signup) · [尺码指南](#block-size-guide) · [手动轮播](#section-slideshow) · [使用步骤](#block-steps) · [手机购买栏](#snippet-sticky-buy) · [店铺插画](#snippet-storefront) · [图文和按钮](#snippet-story-copy) · [色样](#snippet-swatch) · [顾客心声](#block-testimonial) · [文字](#block-text) · [主题配色和尺寸](#snippet-theme-tokens) · [品牌历程](#block-timeline) · [单位价格](#snippet-unit-price) · [视频演示](#block-video)
 - `404` — [页面未找到](#section-404)
-- `article` — [文章](#section-article)
-- `blog` — [博客](#section-blog)
+- `article` — [文章](#section-article) · [博客话题](#snippet-blog-topics)
+- `blog` — [博客话题](#snippet-blog-topics) · [博客](#section-blog)
 - `cart` — [购物车](#section-cart)
 - `collection` — [商品系列](#section-collection)
 - `index` — [主横幅](#section-hero) · [主题配图](#snippet-theme-media)
@@ -78,6 +78,7 @@
 - [编辑器示意图](#snippet-placeholders) · `snippet/placeholders` · Editor samples
 - [标题](#block-heading) · `block/heading` · Heading · section title
 - [博客](#section-blog) · `section/blog` · Blog
+- [博客话题](#snippet-blog-topics) · `snippet/blog-topics` · Blog topics
 - [操作步骤](#block-_step) · `block/_step` · Instruction step
 - [测量数据行](#snippet-measurements) · `snippet/measurements` · Measurement rows
 - [产地证明](#block-origin) · `block/origin` · Documented origin
@@ -334,7 +335,7 @@
 - **父级** — `404`
 - **子级** — —
 - **设置** — 分区或区块配色 `tone` (select)
-- **数据** — `section.settings.tone` · `routes.root_url`
+- **数据** — `section.settings.tone` · `routes.root_url` · `collections.all` · `routes.all_products_collection_url`
 - **空状态** — 隐藏
 - **冲突** — —
 - **模块与优先级** — —
@@ -707,7 +708,7 @@
 - **父级** — `article`
 - **子级** — —
 - **设置** — 分区或区块配色 `tone` (select) · 显示作者 `show_author` (checkbox) · 上方留白 `space_above` (select) · 下方留白 `space_below` (select) · 内容宽度 `section_width` (select) · 文字对齐 `alignment` (select)
-- **数据** — `section.settings.tone` · `article.content` · `section.settings.show_author` · `blog.moderated?` · `article.published_at` · `blog.previous_article` · `blog.next_article` · `blog.url` · `blog.title` · `article.image`
+- **数据** — `section.settings.tone` · `article.content` · `section.settings.show_author` · `blog.moderated?` · `article.published_at` · `blog.previous_article` · `blog.next_article` · `blog.url` · `blog.title` · `article.image` · `article.tags` · `current_tags`
 - **空状态** — 隐藏
 - **冲突** — —
 - **模块与优先级** — —
@@ -796,6 +797,25 @@
 - **仅在以下情况询问** — 必要店铺设置缺失或相互矛盾
 - **禁止** — 插入未经审核的代码或个人信息
 
+<a id="snippet-blog-topics"></a>
+
+### 博客话题
+
+[`snippets/blog-topics.liquid`](../core/theme/snippets/blog-topics.liquid) · 链接至同一博客内按标签筛选的文章
+
+- **页面与位置** — `blog` · `article` · body
+- **父级** — `article` · `blog`
+- **子级** — —
+- **设置** — —
+- **数据** — `journal.url` · `journal.title` · `journal.all_tags` · `story.tags` · `current_tags`
+- **前提** — 启用的内容
+- **空状态** — 隐藏
+- **冲突** — —
+- **模块与优先级** — —
+- **AI 可做** — 调整布局
+- **仅在以下情况询问** — 必要店铺设置缺失或相互矛盾
+- **禁止** — 捏造宣传内容
+
 <a id="section-blog"></a>
 
 ### 博客
@@ -806,7 +826,7 @@
 - **父级** — `blog`
 - **子级** — —
 - **设置** — 分区或区块配色 `tone` (select) · 显示作者 `show_author` (checkbox) · 上方留白 `space_above` (select) · 下方留白 `space_below` (select) · 内容宽度 `section_width` (select) · 文字对齐 `alignment` (select)
-- **数据** — `section.settings.tone` · `blog.articles` · `section.settings.show_author`
+- **数据** — `section.settings.tone` · `blog.articles` · `section.settings.show_author` · `blog.all_tags` · `current_tags`
 - **空状态** — 隐藏
 - **冲突** — —
 - **模块与优先级** — —
@@ -1611,8 +1631,8 @@
 - **页面与位置** — `list-collections` · body
 - **父级** — `list-collections`
 - **子级** — —
-- **设置** — 分区或区块配色 `tone` (select)
-- **数据** — `section.settings.tone` · `collections`
+- **设置** — 分区或区块配色 `tone` (select) · 系列顺序 `directory_order` (select)
+- **数据** — `section.settings.tone` · `collections` · `section.settings.directory_order` · `collection.all_products_count` · `collection.published_at`
 - **空状态** — 保留下一页或全部商品入口
 - **冲突** — —
 - **模块与优先级** — —
@@ -2272,7 +2292,7 @@
 [`snippets/search-field.liquid`](../core/theme/snippets/search-field.liquid) · 提交搜索词或打开匹配结果
 
 - **页面与位置** — `*` · header
-- **父级** — `header` · `search`
+- **父级** — `header` · `search` · `404`
 - **子级** — —
 - **设置** — —
 - **数据** — `search.terms` · `settings.suggestion_scope`
@@ -2293,7 +2313,7 @@
 - **父级** — `search`
 - **子级** — `_product-card`
 - **设置** — 分区或区块配色 `tone` (select) · 商品网格间距 `listing_space` (select)
-- **数据** — `section.settings.tone` · `search.results` · `section.settings.listing_space` · `search.results_count`
+- **数据** — `section.settings.tone` · `search.results` · `section.settings.listing_space` · `search.results_count` · `search.results.object_type` · `article.excerpt_or_content` · `page.content`
 - **空状态** — 隐藏
 - **冲突** — —
 - **模块与优先级** — —

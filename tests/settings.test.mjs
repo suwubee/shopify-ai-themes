@@ -9,7 +9,7 @@ const examples = loadShop('marketing').data.showcase
 const product = '/products/mug1'
 const paths = {
   article: '/blogs/journal/morning', blog: '/blogs/journal', page: '/pages/about', cart: '/cart',
-  collection: '/collections/kitchen', search: '/search?q=mug', 'predictive-search': '/search/suggest?q=mug',
+  'list-collections': '/collections', collection: '/collections/kitchen', search: '/search?q=mug', 'predictive-search': '/search/suggest?q=mug',
   'featured-products': '/search?q=mug', shortcuts: '/search?q=mug', password: '/password', '404': '/404'
 }
 const copy = { title: 'Light', label: 'Shop', link: '/collections/all', text: '<p>Read more</p>' }

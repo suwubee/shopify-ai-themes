@@ -2124,7 +2124,9 @@
       "children": [],
       "sources": {
         "tone": "section.settings.tone",
-        "routes_root_url": "routes.root_url"
+        "routes_root_url": "routes.root_url",
+        "catalog": "collections.all",
+        "catalog_url": "routes.all_products_collection_url"
       },
       "requires": {
         "all": []
@@ -3998,7 +4000,9 @@
         "next": "blog.next_article",
         "blog_url": "blog.url",
         "blog_title": "blog.title",
-        "image": "article.image"
+        "image": "article.image",
+        "tags": "article.tags",
+        "active_tags": "current_tags"
       },
       "requires": {
         "all": []
@@ -4716,6 +4720,64 @@
       }
     },
     {
+      "kind": "snippet",
+      "id": "blog-topics",
+      "purpose": "Link readers to tagged articles in the same blog",
+      "aliases": {
+        "en": [
+          "Blog topics"
+        ],
+        "zh": [
+          "博客话题"
+        ]
+      },
+      "modules": [],
+      "slots": [
+        "body"
+      ],
+      "pages": [
+        "blog",
+        "article"
+      ],
+      "parents": [
+        "article",
+        "blog"
+      ],
+      "children": [],
+      "sources": {
+        "url": "journal.url",
+        "title": "journal.title",
+        "tags": "journal.all_tags",
+        "article_tags": "story.tags",
+        "active_tags": "current_tags"
+      },
+      "requires": {
+        "all": [
+          "enabled content"
+        ]
+      },
+      "empty": "omit",
+      "heightPx": {
+        "market": 0,
+        "joy": 0
+      },
+      "conflicts": [],
+      "priority": [],
+      "ai": {
+        "may": [
+          "adjust layout"
+        ],
+        "ask": [
+          "missing or conflicting required shop value"
+        ],
+        "never": [
+          "invent claims"
+        ]
+      },
+      "file": "snippets/blog-topics.liquid",
+      "schema": null
+    },
+    {
       "kind": "section",
       "id": "blog",
       "purpose": "Present blog with an onward route",
@@ -4741,7 +4803,9 @@
       "sources": {
         "tone": "section.settings.tone",
         "blog_articles": "blog.articles",
-        "show_author": "section.settings.show_author"
+        "show_author": "section.settings.show_author",
+        "tags": "blog.all_tags",
+        "active_tags": "current_tags"
       },
       "requires": {
         "all": []
@@ -10805,7 +10869,10 @@
       "children": [],
       "sources": {
         "tone": "section.settings.tone",
-        "collections": "collections"
+        "collections": "collections",
+        "order": "section.settings.directory_order",
+        "total": "collection.all_products_count",
+        "published": "collection.published_at"
       },
       "requires": {
         "all": []
@@ -10885,6 +10952,43 @@
             ],
             "info": "t:help.tone",
             "default": "page"
+          },
+          {
+            "type": "select",
+            "id": "directory_order",
+            "label": "t:fields.directory_order",
+            "info": "t:help.directory_order",
+            "default": "store",
+            "options": [
+              {
+                "value": "store",
+                "label": "t:choices.directory_store"
+              },
+              {
+                "value": "az",
+                "label": "t:choices.directory_az"
+              },
+              {
+                "value": "za",
+                "label": "t:choices.directory_za"
+              },
+              {
+                "value": "most",
+                "label": "t:choices.directory_most"
+              },
+              {
+                "value": "least",
+                "label": "t:choices.directory_least"
+              },
+              {
+                "value": "oldest",
+                "label": "t:choices.directory_oldest"
+              },
+              {
+                "value": "newest",
+                "label": "t:choices.directory_newest"
+              }
+            ]
           }
         ],
         "enabled_on": {
@@ -14598,7 +14702,8 @@
       ],
       "parents": [
         "header",
-        "search"
+        "search",
+        "404"
       ],
       "children": [],
       "sources": {
@@ -14661,7 +14766,10 @@
         "tone": "section.settings.tone",
         "search_results": "search.results",
         "listing_space": "section.settings.listing_space",
-        "count": "search.results_count"
+        "count": "search.results_count",
+        "result_kind": "search.results.object_type",
+        "article_excerpt": "article.excerpt_or_content",
+        "page_text": "page.content"
       },
       "requires": {
         "all": []
@@ -17483,7 +17591,8 @@
         "show_directory": "Include a link to the directory when there are populated collections.",
         "shortcut_journal": "Link to a blog with published articles.",
         "curated_only": "Use a selected collection instead of filling gaps from the catalog. On articles, a custom.featured_collection reference takes priority.",
-        "guide_first": "Start the first page with the collection description and a shortcut to the product list."
+        "guide_first": "Start the first page with the collection description and a shortcut to the product list.",
+        "directory_order": "Sort the entire collection directory before splitting it into pages."
       },
       "groups": {
         "colors": "Colours",
@@ -17572,7 +17681,14 @@
         "arrange_roomy": "Roomy",
         "cart_drawer": "Drawer",
         "cart_page": "Cart page",
-        "link_style_wrap": "Wrap to new lines"
+        "link_style_wrap": "Wrap to new lines",
+        "directory_store": "Store order",
+        "directory_az": "Name (A–Z)",
+        "directory_za": "Name (Z–A)",
+        "directory_most": "Most products first",
+        "directory_least": "Fewest products first",
+        "directory_oldest": "Oldest first",
+        "directory_newest": "Newest first"
       },
       "fields": {
         "milestone_year": "Year",
@@ -17748,7 +17864,8 @@
         "selected_only": "Only use chosen destinations",
         "show_directory": "Link to all collections",
         "curated_only": "Require a chosen collection",
-        "guide_first": "Show description before products"
+        "guide_first": "Show description before products",
+        "directory_order": "Collection order"
       },
       "components": {
         "404": "Page not found",
@@ -18034,7 +18151,8 @@
         "show_directory": "有包含商品的系列时显示系列目录入口。",
         "shortcut_journal": "链接至有已发布文章的博客。",
         "curated_only": "未指定系列时不从目录补充商品。文章优先使用 custom.featured_collection 系列引用。",
-        "guide_first": "在第一页的商品列表前显示系列介绍，并提供跳转至商品的快捷链接。"
+        "guide_first": "在第一页的商品列表前显示系列介绍，并提供跳转至商品的快捷链接。",
+        "directory_order": "先对整个系列目录排序，再按页显示。"
       },
       "groups": {
         "colors": "颜色",
@@ -18123,7 +18241,14 @@
         "arrange_roomy": "宽松",
         "cart_drawer": "抽屉",
         "cart_page": "购物车页面",
-        "link_style_wrap": "自动换行"
+        "link_style_wrap": "自动换行",
+        "directory_store": "店铺默认顺序",
+        "directory_az": "名称升序",
+        "directory_za": "名称降序",
+        "directory_most": "商品多的在前",
+        "directory_least": "商品少的在前",
+        "directory_oldest": "最早发布在前",
+        "directory_newest": "最新发布在前"
       },
       "fields": {
         "milestone_year": "年份",
@@ -18299,7 +18424,8 @@
         "selected_only": "仅使用指定入口",
         "show_directory": "显示全部系列入口",
         "curated_only": "仅展示指定系列",
-        "guide_first": "商品前显示系列说明"
+        "guide_first": "商品前显示系列说明",
+        "directory_order": "系列顺序"
       },
       "components": {
         "404": "找不到页面",

@@ -39,6 +39,10 @@ Screenshots use the fictional showroom, trail and marketing fixtures. Demo inven
 
 [59 phrases](prompts/sidekick-phrases.md) · [Recolour](prompts/recolor.md) · [Seasonal changes](prompts/season.md) · [Add a component](prompts/add-component.md)
 
+## Find a page template
+
+See the [storefront coverage table](docs/STOREFRONT_COVERAGE.md) for the 13 standard pages shared with Dawn and Horizon and eight alternate views. Try `?view=faq` and `?view=about` on an existing page in a draft preview. Enter verified answers and milestones in the editor. In the collection directory, choose **Collection order** to control the order across pages. Use article tags for native blog topic archives.
+
 ## Build a shopping guide
 
 Start with a page, a collection or an article the shop already has. Each storefront includes the same three [alternate templates](https://shopify.dev/docs/storefronts/themes/architecture/templates/alternate-templates).

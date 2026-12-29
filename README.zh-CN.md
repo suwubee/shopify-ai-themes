@@ -39,6 +39,10 @@
 
 [59 句常用说法](prompts/sidekick-phrases.zh-CN.md) · [换色](prompts/recolor.zh-CN.md) · [节日活动](prompts/season.zh-CN.md) · [添加组件](prompts/add-component.zh-CN.md)
 
+## 查找页面模板
+
+[店面模板对照表](docs/STOREFRONT_COVERAGE.md)列出与 Dawn 和 Horizon 共有的 13 个标准页面及另外 8 个备用视图。进入草稿预览，给已有页面的网址加上 `?view=faq` 或 `?view=about`，即可查看常见问题和品牌介绍。请在编辑器填写真实问答、品牌历程和图文。系列目录支持跨页排序。给文章添加标签后，博客会自动提供话题入口。
+
 ## 搭建选购指南
 
 三套店面共用以下 [Shopify 备用模板](https://shopify.dev/docs/storefronts/themes/architecture/templates/alternate-templates)。可以直接使用店铺已有的页面、系列和文章。

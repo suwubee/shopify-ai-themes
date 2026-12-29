@@ -7,6 +7,7 @@
       {{ article.image | image_url: width: 1520 | image_tag: widths: '320, 480, 640, 760, 1024, 1520', sizes: '(min-width: 820px) 760px, 93vw' }}
     {% endif %}
     {% render 'prose', content: article.content %}
+    {% render 'blog-topics', journal: blog, story: article %}
     <nav class="article-links" aria-label="{{ 'browse.articles' | t | escape }}">
       <a href="{{ blog.url | escape }}">{{ blog.title | escape }}</a>
       {% if blog.previous_article %}

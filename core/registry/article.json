@@ -31,7 +31,9 @@
     "next": "blog.next_article",
     "blog_url": "blog.url",
     "blog_title": "blog.title",
-    "image": "article.image"
+    "image": "article.image",
+    "tags": "article.tags",
+    "active_tags": "current_tags"
   },
   "requires": {
     "all": []

@@ -23,7 +23,10 @@
   "children": [],
   "sources": {
     "tone": "section.settings.tone",
-    "collections": "collections"
+    "collections": "collections",
+    "order": "section.settings.directory_order",
+    "total": "collection.all_products_count",
+    "published": "collection.published_at"
   },
   "requires": {
     "all": []

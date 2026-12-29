@@ -175,7 +175,8 @@
     "show_directory": "Include a link to the directory when there are populated collections.",
     "shortcut_journal": "Link to a blog with published articles.",
     "curated_only": "Use a selected collection instead of filling gaps from the catalog. On articles, a custom.featured_collection reference takes priority.",
-    "guide_first": "Start the first page with the collection description and a shortcut to the product list."
+    "guide_first": "Start the first page with the collection description and a shortcut to the product list.",
+    "directory_order": "Sort the entire collection directory before splitting it into pages."
   },
   "groups": {
     "colors": "Colours",
@@ -264,7 +265,14 @@
     "arrange_roomy": "Roomy",
     "cart_drawer": "Drawer",
     "cart_page": "Cart page",
-    "link_style_wrap": "Wrap to new lines"
+    "link_style_wrap": "Wrap to new lines",
+    "directory_store": "Store order",
+    "directory_az": "Name (A–Z)",
+    "directory_za": "Name (Z–A)",
+    "directory_most": "Most products first",
+    "directory_least": "Fewest products first",
+    "directory_oldest": "Oldest first",
+    "directory_newest": "Newest first"
   },
   "fields": {
     "milestone_year": "Year",
@@ -440,7 +448,8 @@
     "selected_only": "Only use chosen destinations",
     "show_directory": "Link to all collections",
     "curated_only": "Require a chosen collection",
-    "guide_first": "Show description before products"
+    "guide_first": "Show description before products",
+    "directory_order": "Collection order"
   },
   "components": {
     "timeline": "Brand timeline",

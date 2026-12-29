@@ -1,0 +1,31 @@
+{% doc %}
+  Link to the blog's native topic archives, including a way out of filtered pages.
+  @param {blog} journal - Blog that owns the topic routes.
+  @param {article} [story] - Restrict links to topics on this post.
+{% enddoc %}
+{% liquid
+  assign topics = journal.all_tags
+  assign selected = current_tags
+  if story != blank
+    assign topics = story.tags
+    assign selected = nil
+  endif
+%}
+{% capture links %}
+  {% if selected != blank %}
+    <a class="clear-topics" href="{{ journal.url | escape }}">{{ 'browse.clear' | t }}</a>
+    {% for tag in selected %}
+      <span aria-current="true">{{ tag | escape }}</span>
+    {% endfor %}
+  {% endif %}
+  {% for tag in topics %}
+    {% if selected contains tag %}{% continue %}{% endif %}
+    {% assign slug = tag | handleize %}
+    {% if slug == blank %}{% continue %}{% endif %}
+    <a href="{{ journal.url | escape }}/tagged/{{ slug | escape }}">{{ tag | escape }}</a>
+  {% endfor %}
+{% endcapture %}
+{% assign links = links | strip %}
+{% if journal.url != blank and links != blank %}
+  <nav class="blog-topics" aria-label="{{ 'browse.articles' | t | escape }} · {{ journal.title | escape }}">{{ links }}</nav>
+{% endif %}

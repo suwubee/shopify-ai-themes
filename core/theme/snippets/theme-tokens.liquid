@@ -75,8 +75,8 @@
   :root {
     {% if request.page_type == 'gift_card' %}--paper: Canvas; --print: CanvasText;{% endif %}
     {% if settings.larger_text %}font-size: 112.5%;{% endif %}
-    --font-body: "{{ body.family }}", {{ body.fallback_families }};
-    --font-heading: "{{ heading.family }}", {{ heading.fallback_families }};
+    --font-body: "{{ body.family | replace: '"', '' }}", {{ body.fallback_families }};
+    --font-heading: "{{ heading.family | replace: '"', '' }}", {{ heading.fallback_families }};
     --heading-weight: {{ first.weight }};
     --body-weight: {{ body.weight }};
     --picture-fit: {{ settings.picture_fit }};

@@ -1,12 +1,12 @@
 @layer skin {
   .lead { margin-block-start: 12px; }
-  footer { border-block-start: 2px solid currentColor; }
+  footer { border-block-start: 2px solid; }
   .wordmark, .signature strong, .intro h1, .shelf-head h2, .intro .button, .shortcuts a {
     text-transform: uppercase;
     font-weight: 800;
   }
   .wordmark svg, .signature svg { color: var(--color-highlight-text); flex: none; }
-  .header-search form { border: 2px solid currentColor; }
+  .header-search form { border: 2px solid; }
   .header-search input::placeholder { color: var(--color-text-muted); opacity: 1; }
   .intro small, .card-spec, .evidence > span:not(.rating), .media-index, .shortcuts a {
     font: bold .9375rem/1.35 ui-monospace, monospace;
@@ -28,16 +28,16 @@
   .shortcuts { --shortcut-gap: 0px; }
   .shortcuts a { border-color: var(--color-control-border); gap: 12px; }
   .shortcuts a::before, .shelf-head h2::before {
-    content: ''; display: inline-block; inline-size: 8px; block-size: .85em;
+    content: ''; flex: none; inline-size: 8px; block-size: .85em;
     transform: skewX(-22deg); background: var(--color-link);
   }
   .shortcuts a:hover { text-decoration: underline; }
-  .shelf-head { border-block-start: 3px solid currentColor; padding-block-start: 6px; margin-block-end: 10px; }
-  .shelf-head h2 { font-size: clamp(1.15rem, 2vw, 1.75rem); }
-  .shelf-head h2::before { margin-inline: 5px 16px; box-shadow: 5px 0 var(--color-surface), 10px 0 var(--color-link); }
+  .shelf-head { border-block-start: 3px solid; padding-block-start: 6px; margin-block-end: 10px; }
+  .shelf-head h2 { display: flex; font-size: clamp(1.15rem, 2vw, 1.75rem); }
+  .shelf-head h2::before { margin: .11em 16px 0 5px; box-shadow: 5px 0 var(--color-surface), 10px 0 var(--color-link); }
   .card h3 { font-weight: 700; margin-block: 7px 4px; }
   browse-results .card h3 { line-height: 1.24; }
-  .price { font-variant-numeric: tabular-nums; }
+  .grid .card-meta { align-self: end; }
   .card-spec, .evidence > span:not(.rating) {
     order: -1; background: var(--color-text); color: var(--color-surface);
     padding: 3px 8px; border-radius: var(--radius);
@@ -46,7 +46,7 @@
   .card .quick-add button, .choose {
     box-shadow: none; border: 2px solid var(--color-control-border);
   }
-  .media-track { border-block: 2px solid currentColor; }
+  .media-track { border-block: 2px solid; }
   .media-index { justify-content: space-between; color: var(--color-text); }
   .media-index button, shelf-controls button { border: 1px solid var(--color-control-border); }
   .thumbs a { border-color: var(--color-border); }

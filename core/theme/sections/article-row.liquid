@@ -3,7 +3,9 @@
   {% assign shown = 0 %}
   {% if journal != blank %}
     {% for post in journal.articles %}
-      {% capture card %}{% render 'article-card', post: post, nested: true, author: section.settings.show_author %}{% endcapture %}
+      {% assign loading = 'lazy' %}
+      {% if section.index == 1 and shown < 2 %}{% assign loading = 'eager' %}{% endif %}
+      {% capture card %}{% render 'article-card', post: post, nested: true, author: section.settings.show_author, loading: loading %}{% endcapture %}
       {% assign card = card | strip %}
       {% if card == blank %}{% continue %}{% endif %}
       {{ card }}

@@ -2,6 +2,20 @@
   <div class="wrap">
     <h1 class="page-title">{{ 'browse.collections' | t }}</h1>
     {% assign count = collections.all.products_count | default: 0 %}
+    {% liquid
+      case section.settings.directory_order
+        when 'az', 'za'
+          assign collections = collections | sort: 'title'
+        when 'most', 'least'
+          assign collections = collections | sort: 'all_products_count'
+        when 'newest', 'oldest'
+          assign collections = collections | sort: 'published_at'
+      endcase
+      case section.settings.directory_order
+        when 'za', 'most', 'newest'
+          assign collections = collections | reverse
+      endcase
+    %}
     {% paginate collections by 24 %}
       {% capture cards %}
         {% for group in collections %}
@@ -86,6 +100,43 @@
       ],
       "info": "t:help.tone",
       "default": "page"
+    },
+    {
+      "type": "select",
+      "id": "directory_order",
+      "label": "t:fields.directory_order",
+      "info": "t:help.directory_order",
+      "default": "store",
+      "options": [
+        {
+          "value": "store",
+          "label": "t:choices.directory_store"
+        },
+        {
+          "value": "az",
+          "label": "t:choices.directory_az"
+        },
+        {
+          "value": "za",
+          "label": "t:choices.directory_za"
+        },
+        {
+          "value": "most",
+          "label": "t:choices.directory_most"
+        },
+        {
+          "value": "least",
+          "label": "t:choices.directory_least"
+        },
+        {
+          "value": "oldest",
+          "label": "t:choices.directory_oldest"
+        },
+        {
+          "value": "newest",
+          "label": "t:choices.directory_newest"
+        }
+      ]
     }
   ],
   "enabled_on": {

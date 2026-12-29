@@ -153,6 +153,7 @@ Use the file kind and ID below. A snippet is rendered by its caller. Check the h
 - `blocks/before-after` · Before and after / 前后对照 · S8 H7 · F05
 - `blocks/coupon` · Coupon / 优惠码 · H4 S3 · A05 D07
 - `blocks/custom-liquid` · Custom Liquid block / 自定义 Liquid 区块 · body
+- `snippets/blog-topics` · Blog topics / 博客话题 · body
 - `sections/blog` · Blog / 博客 · body
 - `blocks/box-contents` · In the box / 包装清单 · S8 · F08
 - `snippets/brand-defaults` · Bundled identity / 内置品牌资料 · layout header footer

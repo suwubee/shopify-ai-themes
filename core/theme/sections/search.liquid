@@ -37,7 +37,21 @@
           {% if preview %}
             {% assign item = nil %}
           {% elsif item.object_type != 'product' %}
-            <a class="panel" data-result="{{ item.url | escape }}" href="{{ item.url | escape }}">{{ item.title | escape }}</a>
+            <div class="result-story" data-result="{{ item.url | escape }}">
+              {% if item.object_type == 'article' %}
+                {% assign text = item.excerpt_or_content | default: item.content %}
+                {% if item.image %}
+                  {{ item.image | image_url: width: 720 | image_tag: widths: '240, 360, 480, 720', sizes: '(min-width: 1080px) 17vw, (min-width: 680px) 25vw, 50vw', loading: loading, alt: '' }}
+                {% endif %}
+                <small>{{ 'browse.articles' | t }}</small>
+              {% else %}
+                {% assign text = item.content | default: '' %}
+                <small>{{ 'browse.content_pages' | t }}</small>
+              {% endif %}
+              <h2><a href="{{ item.url | escape }}">{{ item.title | escape }}</a></h2>
+              {% assign summary = text | replace: '</p>', ' ' | strip_html | strip %}
+              {% if summary != blank %}<p>{{ summary | truncatewords: 18 | escape_once }}</p>{% endif %}
+            </div>
             {% unless request.design_mode and forloop.last and card_rendered == false %}{% continue %}{% endunless %}
             {% assign item = nil %}
           {% endif %}

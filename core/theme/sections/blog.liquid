@@ -1,11 +1,14 @@
 <div class="region" data-editorial data-tone="{{ section.settings.tone }}"{% render 'section-layout', above: section.settings.space_above, below: section.settings.space_below, width: section.settings.section_width, alignment: section.settings.alignment, reading: false %}>
   <div class="wrap">
     <h1 class="page-title">{{ blog.title | escape }}</h1>
+    {% render 'blog-topics', journal: blog, story: nil %}
     {% paginate blog.articles by 9 %}
       <div class="tiles stories">
         {% capture cards %}
           {% for post in blog.articles %}
-            {% render 'article-card', post: post, nested: false, author: section.settings.show_author %}
+            {% assign loading = 'lazy' %}
+            {% if section.index == 1 and forloop.index <= 2 %}{% assign loading = 'eager' %}{% endif %}
+            {% render 'article-card', post: post, nested: false, author: section.settings.show_author, loading: loading %}
           {% endfor %}
         {% endcapture %}
         {% assign cards = cards | strip %}

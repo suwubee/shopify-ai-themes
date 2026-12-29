@@ -145,7 +145,7 @@ export function loadShop(name = 'normal', params = new URLSearchParams()) {
     const handle = title.toLowerCase()
     const url = '/collections/' + handle
     const list = handle === 'all' ? products : products.filter((_, i) => items[i % items.length].category === title)
-    const group = { featured_image: list[0]?.featured_image ?? null, title, url, handle, products: list, all_products_count: list.length, products_count: list.length, image: data.navigation ? list[0]?.featured_image ?? null : null,
+    const group = { published_at: new Date(Date.UTC(2025, 0, collections.length + 1)).toISOString(), featured_image: list[0]?.featured_image ?? null, title, url, handle, products: list, all_products_count: list.length, products_count: list.length, image: data.navigation ? list[0]?.featured_image ?? null : null,
       description: data.collection_description ?? '<p>Useful objects and simple forms for the kitchen, the desk and the spaces in between.</p>' }
     collections[handle] = group
     if (handle !== 'all') {
@@ -240,6 +240,11 @@ function listing(products, url) {
   }
 }
 
+export function handleize(value) {
+  return String(value ?? '').normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase()
+    .replace(/['’]/g, '').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '')
+}
+
 export function pageContext(store, url, state) {
   const { products, collections, image } = store
   const [, route, handle, slug, nested] = url.pathname.split('/')
@@ -253,10 +258,14 @@ export function pageContext(store, url, state) {
     product.collections = collections.filter(group => group.products.includes(product))
       .map(({ products, ...group }) => ({ ...group, products: [{ featured_image: products[0].featured_image }] }))
   }
-  const article = { metafields: { custom: { featured_collection: null } }, author: 'Editorial team', published_at: '2025-06-12', created_at: '2025-05-10', title: 'A quieter morning', url: '/blogs/journal/morning', image, content: sample.story,
+  const article = { tags: ['Morning rituals', 'Home & table'], metafields: { custom: { featured_collection: null } }, author: 'Editorial team', published_at: '2025-06-12', created_at: '2025-05-10', title: 'A quieter morning', url: '/blogs/journal/morning', image, content: sample.story,
     excerpt_or_content: sample.story, comments: [{ author: 'Alex', content: '<p>A lovely way to start the day.</p>' }] }
   const blog = { title: 'Journal', previous_article: null, next_article: null, articles_count: products.length ? 2 : 0, url: '/blogs/journal', 'comments_enabled?': true, 'moderated?': false,
-    articles: products.length ? [article, { ...article, url: '/blogs/journal/table', title: 'Setting the table', image: null }] : [] }
+    articles: products.length ? [article, { ...article, tags: ['Home & table'], url: '/blogs/journal/table', title: 'Setting the table', image: null }] : [] }
+  blog.all_tags = [...new Set(blog.articles.flatMap(post => post.tags))]
+  const tags = path === 'blogs' && slug === 'tagged' && nested
+    ? nested.split('+').map(value => blog.all_tags.find(tag => handleize(tag) === value) ?? value) : []
+  if (tags.length) blog.articles = blog.articles.filter(post => tags.every(tag => post.tags.includes(tag)))
   const pages = {
     contact: { title: 'Contact', content: '<p>Send us a question about your order.</p>' },
     about: { title: 'Our studio', content: '<h1>Our studio</h1>' + sample.story + sample.wide },
@@ -272,12 +281,12 @@ export function pageContext(store, url, state) {
   const type = ({
     '': 'index', 'index.html': 'index', cart: 'cart', products: product ? 'product' : '404',
     search: 'search', collections: !handle ? 'list-collections' : collection ? 'collection' : '404',
-    pages: 'page', blogs: slug ? 'article' : 'blog', password: 'password', policies: 'policy',
+    pages: 'page', blogs: slug && slug !== 'tagged' ? 'article' : 'blog', password: 'password', policies: 'policy',
     gift_card: 'gift_card', 'gift-cards': 'gift_card', recommendations: 'recommendations'
   })[path] ?? '404'
   const globals = {
     product, page, blog, article, cart: basket(store, state),
-    current_tags: null,
+    current_tags: tags.length ? tags : null,
     collection: collection ? { ...collection, ...listing(collection.products, url) } : null,
     search: { results_count: listing(matches, url).results.length, performed: Boolean(terms), terms, ...listing(matches, url) },
     predictive_search: { results_count: listing(matches, url).results.length, performed: handle === 'suggest', resources: { products: matches.slice(0, 5), queries: [], collections: [], articles: [], pages: [] } },
@@ -296,5 +305,6 @@ export function pageContext(store, url, state) {
   if (type === 'page' && handle === 'contact') template = 'page.contact'
   if (['page', 'collection'].includes(type) && params.get('view') === 'guide') template = type + '.guide'
   if (type === 'article' && params.get('view') === 'shop') template = 'article.shop'
+  if (type === 'page' && ['faq', 'about'].includes(params.get('view'))) template = 'page.' + params.get('view')
   return { globals, template, type, pages }
 }

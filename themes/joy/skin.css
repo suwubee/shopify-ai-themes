@@ -14,7 +14,11 @@
   .intro .button { padding-inline: 2em; }
   .button, .pill, .choices select, .badge, .newsletter input, .newsletter button { border-radius: var(--radius-pill); }
   .badge { font-weight: 700; }
-  .card h3 { font-weight: 700; }
+  .card h3 { font-weight: 700; text-wrap: pretty; }
+  .price { font-variant-numeric: tabular-nums; }
+  .identity .price { color: var(--color-link); }
+  .thumbs a[aria-current] { border-radius: var(--radius); }
+  .grid .card .price { font-weight: 700; }
   .card .quick-add button:not(:hover), .choose:not(:hover) { color: var(--color-link); }
   .shelf-head h2 { font-size: clamp(1.4rem, 2.5vw, 2.25rem); }
   .offer, .campaign:not(.timing) {

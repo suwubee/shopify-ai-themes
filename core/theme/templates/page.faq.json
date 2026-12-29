@@ -1,0 +1,60 @@
+{
+  "sections": {
+    "main": {
+      "type": "page",
+      "settings": {}
+    },
+    "answers": {
+      "type": "content",
+      "settings": {
+        "section_width": "reading"
+      },
+      "blocks": {
+        "faq": {
+          "type": "faq",
+          "settings": {},
+          "blocks": {
+            "first": {
+              "type": "_question",
+              "settings": {}
+            },
+            "second": {
+              "type": "_question",
+              "settings": {}
+            },
+            "third": {
+              "type": "_question",
+              "settings": {}
+            }
+          },
+          "block_order": [
+            "first",
+            "second",
+            "third"
+          ]
+        }
+      },
+      "block_order": [
+        "faq"
+      ]
+    },
+    "contact": {
+      "type": "contact",
+      "settings": {}
+    },
+    "links": {
+      "type": "shortcuts",
+      "settings": {
+        "link_style": "wrap",
+        "show_directory": true,
+        "selected_only": true
+      }
+    }
+  },
+  "order": [
+    "main",
+    "answers",
+    "contact",
+    "links"
+  ]
+}

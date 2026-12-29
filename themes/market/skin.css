@@ -1,12 +1,19 @@
 @layer skin {
   .cartons { color: var(--color-link); inline-size: 1em; }
-  .mast { font-variant-numeric: tabular-nums; }
+  .mast, cart-view { font-variant-numeric: tabular-nums; }
   header { box-shadow: inset 0 -1px var(--color-border); }
   .header-search form { border-color: var(--color-link); }
   .lead { margin-block-start: 14px; }
   .intro h1 { font-size: clamp(1.8rem, 3.2vw, 3rem); letter-spacing: -.02em; }
   .intro small { font-weight: 600; color: var(--color-text-muted); }
   @media (min-width: 680px) {
+    /* Give short product searches room for side-by-side comparison. */
+    browse-results:has(> .query) > .grid:not(:has(> :not(.card))):has(> :nth-child(2):last-child) {
+      grid-template-columns: repeat(2, minmax(0, 300px)); justify-content: center;
+    }
+    browse-results:has(> .query) > .grid:not(:has(> :not(.card))):has(> :nth-child(3):last-child) {
+      grid-template-columns: repeat(3, minmax(0, 300px)); justify-content: center;
+    }
     /* Clip the separator before the first item of each row, leaving focus rings clear. */
     .grid { column-gap: 22px; overflow: clip; overflow-clip-margin: 7px; }
     .grid > .card + .card::before {
@@ -16,7 +23,12 @@
   }
   .card h3 { line-height: 1.22; font-weight: 600; }
   .quick-add button, .choose { border: 1px solid var(--color-border); border-radius: var(--radius); box-shadow: none; }
-  .price { font-variant-numeric: tabular-nums; }
+  .card-link:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .2em; }
+  .card :is(.quick-add button, .choose):focus-visible { background: var(--color-action); color: var(--color-on-action); }
+  .identity .price, .checkout strong { color: var(--color-link); }
+  .product-details .prose tbody th:first-child:has(+ td:last-child) {
+    text-align: start; background: var(--color-raised); color: var(--color-on-raised);
+  }
   .identity h1 { letter-spacing: -.018em; }
   .shelf-head h2 { font-size: clamp(1.25rem, 2vw, 1.6rem); }
   footer h2 { font-size: 1rem; }

@@ -3,13 +3,16 @@
   @param {article} post - Article in this blog.
   @param {boolean} author - Include the author.
   @param {boolean} nested - Under a blog heading.
+  @param {string} loading - Eager for leading cards, lazy below the fold.
 {% enddoc %}
 {% assign published = post.published_at | date: '%s' | plus: 0 %}
 {% assign now = 'now' | date: '%s' | plus: 0 %}
 {% if published > 0 and published <= now and post.url != blank and post.title != blank %}
   <a class="tile" href="{{ post.url | escape }}">
     {% if post.image != blank %}
-      {{ post.image | image_url: width: 1320 | image_tag: widths: '320, 480, 640, 920, 1320', sizes: 'auto, (min-width: 1180px) 580px, (min-width: 640px) 46vw, 93vw', loading: 'lazy', alt: '' }}
+      {% assign sizes = '(min-width: 1180px) 580px, (min-width: 640px) 46vw, 93vw' %}
+      {% if loading == 'lazy' %}{% assign sizes = sizes | prepend: 'auto, ' %}{% endif %}
+      {{ post.image | image_url: width: 1320 | image_tag: widths: '320, 480, 640, 920, 1320', sizes: sizes, loading: loading, alt: '' }}
     {% endif %}
     <div class="story-text">
       {% render 'byline', post: post, author: author %}

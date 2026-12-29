@@ -41,7 +41,7 @@ versions(({ renderer, serve }) => {
   test('a search page containing only non-product links still exposes the static card in the editor', () => {
     for (const designMode of [false, true]) {
       const view = renderer({ path: '/search?q=about', fixture: 'new', designMode })
-      const results = [{ object_type: 'page', url: '/pages/about', title: 'About' }]
+      const results = [{ object_type: 'page', url: '/pages/about', title: 'About', content: '' }]
       Object.assign(view.globals.search, { results, results_count: results.length })
       const html = view.section('main')
       assert.match(html, /href="\/pages\/about">About<\/a>/)

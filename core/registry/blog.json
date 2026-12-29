@@ -24,7 +24,9 @@
   "sources": {
     "tone": "section.settings.tone",
     "blog_articles": "blog.articles",
-    "show_author": "section.settings.show_author"
+    "show_author": "section.settings.show_author",
+    "tags": "blog.all_tags",
+    "active_tags": "current_tags"
   },
   "requires": {
     "all": []

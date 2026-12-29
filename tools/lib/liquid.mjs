@@ -1,4 +1,4 @@
-import { loadShop, pageContext } from './shop.mjs'
+import { handleize, loadShop, pageContext } from './shop.mjs'
 export { loadShop } from './shop.mjs'
 import { font, fontFilters } from './fonts.mjs'
 import { handles, installConditions, lookup, operators } from './drops.mjs'
@@ -117,7 +117,7 @@ export function renderer({ dir = core, fixture = 'normal', locale = 'en', settin
   })
   installConditions(engine)
   for (const key of Object.keys(engine.filters)) {
-    if (!'replace_first url_encode prepend where slice upcase round floor newline_to_br downcase strip_html divided_by remove_first truncatewords at_most escape escape_once sort replace strip_newlines default append split times strip date plus minus first last size map join json'.split(' ').includes(key)) {
+    if (!'replace_first url_encode prepend where slice upcase round floor newline_to_br downcase strip_html divided_by remove_first truncatewords at_most escape escape_once sort reverse replace strip_newlines default append split times strip date plus minus first last size map join json'.split(' ').includes(key)) {
       delete engine.filters[key]
     }
   }
@@ -126,6 +126,7 @@ export function renderer({ dir = core, fixture = 'normal', locale = 'en', settin
   const { slice, first } = engine.filters
   const rawDate = engine.filters.date
   const filters = {
+    handleize,
     slice(value, ...args) { return slice.call(this, dropText.get(value) ?? value, ...args) },
     first(value) { return typeof value === 'string' ? null : first.call(this, value) },
     date(value, format, ...args) {

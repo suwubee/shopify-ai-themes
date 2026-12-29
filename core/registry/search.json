@@ -30,7 +30,10 @@
     "tone": "section.settings.tone",
     "search_results": "search.results",
     "listing_space": "section.settings.listing_space",
-    "count": "search.results_count"
+    "count": "search.results_count",
+    "result_kind": "search.results.object_type",
+    "article_excerpt": "article.excerpt_or_content",
+    "page_text": "page.content"
   },
   "requires": {
     "all": []

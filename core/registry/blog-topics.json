@@ -1,0 +1,56 @@
+{
+  "kind": "snippet",
+  "id": "blog-topics",
+  "purpose": "Link readers to tagged articles in the same blog",
+  "aliases": {
+    "en": [
+      "Blog topics"
+    ],
+    "zh": [
+      "博客话题"
+    ]
+  },
+  "modules": [],
+  "slots": [
+    "body"
+  ],
+  "pages": [
+    "blog",
+    "article"
+  ],
+  "parents": [
+    "article",
+    "blog"
+  ],
+  "children": [],
+  "sources": {
+    "url": "journal.url",
+    "title": "journal.title",
+    "tags": "journal.all_tags",
+    "article_tags": "story.tags",
+    "active_tags": "current_tags"
+  },
+  "requires": {
+    "all": [
+      "enabled content"
+    ]
+  },
+  "empty": "omit",
+  "heightPx": {
+    "market": 0,
+    "joy": 0
+  },
+  "conflicts": [],
+  "priority": [],
+  "ai": {
+    "may": [
+      "adjust layout"
+    ],
+    "ask": [
+      "missing or conflicting required shop value"
+    ],
+    "never": [
+      "invent claims"
+    ]
+  }
+}

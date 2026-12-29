@@ -175,7 +175,8 @@
     "show_directory": "有包含商品的系列时显示系列目录入口。",
     "shortcut_journal": "链接至有已发布文章的博客。",
     "curated_only": "未指定系列时不从目录补充商品。文章优先使用 custom.featured_collection 系列引用。",
-    "guide_first": "在第一页的商品列表前显示系列介绍，并提供跳转至商品的快捷链接。"
+    "guide_first": "在第一页的商品列表前显示系列介绍，并提供跳转至商品的快捷链接。",
+    "directory_order": "先对整个系列目录排序，再按页显示。"
   },
   "groups": {
     "colors": "颜色",
@@ -264,7 +265,14 @@
     "arrange_roomy": "宽松",
     "cart_drawer": "抽屉",
     "cart_page": "购物车页面",
-    "link_style_wrap": "自动换行"
+    "link_style_wrap": "自动换行",
+    "directory_store": "店铺默认顺序",
+    "directory_az": "名称升序",
+    "directory_za": "名称降序",
+    "directory_most": "商品多的在前",
+    "directory_least": "商品少的在前",
+    "directory_oldest": "最早发布在前",
+    "directory_newest": "最新发布在前"
   },
   "fields": {
     "milestone_year": "年份",
@@ -440,7 +448,8 @@
     "selected_only": "仅使用指定入口",
     "show_directory": "显示全部系列入口",
     "curated_only": "仅展示指定系列",
-    "guide_first": "商品前显示系列说明"
+    "guide_first": "商品前显示系列说明",
+    "directory_order": "系列顺序"
   },
   "components": {
     "timeline": "品牌历程",

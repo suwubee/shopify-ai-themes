@@ -395,5 +395,6 @@
   "Provide optional theme artwork for a banner or story": "为横幅或图文分区提供可选的主题配图",
   "Supply fallback identity and sharing assets": "提供默认品牌标识和分享图",
   "Supply optional navigation and support links": "提供可选导航和服务链接",
-  "Link to a menu, chosen collections or product memberships, with optional directory and blog links": "展示菜单、自选系列或商品所属系列，可附加系列目录和博客入口"
+  "Link to a menu, chosen collections or product memberships, with optional directory and blog links": "展示菜单、自选系列或商品所属系列，可附加系列目录和博客入口",
+  "Link readers to tagged articles in the same blog": "链接至同一博客内按标签筛选的文章"
 }

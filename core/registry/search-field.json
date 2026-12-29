@@ -19,7 +19,8 @@
   ],
   "parents": [
     "header",
-    "search"
+    "search",
+    "404"
   ],
   "children": [],
   "sources": {

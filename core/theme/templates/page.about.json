@@ -1,0 +1,63 @@
+{
+  "sections": {
+    "main": {
+      "type": "page",
+      "settings": {}
+    },
+    "story": {
+      "type": "picture-text",
+      "settings": {}
+    },
+    "history": {
+      "type": "content",
+      "settings": {},
+      "blocks": {
+        "timeline": {
+          "type": "timeline",
+          "settings": {},
+          "blocks": {
+            "first": {
+              "type": "_milestone",
+              "settings": {}
+            },
+            "second": {
+              "type": "_milestone",
+              "settings": {}
+            },
+            "third": {
+              "type": "_milestone",
+              "settings": {}
+            }
+          },
+          "block_order": [
+            "first",
+            "second",
+            "third"
+          ]
+        }
+      },
+      "block_order": [
+        "timeline"
+      ]
+    },
+    "journal": {
+      "type": "article-row",
+      "settings": {}
+    },
+    "links": {
+      "type": "shortcuts",
+      "settings": {
+        "link_style": "wrap",
+        "show_directory": true,
+        "selected_only": true
+      }
+    }
+  },
+  "order": [
+    "main",
+    "story",
+    "history",
+    "journal",
+    "links"
+  ]
+}
