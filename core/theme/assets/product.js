@@ -100,18 +100,21 @@ class ProductView extends HTMLElement {
     this.events = new AbortController()
     const { signal } = this.events
     this.addEventListener('click', event => {
-      const choice = event.target.closest('[data-choice]')
+      const choice = event.target.closest('[data-product-controls] .choices a[data-choice]')
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
-      if (choice && !choice.hasAttribute('data-linked')) {
+      if (choice && !this.useLinks && !choice.hasAttribute('data-linked')) {
         event.preventDefault()
         this.select(choice)
       }
     }, { signal })
     this.addEventListener('submit', event => {
-      if (event.target.matches('.purchase') && (this.hasAttribute('data-loading') || this.querySelector('.purchase .buy').disabled)) event.preventDefault()
+      if (event.target.matches('[data-product-controls] > form.purchase') && (this.hasAttribute('data-loading') || event.target.querySelector('[data-variant-fields] .buy').disabled)) event.preventDefault()
     }, { signal })
     for (const name of ['change', 'input']) this.addEventListener(name, event => {
-      if (event.target.matches('[name=quantity], [name=selling_plan]')) this.update(name === 'change' ? event.target.name : false)
+      const field = event.target
+      if (field.matches('[name=quantity], [name=selling_plan]') && field.form?.matches('[data-product-controls] > form.purchase')) {
+        this.update(name === 'change' ? field.name : false)
+      }
     }, { signal })
     for (const name of ['scroll', 'resize', 'focusin', 'focusout', 'toggle']) {
       window.addEventListener(name, () => this.position(), { signal, passive: true, capture: true })
@@ -145,85 +148,20 @@ class ProductView extends HTMLElement {
     const featured = this.hasAttribute('data-featured')
     const view = new URL(location.href).searchParams.get('view')
     if (view && !featured) url.searchParams.set('view', view)
-    const previous = this.querySelector('form.purchase')
-    const count = previous.elements.quantity?.value ?? this.count
-    const plan = previous.elements.selling_plan?.value ?? this.plan
     this.busy(true)
     this.querySelector('[data-buy-error]').textContent = ''
     try {
       url.searchParams.set('section_id', featured ? 'featured-product' : this.dataset.section)
-      const response = await fetch(url, { signal: request.signal })
+      const [module, response] = await Promise.all([
+        import(this.dataset.variants).catch(error => {
+          this.useLinks = true
+          throw error
+        }),
+        fetch(url, { signal: request.signal })
+      ])
+      if (request.signal.aborted) return
       if (!response.ok) throw Error()
-      const doc = new DOMParser().parseFromString(await response.text(), 'text/html')
-      if (request.signal.aborted) return
-      const next = doc.querySelector('product-view')
-      // DOMParser parses noscript children as live controls in an inert document.
-      next?.querySelector('[data-product-controls] > noscript')?.remove()
-      const selectors = ['[data-product-media]', '[data-product-controls]', '[data-product-facts]']
-      if (!next?.querySelector('.purchase') || selectors.some(s => !next.querySelector(s))) throw Error()
-      const incoming = next.querySelector('[data-variant-fields]')?.dataset.selected
-      if (url.searchParams.has('variant') && incoming !== url.searchParams.get('variant')) throw Error()
-      if (!next.querySelector('[data-choice="' + choice.dataset.choice + '"][aria-current]')) throw Error()
-      const facts = featured ? [] : await variantFacts(this, next, url, request.signal)
-      if (request.signal.aborted) return
-      const restore = choice === document.activeElement
-      const share = this.querySelector('product-share')
-      if (share) {
-        share.querySelector('label').hidden = true
-        share.querySelector('[role=status]').textContent = ''
-      }
-      // Preserve merchant and app additions to the form, including file inputs.
-      const oldFields = previous.querySelector('[data-variant-fields]')
-      const newForm = next.querySelector('form.purchase')
-      const fields = newForm.querySelector('[data-variant-fields]')
-      if (featured) {
-        // Shopify renders the section by file name. Restore this instance's ID references.
-        for (const node of fields.querySelectorAll('[id], [for], [form], [aria-describedby]')) {
-          for (const attr of ['id', 'for', 'form', 'aria-describedby']) {
-            const value = node.getAttribute(attr)
-            if (value) node.setAttribute(attr, value.replaceAll(newForm.getAttribute('id'), previous.getAttribute('id')))
-          }
-        }
-      }
-      oldFields.replaceWith(fields)
-      newForm.replaceWith(previous)
-      for (const selector of selectors) this.querySelector(selector).replaceWith(next.querySelector(selector))
-      for (const [range, replacement] of facts) {
-        range.deleteContents()
-        range.insertNode(replacement)
-      }
-      this.dispatchEvent(new Event('product:changed', { bubbles: true }))
-      const { quantity, selling_plan: plans } = this.querySelector('form.purchase').elements
-      this.count = count
-      this.plan = plan
-      if (quantity && count) {
-        quantity.value = count
-        if (!quantity.validity.valid) quantity.value = quantity.min
-      }
-      if (plans && plan) {
-        if (![...plans.options].some(option => option.value === plan)) {
-          if (plans.required) plans.selectedIndex = 0
-          else {
-            const prompt = new Option(plans.labels[0].firstChild.textContent.trim(), '')
-            prompt.disabled = true
-            plans.prepend(prompt)
-            plans.selectedIndex = 0
-          }
-        } else plans.value = plan
-      }
-      if (!featured) {
-        const address = new URL(location.href)
-        for (const key of ['variant', 'option_values']) address.searchParams.delete(key)
-        if (incoming) address.searchParams.set('variant', incoming)
-        else address.searchParams.set('option_values', url.searchParams.get('option_values'))
-        history.replaceState(history.state, '', address)
-      }
-      if (restore) {
-        const selected = this.querySelector('[data-choice="' + choice.dataset.choice + '"]')
-        const target = selected?.closest('details')?.querySelector('summary') ?? selected
-        target?.focus({ preventScroll: true })
-      }
-      this.busy(false, true)
+      await module.applySelection(this, choice, url, request, response)
     } catch {
       if (request.signal.aborted) return
       this.removeAttribute('data-loading')
@@ -235,71 +173,77 @@ class ProductView extends HTMLElement {
   busy(value, announce = false) {
     this.toggleAttribute('data-loading', value)
     if (!value) this.removeAttribute('data-stale')
-    const accelerated = this.querySelector('.accelerated')
+    const accelerated = this.querySelector('[data-variant-fields] .accelerated')
     if (accelerated) accelerated.inert = value
     if (value) {
-      for (const button of this.querySelectorAll('.buy')) button.disabled = true
+      for (const button of this.querySelectorAll('[data-product-controls] .buy[data-unit]')) button.disabled = true
     } else this.update(announce)
   }
 
   update(announce = false) {
-    const fields = this.querySelector('form.purchase').elements
+    const controls = this.querySelector('[data-product-controls]')
+    const fields = controls.querySelector('[data-variant-fields]')
+    const quantity = fields.querySelector('item-quantity input')
+    const buy = fields.querySelector('.buy[data-unit]')
     const status = this.querySelector('[data-choice-status]')
     const describe = parts => {
-      const options = [...this.querySelectorAll('[data-choice][aria-current]')].map(el => el.querySelector('span:last-of-type').textContent)
+      const options = [...controls.querySelectorAll('[data-choice][aria-current]')].map(el => el.querySelector('span:last-of-type').textContent)
       status.textContent = [...options, ...parts].filter(Boolean).join(' · ')
     }
-    if (!fields.quantity) {
-      if (announce) describe([this.querySelector('.buy').textContent.trim()])
+    if (!quantity) {
+      if (announce) describe([buy.textContent.trim()])
       this.position()
       return
     }
-    const quantity = fields.quantity
     const count = quantity.valueAsNumber
     const rule = quantity.dataset
-    const plan = fields.selling_plan
+    const plan = fields.querySelector('select[name=selling_plan]')
+    // A linked app field can submit a plan without exposing its price to the theme.
+    const linked = !plan && quantity.form.elements.selling_plan
+    const appPlan = linked?.value && !linked.matches?.(':disabled, :is([type=radio], [type=checkbox]):not(:checked)')
+    const subscription = plan?.value || appPlan
     const chosen = plan?.selectedOptions[0]
-    let unit = chosen?.dataset.price || this.querySelector('.buy').dataset.unit
-    const tiers = [...this.querySelectorAll('[data-break]')]
+    let unit = chosen?.dataset.price || buy.dataset.unit
+    const tiers = [...controls.querySelectorAll('[data-break]')]
     const total = count + Number(rule.eligible)
     const active = tiers.filter(tier => total >= Number(tier.dataset.break)).at(-1)
     for (const tier of tiers) {
-      tier.hidden = Boolean(plan?.value)
+      tier.hidden = Boolean(subscription)
       tier.classList.toggle('earned', tier === active)
     }
-    const hint = this.querySelector('[data-next-tier]')
+    const hint = controls.querySelector('[data-next-tier]')
     if (hint && tiers.length) {
       const next = tiers.find(tier => Number(tier.dataset.break) > total)
       const standalone = tiers.find(tier => Number(tier.dataset.break) > count)
-      hint.hidden = !next || next === standalone || Boolean(plan?.value) || !quantity.validity.valid ||
+      hint.hidden = !next || next === standalone || Boolean(subscription) || !quantity.validity.valid ||
         quantity.max !== '' && Number(next.dataset.break) > Number(quantity.max) + Number(rule.eligible)
       if (!hint.hidden) hint.firstElementChild.textContent = next.textContent.trim()
     }
-    if (!plan?.value && active) unit = active.dataset.price
-    for (const terms of this.querySelectorAll('[data-terms]')) terms.hidden = terms.dataset.terms !== plan.value
+    if (!subscription && active) unit = active.dataset.price
+    for (const terms of fields.querySelectorAll('[data-terms]')) terms.hidden = terms.dataset.terms !== plan.value
     const limited = quantity.max !== '' && Number(quantity.max) < Number(quantity.min)
     const missing = plan && (!chosen || chosen.disabled)
     const ready = !limited && !missing && !this.matches('[data-loading], [data-stale]')
-    for (const amount of this.querySelectorAll('[data-amount]')) {
+    for (const amount of controls.querySelectorAll('.buy[data-unit] > [data-amount]')) {
       const action = amount.previousElementSibling
       action.textContent = limited ? action.dataset.limit : action.dataset.add
       amount.closest('button').disabled = !ready
-      amount.hidden = limited || missing || !quantity.validity.valid
+      amount.hidden = limited || missing || Boolean(appPlan) || !quantity.validity.valid
       if (!amount.hidden) amount.textContent = window.storeMoney(Number(unit) * count)
     }
-    for (const control of this.querySelectorAll('.accelerated, shopify-payment-terms')) {
-      control.hidden = !ready || Boolean(plan?.value) || !quantity.validity.valid
+    for (const control of fields.querySelectorAll('.accelerated, shopify-payment-terms')) {
+      control.hidden = !ready || Boolean(subscription) || !quantity.validity.valid
     }
-    const effective = this.querySelector('[data-effective]')
+    const effective = controls.querySelector('[data-effective]')
     if (effective) {
-      const adjusted = !limited && !missing && (plan?.value || active)
+      const adjusted = !limited && !missing && !appPlan && (plan?.value || active)
       effective.previousElementSibling.hidden = Boolean(adjusted)
       effective.hidden = !adjusted
       effective.textContent = window.storeMoney(Number(unit))
     }
     if (announce && (announce !== 'quantity' || unit !== this.lastPrice)) {
-      const price = plan?.value ? chosen.textContent.trim() : missing ? this.querySelector('.identity .price')?.textContent.trim() : window.storeMoney(Number(unit))
-      const availability = !limited && this.querySelector('.buy [data-amount]') ? status.dataset.available : this.querySelector('.buy').textContent.trim()
+      const price = appPlan ? '' : plan?.value ? chosen.textContent.trim() : missing ? controls.querySelector('.identity .price')?.textContent.trim() : window.storeMoney(Number(unit))
+      const availability = !limited && buy.querySelector('[data-amount]') ? status.dataset.available : buy.textContent.trim()
       describe([price, availability])
     }
     if (announce || this.lastPrice === undefined) this.lastPrice = unit
@@ -307,27 +251,29 @@ class ProductView extends HTMLElement {
   }
 
   cartChanged(cart) {
-    const { id, quantity } = this.querySelector('.purchase').elements
+    const fields = this.querySelector('[data-variant-fields]')
+    const id = fields.querySelector('[name=id]')
+    const quantity = fields.querySelector('item-quantity input')
     if (!id || !quantity) return
-    const rows = [...cart.querySelectorAll('[data-variant]')].filter(row => row.dataset.variant === id.value)
+    const rows = [...cart.querySelectorAll('[data-line][data-variant]')].filter(row => row.dataset.variant === id.value)
     const sum = items => items.reduce((n, row) => n + Number(row.querySelector('item-quantity input').defaultValue), 0)
     const existing = sum(rows)
     const rule = quantity.dataset
     rule.eligible = sum(rows.filter(row => !row.hasAttribute('data-plan')))
     quantity.min = existing >= Number(rule.min) ? quantity.step : Number(rule.min) - existing
     if (rule.cap) quantity.max = Number(rule.cap) - existing
-    const label = this.querySelector('[data-existing-label]')
+    const label = fields.querySelector('[data-existing-label]')
     label.hidden = !existing
     label.textContent = label.dataset.existingLabel.replace('#', existing)
     this.update()
   }
 
   position() {
-    const sticky = this.querySelector('.sticky-buy')
+    const sticky = this.querySelector('[data-product-controls] .sticky-buy')
     if (!sticky) return
     let hide = innerWidth >= 900
     if (!hide) {
-      const main = this.querySelector('.purchase .buy')
+      const main = this.querySelector('[data-variant-fields] .buy[data-unit]')
       if (!main) return
       hide = main === document.activeElement ||
         document.activeElement?.matches('input:not([type=radio],[type=checkbox]), textarea, select') ||
@@ -343,50 +289,3 @@ class ProductView extends HTMLElement {
 }
 
 if (!customElements.get('product-view')) customElements.define('product-view', ProductView)
-
-// Comments survive an empty result without leaving a gap. Replace only the
-// variant-dependent ranges, preserving open forms and app-owned siblings.
-function factRanges(root) {
-  const ranges = new Map()
-  const walker = root.ownerDocument.createTreeWalker(root, NodeFilter.SHOW_COMMENT)
-  let start
-  while (walker.nextNode()) {
-    const node = walker.currentNode
-    if (node.data.startsWith('variant:')) start = node
-    if (node.data !== '/variant' || !start) continue
-    const range = root.ownerDocument.createRange()
-    range.setStartAfter(start)
-    range.setEndBefore(node)
-    ranges.set(start.data, range)
-    start = null
-  }
-  return ranges
-}
-
-async function variantFacts(view, next, url, signal) {
-  const changes = []
-  const jobs = []
-  for (const section of document.querySelectorAll('main > .shopify-section')) {
-    if (section.querySelector('[data-featured-product]')) continue
-    const current = factRanges(section)
-    if (!current.size) continue
-    const compare = source => {
-      const updated = factRanges(source)
-      for (const [key, range] of current) {
-        if (!updated.has(key)) throw Error('Missing variant facts')
-        changes.push([range, updated.get(key).cloneContents()])
-      }
-    }
-    if (section.contains(view)) compare(next)
-    else {
-      const target = new URL(url)
-      target.searchParams.set('section_id', section.id.slice('shopify-section-'.length))
-      jobs.push(fetch(target, { signal }).then(async response => {
-        if (!response.ok) throw Error()
-        compare(new DOMParser().parseFromString(await response.text(), 'text/html').body)
-      }))
-    }
-  }
-  await Promise.all(jobs)
-  return changes
-}

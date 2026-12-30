@@ -191,7 +191,7 @@ test('Market keeps the full still life and uses internal separators on both shel
   }
 })
 
-for (const theme of themeNames()) for (const fixture of ['normal', 'showroom']) test(theme + ' product facts and compact offers stay below 26 KB, ' + fixture, () => {
+for (const theme of themeNames()) for (const fixture of ['normal', 'showroom']) test(theme + ' product facts and compact offers stay below 25 KB, ' + fixture, () => {
   const dir = join(dist, theme)
   const html = renderer({ dir, fixture, path: '/products/mug1' }).render()
   assert.equal(html.includes('campaign.js'), fixture === 'showroom')
@@ -200,7 +200,7 @@ for (const theme of themeNames()) for (const fixture of ['normal', 'showroom']) 
   const gzip = data => gzipSync(data, { level: 9 }).length
   const assets = [...html.matchAll(/(?:href|src)="\/assets\/([\w.-]+\.(?:css|js))"/g)]
   const bytes = assets.reduce((sum, [, asset]) => sum + gzip(read(join(dir, 'assets', asset))), 0)
-  assert.ok(bytes + gzip([...html.matchAll(/<style>([^]*?)<\/style>/g)].map(m => m[1]).join('\n')) < 26000)
+  assert.ok(bytes + gzip([...html.matchAll(/<style>([^]*?)<\/style>/g)].map(m => m[1]).join('\n')) < 25000)
 })
 
 for (const theme of themeNames()) test(theme + ' purchase coupon and campaign spacing', async t => {

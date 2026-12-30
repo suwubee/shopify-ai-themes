@@ -66,4 +66,8 @@ node tools/check.mjs draft
 npm run preview -- --dir draft --fixture full
 ```
 
+A JSON merge keeps the shop export's leading block comments. The body must parse as JSON. If a file was removed on one side, formatting alone or Shopify's generated header on the other side does not block that removal. Changes to the data or separate header notes require review.
+
+Check each app block's position and the enabled state of each embed in the draft. Separate IDs can be added to a previously empty section. Replacing a block or section type while the other side edits the same entry requires review. App settings named `order` or `block_order` follow the ordinary setting conflict rules. The upgrade cannot verify whether an app is installed or whether its settings are compatible.
+
 The report lists updates, preserved files, removals, JSON merges and conflicts. Untouched values take upstream changes. Merchant edits and extra blocks survive. ID lists retain the edited ordering with new neighbours inserted. Ambiguous order changes, simultaneous edits to one value, or different edits to the same non-JSON file stop the merge. Review the order if both sides insert the same ID in different positions or one side deletes an ID that the other moved. No draft is created on conflict. Reconcile conflicting edits in disposable copies and rerun. Inspect merchant and app blocks manually, including any beyond this project's registry. The checker can flag unfamiliar merchant code. Test the resulting copy unpublished before switching. To roll back, republish the previous theme. Canvas has separate [export limits](AI_EDITING.md).

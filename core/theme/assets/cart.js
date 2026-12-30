@@ -27,7 +27,7 @@ document.addEventListener('click', event => {
 
 document.addEventListener('submit', async event => {
   const form = event.target
-  if (event.defaultPrevented || !form.matches('product-view .purchase, .quick-add') ||
+  if (event.defaultPrevented || !form.matches('product-view [data-product-controls] > form.purchase, .quick-add') ||
       !drawer() || event.submitter?.closest('.accelerated')) return
   event.preventDefault()
   const product = form.closest('product-view')

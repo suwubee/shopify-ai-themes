@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Load variant switching code with the first option request. Product pages now have a 25,000-byte compressed budget for initial scripts, styles and inline CSS in the normal and campaign fixtures.
+- Preserve app controls, linked product properties and subscription choices. A product change event exposes the restored quantity, selection and URL.
+- Merge independent additions to previously empty block lists and preserve app embed settings. Flag an application replacement that competes with merchant edits.
 - Show stock errors while the cart checks for partially accepted quantities. A recovery read never repeats the original add.
 - Fixed cart edits that could block the next addition after closing or replacing a drawer. A quantity restored during a save respects the latest edit.
 - Kept the shopper's position when they interact during a slow return to search or collection results.

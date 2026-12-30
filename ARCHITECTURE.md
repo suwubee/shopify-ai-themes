@@ -73,6 +73,12 @@ Every tone resets every token, so a region inside a region is right too.
 
 What is it and what does it cost → what do others say → what is the benefit of buying now (one offer) → which one → how many, buy → when does it arrive, what if it does not fit → details → what goes with it. Marketing blocks have slots in this order; the purchase controls are not blocks a merchant can remove by accident.
 
+### Variant changes and app controls
+
+The purchase view supplies the versioned URL of `variant-select.js` through Liquid. On a choice, `product.js` disables the previous action and requests the module and the selected section together. The latest request owns the update. If the module is unavailable, the first attempt reports the problem and the next click follows the native variant link. A linked product always uses its own URL.
+
+Keep app blocks outside the replaceable controls. The original form survives the swap so associated line properties and file inputs still belong to it. Scope the theme's pricing and quantity logic to its own fields. An associated app plan may carry no usable price allocation, so the theme suppresses its one-time total and accelerated checkout while the plan is active. Listen for the bubbling `product:changed` event on the purchase view to read the updated fields and URL.
+
 ## Updates keep the merchant's changes
 
 `upgrade` merges three trees: the build the merchant installed, the theme as it is in the shop, and the new build. A value changes only where the merchant left it as it was installed. Conflicts stop and are listed. A successful merge writes a fresh local folder. Upload it separately for unpublished testing.

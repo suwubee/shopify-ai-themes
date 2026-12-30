@@ -39,19 +39,42 @@ function order(base, shop, next) {
   return result
 }
 
-function merge(base, shop, next, path, conflicts) {
+// Follow Shopify containers, not the spelling of an arbitrary app setting.
+function child(scope, key, container) {
+  if (scope === 'entries') return 'entry'
+  if (scope === 'entry' && key === 'settings') return 'settings'
+  if (scope === 'root' && key === 'current') return 'current'
+  if (scope === 'root' && key === 'order' && record(container.sections)) return 'ids'
+  if (scope === 'root' || scope === 'entry' || scope === 'current') {
+    if (key === 'blocks' || key === 'sections') return 'entries'
+    if (key === 'block_order' && record(container.blocks)) return 'ids'
+  }
+  return 'value'
+}
+
+function merge(base, shop, next, path, conflicts, scope) {
   if (same(shop, base)) return next
   if (same(next, base) || same(shop, next)) return shop
+  // Shopify can omit empty maps and orders. Two unrelated additions can
+  // share the container, but different blocks under one new ID still collide.
+  if (base === undefined) {
+    if (scope === 'entries' || scope === 'settings') base = {}
+    if (scope === 'ids') base = []
+  }
   if ([base, shop, next].every(record)) {
+    if (scope === 'entry' && shop.type !== next.type) {
+      conflicts.push(path + '.type')
+      return shop
+    }
     const result = Object.create(null)
     for (const key of keys(base, shop, next)) {
       const get = obj => Object.hasOwn(obj, key) ? obj[key] : undefined
-      const value = merge(get(base), get(shop), get(next), path + '.' + key, conflicts)
+      const value = merge(get(base), get(shop), get(next), path + '.' + key, conflicts, child(scope, key, shop))
       if (value !== undefined) result[key] = value
     }
     return result
   }
-  if (/\.(block_order|order)$/.test(path) && [base, shop, next].every(Array.isArray)) {
+  if (scope === 'ids' && [base, shop, next].every(Array.isArray)) {
     const ids = order(base, shop, next)
     if (ids) return ids
   }
@@ -61,8 +84,22 @@ function merge(base, shop, next, path, conflicts) {
 
 function document(bytes) {
   const text = bytes.toString()
-  const header = text.match(/^\s*(?:\/\*[^]*?\*\/\s*)?/)[0]
+  const header = text.match(/^\s*(?:\/\*(?:[^*]|\*(?!\/))*\*\/\s*)*/)[0]
   return { header, data: JSON.parse(text.slice(header.length)) }
+}
+
+// A generated export banner is not a merchant edit. Retain conflicts on
+// custom header notes, malformed documents or any difference in the data.
+function exportOnly(base, saved) {
+  try {
+    const before = document(base)
+    const after = document(saved)
+    const notes = doc => doc.header.trim()
+      .replace(/^\/\*[\s*-]*IMPORTANT: The contents of this file are auto-generated\.[^]*?\*\//, '').trim()
+    return notes(before) === notes(after) && same(before.data, after.data)
+  } catch {
+    return false
+  }
 }
 
 export function upgrade(installed, merchant, incoming, output) {
@@ -84,9 +121,13 @@ export function upgrade(installed, merchant, incoming, output) {
       value = next
       report[next ? 'updated' : 'removed'].push(path)
     } else if (same(base, next)) report.preserved.push(path)
-    else if (path.endsWith('.json') && bytes.every(Boolean)) {
+    else if (path.endsWith('.json') && base && (!shop || !next) && exportOnly(base, shop ?? next)) {
+      value = undefined
+      report[shop ? 'removed' : 'preserved'].push(path)
+    } else if (path.endsWith('.json') && bytes.every(Boolean)) {
       const [original, local, fresh] = bytes.map(document)
-      const data = merge(original.data, local.data, fresh.data, path, report.conflicts)
+      const scope = /^(assets|locales)\//.test(path) ? 'value' : 'root'
+      const data = merge(original.data, local.data, fresh.data, path, report.conflicts, scope)
       value = Buffer.from(local.header + pretty(data))
       report.merged.push(path)
     } else report.conflicts.push(path)

@@ -20,7 +20,7 @@
     assign spec = spec | first | default: ''
   endif
 %}
-{% if direct %}<product-view class="wrap product" data-section="{{ host }}"{% if featured %} data-featured{% endif %} data-error="{{ 'product.retry' | t }}">{% else %}<div class="wrap product">{% endif %}
+{% if direct %}<product-view class="wrap product" data-section="{{ host }}" data-variants="{{ 'variant-select.js' | asset_url }}"{% if featured %} data-featured{% endif %} data-error="{{ 'product.retry' | t }}">{% else %}<div class="wrap product">{% endif %}
   <div data-product-media>{% render 'gallery', product: product, variant: chosen, featured: featured %}</div>
   <div class="decision">
     <div data-product-controls>
