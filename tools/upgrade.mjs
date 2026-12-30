@@ -11,6 +11,21 @@ const keys = (...objects) => new Set(objects.flatMap(Object.keys))
 function order(base, shop, next) {
   if (![base, shop, next].every(ids => new Set(ids).size === ids.length && ids.every(id => typeof id === 'string'))) return
   const retained = base.filter(id => shop.includes(id) && next.includes(id))
+  // Filtering to surviving IDs alone hides a move against a deletion, or
+  // different placements for the same insertion. Ignore unrelated additions.
+  const [original, edited, fresh] = [base, shop, next].map(ids => new Map(ids.map((id, i) => [id, i])))
+  const moved = (id, left, right) => {
+    for (const [peer, i] of left) {
+      if (right.has(peer) && (i < left.get(id)) !== (right.get(peer) < right.get(id))) return true
+    }
+    return false
+  }
+  for (const id of shop) {
+    if (!original.has(id) && fresh.has(id) && moved(id, edited, fresh)) return
+  }
+  for (const id of base) {
+    if (edited.has(id) !== fresh.has(id) && moved(id, original, edited.has(id) ? edited : fresh)) return
+  }
   const local = shop.filter(id => retained.includes(id))
   const upstream = next.filter(id => retained.includes(id))
   if (!same(local, upstream) && !same(local, retained) && !same(upstream, retained)) return

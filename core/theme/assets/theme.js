@@ -112,14 +112,18 @@ window.storeMoney = cents => sample.replace(/1(.)?234(.)?56[78](?:(.)89)?/u, (_,
   return decimal ? digits + decimal + fraction : digits
 })
 
-for (const table of document.querySelectorAll('.prose table, .shopify-policy__body table')) {
-  if (table.rows[0]?.cells.length <= 3) continue
-  const scroll = document.createElement('div')
-  scroll.className = 'table-scroll'
-  scroll.tabIndex = 0
-  table.replaceWith(scroll)
-  scroll.append(table)
+function wrapTables(root) {
+  for (const table of root.querySelectorAll('.prose table, .shopify-policy__body table')) {
+    if (table.parentElement.matches('.table-scroll') || table.rows[0]?.cells.length <= 3) continue
+    const scroll = document.createElement('div')
+    scroll.className = 'table-scroll'
+    scroll.tabIndex = 0
+    table.replaceWith(scroll)
+    scroll.append(table)
+  }
 }
+wrapTables(document)
+document.addEventListener('shopify:section:load', event => wrapTables(event.target))
 
 // Shopify can return the same result on multiple forms of a single type.
 const invalid = 'input[aria-invalid=true], textarea[aria-invalid=true], select[aria-invalid=true]'

@@ -42,10 +42,10 @@ document.addEventListener('submit', async event => {
   product?.busy(true)
   try {
     const { add } = await actions()
-    await add(data)
+    await add(data, error)
     openDrawer(active)
   } catch (failure) {
-    if (!product?.recipientError?.(failure.description)) {
+    if (!error.textContent && !product?.recipientError?.(failure.description)) {
       error.textContent = typeof failure.description === 'string' ? failure.description : status.dataset.error
     }
   } finally {

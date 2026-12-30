@@ -8,8 +8,8 @@ versions(({ serve }) => {
   before(async () => { browser = await chromium.launch({ args: ['--no-sandbox'] }) })
   after(() => browser?.close())
 
-  async function open(t, fixture, path, width = 390, height = 844, javaScriptEnabled = true) {
-    const site = await serve({ fixture, prefix: process.env.PREVIEW_PREFIX })
+  async function open(t, fixture, path, width = 390, height = 844, javaScriptEnabled = true, onCartForm) {
+    const site = await serve({ fixture, onCartForm, prefix: process.env.PREVIEW_PREFIX })
     const page = await browser.newPage({ viewport: { width, height }, javaScriptEnabled })
     page.setDefaultTimeout(3500)
     const errors = []
@@ -62,6 +62,27 @@ versions(({ serve }) => {
     })
   }
 
+  test('desktop scrolling skips mobile purchase bar layout reads', async t => {
+    const { page } = await open(t, 'full', product, 1440)
+    const reads = await page.evaluate(() => {
+      const product = document.querySelector('product-view')
+      const button = product.querySelector('.purchase .buy')
+      const sticky = product.querySelector('.sticky-buy')
+      if (!sticky.hidden) throw Error('Mobile bar visible at desktop width')
+      const measure = button.getBoundingClientRect.bind(button)
+      let count = 0
+      button.getBoundingClientRect = () => { count++; return measure() }
+      window.dispatchEvent(new Event('scroll'))
+      delete button.getBoundingClientRect
+      return count
+    })
+    assert.equal(reads, 0)
+    await page.setViewportSize({ width: 375, height: 560 })
+    await page.locator('.sticky-buy').waitFor()
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.locator('.sticky-buy').waitFor({ state: 'hidden' })
+  })
+
   test('sold-out deep link, reselect, volume prices, double click and drawer focus', async t => {
     const { page, site } = await open(t, 'full', product + '?variant=103')
     const buy = page.locator('.purchase .buy')
@@ -92,18 +113,52 @@ versions(({ serve }) => {
   })
 
   test('failed add is not replayed and a deliberate retry succeeds', async t => {
-    const { page, site } = await open(t, 'normal', product)
+    let writes = 0
+    const { page, site } = await open(t, 'normal', product, 390, 844, true, () => {
+      if (++writes === 1) throw Object.assign(Error('Not enough stock'), { status: 422 })
+    })
     const button = page.locator('.purchase .buy')
-    await page.route('**/cart/add.js', route => route.fulfill({ status: 422, json: { description: 'Not enough stock' } }), { times: 1 })
     const rejected = page.waitForResponse('**/cart/add.js')
     await button.click()
     assert.equal((await rejected).status(), 422)
     await page.getByText('Not enough stock', { exact: true }).waitFor()
+    await page.locator('.purchase .buy:enabled').waitFor()
+    assert.equal(writes, 1)
     assert.equal(site.state.lines.length, 0)
     assert.equal(await button.isEnabled(), true)
     await button.click()
     await page.locator('dialog[open]').waitFor()
+    assert.equal(writes, 2)
     assert.equal(site.state.lines.length, 1)
+  })
+
+  test('a stock refusal is visible while a partial addition is being reconciled', async t => {
+    let writes = 0
+    const { page, site } = await open(t, 'normal', product, 390, 844, true, form => {
+      writes++
+      site.state.lines.push({ id: Number(form.get('id')), quantity: 1 })
+      throw Object.assign(Error('Only one available'), { status: 422 })
+    })
+    const release = Promise.withResolvers()
+    await page.route('**/*sections=*', async route => {
+      await release.promise
+      await route.continue()
+    })
+    const button = page.locator('.purchase .buy')
+    await page.locator('.purchase [name=quantity]').fill('2')
+    try {
+      const read = page.waitForRequest('**/*sections=*')
+      await button.click()
+      assert.equal((await read).method(), 'GET')
+      assert.equal(await page.locator('[data-buy-error]').textContent(), 'Only one available')
+      assert.equal(await button.isDisabled(), true)
+    } finally {
+      release.resolve()
+    }
+    await page.locator('.purchase .buy:enabled').waitFor()
+    assert.equal(writes, 1)
+    assert.equal(await page.locator('dialog item-quantity input').first().inputValue(), '1')
+    assert.equal(await page.locator('[data-buy-error]').textContent(), 'Only one available')
   })
 
   test('an older section response cannot overwrite the latest selection', async t => {

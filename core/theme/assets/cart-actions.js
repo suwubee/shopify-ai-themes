@@ -5,7 +5,7 @@ const lineFor = (root, key) => lines(root).find(line => line.dataset.line === ke
 const control = (root, key) => key ? lineFor(root, key)?.querySelector('item-quantity input') :
   root.querySelector('.lines > form [name=note]')
 const drafts = new Map()
-let writing = false
+let writing
 let checkout
 
 function reflect() {
@@ -82,7 +82,7 @@ function apply(sections) {
   for (const product of document.querySelectorAll('product-view')) product.cartChanged?.(targets[0].body)
 }
 
-async function saveCart(action, data) {
+async function saveCart(action, data, notice) {
   const targets = views().map(item => item.dataset.section)
   const address = new URL(location.href)
   address.searchParams.delete('section_id')
@@ -126,11 +126,16 @@ async function saveCart(action, data) {
     return
   } catch (error) { failure = error }
   // A field validation response is definitive. Return focus without a second round trip.
-  if (action === 'add' && failure.status === 422 && typeof failure.description === 'object') throw failure
+  if (action === 'add' && failure.status === 422) {
+    if (typeof failure.description === 'object') throw failure
+    // Shopify can add the remaining stock on a 422. Show the reason now
+    // while the single recovery read reconciles the actual quantity.
+    if (notice && typeof failure.description === 'string') notice.textContent = failure.description
+  }
   // A lost response can still have committed. Read once, never replay.
   address.searchParams.set('sections', targets.join(','))
   try {
-    const fresh = await fetch(address)
+    const fresh = await fetch(address, { signal: AbortSignal.timeout?.(8000) })
     if (!fresh.ok) throw Error()
     apply(await fresh.json())
   } catch {
@@ -139,13 +144,13 @@ async function saveCart(action, data) {
   if (failure.description || action === 'add' && !accepted) throw failure
 }
 
-export async function add(data) {
+export async function add(data, notice) {
   if (writing || drafts.size) throw Error()
-  writing = true
+  writing = {}
   reflect()
-  try { await saveCart('add', data) }
+  try { await saveCart('add', data, notice) }
   finally {
-    writing = false
+    writing = null
     drain()
   }
 }
@@ -169,7 +174,7 @@ async function drain() {
     report(view, key, field?.validationMessage || status.dataset.unsaved)
     return drain()
   }
-  writing = true
+  writing = { key }
   reflect()
   const index = lines(view).indexOf(field.closest('[data-line]'))
   const length = lines(view).length
@@ -177,12 +182,14 @@ async function drain() {
     await saveCart(key ? 'change' : 'update', key ? { id: key, quantity: Number(value) } : { note: value })
     const rows = lines(view)
     const confirmed = control(view, key) ?? (rows.length === length && rows[index]?.querySelector('item-quantity input'))
+    // Typing back the pending value may produce input without a final change.
+    if (view.isConnected && confirmed && drafts.get(key)?.value === confirmed.defaultValue) drafts.delete(key)
     if (key && Number(confirmed?.defaultValue ?? 0) !== Number(value)) {
       report(view, confirmed?.closest('[data-line]').dataset.line, status.dataset.adjusted.replace('#', confirmed?.defaultValue ?? 0))
     } else if (!key && confirmed?.defaultValue !== value) throw Error()
   } catch (error) {
     const current = control(view, key)
-    if (current && !drafts.has(key)) {
+    if (current && view.isConnected && !drafts.has(key)) {
       if (key) current.value = current.defaultValue
       else {
         current.value = value
@@ -192,13 +199,38 @@ async function drain() {
     }
     report(view, key, typeof error.description === 'string' ? error.description : status.dataset.unsaved)
   } finally {
-    writing = false
+    writing = null
     drain()
   }
 }
 
 class CartView extends HTMLElement {
+  disconnectedCallback() {
+    this.removeEventListener('close', this.closed, true)
+    if (this.isConnected) return
+    this.oninput = this.onchange = this.onpointerdown = this.onclick = this.onsubmit = null
+    if (checkout === this) checkout = null
+    for (const [key, draft] of drafts) if (draft.view === this) drafts.delete(key)
+    reflect()
+  }
+
+  closed(event) {
+    if (!event.target.matches('dialog.drawer:not([open])')) return
+    // An unfinished number in a hidden drawer must not block the next add.
+    for (const [key, draft] of drafts) {
+      if (!key || draft.view !== this || draft.ready) continue
+      const field = control(this, key)
+      if (!field || field.validity.valid) continue
+      drafts.delete(key)
+      field.value = field.defaultValue
+      field.removeAttribute('aria-invalid')
+      lineFor(this, key).querySelector('[data-line-error]').textContent = ''
+    }
+    reflect()
+  }
+
   connectedCallback() {
+    this.addEventListener('close', this.closed, true)
     this.oninput = event => this.edit(event.target, false)
     this.onchange = event => this.edit(event.target, true)
     // A blur save can replace Checkout between press and release. Let submit flush the edit.
@@ -239,7 +271,10 @@ class CartView extends HTMLElement {
       this.querySelector('[data-cart-error]').textContent = ''
       this.removeAttribute('data-retry')
     }
-    drafts.set(key, { view: this, value: field.value, ready: ready && field.validity.valid })
+    // Restoring the initial value before blur need not fire a change event.
+    // Only an in-flight save for the same field can change its baseline.
+    if (writing?.key !== key && field.value === field.defaultValue) drafts.delete(key)
+    else drafts.set(key, { view: this, value: field.value, ready: ready && field.validity.valid })
     if (ready && !field.validity.valid) report(this, key, field.validationMessage)
     drain()
   }

@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Show stock errors while the cart checks for partially accepted quantities. A recovery read never repeats the original add.
+- Fixed cart edits that could block the next addition after closing or replacing a drawer. A quantity restored during a save respects the latest edit.
+- Kept the shopper's position when they interact during a slow return to search or collection results.
+- Removed listing assets from missing pages, moved article and password styling out of the shared bundle and skipped phone purchase bar measurements on desktop.
+- Restored keyboard scrolling on wide tables after section reloads and released listeners for expired promotions.
+- Protected source trees and the previous build on failed ZIP replacement. Upgrades now flag conflicting block placements and deletions of moved IDs.
 - Fixed quoted font family names on uploaded themes. Portrait collection images used automatically in a hero keep their proportions.
 - Added FAQ and About page views, native blog topics, collection directory sorting, richer search results and a recovery search on missing pages.
 - Refined Joy product prices, Market short searches and keyboard focus, and Trail price alignment and wrapping headings.

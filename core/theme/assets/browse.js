@@ -134,11 +134,21 @@ class BrowseResults extends HTMLElement {
   }
 
   async restore(state) {
-    for (let i = 0; i < state.pages; i++) {
-      const next = this.querySelector('[data-next]')
-      if (!next || !await this.load(next, true)) return
+    // Keep replaying the list, but never undo a new interaction while it loads.
+    const pending = new AbortController()
+    const cancel = () => pending.abort()
+    for (const type of ['pointerdown', 'keydown', 'wheel']) {
+      window.addEventListener(type, cancel, { passive: true, signal: pending.signal })
     }
-    scrollTo(0, state.y)
+    try {
+      for (let i = 0; i < state.pages; i++) {
+        const next = this.querySelector('[data-next]')
+        if (!next || !await this.load(next, true)) return
+      }
+      if (!pending.signal.aborted) scrollTo(0, state.y)
+    } finally {
+      pending.abort()
+    }
   }
 
   disconnectedCallback() { this.events.abort() }

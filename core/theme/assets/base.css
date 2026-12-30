@@ -131,9 +131,10 @@
   .preview-cards { display: flex; align-items: center; grid-column: 1/-1; gap: 12px; padding: 16px; border: 1px dashed var(--color-control-border); border-radius: var(--radius); }
   :is(.hero, .grid, .stack) > * { min-inline-size: 0; }
   .header-search { display: none; }
+  .recovery { inline-size: min(100%, 30rem); text-align: start; }
   store-search { display: block; position: relative; }
   store-search form { display: flex; border: 1px solid var(--color-control-border); border-radius: var(--radius); }
-  store-search input { flex: 1; border: none; background: none; }
+  store-search input { flex: 1; min-inline-size: 0; border: none; background: none; }
   store-search:defined input::-webkit-search-cancel-button { display: none; }
   store-search:not(:defined) [type="reset"], store-search input:placeholder-shown + button { display: none; }
   store-search [type="reset"] { color: currentColor; font-size: 1.25rem; }
@@ -227,7 +228,6 @@
   .mini img { flex: none; inline-size: 54px; block-size: 54px; object-fit: contain; border-radius: var(--radius); }
   related-items:has(a) { display: block; inline-size: min(var(--page-width), 92%); margin: var(--space) auto; }
   .reading { max-inline-size: 760px; }
-  .comments-title { margin-block-start: var(--space); padding-block-start: var(--space); border-block-start: 1px solid var(--color-border); }
   .reading h1, cart-view h1, .page-title { font-size: clamp(1.65rem, 3vw, 2.6rem); letter-spacing: -.018em; word-spacing: .035em; margin-block-end: var(--space); }
 }
 
@@ -255,16 +255,9 @@ main .table-scroll table { min-inline-size: 560px; }
   .fields label { text-align: start; font-weight: bold; }
   .fields input, .fields textarea { inline-size: 100%; margin-block-start: 6px; font-weight: normal; }
   .fields button { justify-self: start; }
-  article.reading > img { inline-size: 100%; border-radius: var(--radius); }
-  main.empty { align-content: center; }
   .utility span:empty { display: none; }
 
-  .empty .storefront { inline-size: min(100%, 320px); block-size: 160px; }
-  .empty .fields { max-inline-size: 380px; }
-  .empty .fields button { inline-size: 100%; }
   .reading .fields { max-inline-size: 100%; }
-  .reading > .panel { margin-block: var(--gap); }
-  .reading > .panel strong { display: block; margin-block-end: 6px; }
 
 }
 

@@ -139,4 +139,57 @@ versions(({ renderer, serve }) => {
     assert.ok(await note.isVisible())
     assert.equal(await note.inputValue(), 'Please wrap')
   })
+
+  async function editing(t, width) {
+    const site = await serve({ fixture: 'normal', designMode: true })
+    const page = await browser.newPage({ viewport: { width, height: 844 } })
+    const errors = []
+    page.on('pageerror', error => errors.push(error.message))
+    t.after(async () => {
+      await page.close()
+      await site.close()
+      assert.deepEqual(errors, [])
+    })
+    await page.goto(site.url)
+    return page
+  }
+
+  test('reloaded rich text gets one keyboard scroll region per wide table', async t => {
+    const page = await editing(t, 375)
+    const result = await page.evaluate(() => {
+      const section = document.createElement('section')
+      section.className = 'prose'
+      const wide = '<td>VeryLongUnbrokenSpecification</td>'.repeat(5)
+      section.innerHTML = '<table><tr>' + wide + '</tr></table><table><tr><td>Note</td></tr></table>'
+      document.querySelector('main').append(section)
+      for (let pass = 0; pass < 2; pass++) {
+        section.dispatchEvent(new CustomEvent('shopify:section:load', { bubbles: true, detail: { sectionId: 'details' } }))
+      }
+      const scroll = section.querySelector('.table-scroll')
+      scroll?.focus()
+      return [section.querySelectorAll('.table-scroll').length, scroll === document.activeElement,
+        scroll?.scrollWidth > scroll?.clientWidth, section.querySelectorAll(':scope > table').length]
+    })
+    assert.deepEqual(result, [1, true, true, 1])
+  })
+
+  test('already expired campaigns release page listeners on first connection', async t => {
+    const page = await editing(t, 1366)
+    const result = await page.evaluate(() => {
+      const module = document.createElement('div')
+      module.className = 'module'
+      const reading = document.createElement('live-reading')
+      reading.dataset.start = '0'
+      reading.dataset.end = '1'
+      let ticks = 0
+      const tick = reading.tick
+      reading.tick = () => { ticks++; tick() }
+      module.append(reading)
+      document.querySelector('main').append(module)
+      window.dispatchEvent(new Event('pageshow'))
+      document.dispatchEvent(new Event('visibilitychange'))
+      return [module.isConnected, ticks]
+    })
+    assert.deepEqual(result, [false, 1])
+  })
 })

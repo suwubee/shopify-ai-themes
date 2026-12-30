@@ -78,6 +78,7 @@ What an assistant can set must visibly do something. Ask for the least that make
 
 | Symptom | Cause | Rule | How to check |
 | --- | --- | --- | --- |
+| Desktop scrolling measures the phone purchase bar. | Geometry reads ran even where the bar never appears. | Check the breakpoint and overlays before reading layout. | Count inline button measurements during desktop scroll. Resize to phone and back with the inline button below the fold. |
 | A sold-out link silently opens another finish. | A convenient fallback overrides an explicit [variant link](https://shopify.dev/docs/storefronts/themes/product-merchandising/variants). | Keep the requested option, price and media visible. Disable buying until the shopper chooses an available combination. | Open a sold-out colour, then select a cheaper available colour and inspect the submitted ID. |
 | An impossible combination adds the first variant. | Missing, invalid and unavailable states share a fallback. | Distinguish those states. Preserve valid choices, explain the issue and focus the first missing choice. | Try a partial choice, invalid link, impossible pair and a valid sold-out pair. |
 | Valid options disappear on large products. | A partial variant array is treated as exhaustive. | [Shopify limits unpaginated product variants to 250](https://shopify.dev/docs/storefronts/themes/product-merchandising/variants/support-high-variant-products). Use option values and refresh the selected combination. | Select a variant beyond the first 250. Check linked products as well. |
@@ -97,6 +98,8 @@ What an assistant can set must visibly do something. Ask for the least that make
 
 | Symptom | Cause | Rule | How to check |
 | --- | --- | --- | --- |
+| An inventory error arrives but the shopper sees a busy button with no explanation. | A 422 response can add some units. Waiting for section HTML delays the reason. | Show the server's text immediately and reconcile with one read. Bound that recovery read to eight seconds where the browser supports timeout signals. Never replay a write. | Request two units, accept one and hold the read. Check the message before releasing the response, then check the quantity and request count. |
+| Another add fails after the drawer closes. | An invalid quantity, unchanged input or discarded section still owns a queued edit. | Remove abandoned drafts on close or removal. Compare the original value only when that field has no write in flight. | Clear a quantity, press Escape and add again. Repeat with an unrelated note saving. Undo a change during a save of the same line and verify the final quantity. |
 | A fast refusal leaves the cart error unfocused. | A blur save redraws Checkout between pointer press and release. | Defer the focus change to submission and report a failed save there. | Hold Checkout while leaving a note, refuse the update and check focus, retained text and a deliberate retry. |
 | Checkout drops the last edit. | Blur starts a write while the next field or checkout is already active. | Preserve newer drafts across redraws, check the confirmed value, and resume ordinary checkout only after all saves succeed. | Delay a quantity change, type a note and immediately check out. Clamp the quantity, then lose a response after commit. |
 | The first tap after typing does nothing. | Leaving a field shows the sticky action between pointer down and up. | Keep the sticky action hidden while the inline button has focus. | Fill required text and tap once near the lower edge. Verify one line. |
@@ -116,6 +119,8 @@ What an assistant can set must visibly do something. Ask for the least that make
 
 | Symptom | Cause | Rule | How to check |
 | --- | --- | --- | --- |
+| Back pulls an open filter out of sight. | A late pagination response restores an old scroll coordinate. | Rebuild the listing but yield scroll control to the first new pointer, wheel or key input. | Hold page two, open a filter, then release the response. Repeat without touching the screen and check the original card. |
+| Missing pages fetch collection controls. | A recovery field depended on the full browse stylesheet. | Keep shared search field sizing with the shared control. | Check for a localized search form without browse assets on a 404. Keep both listing pages styled. |
 | A large collection has a dead Filter button. | [Collection filters](https://shopify.dev/docs/api/liquid/objects/collection) are empty above 5,000 products. A smaller collection can also have no relevant filters. | Render only returned filters. Offer subcollections, search and pagination. | Test 5,000 with filters, 5,001 without and a small unconfigured collection. Count products. |
 | A collections page appears empty despite a populated next page. | The page limit applies before blank groups are removed. | Keep the next link and a route to all products. Read the catalogue count before entering pagination. | Put 24 empty groups before one populated group and check both pages. |
 | Two listings differ only beyond their visible title. | Clamping hid the deciding detail. | Let names wrap and keep prices on the shared row. | Compare 100-character suffixes and measure the first screen again with 200 characters. |
@@ -140,6 +145,7 @@ Apply the [evidence and priority rules](MARKETING.md) to every placement, includ
 
 | Symptom | Cause | Rule | How to check |
 | --- | --- | --- | --- |
+| An expired banner wakes up on every tab change. | The initial time check removed the module before it registered its listeners. | Register before checking expiry so removal can clean up every listener. | Insert an expired module, then fire page restore and visibility events. Expect only the initial check. |
 | The first shelf disappears during a campaign. | A coupon was inserted above it or its code stacks into several rows. | Put the coupon after the shelf. Budget text and code together. Explain any extra height. | Compare both placements with a linked announcement on phone and desktop. |
 | A card has a sale flag and a volume chip. | Each component resolves eligibility alone. | Select one card status and one main product offer independently. | Supply every competing signal, then remove the highest priority one at a time. |
 | A rating repeats as an empty review section. | The fallback repeats the only known fact. | Hide a detail section that adds nothing. Remove its anchor and reclaim the column. | Test no ratings, summary only, invalid buckets and full reviews. |
@@ -154,6 +160,7 @@ Apply the [evidence and priority rules](MARKETING.md) to every placement, includ
 
 | Symptom | Cause | Rule | How to check |
 | --- | --- | --- | --- |
+| A replacement table widens the page. | Table setup ran once at startup. | Scope setup to the reloaded section and skip existing scroll containers. | Load the section twice. Check keyboard focus and one local scroller for a wide table, none for a narrow one. |
 | Changing a setting does nothing. | The code reads an old ID or a missing setting. | Map each visible setting to its consumer and preserve merchant values on upgrade. | Change every control, reload and compare the affected region. Check uncommon templates too. |
 | An upload passes local tests but a product shelf prints a Liquid error. | A simulator models only the empty drops it knows about. Missing handles and deleted selections can return empty strings on Shopify. | Exercise a missing resource in both the simulator and an unpublished store. Keep a regression fixture for every difference. | Scan the entire rendered response for Liquid errors on every page type, including empty searches and carts. |
 | A merchant cannot select an empty shelf. | The product loop has no iterations. | Give the static card a selectable hint with block attributes in design mode. Omit the empty shelf for visitors. | Select the hint with an empty collection and an offset past the last item. Check the visitor view too. |

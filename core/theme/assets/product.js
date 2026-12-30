@@ -324,15 +324,21 @@ class ProductView extends HTMLElement {
 
   position() {
     const sticky = this.querySelector('.sticky-buy')
-    const main = this.querySelector('.purchase .buy')
-    if (!sticky || !main) return
-    const rect = main.getBoundingClientRect()
-    const bottom = document.querySelector('footer')?.getBoundingClientRect().top ?? Infinity
-    const typing = document.activeElement?.matches('input:not([type=radio],[type=checkbox]), textarea, select')
-    // Leave room for the bottom gesture area before handing back to the inline button.
-    sticky.hidden = innerWidth >= 900 || bottom < innerHeight || typing || main === document.activeElement ||
-      Boolean(document.querySelector('store-menu details[open], .suggest:not([hidden])')) ||
-      Boolean(document.querySelector('dialog[open]')) || (rect.bottom > 0 && rect.bottom <= innerHeight - 24)
+    if (!sticky) return
+    let hide = innerWidth >= 900
+    if (!hide) {
+      const main = this.querySelector('.purchase .buy')
+      if (!main) return
+      hide = main === document.activeElement ||
+        document.activeElement?.matches('input:not([type=radio],[type=checkbox]), textarea, select') ||
+        Boolean(document.querySelector('store-menu details[open], .suggest:not([hidden]), dialog[open]'))
+      if (!hide) {
+        const { bottom } = main.getBoundingClientRect()
+        // Reserve 24px for the phone gesture area.
+        hide = (bottom > 0 && bottom <= innerHeight - 24) || document.querySelector('footer')?.getBoundingClientRect().top < innerHeight
+      }
+    }
+    sticky.toggleAttribute('hidden', hide)
   }
 }
 

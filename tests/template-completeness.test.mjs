@@ -58,6 +58,10 @@ versions(({ renderer, serve, name }) => {
 
   test('404 has a genuine search form, a catalog escape and unique IDs', () => {
     const html = renderer({ path: '/404', prefix: '/fr' }).render()
+    assert.doesNotMatch(html, /\/assets\/browse\.(?:css|js)/)
+    for (const path of ['/search', '/collections/all']) {
+      assert.match(renderer({ path }).render(), /\/assets\/browse\.css/)
+    }
     const page = body(html)
     assert.match(page, /action="\/fr\/search"/)
     assert.match(page, /href="\/fr\/collections\/all"/)

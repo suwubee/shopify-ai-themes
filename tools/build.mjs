@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto'
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
-import { basename, dirname, join } from 'node:path'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, renameSync, rmSync, writeFileSync } from 'node:fs'
+import { basename, dirname, join, sep } from 'node:path'
 import { core, files, isMain, json, pretty, root, safeName } from './lib/files.mjs'
 import { guides } from './map.mjs'
 import { zip } from './lib/zip.mjs'
@@ -104,8 +104,17 @@ export function build(name = 'core', { themes = join(root, 'themes'), dist = joi
   }
   const entries = [...out.keys()].sort().map(path => [path, out.get(path)])
   mkdirSync(dist, { recursive: true })
-  const stage = mkdtempSync(join(dist, '.stage-'))
-  const dir = join(dist, name)
+  const dir = join(realpathSync(dist), name)
+  const sources = name === 'core' ? [core] : [core, join(themes, name)]
+  for (const source of sources.map(path => realpathSync(path))) {
+    if (dir === source || dir.startsWith(source + sep) || source.startsWith(dir + sep)) {
+      throw Error('Build output must be outside the source trees')
+    }
+  }
+  const work = mkdtempSync(join(dist, '.stage-'))
+  const stage = join(work, 'theme')
+  const previous = join(work, 'previous')
+  let published = false
   try {
     for (const [path, bytes] of entries) {
       mkdirSync(dirname(join(stage, path)), { recursive: true })
@@ -114,14 +123,26 @@ export function build(name = 'core', { themes = join(root, 'themes'), dist = joi
     const archive = zip(entries)
     const result = check(stage, undefined, archive.length)
     if (result.errors.length) throw Error(result.errors.map(e => e.file + ': ' + e.message).join('\n'))
-    if (existsSync(dir)) rmSync(dir, { recursive: true })
-    renameSync(stage, dir)
     const info = JSON.parse(out.get('config/settings_schema.json')).find(g => g.name === 'theme_info')
     const filename = name + '-' + info.theme_version + '.zip'
-    writeFileSync(join(dist, filename), archive)
+    const packaged = join(work, filename)
+    writeFileSync(packaged, archive)
+    // Stage both outputs before moving the previous build. A blocked ZIP
+    // destination must not leave a new tree paired with an old archive.
+    if (existsSync(dir)) renameSync(dir, previous)
+    try {
+      renameSync(stage, dir)
+      renameSync(packaged, join(dist, filename))
+      published = true
+    } catch (error) {
+      if (!existsSync(stage)) renameSync(dir, stage)
+      if (existsSync(previous)) renameSync(previous, dir)
+      throw error
+    }
     return { name, filename, files: entries.length, sha256: digest(archive), replacements, warnings: result.warnings }
   } finally {
-    if (existsSync(stage)) rmSync(stage, { recursive: true })
+    // Retain a backup for manual recovery if a rollback itself fails.
+    if (published || !existsSync(previous)) rmSync(work, { recursive: true })
   }
 }
 
